@@ -9,14 +9,15 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23121826'/><text x='50' y='67' font-size='46' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23f3f0ea'>AP</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@400;500&family=Jost:wght@300;400;500&family=Merriweather:wght@300;400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f3f0ea; --ink:#121826; --muted:#5d6472; --a1:#c8643c; --a2:#e7c9a5; --a3:#cdd9e5;
   --card:rgba(255,255,255,.66); --line:rgba(18,24,38,.11);
   --mx:50vw; --my:50vh;
 }
-body[data-mode="hello"]   {--bg:#f3f0ea;--a1:#c8643c;--a2:#e7c9a5;--a3:#cdd9e5}
+body[data-mode="hello"]   {--bg:#fcfbf8;--a1:#c8643c;--a2:#f1d9bd;--a3:#d9e4ee}
+body[data-mode="hello"] .blob{opacity:.22}
 body[data-mode="family"]  {--bg:#f1ebe6;--a1:#a94a37;--a2:#e6cbbd;--a3:#d8c6c0}
 body[data-mode="travel"]  {--bg:#e8eee9;--a1:#2f6f5e;--a2:#b4d1c1;--a3:#d4e2cc}
 body[data-mode="vibe"]    {--bg:#eae9f2;--a1:#4a4aa6;--a2:#c3c1e5;--a3:#d9d4ee}
@@ -27,7 +28,7 @@ body[data-mode="dubai"]   {--bg:#f2e4d1;--a1:#b05f2a;--a2:#eec288;--a3:#d8a9a0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;line-height:1.65;overflow-x:hidden;transition:background 1.2s ease;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-h1,h2,h3,.disp{font-family:'Sora','Manrope',sans-serif;font-weight:600;letter-spacing:-.035em}
+h1,h2,h3,.disp{font-family:'Merriweather',Georgia,serif;font-weight:400;letter-spacing:-.015em}
 em{font-style:normal;color:var(--a1);transition:color 1.2s}
 .wrap{max-width:1140px;margin:0 auto;padding:0 32px}
 ::selection{background:var(--a1);color:#fff}
@@ -51,11 +52,12 @@ main,.nav,.dots{position:relative;z-index:3}
 
 .nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;z-index:50;transition:background .3s,backdrop-filter .3s,padding .3s}
 .nav.scrolled{background:rgba(243,240,234,.7);backdrop-filter:blur(14px);padding:13px 40px;border-bottom:1px solid var(--line)}
-.logo{font-family:'Sora',sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.logo{font-family:'Poppins',sans-serif;font-weight:600;font-size:18px;letter-spacing:-.02em}
 .logo i{color:var(--a1);font-style:normal}
 .mode-pill{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);padding:7px 16px;border-radius:99px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;backdrop-filter:blur(10px)}
 .mode-pill b{width:8px;height:8px;border-radius:50%;background:var(--a1);transition:background 1s}
 #modeName{display:inline-block;min-width:92px}
+.navr{display:flex;align-items:center;gap:30px;font-family:'Merriweather',serif;font-size:15px}.navr a:not(.x){position:relative}.navr a::after{content:'';position:absolute;left:0;bottom:-4px;height:1.5px;width:0;background:var(--a1);transition:width .3s}.navr a:hover::after{width:100%}.navr .mode-pill{padding:5px 12px;font-family:'IBM Plex Mono',monospace}
 .dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px}
 .dots a{width:8px;height:8px;border-radius:50%;background:rgba(18,24,38,.22);position:relative;transition:all .4s}
 .dots a.on{background:var(--a1);transform:scale(1.7)}
@@ -103,6 +105,35 @@ h2{font-size:clamp(34px,5vw,64px);line-height:1.08;max-width:840px}
 .scroll-cue i{width:1.5px;height:38px;background:linear-gradient(var(--ink),transparent);animation:dr 1.8s infinite}
 @keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
+/* hero v4 */
+#hello{padding:0;min-height:100vh;display:block}
+.top{display:grid;grid-template-columns:1fr 1fr;align-items:start;min-height:min(86vh,780px);position:relative}
+.hl-text{padding:min(24vh,200px) 20px 0 clamp(0px,3vw,40px);position:relative;z-index:2}
+.hl-text h1{font-size:clamp(28px,3.5vw,48px);line-height:1.28;font-weight:400;max-width:560px}
+.hl-text h1 em{font-style:normal;color:var(--ink);background:linear-gradient(transparent 62%,var(--a2) 62%)}
+.hl-links{margin-top:28px;font-family:'Merriweather',serif;font-size:15px;color:var(--ink)}
+.hl-links a{border-bottom:1px solid transparent;transition:border-color .3s}.hl-links a:hover{border-color:var(--a1)}
+.hl-links i{font-style:normal;margin:0 8px;color:var(--muted)}
+.hl-sub{margin-top:18px;font-family:'Poppins',sans-serif;font-weight:300;color:var(--muted);font-size:15px;max-width:440px}
+.rot{display:inline-block;font-weight:500;color:var(--ink);border-bottom:1.5px solid var(--a1);transition:opacity .3s}
+.portrait4{position:relative;height:min(86vh,780px);display:flex;justify-content:center;align-items:flex-end;transition:transform .2s ease-out}
+.portrait4 svg{height:100%;width:auto;max-width:100%;overflow:visible}
+.halo{transform-origin:270px 250px;animation:halo 9s ease-in-out infinite alternate}
+@keyframes halo{to{transform:scale(1.07)}}
+.breath{animation:br 5s ease-in-out infinite}@keyframes br{50%{transform:translateY(5px)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:bk 5.5s infinite}@keyframes bk{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.tuft{transform-box:fill-box;transform-origin:50% 100%;animation:tf 4s ease-in-out infinite alternate}@keyframes tf{to{transform:rotate(5deg)}}
+.hl4{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;padding:50px clamp(0px,3vw,40px) 70px;border-top:1px solid var(--line);position:relative;z-index:3}
+.hl4 a{display:block;transition:transform .3s}.hl4 a:hover{transform:translateY(-6px)}
+.hl4 svg{width:38px;height:38px;margin-bottom:16px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hl4 h3{font-family:'Merriweather',serif;font-size:17px;font-weight:400;line-height:1.35;margin-bottom:8px}
+.hl4 p{font-family:'Poppins',sans-serif;font-weight:300;font-size:13px;color:var(--muted);line-height:1.6}
+.scroll-cue{display:none}
+.fam-art{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 50px 90px -44px rgba(18,24,38,.6);background:#cfe3f3}
+.fam-art svg{position:absolute;inset:0;width:100%;height:100%}
+.fl{transform-box:fill-box;transform-origin:0 50%;animation:fw 2.4s ease-in-out infinite alternate}@keyframes fw{to{transform:skewY(-6deg) scaleX(.94)}}
+.cl{animation:cl2 60s linear infinite}@keyframes cl2{from{transform:translateX(-200px)}to{transform:translateX(700px)}}
+.fig{animation:br 4.5s ease-in-out infinite}.fig.f2{animation-delay:-1.5s}.fig.f3{animation-delay:-3s}
 .marq{overflow:hidden;border-block:1px solid var(--line);padding:20px 0;position:relative;z-index:3;background:rgba(255,255,255,.35)}
 .marq .tr{display:flex;gap:56px;width:max-content;animation:mq 42s linear infinite;font-family:'Sora',sans-serif;font-size:22px;font-weight:500;letter-spacing:-.02em;color:var(--muted)}
 .marq .tr span::after{content:"/";margin-left:56px;color:var(--a1)}
@@ -202,6 +233,7 @@ h2{font-size:clamp(34px,5vw,64px);line-height:1.08;max-width:840px}
 footer{text-align:center;padding:50px 20px 40px;color:var(--muted);font-size:13px;position:relative;z-index:3;letter-spacing:.04em}
 
 @media (max-width:900px){
+  .top{grid-template-columns:1fr}.hl-text{padding-top:110px}.portrait4{height:56vh}.hl4{grid-template-columns:1fr 1fr}.navr a{display:none}
   .finale{grid-template-columns:1fr}.finale .art{min-height:420px}.finale .copy{padding:40px 28px 90px}
   .nav{padding:14px 18px}.dots{display:none}
   .hero-grid,.vibe-grid,.proj-grid,.work-grid,.fam-grid{grid-template-columns:1fr}
@@ -221,7 +253,7 @@ footer{text-align:center;padding:50px 20px 40px;color:var(--muted);font-size:13p
 
 <header class="nav" id="nav">
   <a href="#hello" class="logo">Afsal Peringodan<i>.</i></a>
-  <div class="mode-pill"><b></b><span id="modeName">Hello</span></div>
+  <div class="navr"><a href="#work">Work</a><a href="#family">About</a><a href="#dubai">Contact</a><span class="mode-pill"><b></b><span id="modeName">Hello</span></span></div>
 </header>
 <nav class="dots" id="dots">
   <a href="#hello" data-m="hello"><span>Hello</span></a>
@@ -235,33 +267,42 @@ footer{text-align:center;padding:50px 20px 40px;color:var(--muted);font-size:13p
 
 <main>
 <section id="hello" data-mode="hello" data-label="Introduction">
-  <div class="wrap hero">
-    <div class="hero-grid">
-      <div>
-        <p class="kicker reveal">Network &amp; Wireless Engineer</p>
-        <h1 class="split" data-split>Building networks that simply work.</h1>
-        <p class="sub reveal">I'm Afsal — 8+ years across Cisco Wireless, Meraki, SD-WAN and Palo Alto. Outside work I'm a <span class="rot" id="rot">family man</span>.</p>
-        <div class="cta reveal">
-          <a href="#work" class="btn solid mag">View my work</a>
-          <a href="#dubai" class="btn soft mag">Open to Dubai →</a>
-        </div>
-        <div class="facts reveal">
-          <div><b data-count="8" data-suffix="+">0</b><span>Years in networking</span></div>
-          <div><b data-count="4">0</b><span>Certifications</span></div>
-          <div><b data-count="2">0</b><span>Live projects</span></div>
-        </div>
+  <div class="wrap">
+    <div class="top">
+      <div class="hl-text">
+        <h1 class="split" data-split>Afsal Peringodan is a Network &amp; Wireless Engineer at World Wide Technology.</h1>
+        <p class="hl-links reveal"><a href="https://www.linkedin.com/in/afsalperingodan" target="_blank" rel="noopener">LinkedIn</a><i>—</i><a href="https://github.com/afsalperingodan" target="_blank" rel="noopener">GitHub</a><i>—</i><a href="mailto:afsalperingodan@gmail.com">Email</a></p>
+        <p class="hl-sub reveal">8+ years across Cisco Wireless, Meraki, SD-WAN and Palo Alto. Outside work, a <span class="rot" id="rot">family man</span>.</p>
       </div>
-      <div class="portrait reveal" id="portrait">
-        <div class="orbit"></div>
-        <div class="frame"><img id="heroImg" src="me.jpg" alt="Afsal Peringodan"></div>
-        <div class="tag t1"><i></i>Cisco Wireless</div>
-        <div class="tag t2"><i></i>Meraki · SD-WAN</div>
-        <div class="tag t3"><i></i>Vibe coder</div>
-        <div class="tag t4"><i></i>Explorer</div>
+      <div class="portrait4 reveal" id="portrait">
+        <svg viewBox="0 0 500 620" id="heroImg" aria-label="Illustrated portrait of Afsal">
+          <circle class="halo" cx="270" cy="250" r="205" fill="var(--a2)" opacity=".55"/>
+          <g class="breath">
+            <path d="M10 620 C20 520 90 470 190 452 L330 452 C430 470 490 520 500 620Z" fill="#1b1d27"/>
+            <path d="M212 392 L212 468 Q250 498 288 468 L288 392Z" fill="#cf9468"/>
+            <path d="M200 452 Q250 506 300 452 Q250 478 200 452Z" fill="#0f1017"/>
+            <ellipse cx="156" cy="262" rx="14" ry="25" fill="#d49b77"/><ellipse cx="344" cy="262" rx="14" ry="25" fill="#d49b77"/>
+            <path d="M160 222 C158 132 342 132 340 222 C346 304 322 392 250 414 C178 392 154 304 160 222Z" fill="#e3ad89"/>
+            <ellipse cx="190" cy="300" rx="22" ry="12" fill="#e58a7c" opacity=".16"/><ellipse cx="310" cy="300" rx="22" ry="12" fill="#e58a7c" opacity=".16"/>
+            <path d="M162 262 C168 360 204 414 250 416 C296 414 332 360 338 262 C322 296 298 322 250 324 C202 322 178 296 162 262Z" fill="#1f1f2b"/>
+            <path d="M212 322 C230 306 270 306 288 322 C270 334 230 334 212 322Z" fill="#1f1f2b"/>
+            <path d="M232 338 Q250 356 268 338 Q250 344 232 338Z" fill="#fff"/>
+            <path d="M250 262 L243 302 Q250 309 259 302" fill="none" stroke="#c48a66" stroke-width="3.5" stroke-linecap="round"/>
+            <g class="blink"><ellipse cx="214" cy="252" rx="12" ry="8" fill="#fff"/><circle cx="215" cy="253" r="5" fill="#2a1c15"/><ellipse cx="286" cy="252" rx="12" ry="8" fill="#fff"/><circle cx="287" cy="253" r="5" fill="#2a1c15"/></g>
+            <path d="M194 234 Q214 222 236 232 M264 232 Q286 222 306 234" fill="none" stroke="#1f1f2b" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M148 224 C136 130 196 74 256 84 C322 74 372 132 352 222 C342 184 322 154 292 146 C262 164 216 160 190 150 C166 168 156 194 148 224Z" fill="#1b1b26"/>
+            <path class="tuft" d="M198 104 L184 58 L228 94Z" fill="#1b1b26"/><path class="tuft" style="animation-delay:-1s" d="M250 86 L254 38 L284 88Z" fill="#1b1b26"/><path class="tuft" style="animation-delay:-2s" d="M300 94 L336 56 L336 108Z" fill="#1b1b26"/>
+          </g>
+        </svg>
       </div>
     </div>
+    <div class="hl4">
+      <a href="#work"><svg viewBox="0 0 40 40"><path d="M6 28 L14 18 L21 24 L34 8"/><circle cx="34" cy="8" r="2.4"/><path d="M6 34h28"/></svg><h3>8+ years in enterprise networking</h3><p>From field technician to TAC escalations to global operations.</p></a>
+      <a href="#work"><svg viewBox="0 0 40 40"><path d="M20 6 L33 12 V22 C33 29 27 33 20 35 C13 33 7 29 7 22 V12Z"/><path d="M14 21 l4 4 8-9"/></svg><h3>CCNA · CCNP · PCNSE · CWNA</h3><p>Cisco, Palo Alto Networks and CWNP certified.</p></a>
+      <a href="#projects"><svg viewBox="0 0 40 40"><path d="M10 24a14 14 0 0 1 20 0M14 28a8 8 0 0 1 12 0"/><circle cx="20" cy="32" r="1.8"/><path d="M4 18a22 22 0 0 1 32 0"/></svg><h3>Airloom</h3><p>A Wi-Fi planning and survey tool, built with AI.</p></a>
+      <a href="#projects"><svg viewBox="0 0 40 40"><rect x="4" y="14" width="9" height="12" rx="2"/><rect x="27" y="14" width="9" height="12" rx="2"/><path d="M14 20h12" stroke-dasharray="2 3"/><circle cx="20" cy="20" r="1.6"/></svg><h3>PacketFlow</h3><p>Watch the internet talk — 62 animated protocols.</p></a>
+    </div>
   </div>
-  <div class="scroll-cue"><i></i>scroll</div>
 </section>
 
 <div class="marq"><div class="tr">
@@ -272,7 +313,30 @@ footer{text-align:center;padding:50px 20px 40px;color:var(--muted);font-size:13p
 <section id="family" data-mode="family" data-label="Family">
   <div class="wrap">
     <div class="fam-grid">
-      <div class="photo-card reveal" id="famCard"><div class="f"><img id="famImg" src="family.jpg" alt="Out on a mountain trail with family"></div></div>
+      <div class="photo-card reveal" id="famCard"><div class="fam-art" id="famImg"><svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-label="Illustration of a family on a mountain trail">
+  <defs><linearGradient id="fk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c9ee0"/><stop offset=".6" stop-color="#bcd9f0"/><stop offset="1" stop-color="#e9eef2"/></linearGradient></defs>
+  <rect width="600" height="800" fill="url(#fk)"/>
+  <g class="cl" fill="#fff" opacity=".9"><ellipse cx="120" cy="110" rx="90" ry="24"/><ellipse cx="190" cy="92" rx="56" ry="22"/><ellipse cx="350" cy="190" rx="80" ry="18"/></g>
+  <path d="M0 330 L170 170 L300 340 L420 260 L600 380 V800 H0Z" fill="#a6968a"/>
+  <path d="M0 400 L120 300 L260 420 L360 350 L600 470 V800 H0Z" fill="#8b7b70"/>
+  <path d="M230 800 C300 640 340 560 430 470 L600 470 V800Z" fill="#7fc7d6" opacity=".9"/>
+  <path d="M0 560 Q150 500 300 560 T600 540 V800 H0Z" fill="#6b8a52" opacity=".95"/>
+  <g><path class="fl" d="M30 520 L170 536 L30 560Z" fill="#f5d442"/><path class="fl" style="animation-delay:-.6s" d="M30 560 L150 574 L30 598Z" fill="#53b36f"/></g>
+  <path d="M30 505 V640" stroke="#6a6a72" stroke-width="5"/>
+  <g class="fig"><path d="M70 800 V690 C70 640 120 620 170 620 C225 620 262 650 262 700 V800Z" fill="#1c1e28"/>
+    <rect x="160" y="585" width="26" height="40" rx="10" fill="#d89c76"/>
+    <circle cx="172" cy="560" r="40" fill="#e3ad89"/><path d="M134 566 C138 612 206 612 210 566 C200 588 146 588 134 566Z" fill="#1f1f2b"/>
+    <path d="M130 548 C128 496 216 496 214 548 Z" fill="#2f6f6a"/><rect x="128" y="540" width="88" height="16" rx="8" fill="#24595a"/><circle cx="172" cy="500" r="8" fill="#e7e2d6"/>
+    <circle cx="157" cy="568" r="3.4" fill="#2a1c15"/><circle cx="187" cy="568" r="3.4" fill="#2a1c15"/><path d="M162 585 Q172 592 182 585" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+  <g class="fig f2"><path d="M236 800 V716 C236 670 278 650 322 650 C372 650 400 678 400 722 V800Z" fill="#f3a2b7"/><path d="M262 666 L322 740 L384 666" fill="none" stroke="#c9d8f4" stroke-width="14" stroke-linecap="round"/>
+    <rect x="308" y="612" width="24" height="42" rx="10" fill="#d89c76"/>
+    <circle cx="322" cy="590" r="38" fill="#e7b596"/><path d="M282 592 C282 520 362 520 362 592 C356 556 288 556 282 592Z" fill="#f2f0ee"/><path d="M276 600 C268 650 296 664 322 664 C348 664 376 650 368 600 C364 622 346 632 322 632 C298 632 280 622 276 600Z" fill="#f2f0ee"/>
+    <circle cx="308" cy="596" r="3.4" fill="#2a1c15"/><circle cx="336" cy="596" r="3.4" fill="#2a1c15"/><path d="M312 611 Q322 618 332 611" fill="none" stroke="#b9533f" stroke-width="3" stroke-linecap="round"/></g>
+  <g class="fig f3"><path d="M376 800 V736 C376 700 404 686 434 686 C466 686 490 704 490 738 V800Z" fill="#e8467c"/>
+    <circle cx="404" cy="728" r="7" fill="#5ad0ff"/><circle cx="446" cy="716" r="7" fill="#ffd54a"/><circle cx="430" cy="760" r="7" fill="#5ad0ff"/><circle cx="470" cy="750" r="7" fill="#ffd54a"/>
+    <circle cx="432" cy="656" r="30" fill="#e8b698"/><path d="M398 662 C396 614 468 612 466 662 C458 640 408 640 398 662Z" fill="#f1a3b8"/><path d="M394 666 C392 704 410 708 432 708 C456 708 472 704 470 666 C462 688 448 692 432 692 C414 692 402 688 394 666Z" fill="#f1a3b8"/>
+    <circle cx="420" cy="662" r="3" fill="#2a1c15"/><circle cx="446" cy="662" r="3" fill="#2a1c15"/><path d="M424 674 Q433 680 442 674" fill="none" stroke="#b9533f" stroke-width="2.6" stroke-linecap="round"/></g>
+</svg></div></div>
       <div>
         <p class="kicker reveal">Family first</p>
         <h2 class="split" data-split>Everything I build starts at home.</h2>
@@ -453,7 +517,7 @@ footer{text-align:center;padding:50px 20px 40px;color:var(--muted);font-size:13p
     var r=t1.getBoundingClientRect();pl.forEach(function(p){p.style.transform='translateY('+(-r.top*parseFloat(p.dataset.s)*.5)+'px)'});
     var rt=$('.route').getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.9-rt.top)/(innerHeight*.6)));
     draw.style.strokeDashoffset=len*(1-p);var pt=draw.getPointAtLength(len*p);walker.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
-    [['#heroImg','#hello'],['#famImg','#family']].forEach(function(x){var s=$(x[1]).getBoundingClientRect();$(x[0]).style.transform='translateY('+(s.top*-.05)+'px)'});
+    [['#famImg','#family']].forEach(function(x){var s=$(x[1]).getBoundingClientRect();$(x[0]).style.transform='translateY('+(s.top*-.03)+'px)'});
     var fr=$('#dubai').getBoundingClientRect();$('#fsky').style.transform='translateY('+Math.max(-20,fr.top*.06)+'px)';$('#ftree').style.transform='translateX('+Math.max(0,fr.top*.02)+'px)';
   }
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
@@ -465,7 +529,7 @@ footer{text-align:center;padding:50px 20px 40px;color:var(--muted);font-size:13p
   addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.transform='translate('+mx+'px,'+my+'px)';
     if(reduce)return;var nx=mx/innerWidth-.5,ny=my/innerHeight-.5;
     blobs.forEach(function(b,i){b.style.translate=(nx*(40+i*30))+'px '+(ny*(40+i*30))+'px'});
-    [['#portrait',7],['#finale',2.5],['#famCard',5]].forEach(function(s){var el=$(s[0]);if(!el)return;var r=el.getBoundingClientRect();
+    [['#portrait',4],['#finale',2.5],['#famCard',5]].forEach(function(s){var el=$(s[0]);if(!el)return;var r=el.getBoundingClientRect();
       if(r.bottom<0||r.top>innerHeight)return;el.style.transform='perspective(1000px) rotateY('+nx*s[1]+'deg) rotateX('+(-ny*s[1])+'deg)'});
   });
   (function loop(){gx+=(mx-gx)*.16;gy+=(my-gy)*.16;ring.style.transform='translate('+gx+'px,'+gy+'px)';requestAnimationFrame(loop)})();
