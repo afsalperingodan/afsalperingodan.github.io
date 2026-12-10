@@ -122,7 +122,7 @@ h2{font-size:clamp(34px,5vw,64px);line-height:1.08;max-width:840px}
 @keyframes halo{to{transform:scale(1.07)}}
 .breath{animation:br 5s ease-in-out infinite}@keyframes br{50%{transform:translateY(5px)}}
 .blink{transform-box:fill-box;transform-origin:center;animation:bk 5.5s infinite}@keyframes bk{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
-.tuft{transform-box:fill-box;transform-origin:50% 100%;animation:tf 4s ease-in-out infinite alternate}@keyframes tf{to{transform:rotate(5deg)}}
+.hairA{transform-box:fill-box;transform-origin:50% 100%;animation:tf 5s ease-in-out infinite alternate}.tuft{transform-box:fill-box;transform-origin:50% 100%;animation:tf 4s ease-in-out infinite alternate}@keyframes tf{to{transform:rotate(5deg)}}
 .hl4{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;padding:50px clamp(0px,3vw,40px) 70px;border-top:1px solid var(--line);position:relative;z-index:3}
 .hl4 a{display:block;transition:transform .3s}.hl4 a:hover{transform:translateY(-6px)}
 .hl4 svg{width:38px;height:38px;margin-bottom:16px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -276,22 +276,41 @@ footer{text-align:center;padding:50px 20px 40px;color:var(--muted);font-size:13p
       </div>
       <div class="portrait4 reveal" id="portrait">
         <svg viewBox="0 0 500 620" id="heroImg" aria-label="Illustrated portrait of Afsal">
+          <defs>
+            <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecbc99"/><stop offset="1" stop-color="#d9a27d"/></linearGradient>
+            <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a3a"/><stop offset="1" stop-color="#15151f"/></linearGradient>
+            <linearGradient id="tee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262a3c"/><stop offset="1" stop-color="#171a27"/></linearGradient>
+          </defs>
           <circle class="halo" cx="270" cy="250" r="205" fill="var(--a2)" opacity=".55"/>
+          <circle cx="110" cy="130" r="9" fill="var(--a1)" opacity=".5" class="breath"/><circle cx="430" cy="90" r="6" fill="var(--a1)" opacity=".4" class="breath" style="animation-delay:-2s"/>
           <g class="breath">
-            <path d="M10 620 C20 520 90 470 190 452 L330 452 C430 470 490 520 500 620Z" fill="#1b1d27"/>
-            <path d="M212 392 L212 468 Q250 498 288 468 L288 392Z" fill="#cf9468"/>
-            <path d="M200 452 Q250 506 300 452 Q250 478 200 452Z" fill="#0f1017"/>
-            <ellipse cx="156" cy="262" rx="14" ry="25" fill="#d49b77"/><ellipse cx="344" cy="262" rx="14" ry="25" fill="#d49b77"/>
-            <path d="M160 222 C158 132 342 132 340 222 C346 304 322 392 250 414 C178 392 154 304 160 222Z" fill="#e3ad89"/>
-            <ellipse cx="190" cy="300" rx="22" ry="12" fill="#e58a7c" opacity=".16"/><ellipse cx="310" cy="300" rx="22" ry="12" fill="#e58a7c" opacity=".16"/>
-            <path d="M162 262 C168 360 204 414 250 416 C296 414 332 360 338 262 C322 296 298 322 250 324 C202 322 178 296 162 262Z" fill="#1f1f2b"/>
-            <path d="M212 322 C230 306 270 306 288 322 C270 334 230 334 212 322Z" fill="#1f1f2b"/>
-            <path d="M232 338 Q250 356 268 338 Q250 344 232 338Z" fill="#fff"/>
-            <path d="M250 262 L243 302 Q250 309 259 302" fill="none" stroke="#c48a66" stroke-width="3.5" stroke-linecap="round"/>
-            <g class="blink"><ellipse cx="214" cy="252" rx="12" ry="8" fill="#fff"/><circle cx="215" cy="253" r="5" fill="#2a1c15"/><ellipse cx="286" cy="252" rx="12" ry="8" fill="#fff"/><circle cx="287" cy="253" r="5" fill="#2a1c15"/></g>
-            <path d="M194 234 Q214 222 236 232 M264 232 Q286 222 306 234" fill="none" stroke="#1f1f2b" stroke-width="6.5" stroke-linecap="round"/>
-            <path d="M148 224 C136 130 196 74 256 84 C322 74 372 132 352 222 C342 184 322 154 292 146 C262 164 216 160 190 150 C166 168 156 194 148 224Z" fill="#1b1b26"/>
-            <path class="tuft" d="M198 104 L184 58 L228 94Z" fill="#1b1b26"/><path class="tuft" style="animation-delay:-1s" d="M250 86 L254 38 L284 88Z" fill="#1b1b26"/><path class="tuft" style="animation-delay:-2s" d="M300 94 L336 56 L336 108Z" fill="#1b1b26"/>
+            <path d="M0 620 C8 528 78 480 186 460 L314 460 C422 480 492 528 500 620Z" fill="url(#tee)"/>
+            <path d="M120 560 C150 520 190 500 214 496 M380 560 C350 520 310 500 286 496" fill="none" stroke="#323850" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+            <path d="M214 392 L214 470 Q250 494 286 470 L286 392Z" fill="#d49b75"/>
+            <ellipse cx="250" cy="420" rx="42" ry="18" fill="#a8704c" opacity=".45"/>
+            <path d="M196 460 Q250 516 304 460 L292 452 Q250 490 208 452Z" fill="#0f1119"/>
+            <ellipse cx="157" cy="262" rx="13" ry="24" fill="#d99f7a"/><ellipse cx="343" cy="262" rx="13" ry="24" fill="#d99f7a"/>
+            <path d="M153 258 q6 6 0 18" fill="none" stroke="#b97d57" stroke-width="2.5" stroke-linecap="round"/><path d="M347 258 q-6 6 0 18" fill="none" stroke="#b97d57" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M162 232 C160 140 340 140 338 232 C341 312 318 386 250 412 C182 386 159 312 162 232Z" fill="url(#skin)"/>
+            <path d="M322 200 C334 260 326 330 296 376 C324 350 342 290 338 232Z" fill="#c68b66" opacity=".35"/>
+            <ellipse cx="190" cy="300" rx="21" ry="11" fill="#e57f73" opacity=".2"/><ellipse cx="310" cy="300" rx="21" ry="11" fill="#e57f73" opacity=".2"/>
+            <path d="M163 270 C170 364 206 416 250 418 C294 416 330 364 337 270 C324 298 300 318 250 320 C200 318 176 298 163 270Z" fill="#252633" opacity=".55"/>
+            <path d="M166 276 C174 360 208 410 250 412 C292 410 326 360 334 276 C320 304 298 322 250 324 C202 322 180 304 166 276Z" fill="#1b1c27"/>
+            <path d="M206 326 C224 310 246 316 250 322 C254 316 276 310 294 326 C278 338 262 334 250 332 C238 334 222 338 206 326Z" fill="#1b1c27"/>
+            <path d="M230 340 Q250 360 270 340 Q250 347 230 340Z" fill="#fff"/><path d="M230 340 Q250 347 270 340" fill="none" stroke="#b9533f" stroke-width="2" stroke-linecap="round"/>
+            <path d="M252 258 C250 280 244 296 240 303 Q250 311 262 303" fill="none" stroke="#bf835e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M262 262 C264 276 262 286 258 292" fill="none" stroke="#f6d3b8" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+            <g class="blink">
+              <path d="M200 252 Q214 241 230 252 Q214 261 200 252Z" fill="#fff"/><circle cx="215" cy="252" r="6.2" fill="#3a2316"/><circle cx="215" cy="252" r="2.8" fill="#0c0807"/><circle cx="217.5" cy="249.6" r="1.7" fill="#fff"/>
+              <path d="M270 252 Q286 241 300 252 Q286 261 270 252Z" fill="#fff"/><circle cx="285" cy="252" r="6.2" fill="#3a2316"/><circle cx="285" cy="252" r="2.8" fill="#0c0807"/><circle cx="287.5" cy="249.6" r="1.7" fill="#fff"/>
+            </g>
+            <path d="M198 251 Q214 238 232 250 M268 250 Q286 238 302 251" fill="none" stroke="#1b1c27" stroke-width="3" stroke-linecap="round"/>
+            <path d="M192 232 Q212 218 238 228 Q214 226 192 232Z M262 228 Q288 218 308 232 Q286 226 262 228Z" fill="#1b1c27" stroke="#1b1c27" stroke-width="5" stroke-linejoin="round"/>
+            <g class="hairA">
+              <path d="M152 244 C138 160 172 96 250 86 C330 82 372 148 348 244 C342 204 330 178 304 164 C282 154 266 160 250 150 C232 160 206 158 190 172 C168 190 160 214 152 244Z" fill="url(#hair)"/>
+              <circle cx="172" cy="128" r="26" fill="#1c1c28"/><circle cx="208" cy="100" r="30" fill="#20202e"/><circle cx="252" cy="88" r="33" fill="#1a1a25"/><circle cx="298" cy="98" r="30" fill="#22222f"/><circle cx="336" cy="128" r="26" fill="#1c1c28"/>
+              <path d="M200 96 q14 -14 32 -6 M262 82 q18 -10 34 4 M300 108 q10 -8 24 0" fill="none" stroke="#3b3c52" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            </g>
           </g>
         </svg>
       </div>
