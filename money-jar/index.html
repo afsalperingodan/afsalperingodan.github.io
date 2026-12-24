@@ -1084,6 +1084,64 @@
   html[data-hatch-size="watch"] .w-total,html[data-hatch-size="watch_round"] .w-total{margin-left:0;width:100%;font-size:13px;line-height:16px}
   html[data-hatch-size="watch"] .w-dots{width:min(calc(100vw - 44px),calc(100dvh - 104px))}
   html[data-hatch-size="watch_round"] .w-dots{width:min(calc(100vw - 60px),calc(100dvh - 122px))}
+
+  /* ===== PC dashboard fills the screen =====
+     Wider column, cards stretch to the full viewport height, and a
+     bottom row (how it works + recent activity) plus a dotted
+     wordmark footer use the space that used to sit empty below the
+     cards. Mobile and the widget never see the bottom row. */
+  .dash-bottom,.dash-foot{display:none}
+  @media(min-width:900px){
+    html:not(.is-phone) main{max-width:1480px;min-height:100dvh;display:flex;flex-direction:column;
+      padding:78px 44px 18px}
+    html:not(.is-phone) .brand{left:max(44px,calc(50% - 696px))}
+    html:not(.is-phone) .sidebar{right:max(44px,calc(50% - 696px))}
+    html:not(.is-phone) .actionbar{left:max(44px,calc(50% - 696px));right:max(44px,calc(50% - 696px))}
+    html:not(.is-phone) .install-banner{right:max(44px,calc(50% - 696px))}
+    html:not(.is-phone) #page-dashboard.active{display:flex;flex-direction:column;flex:1;min-height:0}
+    html:not(.is-phone) .stat .num{font-size:clamp(44px,6dvh,60px)}
+    html:not(.is-phone) .cards{flex:1 1 auto;min-height:clamp(320px,42dvh,540px);
+      grid-template-columns:1.28fr 1fr 1.24fr;gap:20px;margin-top:18px}
+    html:not(.is-phone) .card{padding:30px}
+    html:not(.is-phone) .card-sheet .dots{width:min(100%,31dvh);margin:auto}
+    html:not(.is-phone) .sheet-count{margin-top:0;padding-top:0;font-size:42px}
+    html:not(.is-phone) .dash-bottom{display:grid;grid-template-columns:1.28fr 1fr 1.24fr;
+      gap:20px;margin-top:20px}
+    html:not(.is-phone) .how-card{grid-column:1/3;background:var(--white);border-radius:32px;
+      padding:22px 30px;min-height:clamp(124px,15dvh,180px);
+      display:flex;flex-direction:column;justify-content:center}
+    html:not(.is-phone) .how-steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:16px}
+    html:not(.is-phone) .how-step{display:flex;gap:13px;align-items:flex-start;min-width:0}
+    html:not(.is-phone) .how-num{width:28px;height:28px;flex:0 0 28px;border-radius:50%;
+      background:var(--red);color:#fff;font-size:13px;font-weight:700;
+      display:flex;align-items:center;justify-content:center;margin-top:1px}
+    html:not(.is-phone) .how-title{font-size:15.5px;font-weight:650;line-height:1.3}
+    html:not(.is-phone) .how-text{color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:4px}
+    html:not(.is-phone) .recent-card{grid-column:3;background:var(--black);color:#fff;border-radius:32px;
+      padding:22px 28px;min-height:clamp(124px,15dvh,180px);
+      display:flex;flex-direction:column;justify-content:center}
+    html:not(.is-phone) .recent-card .label{color:#8a8a85}
+    html:not(.is-phone) .recent-list{margin-top:10px}
+    html:not(.is-phone) .recent-row{display:flex;align-items:baseline;justify-content:space-between;
+      gap:16px;padding:6px 0}
+    html:not(.is-phone) .recent-row + .recent-row{border-top:1px solid #2a2a28}
+    html:not(.is-phone) .recent-amt{font-size:20px;font-weight:250;line-height:1.2}
+    html:not(.is-phone) .recent-amt b{color:var(--red);font-weight:700;font-size:14px;margin-right:8px}
+    html:not(.is-phone) .recent-date{color:#a9a9a4;font-size:13px;white-space:nowrap}
+    html:not(.is-phone) .recent-empty{color:#a9a9a4;font-size:14.5px;line-height:1.55;padding:6px 0}
+    html:not(.is-phone) .dash-foot{display:flex;align-items:baseline;justify-content:space-between;
+      gap:24px;margin-top:12px;overflow:hidden}
+    html:not(.is-phone) .dash-wordmark{font-family:"DotGothic16",ui-monospace,monospace;
+      font-size:clamp(24px,3.2dvh,40px);line-height:1;letter-spacing:.14em;color:#cfcfcb;
+      white-space:nowrap}
+    html:not(.is-phone) .dash-foot-note{color:var(--muted);font-size:13px;white-space:nowrap}
+  }
+  @media(min-width:900px) and (max-width:1120px){
+    html:not(.is-phone) .how-card,html:not(.is-phone) .recent-card{padding:20px 22px}
+    html:not(.is-phone) .how-steps{gap:18px}
+    html:not(.is-phone) .how-text{font-size:12.5px}
+    html:not(.is-phone) .dash-foot-note{display:none}
+  }
 </style>
 </head>
 <body>
@@ -1168,6 +1226,34 @@
           </div>
           <div id="dashPick" hidden><button id="dashPickBtn" type="button">Pick amount</button></div>
         </div>
+      </div>
+      <!-- PC only: fills the space below the cards -->
+      <div class="dash-bottom">
+        <div class="how-card">
+          <div class="label">How it works</div>
+          <div class="how-steps">
+            <div class="how-step"><span class="how-num">1</span><div>
+              <div class="how-title">Pick a box</div>
+              <div class="how-text">Choose an amount that suits today — any box, any order.</div>
+            </div></div>
+            <div class="how-step"><span class="how-num">2</span><div>
+              <div class="how-title">Pay by QR</div>
+              <div class="how-text">Save the QR and scan it in PhonePe, Google Pay or Paytm.</div>
+            </div></div>
+            <div class="how-step"><span class="how-num">3</span><div>
+              <div class="how-title">Watch it fill</div>
+              <div class="how-text">Mark it saved and a dot turns red. One a day keeps the streak.</div>
+            </div></div>
+          </div>
+        </div>
+        <div class="recent-card">
+          <div class="label">Recent activity</div>
+          <div class="recent-list" id="recentList"></div>
+        </div>
+      </div>
+      <div class="dash-foot" aria-hidden="true">
+        <span class="dash-wordmark">CHILLARAKUDUKKA</span>
+        <span class="dash-foot-note">One box a day · Savings Challenge</span>
       </div>
     </section>
 
@@ -1537,7 +1623,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var units = 0;
     text.split("").forEach(function(ch){ units += (ch === ",") ? 0.45 : 0.83; });
     var phone = document.documentElement.classList.contains("is-phone") || window.innerWidth < 900;
-    var cap = phone ? 92 : 108;
+    var cap = phone ? 92 : Math.min(124, Math.max(80, Math.round(window.innerHeight * 0.125)));
     el.style.fontSize = Math.max(40, Math.min(cap, Math.floor(width / units))) + "px";
   }
   var fitTimer = null;
@@ -1593,6 +1679,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("widgetTotal").textContent = "₹" + fmt(total);
     $("widgetBoxes").textContent = boxes;
     $("widgetPct").textContent = Math.round(total / TOTAL_GOAL * 100) + "%";
+
+    /* PC bottom row: latest saved boxes, newest first */
+    var recent = Object.keys(state.marked).map(function(k){
+      return { amt: Number(k), date: state.marked[k] };
+    }).sort(function(a, b){
+      return a.date === b.date ? b.amt - a.amt : (a.date < b.date ? 1 : -1);
+    }).slice(0, 3);
+    $("recentList").innerHTML = recent.length ? recent.map(function(r){
+      var p = String(r.date).split("-");
+      var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      var when = isNaN(d) ? r.date : d.toLocaleDateString("en-IN",
+        { day: "numeric", month: "short" }) +
+        (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "");
+      return '<div class="recent-row"><span class="recent-amt"><b>✓</b>₹' + fmt(r.amt) +
+        '</span><span class="recent-date">' + when + "</span></div>";
+    }).join("") : '<div class="recent-empty">No boxes saved yet.<br>Your first save will show here.</div>';
 
     /* selected card */
     var hasSel = state.selected !== null && !isDone(state.selected);
