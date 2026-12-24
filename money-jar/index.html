@@ -136,11 +136,9 @@
   .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
   @media(min-width:700px){.grid{grid-template-columns:repeat(10,1fr)}}
   .box{background:var(--white);border:2px solid transparent;border-radius:16px;aspect-ratio:1/.92;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px;position:relative}
-  .box .bamt{font-size:clamp(13px,3.6vw,17px);font-weight:600}
-  .box .brs{font-size:10px;color:var(--muted)}
+    display:flex;align-items:center;justify-content:center;padding:4px;position:relative;text-align:center}
+  .box .bamt{font-size:clamp(16px,4.2vw,20px);font-weight:200;letter-spacing:.01em;line-height:1}
   .box.done{background:var(--ink);color:#fff}
-  .box.done .brs{color:#a9a9a4}
   .box.done::after{content:"✓";position:absolute;top:5px;right:8px;font-size:11px;color:var(--red);font-weight:700}
   .box.sel{border-color:var(--red);background:#fff3ef}
   .box.done.sel{background:var(--ink)}
@@ -333,7 +331,6 @@
   .btn{border-radius:999px}
   .box{border-radius:18px}
   .box.done{background:var(--red);color:#fff}
-  .box.done .brs{color:rgba(255,255,255,.75)}
   .box.done::after{color:#fff}
   .box.sel{border-color:var(--ink);background:#fff}
   .box.done.sel{background:var(--red);border-color:var(--ink)}
@@ -1122,7 +1119,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       shown++;
       var cls = "box" + (done ? " done" : "") + (state.selected === amt ? " sel" : "");
       html += '<button class="' + cls + '" data-amt="' + amt + '" aria-label="₹' + fmt(amt) +
-              (done ? ", saved" : "") + '"><span class="brs">₹</span><span class="bamt">' +
+              (done ? ", saved" : "") + '"><span class="bamt">' +
               fmt(amt) + "</span></button>";
     });
     if (!shown){
