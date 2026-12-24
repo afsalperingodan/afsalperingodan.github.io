@@ -1670,8 +1670,11 @@ window.KUDUKA_IMAGES = {
      carries a small Guide link plus Instagram / LinkedIn icons
      (URLs edited in Settings). Mobile gets the same footer row. */
   #page-dashboard .total{
-    font-family:"Jost",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-weight:200;letter-spacing:-.015em;line-height:1.02;margin:4px 0 0 -2px}
+    font-family:inherit;
+    font-weight:400;letter-spacing:0;line-height:1;margin:8px 0 0 -2px}
+  /* "total saved" label: all small letters in the standard page font */
+  .label.total-label{font-family:inherit;text-transform:none;
+    letter-spacing:.01em;font-weight:600;font-size:14px}
   .dash-foot{display:flex;align-items:center;justify-content:space-between;
     gap:16px;margin-top:14px}
   .dash-wordmark{display:none}
@@ -2440,7 +2443,7 @@ window.KUDUKA_IMAGES = {
   <div class="w-top">
     <span class="w-logo" aria-hidden="true"><img id="wLogoImg" data-kuduka="logo" alt="" width="494" height="495" /></span>
     <span class="w-name">Chillarakudukka</span>
-    <span class="w-total" id="widgetTotal">₹0</span>
+    <span class="w-total" id="widgetTotal">0</span>
   </div>
   <div class="w-dots" id="widgetDots" aria-hidden="true"></div>
   <div class="w-foot">
@@ -2460,7 +2463,7 @@ window.KUDUKA_IMAGES = {
       <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
     </nav>
     <div class="side-foot">
-      <div class="label">Total saved · ₹</div>
+      <div class="label total-label">total saved</div>
       <div class="side-total dotfont" id="sideTotal">0</div>
       <div class="side-streak" id="sideStreak">0 day streak</div>
     </div>
@@ -2473,7 +2476,7 @@ window.KUDUKA_IMAGES = {
       <div class="dash-top">
         <div class="total-wrap">
           <div class="total-main">
-            <div class="label">Total saved · ₹</div>
+            <div class="label total-label">total saved</div>
             <div class="total" id="dashTotal">0</div>
           </div>
           <figure class="mascot" id="mascot" title="Tap kuduka">
@@ -2883,7 +2886,7 @@ window.KUDUKA_IMAGES = {
           <h2>Finding your way around</h2>
           <div class="guide-rows">
             <div class="guide-row"><div class="k">Dashboard</div>
-              <div class="v">Total saved in clean thin numbers, kuduka, your streak,
+              <div class="v">Total saved in dotted numbers, kuduka, your streak,
                 boxes done and percent saved. The dotted sheet fills as boxes complete,
                 and <b>Save today</b> suggests the right box for the date.</div></div>
             <div class="guide-row"><div class="k">Sheet</div>
@@ -3620,19 +3623,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   })();
 
   /* ---------- dashboard ---------- */
-  /* Size the clean thin total to its column, shrinking as digits are
-     added so it never wraps or overflows. Kept a little small. */
+  /* Size the dotted total to its column, shrinking as digits are
+     added so it never wraps or overflows. Kept clean and a little small. */
   function fitDashTotal(){
     var el = $("dashTotal");
     if (!el || !el.parentElement) return;
     var width = el.parentElement.clientWidth;
     if (!width) return; /* dashboard hidden — CSS clamp applies until shown */
-    var text = el.getAttribute("aria-label") || "0";
+    var text = el.dataset.value || "0";
     var units = 0;
-    text.split("").forEach(function(ch){ units += (ch === ",") ? 0.30 : 0.54; });
+    /* dot-matrix glyphs: digit ~0.82em wide, comma ~0.53em, plus margin */
+    text.split("").forEach(function(ch){ units += (ch === ",") ? 0.56 : 0.85; });
     var phone = document.documentElement.classList.contains("is-phone") || window.innerWidth < 900;
-    var cap = phone ? 54 : Math.min(84, Math.max(62, Math.round(window.innerHeight * 0.10)));
-    el.style.fontSize = Math.max(34, Math.min(cap, Math.floor(width / units))) + "px";
+    var cap = phone ? 50 : Math.min(76, Math.max(56, Math.round(window.innerHeight * 0.09)));
+    el.style.fontSize = Math.max(30, Math.min(cap, Math.floor(width / units))) + "px";
   }
   var fitTimer = null;
   window.addEventListener("resize", function(){
@@ -3641,10 +3645,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
   function renderDashboard(){
     var total = totalSaved(), boxes = doneCount(), streak = streakDays();
-    $("dashTotal").textContent = fmt(total);
-    $("dashTotal").setAttribute("aria-label", fmt(total));
+    var totalText = fmt(total);
+    $("dashTotal").dataset.value = totalText;
+    setDot($("dashTotal"), totalText);
+    $("dashTotal").setAttribute("aria-label", "total saved " + totalText + " rupees");
     fitDashTotal();
-    $("sideTotal").textContent = fmt(total);
+    setDot($("sideTotal"), totalText);
+    $("sideTotal").setAttribute("aria-label", "total saved " + totalText + " rupees");
     $("sideStreak").textContent = streak + (streak === 1 ? " day streak" : " day streak");
     $("statStreak").textContent = streak;
     $("statBoxes").textContent = boxes;
@@ -3750,7 +3757,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       wDots += '<i class="' + (isDone(amt) ? "done" : "") + '"></i>';
     });
     $("widgetDots").innerHTML = wDots;
-    $("widgetTotal").textContent = "₹" + fmt(total);
+    $("widgetTotal").textContent = fmt(total);
     $("widgetBoxes").textContent = boxes;
     $("widgetPct").textContent = Math.round(total / TOTAL_GOAL * 100) + "%";
 
