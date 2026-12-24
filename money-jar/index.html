@@ -1584,6 +1584,83 @@ window.KUDUKA_IMAGES = {
   html.is-phone .guide-moods{grid-template-columns:repeat(3,1fr);gap:16px 8px}
   html.is-phone .guide-row{grid-template-columns:1fr;gap:4px;font-size:14.5px}
   html.is-phone .guide-steps li{font-size:14.5px;gap:12px}
+  /* ===== PC dashboard: a little smaller, one window =====
+     ~90% of the previous desktop scale, with heights tied to the
+     viewport, so the whole dashboard — total, cards, how it works,
+     recent activity and the wordmark — fits a single 100%-zoom
+     window with no scrolling, while still filling it. Desktop
+     dashboard only; mobile and the other pages are unchanged.
+     Picking a box opens the selected panel, which is allowed to
+     scroll rather than squeeze. */
+  @media(min-width:900px){
+    html:not(.is-phone) body:has(#page-dashboard.active) .brand{
+      left:max(40px,calc(50% - 700px));top:18px}
+    html:not(.is-phone) body:has(#page-dashboard.active) .sidebar{
+      right:max(40px,calc(50% - 700px));top:16px}
+    html:not(.is-phone) main:has(>#page-dashboard.active){
+      height:100dvh;min-height:0;overflow:hidden;padding:64px 40px 12px}
+    html:not(.is-phone) main:has(>#page-dashboard.active .save-selected:not([hidden])){
+      height:auto;min-height:100dvh;overflow:visible}
+    html:not(.is-phone) #page-dashboard .dash-top,
+    html:not(.is-phone) #page-dashboard .dash-bottom,
+    html:not(.is-phone) #page-dashboard .dash-foot{flex:0 0 auto}
+    html:not(.is-phone) #page-dashboard .total{font-size:clamp(60px,6.6vw,94px)}
+    html:not(.is-phone) #page-dashboard .mascot-badge{width:104px;height:104px}
+    html:not(.is-phone) #page-dashboard .mascot-cap{margin-top:5px;font-size:12px}
+    html:not(.is-phone) #page-dashboard .stats{padding:4px 4px 10px}
+    html:not(.is-phone) #page-dashboard .stat .num{font-size:clamp(38px,5dvh,52px)}
+    html:not(.is-phone) #page-dashboard .cards{
+      flex:1 1 auto;min-height:0;gap:16px;margin-top:14px}
+    html:not(.is-phone) #page-dashboard .cards>*{min-height:0}
+    html:not(.is-phone) #page-dashboard .card{padding:24px;border-radius:28px}
+    html:not(.is-phone) #page-dashboard .card-sheet .dots{width:min(100%,25dvh)}
+    html:not(.is-phone) #page-dashboard .sheet-count{font-size:38px}
+    html:not(.is-phone) #page-dashboard .card-streak .flame{top:22px;right:22px;width:28px;height:28px}
+    html:not(.is-phone) #page-dashboard .streak-msg{font-size:15.5px;margin-top:7px}
+    html:not(.is-phone) #page-dashboard .streak-big{font-size:64px;padding-top:16px}
+    html:not(.is-phone) #page-dashboard .streak-motivate{font-size:15px;margin-top:10px}
+    html:not(.is-phone) #page-dashboard .streak-meta{margin-top:10px;font-size:12.5px;padding:6px 12px}
+    html:not(.is-phone) #page-dashboard .week{padding-top:16px}
+    html:not(.is-phone) #page-dashboard .week .wdot{max-width:38px}
+    html:not(.is-phone) #page-dashboard .save-sub{font-size:15px;margin-top:9px}
+    html:not(.is-phone) #page-dashboard .suggest-btn{margin-top:10px;padding:8px 14px;font-size:14px;min-height:38px}
+    html:not(.is-phone) #page-dashboard .save-form{padding-top:16px}
+    html:not(.is-phone) #page-dashboard .save-input{min-height:56px}
+    html:not(.is-phone) #page-dashboard .find-btn{min-height:56px}
+    html:not(.is-phone) #page-dashboard .find-arrow{width:42px;height:42px;flex-basis:42px}
+    html:not(.is-phone) #page-dashboard .surprise-btn{min-height:54px;padding:14px 18px;margin-top:11px}
+    html:not(.is-phone) #page-dashboard .dash-bottom{gap:16px;margin-top:14px}
+    html:not(.is-phone) #page-dashboard .how-card,
+    html:not(.is-phone) #page-dashboard .recent-card{
+      padding:16px 24px;border-radius:28px;min-height:clamp(104px,13dvh,150px)}
+    html:not(.is-phone) #page-dashboard .how-steps{margin-top:10px;gap:22px}
+    html:not(.is-phone) #page-dashboard .how-title{font-size:14.5px}
+    html:not(.is-phone) #page-dashboard .how-text{font-size:12.5px;margin-top:3px}
+    html:not(.is-phone) #page-dashboard .recent-list{margin-top:6px}
+    html:not(.is-phone) #page-dashboard .recent-row{padding:4px 0}
+    html:not(.is-phone) #page-dashboard .recent-amt{font-size:18px}
+    html:not(.is-phone) #page-dashboard .dash-foot{margin-top:8px}
+    html:not(.is-phone) #page-dashboard .dash-wordmark{font-size:clamp(20px,2.6dvh,32px)}
+  }
+  /* Short laptop windows: squeeze a touch more so it still fits */
+  @media(min-width:900px) and (max-height:720px){
+    html:not(.is-phone) main:has(>#page-dashboard.active){padding-top:56px}
+    html:not(.is-phone) #page-dashboard .total{font-size:clamp(54px,6vw,78px)}
+    html:not(.is-phone) #page-dashboard .mascot-badge{width:88px;height:88px}
+    html:not(.is-phone) #page-dashboard .card{padding:20px}
+    html:not(.is-phone) #page-dashboard .card-sheet .dots{width:min(100%,22dvh)}
+    html:not(.is-phone) #page-dashboard .sheet-count{font-size:34px}
+    html:not(.is-phone) #page-dashboard .streak-big{font-size:54px;padding-top:10px}
+    html:not(.is-phone) #page-dashboard .week{padding-top:12px}
+    html:not(.is-phone) #page-dashboard .week .wdot{max-width:34px}
+    html:not(.is-phone) #page-dashboard .save-form{padding-top:12px}
+    html:not(.is-phone) #page-dashboard .save-input,
+    html:not(.is-phone) #page-dashboard .find-btn{min-height:50px}
+    html:not(.is-phone) #page-dashboard .surprise-btn{min-height:48px;padding:11px 16px}
+    html:not(.is-phone) #page-dashboard .how-card,
+    html:not(.is-phone) #page-dashboard .recent-card{min-height:96px;padding:14px 20px}
+    html:not(.is-phone) #page-dashboard .dash-wordmark{font-size:18px}
+  }
   @media print{
     .sidebar,.bottombar,.actionbar,.install-banner,.toast,.scrim,.sheet,
     .guide-top,.guide-actions,.guide-toc{display:none !important}
