@@ -1827,6 +1827,53 @@ window.KUDUKA_IMAGES = {
     html:not(.is-phone) .foot-legal{margin-top:5px}
   }
   @media print{ #page-dashboard .site-foot{display:none !important} }
+
+  /* ===== Standard title, clickable logo, one nav-button size =====
+     Chillarakudukka wordmark: plain system font, title case, normal
+     spacing — professional, no dotted/display face, no wide tracking.
+     Pressing the logo or title goes to the main dashboard on every
+     page. Dashboard / Sheet / Pay / Settings buttons are one fixed
+     size each on desktop and mobile; the active state changes colour
+     only, never size, and the header sits in the same place on all
+     pages so nothing jumps when switching. */
+  .brand,.mobile-brand,.foot-brand{cursor:pointer;text-align:left}
+  .brand:focus-visible,.mobile-brand:focus-visible,.foot-brand:focus-visible{
+    outline:2px solid var(--red);outline-offset:3px;border-radius:12px}
+  .brand .brand-text .brand-name,.mobile-brand .mobile-brand-name,
+  html.is-phone .mobile-brand .mobile-brand-name,
+  .foot-brand,.dash-wordmark,html:not(.is-phone) .dash-wordmark{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    text-transform:none;letter-spacing:-.015em}
+  .brand-text{gap:1px}
+  .brand .brand-text .brand-name{font-size:17px;font-weight:650;line-height:1.2}
+  .mobile-brand .mobile-brand-name,
+  html.is-phone .mobile-brand .mobile-brand-name{
+    font-size:16px;font-weight:650;line-height:1.2}
+  .brand .brand-text .brand-sub,.mobile-brand .brand-text .brand-sub{
+    font-size:10.5px;font-weight:500;letter-spacing:.02em;
+    text-transform:none;color:var(--muted);line-height:1.25}
+  .foot-brand{font-weight:650;padding:4px 2px;min-height:40px}
+  .mobile-brand{width:fit-content;padding:2px 6px 2px 0;min-height:44px}
+  @media(min-width:900px){
+    /* Same header position on every page (dashboard values) */
+    html:not(.is-phone) .brand{
+      left:max(36px,calc(50% - 640px));top:16px;padding:0;min-height:46px}
+    html:not(.is-phone) .sidebar{
+      right:max(36px,calc(50% - 640px));top:14px;padding:6px}
+    html:not(.is-phone) #sideNav{gap:2px}
+    html:not(.is-phone) #sideNav button{
+      width:128px;height:44px;min-height:44px;flex:0 0 128px;
+      justify-content:center;gap:7px;padding:0 10px;
+      font-size:14.5px;font-weight:600;white-space:nowrap}
+    html:not(.is-phone) #sideNav button svg{
+      display:block;width:19px;height:19px;flex:0 0 19px}
+  }
+  /* Mobile bottom nav: four equal buttons, fixed height, every page */
+  #bottomBar button{
+    flex:1 1 0;width:auto;height:48px;min-height:48px;
+    justify-content:center;gap:2px;padding:4px 2px;
+    font-size:11px;font-weight:600;white-space:nowrap}
+  #bottomBar button svg{width:19px;height:19px;flex:0 0 19px}
 </style>
 </head>
 <body>
@@ -1847,7 +1894,7 @@ window.KUDUKA_IMAGES = {
 
   <!-- Sidebar: desktop -->
   <aside class="sidebar">
-    <div class="brand"><span class="logo" aria-hidden="true"><img data-kuduka="logo" alt="" width="494" height="495" /></span><span class="brand-text"><span class="brand-name">Chillarakudukka</span><span class="brand-sub">Savings Challenge</span></span></div>
+    <button class="brand" type="button" data-home aria-label="Chillarakudukka — go to dashboard"><span class="logo" aria-hidden="true"><img data-kuduka="logo" alt="" width="494" height="495" /></span><span class="brand-text"><span class="brand-name">Chillarakudukka</span><span class="brand-sub">Savings Challenge</span></span></button>
     <nav class="side-nav" id="sideNav">
       <button data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>Dashboard</button>
       <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Sheet</button>
@@ -1862,7 +1909,7 @@ window.KUDUKA_IMAGES = {
   </aside>
 
   <main>
-    <div class="mobile-brand"><span class="logo" aria-hidden="true"><img data-kuduka="logo" alt="" width="494" height="495" /></span><span class="brand-text"><span class="mobile-brand-name">Chillarakudukka</span><span class="brand-sub">Savings Challenge</span></span></div>
+    <button class="mobile-brand" type="button" data-home aria-label="Chillarakudukka — go to dashboard"><span class="logo" aria-hidden="true"><img data-kuduka="logo" alt="" width="494" height="495" /></span><span class="brand-text"><span class="mobile-brand-name">Chillarakudukka</span><span class="brand-sub">Savings Challenge</span></span></button>
     <!-- ============ DASHBOARD ============ -->
     <section class="page" id="page-dashboard">
       <div class="dash-top">
@@ -1953,7 +2000,7 @@ window.KUDUKA_IMAGES = {
       </div>
       <footer class="dash-foot site-foot">
         <div class="foot-top">
-          <div class="foot-brand"><span class="foot-logo" aria-hidden="true"><img data-kuduka="logo" alt="" width="494" height="495" /></span><span>Chillarakudukka</span></div>
+          <button class="foot-brand" type="button" data-home aria-label="Chillarakudukka — go to dashboard"><span class="foot-logo" aria-hidden="true"><img data-kuduka="logo" alt="" width="494" height="495" /></span><span>Chillarakudukka</span></button>
           <nav class="foot-links" aria-label="Footer">
             <button class="foot-link" type="button" data-guide-open>Guide</button>
             <button class="foot-link" type="button" id="footTerms">Terms &amp; privacy</button>
@@ -2769,6 +2816,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   document.querySelectorAll("#sideNav button, #bottomBar button").forEach(function(b){
     b.addEventListener("click", function(){ go(b.getAttribute("data-page")); });
+  });
+  /* Logo + title (desktop header, mobile header, footer) -> dashboard */
+  document.querySelectorAll("[data-home]").forEach(function(b){
+    b.addEventListener("click", function(){ go("dashboard"); });
   });
 
   /* ---------- guide ---------- */
