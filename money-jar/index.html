@@ -628,6 +628,24 @@
     .box{transition:none}
     .box:hover,.box:focus-visible{transform:none}
   }
+
+  /* Sheet boxes: compact — short tiles, tighter gaps, smaller Jost numbers,
+     so the whole 100-box sheet fits with far less scrolling */
+  .grid{gap:6px}
+  .box{aspect-ratio:auto;height:50px;min-height:50px;border-radius:14px;padding:2px}
+  .box .bamt{font-size:16px}
+  .box.done::after{top:3px;right:6px;font-size:10px}
+  @media(min-width:900px){
+    html:not(.is-phone) .grid{grid-template-columns:repeat(10,1fr);gap:8px}
+    html:not(.is-phone) .box{height:60px;min-height:60px;border-radius:15px}
+    html:not(.is-phone) .box .bamt{font-size:17px}
+  }
+  @media(max-width:899px){
+    .grid{grid-template-columns:repeat(5,1fr)}
+  }
+  html.is-phone .grid{grid-template-columns:repeat(5,1fr);gap:6px}
+  html.is-phone .box{height:50px;min-height:50px}
+  html.is-phone .box .bamt{font-size:16px}
 </style>
 </head>
 <body>
