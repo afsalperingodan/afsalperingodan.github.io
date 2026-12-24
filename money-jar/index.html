@@ -154,7 +154,7 @@
   .warn button{color:var(--red);font-weight:700;padding:2px 0;min-height:32px;text-decoration:underline}
   .qr-card{background:var(--card);border-radius:var(--radius);padding:24px;text-align:center}
   .qr-box{background:#fff;border-radius:18px;padding:18px;display:inline-block;line-height:0}
-  .qr-box canvas{width:216px;height:216px;max-width:70vw;max-height:70vw}
+  .qr-box canvas,.qr-box img{width:216px;height:216px;max-width:70vw;max-height:70vw;display:block}
   .qr-empty{width:216px;height:216px;max-width:70vw;display:flex;align-items:center;justify-content:center;
     color:var(--muted);font-size:14px;line-height:1.5;padding:20px;text-align:center}
   .qr-cap{color:var(--muted);font-size:13.5px;line-height:1.55;margin:16px 4px 0}
@@ -229,6 +229,22 @@
   .app-link .aname{font-size:17px;font-weight:650}
   .app-link .asub2{color:var(--muted);font-size:13.5px;margin-top:2px}
   .app-link .chev{margin-left:auto;color:var(--muted);font-size:20px}
+  .picker-qr{background:var(--card);border-radius:26px;padding:20px 18px;text-align:center;margin-top:18px}
+  .picker-qr-box{margin-top:14px}
+  .picker-qr-box img{width:min(252px,66vw);height:auto;max-width:none;max-height:none}
+  .picker-qr-amt{font-size:17px;font-weight:700;margin:14px 0 0}
+  .picker-steps{text-align:left;max-width:350px;margin:12px auto 0;padding-left:24px;
+    font-size:14.5px;line-height:1.5;color:#3c3c38}
+  .picker-steps li{margin:5px 0}
+  .picker-qr-actions{display:flex;gap:10px;margin-top:16px}
+  .picker-qr-actions .btn{flex:1;padding:14px 10px;font-size:15.5px;min-height:54px}
+  .picker-qr-actions .btn-ghost{background:var(--white)}
+  .app-try{margin:24px 2px 0}
+  .app-try-note{color:var(--muted);font-size:13.5px;line-height:1.45;margin:8px 0 0}
+  .app-list-secondary{margin-top:12px;gap:8px}
+  .app-list-secondary .app-link{min-height:60px;padding:11px 14px;border-radius:20px}
+  .app-list-secondary .app-badge{width:40px;height:40px;flex-basis:40px;font-size:14px}
+  .app-list-secondary .aname{font-size:16px}
   .paid-confirm{display:none;margin-top:18px;background:#eef7f0;border:1px solid #bfe0c9;border-radius:18px;padding:16px}
   .paid-confirm.show{display:block}
   .paid-confirm p{margin:0 0 12px;font-size:15px;line-height:1.45}
@@ -536,7 +552,7 @@
     <section class="page" id="page-sheet">
       <div class="label">100 boxes · ₹20 – ₹2,000</div>
       <h1 class="page-title">Sheet</h1>
-      <p class="page-sub">Tap a box to select that amount. Then tap <b>Pay</b> — your UPI app opens with the amount filled in.</p>
+      <p class="page-sub">Tap a box to select that amount. Then tap <b>Pay</b>, save the QR, and scan it from your UPI app — the amount fills in.</p>
       <div class="segmented" id="filterSeg" role="tablist" aria-label="Filter boxes">
         <button data-filter="all" class="active">All</button>
         <button data-filter="left">Remaining</button>
@@ -549,7 +565,7 @@
     <section class="page" id="page-pay">
       <div class="label">Pay into savings</div>
       <h1 class="page-title">Pay</h1>
-      <p class="page-sub">One tap on Pay, pick your app, and it opens ready to confirm.<br><span class="safari-note">Open this page in Safari for direct app payment.</span></p>
+      <p class="page-sub">Save the QR, then scan it from PhonePe, Google Pay or Paytm — the amount fills in automatically.</p>
       <div class="warn" id="payWarn" hidden></div>
       <div class="pay-layout">
         <div class="pay-card">
@@ -567,8 +583,9 @@
         <div class="qr-card">
           <div class="label" style="margin-bottom:16px">Or scan to pay</div>
           <div class="qr-box" id="qrBox"></div>
-          <p class="qr-cap">Screenshot this QR, open your UPI app, tap Scan and choose the screenshot. The amount fills in automatically.</p>
+          <p class="qr-cap">Tap Save QR image, open your UPI app, tap Scan and choose the saved QR from your gallery. The amount fills in automatically.</p>
           <div class="copy-row">
+            <button class="btn btn-black" id="savePayQrBtn">Save QR image</button>
             <button class="btn btn-ghost" id="copyUpiBtn">Copy UPI ID</button>
           </div>
         </div>
@@ -635,11 +652,25 @@
     </div>
     <button class="close-x" id="pickerClose" aria-label="Close">✕</button>
   </div>
-  <div class="app-list" id="appList"></div>
-  <div class="paid-confirm" id="payFallback">
-    <p id="payFallbackText">App didn't open? Screenshot the QR on the Pay page, then scan that screenshot inside your UPI app — or copy your UPI ID and pay to it directly.</p>
-    <button class="btn btn-ghost" id="fallbackCopyBtn" style="width:100%">Copy UPI ID</button>
+  <div class="picker-qr">
+    <div class="label">Scan to pay</div>
+    <div class="qr-box picker-qr-box" id="pickerQrBox"></div>
+    <p class="picker-qr-amt" id="pickerQrAmt"></p>
+    <ol class="picker-steps">
+      <li>Tap <b>Save QR image</b> below — if a share sheet opens, tap <b>Save Image</b></li>
+      <li>Open PhonePe, Google Pay or Paytm</li>
+      <li>Tap <b>Scan</b> and choose the saved QR from your gallery — the amount fills in</li>
+    </ol>
+    <div class="picker-qr-actions">
+      <button class="btn btn-red" id="saveQrBtn" type="button">Save QR image</button>
+      <button class="btn btn-ghost" id="pickerCopyBtn" type="button">Copy UPI ID</button>
+    </div>
   </div>
+  <div class="app-try">
+    <div class="label">Or try opening an app</div>
+    <p class="app-try-note">Direct app links often don't open for personal UPI IDs — the QR above is the reliable way.</p>
+  </div>
+  <div class="app-list app-list-secondary" id="appList"></div>
   <div class="paid-confirm" id="paidConfirm">
     <p id="paidConfirmText">Payment done in your app?</p>
     <button class="btn btn-black" id="paidMarkBtn">Yes — mark as saved</button>
@@ -682,6 +713,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var page = "dashboard";
   var filter = "all";
   var pendingPaid = null;
+  var pickerQrPng = null;
+  var payQrPng = null;
   var payFallbackTimer = null;
   document.addEventListener("visibilitychange", function(){
     if (document.hidden) clearTimeout(payFallbackTimer);
@@ -767,6 +800,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var prefix = (state.upi || "").split("@")[0].trim();
     return prefix || "Savings";
   }
+  function makeTr(){
+    /* Unique transaction reference for every QR / app link generated. */
+    return "MJ" + Date.now().toString(36).toUpperCase() +
+           Math.floor(Math.random() * 1679616).toString(36).toUpperCase();
+  }
   function upiParams(amt){
     /* The @ in pa must stay literal (pa=name@bank): encodeURIComponent
        turns it into %40, which PhonePe and other iOS UPI apps silently
@@ -777,13 +815,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
            "&pn=" + encodeURIComponent(payeeName()) +
            "&am=" + Number(amt).toFixed(2) +
            "&cu=INR" +
-           "&tn=" + encodeURIComponent("Savings challenge");
+           "&tn=" + encodeURIComponent("Savings challenge") +
+           "&tr=" + makeTr();
   }
   var APPS = [
-    { name: "PhonePe",    sub: "Opens the PhonePe app",    badge: "Pe",  cls: "badge-phonepe", scheme: "phonepe://pay?" },
-    { name: "Google Pay", sub: "Opens the Google Pay app", badge: "G",   cls: "badge-gpay",    scheme: "gpay://upi/pay?" },
-    { name: "Paytm",      sub: "Opens the Paytm app",      badge: "Pt",  cls: "badge-paytm",   scheme: "paytmmp://pay?" },
-    { name: "Other UPI app", sub: "BHIM and other UPI apps", badge: "UPI", cls: "badge-upi",   scheme: "upi://pay?" }
+    { name: "PhonePe",    sub: "Try the direct app link",  badge: "Pe",  cls: "badge-phonepe", scheme: "phonepe://pay?" },
+    { name: "Google Pay", sub: "Try the direct app link",  badge: "G",   cls: "badge-gpay",    scheme: "tez://upi/pay?" },
+    { name: "Paytm",      sub: "Try the direct app link",  badge: "Pt",  cls: "badge-paytm",   scheme: "paytmmp://pay?" },
+    { name: "Other UPI app", sub: "BHIM and other UPI apps", badge: "UPI", cls: "badge-upi", scheme: "upi://pay?" }
   ];
 
   /* ---------- navigation ---------- */
@@ -902,31 +941,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("actionAmt").textContent = "₹" + fmt(amt);
     $("actionSub").textContent = done
       ? "Saved on " + state.marked[String(amt)]
-      : "Selected — tap Pay to open your UPI app";
+      : "Selected — tap Pay to get your QR";
     $("actionPayBtn").style.display = done ? "none" : "";
     $("actionPayBtn").textContent = "Pay ₹" + fmt(amt);
     $("actionMarkBtn").textContent = done ? "Undo" : "Mark saved";
   }
 
   /* ---------- pay page + QR ---------- */
-  function renderQR(){
-    var box = $("qrBox");
-    if (!state.upi || state.selected === null || isDone(state.selected)){
-      box.innerHTML = '<div class="qr-empty">' +
-        (!state.upi ? "Add your UPI ID in Settings and the QR will appear here."
-                    : "Pick an amount from the sheet and the QR will appear here.") + "</div>";
-      return;
-    }
+  /* ---------- QR drawing + Save QR image ----------
+     NPCI/UPI apps block intent deep links to personal UPI IDs (only
+     online-merchant IDs work that way), so the QR is the main pay path:
+     save it, then scan it from the gallery inside PhonePe/GPay/Paytm. */
+  function qrCanvas(text, size){
     try {
       var qr = qrcode(0, "M");
-      qr.addData("upi://pay?" + upiParams(state.selected));
+      qr.addData(text);
       qr.make();
-      var count = qr.getModuleCount(), quiet = 4, size = 432;
+      var count = qr.getModuleCount(), quiet = 4;
       var cell = size / (count + quiet * 2);
       var canvas = document.createElement("canvas");
       canvas.width = size; canvas.height = size;
-      canvas.setAttribute("role", "img");
-      canvas.setAttribute("aria-label", "QR code to pay ₹" + fmt(state.selected) + " to " + state.upi);
       var ctx = canvas.getContext("2d");
       ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
       ctx.fillStyle = "#111110";
@@ -938,18 +972,102 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           }
         }
       }
-      box.innerHTML = "";
-      box.appendChild(canvas);
-    } catch(e){
-      box.innerHTML = '<div class="qr-empty">QR could not be drawn — use the Pay button or copy the UPI ID.</div>';
+      return canvas;
+    } catch(e){ return null; }
+  }
+  function qrImg(text, size, amt){
+    var canvas = qrCanvas(text, size);
+    if (!canvas) return null;
+    var img = document.createElement("img");
+    img.src = canvas.toDataURL("image/png");
+    img.alt = "QR code to pay \u20B9" + fmt(amt) + " to " + state.upi;
+    return img;
+  }
+  function dataUrlToBlob(dataUrl){
+    var parts = dataUrl.split(",");
+    var bin = atob(parts[1]);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: "image/png" });
+  }
+  function qrPng(amt, text){
+    /* The saved image carries the amount + payee under the QR, so it is
+       recognisable in the gallery and still scans cleanly. */
+    var qr = qrCanvas(text, 760);
+    if (!qr) return null;
+    var canvas = document.createElement("canvas");
+    canvas.width = 900; canvas.height = 1120;
+    var ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 900, 1120);
+    ctx.drawImage(qr, 70, 50);
+    ctx.fillStyle = "#111110"; ctx.textAlign = "center";
+    ctx.font = "700 66px -apple-system, Helvetica, Arial, sans-serif";
+    ctx.fillText("\u20B9" + fmt(amt), 450, 905);
+    ctx.font = "600 38px -apple-system, Helvetica, Arial, sans-serif";
+    ctx.fillText("to " + payeeName(), 450, 965);
+    ctx.fillStyle = "#7a7a76";
+    ctx.font = "400 34px -apple-system, Helvetica, Arial, sans-serif";
+    ctx.fillText(state.upi, 450, 1020);
+    ctx.font = "700 26px -apple-system, Helvetica, Arial, sans-serif";
+    ctx.fillText("SAVINGS CHALLENGE", 450, 1078);
+    var dataUrl = canvas.toDataURL("image/png");
+    return { amt: amt, dataUrl: dataUrl, blob: dataUrlToBlob(dataUrl),
+             filename: "money-jar-qr-" + amt + ".png" };
+  }
+  function downloadQr(png){
+    var a = document.createElement("a");
+    a.href = png.dataUrl;
+    a.download = png.filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    toast("QR image saved \u2014 scan it from your UPI app");
+  }
+  function saveQrImage(png){
+    if (!png){ toast("QR is not ready yet"); return; }
+    /* On iPhone the share sheet's "Save Image" puts the QR in Photos,
+       where PhonePe/GPay/Paytm scan-from-gallery can find it. Everywhere
+       else (or if sharing is refused) fall back to a PNG download. */
+    var file = null;
+    try { file = new File([png.blob], png.filename, { type: "image/png" }); } catch(e){}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })){
+      navigator.share({ files: [file], title: "Savings QR \u20B9" + fmt(png.amt) })
+        .catch(function(err){
+          if (!err || err.name !== "AbortError") downloadQr(png);
+        });
+      return;
     }
+    downloadQr(png);
+  }
+  function renderQR(){
+    var box = $("qrBox");
+    if (!state.upi || state.selected === null || isDone(state.selected)){
+      payQrPng = null;
+      $("savePayQrBtn").disabled = true;
+      box.innerHTML = '<div class="qr-empty">' +
+        (!state.upi ? "Add your UPI ID in Settings and the QR will appear here."
+                    : "Pick an amount from the sheet and the QR will appear here.") + "</div>";
+      return;
+    }
+    var text = "upi://pay?" + upiParams(state.selected);
+    var img = qrImg(text, 720, state.selected);
+    if (!img){
+      payQrPng = null;
+      $("savePayQrBtn").disabled = true;
+      box.innerHTML = '<div class="qr-empty">QR could not be drawn \u2014 copy the UPI ID and pay to it directly.</div>';
+      return;
+    }
+    box.innerHTML = "";
+    box.appendChild(img);
+    payQrPng = qrPng(state.selected, text);
+    $("savePayQrBtn").disabled = !payQrPng;
   }
   function renderPay(){
     var amt = state.selected;
     var warn = $("payWarn");
     if (!state.upi){
       warn.hidden = false;
-      warn.innerHTML = 'Add your savings account UPI ID first, then Pay will open your app with everything filled in. ' +
+      warn.innerHTML = 'Add your savings account UPI ID first, then Pay will show a QR to save and scan from your UPI app. ' +
         '<button type="button" id="warnSettingsBtn">Open Settings</button>';
       $("warnSettingsBtn").addEventListener("click", function(){ go("settings"); });
     } else if (amt === null){
@@ -988,18 +1106,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("pickerTo").innerHTML = "to <b>" + escapeHtml(payeeName()) +
       '</b> · <span class="upi">' + escapeHtml(state.upi) + "</span>";
     var params = upiParams(amt);
-    $("payFallback").classList.remove("show");
+    var qrText = "upi://pay?" + params;
+    var pickerImg = qrImg(qrText, 720, amt);
+    $("pickerQrBox").innerHTML = "";
+    if (pickerImg) $("pickerQrBox").appendChild(pickerImg);
+    $("pickerQrAmt").textContent = "\u20B9" + fmt(amt) + " to " + payeeName();
+    pickerQrPng = qrPng(amt, qrText);
+    $("saveQrBtn").disabled = !pickerQrPng;
     $("appList").innerHTML = APPS.map(function(app){
       return '<a class="app-link" href="' + app.scheme + params.replace(/&/g, "&amp;") + '">' +
         '<span class="app-badge ' + app.cls + '">' + app.badge + "</span>" +
         "<span><span class=\"aname\">" + app.name + '</span><div class="asub2">' + app.sub + "</div></span>" +
         '<span class="chev">›</span></a>';
     }).join("");
-    /* Plain anchors with app schemes, NO target attribute. On the shared
+    /* Secondary try only — the QR above is the main path. Plain
+       anchors with app schemes, NO target attribute. On the shared
        link this page runs inside a sandboxed iframe: target="_top" (and
        "_blank") navigations are silently blocked by the sandbox, so the
        tap did nothing at all — that was the bug. A plain same-frame
-       navigation to a custom scheme (phonepe://, gpay://, …) from a real
+       navigation to a custom scheme (phonepe://, tez://, …) from a real
        user tap is handed off by Safari to the UPI app, and the page
        itself stays put for when the user comes back. The click listener
        below never calls preventDefault; it only arms a fallback note in
@@ -1008,13 +1133,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       link.addEventListener("click", function(){
         clearTimeout(payFallbackTimer);
         payFallbackTimer = setTimeout(function(){
-          if (!document.hidden) $("payFallback").classList.add("show");
+          if (!document.hidden) toast("App didn't open? Save the QR above and scan it from your gallery");
         }, 2000);
       });
     });
     pendingPaid = amt;
     $("paidConfirmText").textContent = "After paying ₹" + fmt(amt) + " in your app, come back and mark it saved:";
     $("paidConfirm").classList.add("show");
+    $("picker").scrollTop = 0;
     $("scrim").classList.add("show");
     $("picker").classList.add("show");
   }
@@ -1112,7 +1238,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   }
   $("copyUpiBtn").addEventListener("click", copyUpiId);
-  $("fallbackCopyBtn").addEventListener("click", copyUpiId);
+  $("pickerCopyBtn").addEventListener("click", copyUpiId);
+  $("saveQrBtn").addEventListener("click", function(){ saveQrImage(pickerQrPng); });
+  $("savePayQrBtn").addEventListener("click", function(){ saveQrImage(payQrPng); });
 
   /* ---------- settings ---------- */
   $("settingsForm").addEventListener("submit", function(e){
