@@ -3,9 +3,6 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <script>
 /* Phones always get the mobile layout, even if the browser/viewer reports a
    wide (desktop) layout viewport: a touch device whose smaller screen side
@@ -21,7 +18,15 @@
 </script>
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#e8e8e6" />
-<link rel="icon" href="data:," />
+<meta name="description" content="Money Jar — save a little every day with the 100-box savings challenge." />
+<meta name="application-name" content="Money Jar" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="Money Jar" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/svg+xml" href="icon.svg" />
+<link rel="apple-touch-icon" href="icon.svg" />
 <title>Money Jar — Savings Challenge Tracker</title>
 <style>
   /* DotGothic16 (latin subset, SIL OFL) embedded so the dotted numbers
@@ -472,6 +477,37 @@
   }
   html.is-phone .total{font-size:clamp(80px,22vw,104px)}
   html.is-phone .card-streak{min-height:368px}
+
+  /* Install / Add to Home Screen */
+  .install-banner{position:fixed;left:14px;right:14px;z-index:48;background:var(--white);color:var(--ink);
+    border-radius:28px;padding:18px;box-shadow:0 20px 48px rgba(0,0,0,.24);display:none;
+    bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .install-banner.show{display:block;animation:sheetUp .26s ease}
+  @media(prefers-reduced-motion:reduce){.install-banner.show{animation:none}}
+  .install-row{display:flex;gap:14px;align-items:flex-start}
+  .install-icon{width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:var(--red);color:#fff;
+    display:flex;align-items:center;justify-content:center}
+  .install-icon svg{width:30px;height:30px}
+  .install-copy{flex:1;min-width:0;padding-top:2px}
+  .install-title{font-size:17px;font-weight:700;line-height:1.25}
+  .install-sub{color:var(--muted);font-size:14px;line-height:1.45;margin-top:4px}
+  .install-sub b{color:var(--ink)}
+  .install-sub .share-glyph{display:inline-flex;vertical-align:-3px;width:16px;height:16px;color:var(--red)}
+  .install-close{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--card);
+    display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--muted)}
+  .install-actions{display:flex;gap:10px;margin-top:16px}
+  .install-actions .btn{flex:1;min-height:52px}
+  .install-actions .btn-ghost{background:var(--card)}
+  @media(min-width:900px){
+    .install-banner{left:auto;right:32px;width:420px;bottom:28px}
+  }
+  html.is-phone .install-banner{left:14px;right:14px;width:auto;
+    bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .install-card{margin-top:16px;background:var(--white);border-radius:var(--radius);padding:24px;max-width:560px}
+  .install-card .install-sub{margin:8px 0 18px;font-size:15px}
+  .install-card .btn{width:100%;min-height:54px}
+  .install-note{color:var(--muted);font-size:14px;line-height:1.5;margin:14px 0 0;display:none}
+  .install-note.show{display:block}
 </style>
 </head>
 <body>
@@ -610,6 +646,12 @@
         <button class="btn btn-black" type="submit" style="width:100%">Save</button>
         <div class="saved-note" id="savedNote">Saved ✓</div>
       </form>
+      <div class="install-card" id="installCard">
+        <div class="label">Money Jar app</div>
+        <p class="install-sub" id="installCardSub">Add Money Jar to your Home Screen so it opens full-screen like an app, right from your phone.</p>
+        <button class="btn btn-red" id="installSettingsBtn" type="button">Add to Home Screen</button>
+        <p class="install-note" id="installNote" role="status"></p>
+      </div>
       <div class="danger">
         <div class="label" style="margin-bottom:10px">Progress</div>
         <button class="btn btn-ghost" id="resetBtn">Reset all boxes &amp; streak</button>
@@ -671,6 +713,22 @@
   <div class="paid-confirm" id="paidConfirm">
     <p id="paidConfirmText">Payment done in your app?</p>
     <button class="btn btn-black" id="paidMarkBtn">Yes — mark as saved</button>
+  </div>
+</div>
+
+<!-- Add to Home Screen (installable web app) -->
+<div class="install-banner" id="installBanner" role="region" aria-label="Add Money Jar to your Home Screen" hidden>
+  <div class="install-row">
+    <div class="install-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M9 3v2.2c0 .5-.2 1-.6 1.3C6.9 7.7 6 9.3 6 11.5V18a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-6.5c0-2.2-.9-3.8-2.4-5-.4-.3-.6-.8-.6-1.3V3"/><path d="M6 13.5h12"/><circle cx="12" cy="17" r="1.4" fill="currentColor" stroke="none"/></svg></div>
+    <div class="install-copy">
+      <div class="install-title">Add Money Jar to your Home Screen</div>
+      <div class="install-sub" id="installBannerSub">Open it full-screen like an app — no browser bars, one tap from your Home Screen.</div>
+    </div>
+    <button class="install-close" id="installClose" type="button" aria-label="Dismiss">✕</button>
+  </div>
+  <div class="install-actions">
+    <button class="btn btn-ghost" id="installLater" type="button">Later</button>
+    <button class="btn btn-red" id="installBtn" type="button">Add to Home Screen</button>
   </div>
 </div>
 
@@ -1325,6 +1383,186 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   renderAll();
   var start = (location.hash || "").replace("#", "");
   go(["dashboard","sheet","pay","settings"].indexOf(start) >= 0 ? start : "dashboard");
+})();
+</script>
+
+<script>
+/* Money Jar as an installable web app (PWA).
+   On GitHub Pages (/money-jar/) manifest.json, sw.js and icon.svg sit
+   alongside this file. Every step is guarded so the page still works
+   where those files or the install APIs are unavailable (for example
+   inside an in-app browser or an embedded preview). */
+(function(){
+  "use strict";
+
+  /* Service worker: relative path, failures ignored. */
+  try {
+    if ("serviceWorker" in navigator &&
+        (location.protocol === "https:" || location.protocol === "http:")) {
+      window.addEventListener("load", function(){
+        try {
+          var reg = navigator.serviceWorker.register("sw.js");
+          if (reg && reg.catch) reg.catch(function(){});
+        } catch(e){}
+      });
+    }
+  } catch(e){}
+
+  var banner = document.getElementById("installBanner");
+  var bannerSub = document.getElementById("installBannerSub");
+  var installBtn = document.getElementById("installBtn");
+  var settingsBtn = document.getElementById("installSettingsBtn");
+  var settingsSub = document.getElementById("installCardSub");
+  var note = document.getElementById("installNote");
+  if (!banner || !installBtn) return;
+
+  var deferredPrompt = null;
+  var DISMISS_KEY = "mj_install_dismissed_at";
+  var SNOOZE_MS = 7 * 24 * 60 * 60 * 1000; /* ask again after a week */
+
+  function isStandalone(){
+    try {
+      return window.matchMedia("(display-mode: standalone)").matches ||
+             window.matchMedia("(display-mode: fullscreen)").matches ||
+             navigator.standalone === true;
+    } catch(e){ return navigator.standalone === true; }
+  }
+  function isIOS(){
+    var ua = navigator.userAgent || "";
+    return /iPhone|iPad|iPod/i.test(ua) ||
+           (navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1);
+  }
+  function isIOSSafari(){
+    if (!isIOS()) return false;
+    var ua = navigator.userAgent || "";
+    /* Chrome/Firefox/Edge/Opera on iOS cannot Add to Home Screen. */
+    if (/CriOS|FxiOS|EdgiOS|OPiOS|OPT\//i.test(ua)) return false;
+    return /Safari/i.test(ua) || /AppleWebKit/i.test(ua);
+  }
+  function dismissedRecently(){
+    try {
+      var at = Number(localStorage.getItem(DISMISS_KEY) || 0);
+      return at > 0 && (Date.now() - at) < SNOOZE_MS;
+    } catch(e){ return false; }
+  }
+  function rememberDismissal(){
+    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch(e){}
+  }
+  function hideBanner(){
+    banner.classList.remove("show");
+    banner.hidden = true;
+  }
+  function showBanner(force){
+    if (isStandalone()){ hideBanner(); return; }
+    if (!force && dismissedRecently()) return;
+    banner.hidden = false;
+    /* next frame so the slide-up animation runs */
+    requestAnimationFrame(function(){ banner.classList.add("show"); });
+  }
+  function setNote(text){
+    if (!note) return;
+    note.textContent = text || "";
+    note.classList.toggle("show", !!text);
+  }
+  var SHARE_SVG = '<svg class="share-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M12 15V4M8.5 7.5 12 4l3.5 3.5"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg>';
+  function iosInstructions(){
+    return 'Tap the Share button ' + SHARE_SVG +
+           ' at the bottom of Safari, then tap <b>Add to Home Screen</b>. ' +
+           'Money Jar will sit on your Home Screen like an app.';
+  }
+
+  /* Already running as the installed app: no banner, settings says so. */
+  if (isStandalone()){
+    hideBanner();
+    if (settingsBtn){ settingsBtn.hidden = true; }
+    if (settingsSub) settingsSub.textContent =
+      "You're using Money Jar as an app from your Home Screen. 🎉";
+    return;
+  }
+
+  /* Android / Chrome / Edge: the browser offers a real install prompt. */
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    bannerSub.textContent =
+      "Open it full-screen like an app — no browser bars, one tap from your Home Screen.";
+    installBtn.textContent = "Add to Home Screen";
+    showBanner(false);
+  });
+  window.addEventListener("appinstalled", function(){
+    deferredPrompt = null;
+    hideBanner();
+    if (settingsBtn) settingsBtn.hidden = true;
+    if (settingsSub) settingsSub.textContent =
+      "Money Jar is on your Home Screen now. Open it from there any time. 🎉";
+  });
+
+  /* iPhone / iPad Safari has no install prompt API: show the steps. */
+  if (isIOSSafari()){
+    bannerSub.innerHTML = iosInstructions();
+    installBtn.textContent = "Got it";
+    setTimeout(function(){ showBanner(false); }, 1200);
+  }
+
+  function dismiss(){
+    rememberDismissal();
+    hideBanner();
+  }
+  document.getElementById("installClose").addEventListener("click", dismiss);
+  document.getElementById("installLater").addEventListener("click", dismiss);
+
+  function runInstall(){
+    if (deferredPrompt){
+      var promptEvent = deferredPrompt;
+      deferredPrompt = null;
+      try {
+        promptEvent["prompt"](); /* install prompt API, not a dialog */
+        if (promptEvent.userChoice && promptEvent.userChoice.then){
+          promptEvent.userChoice.then(function(choice){
+            if (choice && choice.outcome === "accepted"){
+              hideBanner();
+              setNote("");
+            } else {
+              dismiss();
+            }
+          }).catch(function(){});
+        } else {
+          hideBanner();
+        }
+      } catch(e){ hideBanner(); }
+      return true;
+    }
+    if (isIOSSafari()){
+      bannerSub.innerHTML = iosInstructions();
+      installBtn.textContent = "Got it";
+      showBanner(true);
+      return true;
+    }
+    return false;
+  }
+
+  installBtn.addEventListener("click", function(){
+    if (isIOSSafari() && !deferredPrompt){ dismiss(); return; }
+    if (!runInstall()) hideBanner();
+  });
+
+  /* The Settings option always works, even after the banner is dismissed. */
+  if (settingsBtn){
+    settingsBtn.addEventListener("click", function(){
+      if (isStandalone()) return;
+      if (runInstall()){ setNote(""); return; }
+      if (isIOS()){
+        setNote("Open this page in Safari on your iPhone, tap the Share button, " +
+                "then tap Add to Home Screen.");
+      } else {
+        setNote("Open this page in Chrome on your phone, tap the ⋮ menu, " +
+                "then tap Add to Home screen / Install app. If Money Jar is " +
+                "already installed, open it from your Home Screen.");
+      }
+    });
+  }
 })();
 </script>
 </body>
