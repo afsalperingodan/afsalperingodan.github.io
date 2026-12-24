@@ -20,7 +20,7 @@
 })();
 </script>
 <meta name="color-scheme" content="light" />
-<meta name="theme-color" content="#e9e9e7" />
+<meta name="theme-color" content="#e8e8e6" />
 <link rel="icon" href="data:," />
 <title>Savings Challenge Tracker</title>
 <style>
@@ -304,6 +304,161 @@
   html.is-phone .actionbar .btn{flex:1;min-height:52px}
   html.is-phone .toast{bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   html.is-phone h1.page-title{font-size:32px}
+
+  /* ===== Screenshot style: light-grey bento, white cards, thin numbers ===== */
+  :root{--bg:#e8e8e6;--card:#f1f1ef;--red:#f04a23;--red-dark:#d63d1a;--radius:36px;--muted:#7c7c78;--line:#dededb}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:-.01em}
+  .label{font-family:inherit;font-size:12.5px;font-weight:700;letter-spacing:.24em;color:#6f6f6b}
+  .card .label{color:var(--ink)}
+  .card-streak .label{color:#fff}
+  h1.page-title{font-family:inherit;font-weight:250;font-size:54px;letter-spacing:-.03em}
+  .btn{border-radius:999px}
+  .box{border-radius:18px}
+  .box.done{background:var(--red);color:#fff}
+  .box.done .brs{color:rgba(255,255,255,.75)}
+  .box.done::after{color:#fff}
+  .box.sel{border-color:var(--ink);background:#fff}
+  .box.done.sel{background:var(--red);border-color:var(--ink)}
+  .segmented{background:var(--white)}
+  .qr-card{background:var(--white)}
+  .app-link{background:var(--card);border-radius:22px}
+  .field input{border-radius:18px}
+
+  /* Dashboard bento */
+  .dash-top{display:grid;grid-template-columns:1.12fr 1fr;gap:36px;align-items:stretch}
+  .total-wrap{padding-top:14px}
+  .total{font-size:clamp(110px,11vw,172px);line-height:1.04;margin:6px 0 0 -6px}
+  .stats{background:var(--white);border-radius:var(--radius);margin:0;padding:36px 42px;
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:center}
+  .stat{display:flex;align-items:baseline;gap:10px;min-width:0}
+  .stat .num{font-size:62px;font-weight:200;line-height:1}
+  .stat .cap{color:var(--muted);font-size:16px;margin:0;white-space:nowrap}
+  .cards{display:grid;grid-template-columns:1fr 1fr 1.42fr;gap:22px;margin-top:22px;align-items:stretch}
+  .card{border-radius:var(--radius);padding:38px;min-height:540px;display:flex;flex-direction:column}
+  .card-streak{background:var(--red)}
+  .card-streak .flame{top:34px;right:36px;width:34px;height:34px}
+  .streak-msg{font-size:17px;margin-top:10px;color:rgba(255,255,255,.92)}
+  .streak-big{font-size:88px;font-weight:200;margin-top:auto;padding-top:40px}
+  .streak-big small{font-size:17px}
+  .streak-motivate{font-size:17px;line-height:1.45;color:rgba(255,255,255,.95);margin:16px 0 0;max-width:270px}
+  .week{gap:8px;margin-top:28px}
+  .week .wdot{width:44px;height:44px;max-width:44px;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.28);border:2px solid transparent;color:#fff;font-size:13px;font-weight:600}
+  .week .day.done .wdot{background:#fff;border-color:#fff;color:var(--red)}
+  .week .day.today .wdot{background:transparent;border-color:#fff;box-shadow:none;color:#fff}
+  .week .day.today.done .wdot{background:#fff;color:var(--red)}
+  .card-sheet{background:var(--white);text-align:left}
+  .dots{gap:12px;margin-top:36px;max-width:none}
+  .dots i{background:#d9d9d6}
+  .dots i.done{background:var(--red)}
+  .dots i.sel{background:var(--ink)}
+  .sheet-count{margin-top:auto;padding-top:30px;font-size:56px;font-weight:200;line-height:1;display:flex;align-items:baseline;gap:10px}
+  .sheet-count small{font-size:16px;font-weight:400;color:var(--muted)}
+  .card-save{background:var(--white)}
+  .save-sub{color:var(--muted);font-size:17px;line-height:1.45;margin:12px 0 0}
+  .save-form{display:flex;gap:12px;margin-top:34px}
+  .save-input{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:#f0f0ee;border-radius:999px;padding:0 24px;min-height:64px}
+  .save-input span{color:var(--muted);font-size:19px}
+  .save-input input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:20px;color:var(--ink);min-height:44px}
+  .save-input input::placeholder{color:#9a9a96}
+  .find-btn{display:inline-flex;align-items:center;gap:16px;background:var(--black);color:#fff;border-radius:999px;
+    padding:8px 8px 8px 28px;font-size:17px;font-weight:650;min-height:64px;white-space:nowrap}
+  .find-arrow{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:var(--red);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700}
+  .surprise-btn{margin-top:14px;width:100%;background:var(--white);border:1.5px solid var(--line);border-radius:999px;
+    padding:19px 20px;font-size:16.5px;font-weight:550;min-height:62px}
+  .save-selected{margin-top:26px;background:var(--card);border-radius:26px;padding:22px}
+  .save-selected .amt{font-size:44px;line-height:1.05;margin-top:4px}
+  .save-selected .sub{color:var(--muted);font-size:14.5px;margin-top:5px}
+  .save-selected-actions{display:flex;gap:10px;margin-top:18px}
+  .save-selected-actions .btn{flex:1;min-height:54px}
+  .save-selected-actions .btn-ghost{background:var(--white)}
+
+  /* Desktop: top pill nav instead of sidebar, full-width bento */
+  @media(min-width:900px){
+    .app{display:block}
+    .sidebar{display:flex;flex-direction:row;position:fixed;top:20px;right:32px;width:auto;height:auto;flex:none;
+      background:rgba(255,255,255,.88);backdrop-filter:blur(14px);color:var(--ink);padding:6px;border-radius:999px;z-index:45;
+      box-shadow:0 8px 28px rgba(0,0,0,.07)}
+    .brand{position:fixed;left:48px;top:34px;margin:0;color:var(--ink)}
+    .brand span:last-child{font-size:12px;letter-spacing:.24em;font-weight:700}
+    .side-foot{display:none}
+    .side-nav{flex-direction:row;gap:2px}
+    .side-nav button{width:auto;padding:10px 18px;border-radius:999px;color:#5c5c58;font-size:14.5px;font-weight:600;min-height:42px}
+    .side-nav button svg{display:none}
+    .side-nav button.active{background:var(--black);color:#fff}
+    main{max-width:1320px;margin:0 auto;padding:98px 48px 72px}
+    .actionbar{left:48px;right:48px;bottom:28px;max-width:1224px}
+    .toast{bottom:118px}
+  }
+  @media(min-width:900px) and (max-width:1180px){
+    .stat .num{font-size:48px}.stat .cap{font-size:14px}
+    .stats{padding:30px}
+    .card{padding:30px;min-height:480px}
+    .dots{gap:8px}
+    .week .wdot{width:36px;height:36px}
+  }
+
+  /* Mobile: single column, floating black bottom nav */
+  .bottombar{left:14px;right:14px;border-radius:30px;padding:8px 10px;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    box-shadow:0 16px 38px rgba(0,0,0,.25)}
+  @media(max-width:899px){
+    main{max-width:560px;padding:26px 18px 140px}
+    .dash-top{display:block}
+    .total{font-size:clamp(88px,24vw,118px)}
+    .stats{margin-top:24px;padding:26px 24px;border-radius:30px;gap:10px}
+    .stat{gap:6px}.stat .num{font-size:42px}.stat .cap{font-size:12.5px}
+    .cards{grid-template-columns:1fr;gap:16px;margin-top:16px}
+    .card{padding:28px;border-radius:30px;min-height:0}
+    .card-streak{min-height:420px}
+    .card-streak .flame{top:26px;right:26px}
+    .streak-big{font-size:72px}
+    .week .wdot{width:40px;height:40px}
+    .dots{gap:8px;margin-top:26px}
+    .sheet-count{font-size:46px;padding-top:24px}
+    .save-form{margin-top:26px}
+    .save-input{padding:0 18px;min-height:60px}
+    .find-btn{padding-left:20px;gap:10px;font-size:15.5px;min-height:60px}
+    .find-arrow{width:44px;height:44px;flex-basis:44px}
+    .actionbar{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .toast{bottom:calc(178px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    h1.page-title{font-size:42px}
+  }
+  html.is-phone main{padding:26px 18px 140px}
+  html.is-phone .dash-top{display:block}
+  html.is-phone .total{font-size:clamp(88px,24vw,118px)}
+  html.is-phone .stats{margin-top:24px;padding:26px 24px;border-radius:30px;gap:10px}
+  html.is-phone .stat{gap:6px}
+  html.is-phone .stat .num{font-size:42px}
+  html.is-phone .stat .cap{font-size:12.5px}
+  html.is-phone .cards{grid-template-columns:1fr;gap:16px;margin-top:16px}
+  html.is-phone .card{padding:28px;border-radius:30px;min-height:0}
+  html.is-phone .card-streak{min-height:420px}
+  html.is-phone .streak-big{font-size:72px}
+  html.is-phone .dots{gap:8px;margin-top:26px}
+  html.is-phone .sheet-count{font-size:46px}
+  html.is-phone .actionbar{bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html.is-phone h1.page-title{font-size:42px}
+
+  /* Round dot-matrix numbers */
+  .dot-char{display:inline-grid;gap:.042em;margin-right:.13em;vertical-align:top}
+  .dot-char i{width:.105em;height:.105em;border-radius:50%;background:transparent}
+  .dot-char i.on{background:currentColor}
+  .dot-rupee{font-family:inherit;font-weight:300;font-size:.52em;vertical-align:.62em;margin-right:.12em}
+  .dot-space{display:inline-block;width:.3em}
+  .total{font-size:clamp(96px,9.5vw,148px);line-height:1}
+  .pay-amt,.sheet-amt,.save-selected .amt{line-height:1}
+  #dashPick{display:none !important}
+  .week .wdot{width:100%;max-width:40px;height:auto;aspect-ratio:1;margin:0 auto}
+  @media(min-width:900px){.sidebar{background:#fff;backdrop-filter:none}}
+  @media(max-width:899px){
+    .total{font-size:clamp(80px,22vw,104px)}
+    .card-streak{min-height:368px}
+    .streak-big{padding-top:22px}
+  }
+  html.is-phone .total{font-size:clamp(80px,22vw,104px)}
+  html.is-phone .card-streak{min-height:368px}
 </style>
 </head>
 <body>
@@ -311,7 +466,7 @@
 
   <!-- Sidebar: desktop -->
   <aside class="sidebar">
-    <div class="brand"><span class="bdot"></span><span>Savings</span></div>
+    <div class="brand"><span class="bdot"></span><span>Savings Challenge Tracker</span></div>
     <nav class="side-nav" id="sideNav">
       <button data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>Dashboard</button>
       <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Sheet</button>
@@ -328,45 +483,52 @@
   <main>
     <!-- ============ DASHBOARD ============ -->
     <section class="page" id="page-dashboard">
-      <div class="total-wrap">
-        <div class="label">Total saved · ₹</div>
-        <div class="total dotfont"><span class="rupee">₹</span><span id="dashTotal">0</span></div>
-      </div>
-      <div class="stats">
-        <div class="stat"><div class="num" id="statStreak">0</div><div class="cap">Days streak</div></div>
-        <div class="stat"><div class="num" id="statBoxes">0</div><div class="cap">Boxes</div></div>
-        <div class="stat"><div class="num" id="statPct">0</div><div class="cap">% saved</div></div>
+      <div class="dash-top">
+        <div class="total-wrap">
+          <div class="label">Total saved · ₹</div>
+          <div class="total dotfont" id="dashTotal">0</div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="num" id="statStreak">0</span><span class="cap">Days streak</span></div>
+          <div class="stat"><span class="num" id="statBoxes">0</span><span class="cap">Boxes</span></div>
+          <div class="stat"><span class="num" id="statPct">0</span><span class="cap">% saved</span></div>
+        </div>
       </div>
       <div class="cards">
         <div class="card card-streak">
           <div class="label">Streak</div>
           <svg class="flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.2-.6 4.9-1.9 6.4C8.9 9.8 8 11.1 8 12.7a4 4 0 0 0 8 0c0-1-.4-1.9-.9-2.7-.3 1-.9 1.7-1.8 2.1.3-2.9-.4-6.6-1.3-10.1zM12 22a7 7 0 0 1-7-7c0-2.4 1.2-4.3 2.5-6C9 7.3 10.4 5.6 10.6 3c2.9 1.6 4.4 4 4.9 6.6.5-.5.9-1.2 1.1-2 1.5 1.9 2.4 4.3 2.4 7.4a7 7 0 0 1-7 7z"/></svg>
           <div class="streak-msg" id="streakMsg">Not saved yet today</div>
-          <div class="streak-big"><span id="streakBig">0</span> <small>days</small></div>
+          <div class="streak-big"><span id="streakBig">0</span> <small>Days</small></div>
+          <p class="streak-motivate" id="streakMotivate">Mark your first box today to start a streak.</p>
           <div class="week" id="weekDots"></div>
         </div>
         <button class="card card-sheet" id="sheetCard" aria-label="Open the sheet">
           <div class="label">Sheet</div>
           <div class="dots" id="sheetDots"></div>
-          <div class="sheet-cap" id="sheetCap">Tap to pick an amount</div>
+          <div class="sheet-count"><span id="sheetCount">0</span><small>/ 100 boxes</small></div>
         </button>
-      </div>
-      <div class="selected-card" id="dashSelected" hidden>
-        <div>
-          <div class="label">Selected</div>
-          <div class="amt dotfont" id="dashSelAmt">₹0</div>
-          <div class="sub" id="dashSelSub"></div>
+        <div class="card card-save">
+          <div class="label">Save today</div>
+          <p class="save-sub">Any box, any order — small on tight days, big on good days.</p>
+          <form class="save-form" id="saveTodayForm">
+            <label class="save-input"><span>₹</span><input id="saveAmtInput" type="number" inputmode="numeric" min="20" max="2000" step="20" placeholder="500" aria-label="Amount you want to save" /></label>
+            <button class="find-btn" type="submit">Find my box <span class="find-arrow" aria-hidden="true">→</span></button>
+          </form>
+          <button class="surprise-btn" id="surpriseBtn" type="button">Surprise me — pick a random box</button>
+          <div class="save-selected" id="dashSelected" hidden>
+            <div>
+              <div class="label">Your box</div>
+              <div class="amt dotfont" id="dashSelAmt">₹0</div>
+              <div class="sub" id="dashSelSub"></div>
+            </div>
+            <div class="save-selected-actions">
+              <button class="btn btn-ghost" id="dashChangeBtn">Change</button>
+              <button class="btn btn-red" id="dashPayBtn">Pay</button>
+            </div>
+          </div>
+          <div id="dashPick" hidden><button id="dashPickBtn" type="button">Pick amount</button></div>
         </div>
-        <div class="spacer"></div>
-        <button class="btn btn-ghost" id="dashChangeBtn">Change</button>
-        <button class="btn btn-red" id="dashPayBtn">Pay</button>
-      </div>
-      <div class="selected-card" id="dashPick">
-        <div>
-          <div class="sub" style="margin:0;font-size:15.5px;color:var(--ink)">Pick an amount from the sheet, then pay it into your savings.</div>
-        </div>
-        <div class="spacer"></div>
-        <button class="btn btn-black" id="dashPickBtn">Pick amount</button>
       </div>
     </section>
 
@@ -437,7 +599,7 @@
       <div class="danger">
         <div class="label" style="margin-bottom:10px">Progress</div>
         <button class="btn btn-ghost" id="resetBtn">Reset all boxes &amp; streak</button>
-        <div class="label" style="margin-top:22px">Version · Pay fix 2</div>
+        <div class="label" style="margin-top:22px">Savings Challenge Tracker</div>
       </div>
     </section>
   </main>
@@ -454,7 +616,7 @@
 <!-- Sticky action bar for the selected box -->
 <div class="actionbar" id="actionBar">
   <div>
-    <div class="aamt dotfont" id="actionAmt">₹0</div>
+    <div class="aamt" id="actionAmt">₹0</div>
     <div class="asub" id="actionSub">Selected</div>
   </div>
   <div class="spacer"></div>
@@ -535,6 +697,36 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ---------- helpers ---------- */
   function $(id){ return document.getElementById(id); }
   function fmt(n){ return n.toLocaleString("en-IN"); }
+  /* Round dot-matrix digits, drawn as dots so they match the reference
+     style at any size (the embedded pixel font merged into blocks). */
+  var DOT_PATTERNS = {
+    "0":["01110","10001","10011","10101","11001","10001","01110"],
+    "1":["00100","01100","00100","00100","00100","00100","01110"],
+    "2":["01110","10001","00001","00010","00100","01000","11111"],
+    "3":["11110","00001","00001","01110","00001","00001","11110"],
+    "4":["00010","00110","01010","10010","11111","00010","00010"],
+    "5":["11111","10000","11110","00001","00001","10001","01110"],
+    "6":["00110","01000","10000","11110","10001","10001","01110"],
+    "7":["11111","00001","00010","00100","01000","01000","01000"],
+    "8":["01110","10001","10001","01110","10001","10001","01110"],
+    "9":["01110","10001","10001","01111","00001","00010","01100"],
+    ",":["000","000","000","000","000","010","100"]
+  };
+  function setDot(el, text){
+    el.setAttribute("aria-label", text);
+    var html = "";
+    String(text).split("").forEach(function(ch){
+      if (ch === "₹" || ch === "—"){ html += '<span class="dot-rupee" aria-hidden="true">' + ch + "</span>"; return; }
+      var pat = DOT_PATTERNS[ch];
+      if (!pat){ html += '<span class="dot-space" aria-hidden="true"></span>'; return; }
+      html += '<span class="dot-char" aria-hidden="true" style="grid-template-columns:repeat(' + pat[0].length + ',.105em)">';
+      pat.forEach(function(row){
+        row.split("").forEach(function(b){ html += '<i class="' + (b === "1" ? "on" : "") + '"></i>'; });
+      });
+      html += "</span>";
+    });
+    el.innerHTML = html;
+  }
   function todayStr(d){
     d = d || new Date();
     var m = String(d.getMonth() + 1).padStart(2, "0");
@@ -614,7 +806,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ---------- dashboard ---------- */
   function renderDashboard(){
     var total = totalSaved(), boxes = doneCount(), streak = streakDays();
-    $("dashTotal").textContent = fmt(total);
+    setDot($("dashTotal"), fmt(total));
     $("sideTotal").textContent = fmt(total);
     $("sideStreak").textContent = streak + (streak === 1 ? " day streak" : " day streak");
     $("statStreak").textContent = streak;
@@ -623,6 +815,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("streakBig").textContent = streak;
     var set = savedDates();
     $("streakMsg").textContent = set[todayStr()] ? "Saved today ✓" : "Not saved yet today";
+    $("streakMotivate").textContent = set[todayStr()]
+      ? "Nice — saved today. Come back tomorrow to keep it going."
+      : (streak > 0 ? "Save today to keep your streak alive."
+                    : "Mark your first box today to start a streak.");
 
     /* week dots, Monday first */
     var now = new Date();
@@ -633,7 +829,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     for (var d = 0; d < 7; d++){
       var dt = new Date(monday); dt.setDate(monday.getDate() + d);
       var cls = "day" + (set[todayStr(dt)] ? " done" : "") + (todayStr(dt) === todayStr() ? " today" : "");
-      html += '<div class="' + cls + '"><div class="wdot"></div><div class="wlab">' + labs[d] + "</div></div>";
+      html += '<div class="' + cls + '"><div class="wdot">' + labs[d] + "</div></div>";
     }
     $("weekDots").innerHTML = html;
 
@@ -644,15 +840,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       dots += '<i class="' + cls + '"></i>';
     });
     $("sheetDots").innerHTML = dots;
-    $("sheetCap").textContent = boxes === 0 ? "Tap to pick an amount"
-      : boxes + " of 100 boxes done — tap to open";
+    $("sheetCount").textContent = boxes;
 
     /* selected card */
     var hasSel = state.selected !== null && !isDone(state.selected);
     $("dashSelected").hidden = !hasSel;
     $("dashPick").hidden = hasSel;
     if (hasSel){
-      $("dashSelAmt").textContent = "₹" + fmt(state.selected);
+      setDot($("dashSelAmt"), "₹" + fmt(state.selected));
       $("dashSelSub").textContent = state.upi
         ? "Ready to pay into " + (state.name || state.upi)
         : "Add your UPI ID in Settings to pay";
@@ -700,7 +895,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ---------- sticky action bar ---------- */
   function renderActionBar(){
     var bar = $("actionBar");
-    var show = state.selected !== null && (page === "sheet" || page === "dashboard");
+    var show = state.selected !== null && page === "sheet";
     bar.classList.toggle("show", show);
     if (!show) return;
     var amt = state.selected, done = isDone(amt);
@@ -765,7 +960,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     } else {
       warn.hidden = true;
     }
-    $("payAmt").textContent = amt === null ? "₹—" : "₹" + fmt(amt);
+    setDot($("payAmt"), amt === null ? "₹—" : "₹" + fmt(amt));
     $("payTo").innerHTML = state.upi
       ? "to <b>" + escapeHtml(payeeName()) + '</b> · <span class="upi">' + escapeHtml(state.upi) + "</span>"
       : "No UPI ID saved yet";
@@ -789,7 +984,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (isDone(state.selected)){ toast("₹" + fmt(state.selected) + " is already saved"); return; }
     if (!state.upi){ go("settings"); toast("Add your UPI ID first"); return; }
     var amt = state.selected;
-    $("pickerAmt").textContent = "₹" + fmt(amt);
+    setDot($("pickerAmt"), "₹" + fmt(amt));
     $("pickerTo").innerHTML = "to <b>" + escapeHtml(payeeName()) +
       '</b> · <span class="upi">' + escapeHtml(state.upi) + "</span>";
     var params = upiParams(amt);
@@ -868,6 +1063,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("dashPickBtn").addEventListener("click", function(){ go("sheet"); });
   $("sheetCard").addEventListener("click", function(){ go("sheet"); });
   $("payChangeBtn").addEventListener("click", function(){ go("sheet"); });
+
+
+  /* ---------- save today: find my box / surprise me ---------- */
+  function selectBox(amt, note){
+    state.selected = amt;
+    $("saveAmtInput").value = amt;
+    persist(); renderAll();
+    toast(note || ("Your box: ₹" + fmt(amt)));
+  }
+  $("saveTodayForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var remaining = AMOUNTS.filter(function(a){ return !isDone(a); });
+    if (!remaining.length){ toast("Every box is done 🎉"); return; }
+    var want = parseInt($("saveAmtInput").value, 10);
+    if (!want || want < 1){ toast("Type an amount first"); $("saveAmtInput").focus(); return; }
+    var best = remaining[0];
+    remaining.forEach(function(a){
+      if (Math.abs(a - want) < Math.abs(best - want) ||
+          (Math.abs(a - want) === Math.abs(best - want) && a > best)) best = a;
+    });
+    selectBox(best, best === want ? ("Your box: ₹" + fmt(best))
+                                  : ("Closest box to ₹" + fmt(want) + ": ₹" + fmt(best)));
+  });
+  $("surpriseBtn").addEventListener("click", function(){
+    var remaining = AMOUNTS.filter(function(a){ return !isDone(a); });
+    if (!remaining.length){ toast("Every box is done 🎉"); return; }
+    var amt = remaining[Math.floor(Math.random() * remaining.length)];
+    selectBox(amt, "Surprise box: ₹" + fmt(amt));
+  });
 
   /* ---------- copy UPI ID ---------- */
   function copyUpiId(){
