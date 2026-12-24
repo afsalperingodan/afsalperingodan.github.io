@@ -508,6 +508,111 @@
   .install-card .btn{width:100%;min-height:54px}
   .install-note{color:var(--muted);font-size:14px;line-height:1.5;margin:14px 0 0;display:none}
   .install-note.show{display:block}
+
+  /* ===== Clean aligned layout =====
+     Priority order in both views: Sheet dots first, then Streak, then
+     Save today. PC (>=900px, not a phone): one centered column width —
+     brand, nav, total/stats row and the three cards all share the same
+     left/right edges, cards equal height with content spread to fill.
+     Mobile (<900px or html.is-phone): single column, bottom nav. */
+  .card-sheet{order:1}
+  .card-streak{order:2}
+  .card-save{order:3}
+  .total{white-space:nowrap}
+  .dots{width:100%}
+  .week .day{min-width:0}
+
+  @media(min-width:900px){
+    html:not(.is-phone) main{max-width:1240px;padding:94px 36px 56px}
+    html:not(.is-phone) .brand{left:max(36px,calc(50% - 584px));top:38px}
+    html:not(.is-phone) .sidebar{right:max(36px,calc(50% - 584px));top:24px}
+    html:not(.is-phone) .dash-top{grid-template-columns:1.25fr 1fr;gap:20px;align-items:stretch}
+    html:not(.is-phone) .total-wrap{padding:4px 0 2px;display:flex;flex-direction:column;justify-content:center}
+    html:not(.is-phone) .total{font-size:clamp(70px,7.6vw,104px);margin:4px 0 0 -3px}
+    html:not(.is-phone) .stats{padding:28px 34px;gap:18px;border-radius:32px}
+    html:not(.is-phone) .stat .num{font-size:54px}
+    html:not(.is-phone) .stat .cap{font-size:15px}
+    html:not(.is-phone) .cards{grid-template-columns:1.12fr 1fr 1.22fr;gap:20px;margin-top:20px;align-items:stretch}
+    html:not(.is-phone) .card{padding:30px;border-radius:32px;min-height:0}
+    html:not(.is-phone) .dots{gap:10px;margin-top:22px}
+    html:not(.is-phone) .sheet-count{font-size:46px;padding-top:18px}
+    html:not(.is-phone) .card-streak .flame{top:28px;right:28px;width:32px;height:32px}
+    html:not(.is-phone) .streak-big{font-size:78px;margin-top:auto;padding-top:28px}
+    html:not(.is-phone) .streak-motivate{margin-top:14px}
+    html:not(.is-phone) .week{margin-top:auto;padding-top:26px}
+    html:not(.is-phone) .week .wdot{max-width:42px}
+    html:not(.is-phone) .save-sub{font-size:16.5px}
+    html:not(.is-phone) .save-form{margin-top:auto;padding-top:26px}
+    html:not(.is-phone) .save-input{min-height:66px}
+    html:not(.is-phone) .find-btn{min-height:66px}
+    html:not(.is-phone) .surprise-btn{min-height:64px;margin-bottom:auto}
+    html:not(.is-phone) .card-save:has(.save-selected:not([hidden])) .surprise-btn{margin-bottom:0}
+    html:not(.is-phone) .save-selected{margin-bottom:auto}
+    html:not(.is-phone) .pay-layout{gap:20px}
+    html:not(.is-phone) .actionbar{left:max(36px,calc(50% - 584px));right:max(36px,calc(50% - 584px));max-width:none}
+    html:not(.is-phone) .install-banner{right:max(36px,calc(50% - 584px))}
+  }
+  @media(min-width:900px) and (max-width:1120px){
+    html:not(.is-phone) .card{padding:24px}
+    html:not(.is-phone) .stats{padding:24px 26px}
+    html:not(.is-phone) .stat .num{font-size:44px}
+    html:not(.is-phone) .stat .cap{font-size:13.5px}
+    html:not(.is-phone) .dots{gap:8px}
+    html:not(.is-phone) .save-input{padding:0 16px}
+    html:not(.is-phone) .find-btn{padding-left:18px;gap:10px;font-size:15px}
+    html:not(.is-phone) .find-arrow{width:42px;height:42px;flex-basis:42px}
+    html:not(.is-phone) .week .wdot{font-size:11.5px}
+  }
+
+  @media(max-width:899px){
+    main{padding:24px 18px 132px}
+    .dash-top{display:block}
+    .total{font-size:clamp(62px,18vw,88px)}
+    .stats{margin-top:20px;padding:22px;border-radius:28px;gap:12px;align-items:start}
+    .stat{flex-direction:column;align-items:flex-start;gap:3px}
+    .stat .num{font-size:40px}
+    .stat .cap{font-size:12.5px;white-space:normal;line-height:1.3}
+    .cards{grid-template-columns:1fr;gap:14px;margin-top:14px}
+    .card{padding:24px;border-radius:28px;min-height:0}
+    .card-streak{min-height:0}
+    .card-streak .flame{top:22px;right:22px;width:28px;height:28px}
+    .streak-big{font-size:64px;margin-top:20px;padding-top:0}
+    .streak-motivate{font-size:15.5px;margin-top:12px}
+    .week{margin-top:22px;gap:7px}
+    .week .wdot{max-width:42px}
+    .dots{gap:8px;margin-top:22px}
+    .sheet-count{font-size:44px;padding-top:20px}
+    .save-form{margin-top:22px;gap:10px}
+    .save-input{min-height:58px;padding:0 16px}
+    .find-btn{min-height:58px;padding-left:18px;gap:10px;font-size:15px}
+    .find-arrow{width:42px;height:42px;flex-basis:42px}
+    .surprise-btn{min-height:56px;padding:16px}
+    .save-selected{margin-top:18px;padding:20px}
+  }
+  /* Phones keep the mobile layout even at a wide reported viewport */
+  html.is-phone main{padding:24px 18px 132px}
+  html.is-phone .dash-top{display:block}
+  html.is-phone .total{font-size:clamp(62px,18vw,88px)}
+  html.is-phone .stats{margin-top:20px;padding:22px;border-radius:28px;gap:12px;align-items:start}
+  html.is-phone .stat{flex-direction:column;align-items:flex-start;gap:3px}
+  html.is-phone .stat .num{font-size:40px}
+  html.is-phone .stat .cap{font-size:12.5px;white-space:normal;line-height:1.3}
+  html.is-phone .cards{grid-template-columns:1fr;gap:14px;margin-top:14px}
+  html.is-phone .card{padding:24px;border-radius:28px;min-height:0}
+  html.is-phone .card-streak{min-height:0}
+  html.is-phone .card-streak .flame{top:22px;right:22px;width:28px;height:28px}
+  html.is-phone .streak-big{font-size:64px;margin-top:20px;padding-top:0}
+  html.is-phone .streak-motivate{font-size:15.5px;margin-top:12px}
+  html.is-phone .week{margin-top:22px;gap:7px}
+  html.is-phone .week .wdot{max-width:42px}
+  html.is-phone .dots{gap:8px;margin-top:22px}
+  html.is-phone .sheet-count{font-size:44px;padding-top:20px}
+  html.is-phone .save-form{margin-top:22px;gap:10px}
+  html.is-phone .save-input{min-height:58px;padding:0 16px}
+  html.is-phone .find-btn{min-height:58px;padding-left:18px;gap:10px;font-size:15px}
+  html.is-phone .find-arrow{width:42px;height:42px;flex-basis:42px}
+  html.is-phone .surprise-btn{min-height:56px;padding:16px}
+  html.is-phone .save-selected{margin-top:18px;padding:20px}
 </style>
 </head>
 <body>
@@ -928,6 +1033,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     try { history.replaceState(null, "", "#" + page); } catch(e){}
     window.scrollTo(0, 0);
+    if (page === "dashboard") fitDashTotal();
     renderActionBar();
   }
   document.querySelectorAll("#sideNav button, #bottomBar button").forEach(function(b){
@@ -935,9 +1041,29 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
 
   /* ---------- dashboard ---------- */
+  /* Size the dotted total to its column: big when the number is short,
+     shrinking as digits are added so it never wraps or overflows. */
+  function fitDashTotal(){
+    var el = $("dashTotal");
+    if (!el || !el.parentElement) return;
+    var width = el.parentElement.clientWidth;
+    if (!width) return; /* dashboard hidden — CSS clamp applies until shown */
+    var text = el.getAttribute("aria-label") || "0";
+    var units = 0;
+    text.split("").forEach(function(ch){ units += (ch === ",") ? 0.45 : 0.83; });
+    var phone = document.documentElement.classList.contains("is-phone") || window.innerWidth < 900;
+    var cap = phone ? 92 : 108;
+    el.style.fontSize = Math.max(40, Math.min(cap, Math.floor(width / units))) + "px";
+  }
+  var fitTimer = null;
+  window.addEventListener("resize", function(){
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitDashTotal, 120);
+  });
   function renderDashboard(){
     var total = totalSaved(), boxes = doneCount(), streak = streakDays();
     setDot($("dashTotal"), fmt(total));
+    fitDashTotal();
     $("sideTotal").textContent = fmt(total);
     $("sideStreak").textContent = streak + (streak === 1 ? " day streak" : " day streak");
     $("statStreak").textContent = streak;
