@@ -1762,6 +1762,71 @@ window.KUDUKA_IMAGES = {
     main{max-width:none;padding:0}
     .guide-sec,.guide-cover{break-inside:avoid;border:1px solid #ddd}
   }
+
+  /* ===== Airloom-style footer below the dashboard =====
+     Clean light-grey block: kuduka + name left, plain text links
+     right (Guide, Terms & privacy, LinkedIn, Instagram, email —
+     social + email edited in Settings), then the copyright and
+     trust lines. Desktop cards shrink a touch so the whole
+     dashboard still fits one 100%-zoom window. */
+  #page-dashboard .site-foot{display:block;border-top:1px solid var(--line);
+    margin-top:20px;padding:16px 2px 6px;color:var(--muted)}
+  .foot-top{display:flex;align-items:center;justify-content:space-between;
+    gap:12px 20px;flex-wrap:wrap}
+  .foot-brand{display:flex;align-items:center;gap:8px;color:var(--ink);
+    font-size:15px;font-weight:700;white-space:nowrap}
+  .foot-logo{width:27px;height:27px;flex:0 0 27px;display:inline-flex}
+  .foot-logo img{width:100%;height:100%;object-fit:contain;display:block}
+  .foot-links{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;min-width:0}
+  .foot-link{display:inline-flex;align-items:center;gap:6px;background:none;
+    border:0;padding:5px 0;font-family:inherit;font-size:13.5px;font-weight:500;
+    color:var(--muted);text-decoration:none;cursor:pointer;overflow-wrap:anywhere}
+  .foot-link svg{width:15px;height:15px;flex:0 0 15px}
+  .foot-link:hover{color:var(--ink)}
+  .foot-link:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+  .foot-legal{font-size:12.5px;line-height:1.55;color:var(--muted);margin:12px 0 0}
+  .foot-legal + .foot-legal{margin-top:4px}
+  @media(max-width:899px){
+    #page-dashboard .site-foot{margin-top:18px;padding:14px 2px 4px}
+    .foot-links{gap:6px 16px}
+    .foot-link{font-size:13px;padding:6px 0}
+    .foot-legal{font-size:12px}
+  }
+  html.is-phone #page-dashboard .site-foot{margin-top:18px;padding:14px 2px 4px}
+  html.is-phone .foot-links{gap:6px 16px}
+  html.is-phone .foot-link{font-size:13px;padding:6px 0}
+  html.is-phone .foot-legal{font-size:12px}
+  @media(min-width:900px){
+    html:not(.is-phone) #page-dashboard .site-foot{
+      margin-top:10px;padding:10px 2px 2px;flex:0 0 auto}
+    html:not(.is-phone) .foot-brand{font-size:14.5px}
+    html:not(.is-phone) .foot-logo{width:24px;height:24px;flex-basis:24px}
+    html:not(.is-phone) .foot-links{gap:6px 18px}
+    html:not(.is-phone) .foot-link{font-size:13px;padding:3px 0}
+    html:not(.is-phone) .foot-legal{font-size:12px;line-height:1.45;margin-top:7px}
+    html:not(.is-phone) .foot-legal + .foot-legal{margin-top:2px}
+    /* shrink a touch so footer + cards fit one window */
+    html:not(.is-phone) #page-dashboard .total{font-size:clamp(52px,5.2vw,74px)}
+    html:not(.is-phone) #page-dashboard .mascot-badge{width:90px;height:90px}
+    html:not(.is-phone) #page-dashboard .cards{margin-top:10px}
+    html:not(.is-phone) #page-dashboard .card{padding:20px}
+    html:not(.is-phone) #page-dashboard .card-sheet .dots{width:min(100%,22dvh)}
+    html:not(.is-phone) #page-dashboard .dash-bottom{margin-top:10px}
+    html:not(.is-phone) #page-dashboard .how-card,
+    html:not(.is-phone) #page-dashboard .recent-card{
+      padding:12px 22px;min-height:clamp(84px,10.5dvh,118px)}
+  }
+  @media(min-width:900px) and (max-height:720px){
+    html:not(.is-phone) #page-dashboard .total{font-size:clamp(46px,4.6vw,62px)}
+    html:not(.is-phone) #page-dashboard .mascot-badge{width:76px;height:76px}
+    html:not(.is-phone) #page-dashboard .card{padding:16px}
+    html:not(.is-phone) #page-dashboard .card-sheet .dots{width:min(100%,19dvh)}
+    html:not(.is-phone) #page-dashboard .how-card,
+    html:not(.is-phone) #page-dashboard .recent-card{min-height:78px;padding:10px 18px}
+    html:not(.is-phone) #page-dashboard .site-foot{margin-top:8px;padding-top:8px}
+    html:not(.is-phone) .foot-legal{margin-top:5px}
+  }
+  @media print{ #page-dashboard .site-foot{display:none !important} }
 </style>
 </head>
 <body>
@@ -1886,15 +1951,20 @@ window.KUDUKA_IMAGES = {
           <div class="recent-list" id="recentList"></div>
         </div>
       </div>
-      <div class="dash-foot">
-        <span class="dash-wordmark" aria-hidden="true">CHILLARAKUDUKKA</span>
-        <div class="dash-foot-links">
-          <span class="dash-foot-note">One box a day · Savings Challenge</span>
-          <button class="foot-guide" type="button" data-guide-open aria-label="Open the guide">Guide</button>
-          <a class="foot-social" id="footInstagram" href="#settings" aria-label="Instagram — add your link in Settings" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
-          <a class="foot-social" id="footLinkedin" href="#settings" aria-label="LinkedIn — add your link in Settings" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M7.2 10.4V17"/><circle cx="7.2" cy="7.2" r="1.05" fill="currentColor" stroke="none"/><path d="M11 17v-6.6"/><path d="M11 13.6c.4-1.8 1.6-3.2 3.4-3.2 2 0 3 1.4 3 3.6V17"/></svg></a>
+      <footer class="dash-foot site-foot">
+        <div class="foot-top">
+          <div class="foot-brand"><span class="foot-logo" aria-hidden="true"><img data-kuduka="logo" alt="" width="494" height="495" /></span><span>Chillarakudukka</span></div>
+          <nav class="foot-links" aria-label="Footer">
+            <button class="foot-link" type="button" data-guide-open>Guide</button>
+            <button class="foot-link" type="button" id="footTerms">Terms &amp; privacy</button>
+            <a class="foot-link" id="footLinkedin" href="#settings" aria-label="LinkedIn — add your link in Settings"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>LinkedIn</a>
+            <a class="foot-link" id="footInstagram" href="#settings" aria-label="Instagram — add your link in Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+            <a class="foot-link" id="footEmail" href="#settings" aria-label="Email — add your email in Settings">Add your email</a>
+          </nav>
         </div>
-      </div>
+        <p class="foot-legal">© 2026 Chillarakudukka · all rights reserved · runs entirely in your browser</p>
+        <p class="foot-legal">Chillarakudukka is a personal savings challenge tracker. Your money stays in your own bank/UPI account — this app never holds your money.</p>
+      </footer>
     </section>
 
     <!-- ============ SHEET ============ -->
@@ -1989,9 +2059,9 @@ window.KUDUKA_IMAGES = {
         </div>
       </div>
       <form class="social-card" id="socialForm" novalidate>
-        <div class="label">Social links</div>
-        <p class="install-sub">Your Instagram and LinkedIn, shown as icons in the footer.
-          Add yours here — until then, tapping an icon opens Settings.</p>
+        <div class="label">Footer links</div>
+        <p class="install-sub">Your LinkedIn, Instagram and email, shown in the footer
+          below the dashboard. Add yours here — until then, tapping one opens Settings.</p>
         <div class="field">
           <label for="instagramInput">Instagram link</label>
           <input id="instagramInput" type="text" inputmode="url" autocomplete="off" autocapitalize="none"
@@ -2001,7 +2071,12 @@ window.KUDUKA_IMAGES = {
           <label for="linkedinInput">LinkedIn link</label>
           <input id="linkedinInput" type="text" inputmode="url" autocomplete="off" autocapitalize="none"
                  spellcheck="false" placeholder="https://linkedin.com/in/yourname" />
-          <div class="err" id="socialErr">That doesn't look like a link — paste the full Instagram / LinkedIn address, or leave it empty.</div>
+          <div class="err" id="socialErr">That doesn't look right — paste the full Instagram / LinkedIn address and a valid email, or leave a field empty.</div>
+        </div>
+        <div class="field">
+          <label for="emailInput">Email</label>
+          <input id="emailInput" type="text" inputmode="email" autocomplete="email" autocapitalize="none"
+                 spellcheck="false" placeholder="you@example.com" />
         </div>
         <button class="btn btn-black" type="submit" style="width:100%">Save links</button>
         <div class="saved-note" id="socialSavedNote">Saved ✓</div>
@@ -2428,7 +2503,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     marked: load("scp_marked", {}),      /* { "20": "2026-12-23", ... } */
     selected: load("scp_selected", null), /* amount number or null */
     instagram: load("scp_instagram", ""),
-    linkedin: load("scp_linkedin", "")
+    linkedin: load("scp_linkedin", ""),
+    email: load("scp_email", "")
   };
   var page = "dashboard";
   var guideReturn = "dashboard";
@@ -2448,6 +2524,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     save("scp_selected", state.selected);
     save("scp_instagram", state.instagram);
     save("scp_linkedin", state.linkedin);
+    save("scp_email", state.email);
   }
 
   /* ---------- helpers ---------- */
@@ -2708,6 +2785,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var el = $(b.getAttribute("data-guide-target"));
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+  });
+  $("footTerms").addEventListener("click", function(){
+    openGuide();
+    setTimeout(function(){
+      var el = $("guide-data");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
   });
   document.querySelectorAll("[data-guide-pdf]").forEach(function(a){
     a.addEventListener("click", function(){ toast("Guide PDF downloading"); });
@@ -3549,6 +3633,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     } catch(e){ return null; }
   }
   function renderSocialLinks(){
+    var em = $("footEmail");
+    if (em){
+      if (state.email){
+        em.href = "mailto:" + state.email;
+        em.textContent = state.email;
+        em.removeAttribute("data-empty");
+        em.setAttribute("aria-label", "Email " + state.email);
+      } else {
+        em.href = "#settings";
+        em.textContent = "Add your email";
+        em.setAttribute("data-empty", "1");
+        em.setAttribute("aria-label", "Email — add your email in Settings");
+      }
+    }
     [["footInstagram", state.instagram, "Instagram"],
      ["footLinkedin", state.linkedin, "LinkedIn"]].forEach(function(row){
       var a = $(row[0]); if (!a) return;
@@ -3568,12 +3666,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }
   [["footInstagram", "instagramInput", "Instagram"],
-   ["footLinkedin", "linkedinInput", "LinkedIn"]].forEach(function(row){
+   ["footLinkedin", "linkedinInput", "LinkedIn"],
+   ["footEmail", "emailInput", "email"]].forEach(function(row){
     $(row[0]).addEventListener("click", function(e){
       if (!$(row[0]).getAttribute("data-empty")) return; /* real link: open it */
       e.preventDefault();
       go("settings");
-      toast("Add your " + row[2] + " link here");
+      toast(row[2] === "email" ? "Add your email here" : "Add your " + row[2] + " link here");
       setTimeout(function(){ $(row[1]).focus(); }, 80);
     });
   });
@@ -3581,16 +3680,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     e.preventDefault();
     var ig = normalizeSocial($("instagramInput").value, "instagram");
     var li = normalizeSocial($("linkedinInput").value, "linkedin");
-    var valid = ig !== null && li !== null;
+    var em = $("emailInput").value.trim();
+    var emailOk = !em || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
+    var valid = ig !== null && li !== null && emailOk;
     $("socialErr").style.display = valid ? "none" : "block";
-    if (!valid){ $(ig === null ? "instagramInput" : "linkedinInput").focus(); return; }
+    if (!valid){ $(ig === null ? "instagramInput" : li === null ? "linkedinInput" : "emailInput").focus(); return; }
     state.instagram = ig;
     state.linkedin = li;
+    state.email = em;
     $("instagramInput").value = ig;
     $("linkedinInput").value = li;
+    $("emailInput").value = em;
     persist(); renderSocialLinks();
     $("socialSavedNote").style.display = "block";
-    toast("Social links saved");
+    toast("Footer links saved");
     setTimeout(function(){ $("socialSavedNote").style.display = "none"; }, 3000);
   });
 
@@ -3628,6 +3731,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("nameInput").value = state.name;
   $("instagramInput").value = state.instagram;
   $("linkedinInput").value = state.linkedin;
+  $("emailInput").value = state.email;
   renderAll();
   var start = (location.hash || "").replace("#", "");
   go(["dashboard","sheet","pay","settings","guide"].indexOf(start) >= 0 ? start : "dashboard");
