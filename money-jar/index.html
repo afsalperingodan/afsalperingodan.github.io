@@ -1874,6 +1874,126 @@ window.KUDUKA_IMAGES = {
     justify-content:center;gap:2px;padding:4px 2px;
     font-size:11px;font-weight:600;white-space:nowrap}
   #bottomBar button svg{width:19px;height:19px;flex:0 0 19px}
+
+  /* ===== One layout on every page (no jump when switching) =====
+     Dashboard / Sheet / Pay / Settings (and Guide) share one shell:
+     same container width and padding, same header position and title
+     size, same nav-button size, same footer. The dashboard used to
+     get a narrower, shorter-padded, non-scrolling container while
+     the other pages were wider and scrolled, so the header, nav and
+     content edges all shifted on every switch. Now the container is
+     identical on all pages and the scrollbar space is always
+     reserved, so nothing moves. */
+  html:not([data-hatch-view="widget"]){scrollbar-gutter:stable}
+  .page.active{animation:none}
+
+  /* Shared footer: one element after all pages, same edges everywhere */
+  main>.site-foot{display:block;border-top:1px solid var(--line);
+    margin-top:20px;padding:14px 2px 4px;color:var(--muted);flex:0 0 auto}
+  .foot-link{min-height:36px}
+  @media print{main>.site-foot{display:none !important}}
+
+  /* Standard button size on every page */
+  .btn{min-height:52px;padding:0 24px;font-size:15.5px}
+
+  @media(min-width:900px){
+    /* Identical container on every page, dashboard included */
+    html:not(.is-phone) main,
+    html:not(.is-phone) main:has(>#page-dashboard.active),
+    html:not(.is-phone) main:has(>#page-dashboard.active .save-selected:not([hidden])){
+      max-width:1352px;margin:0 auto;padding:58px 36px 14px;
+      min-height:100dvh;display:flex;flex-direction:column}
+    html:not(.is-phone) main:has(>#page-dashboard.active){
+      height:100dvh;overflow:hidden}
+    html:not(.is-phone) main:has(>#page-dashboard.active .save-selected:not([hidden])){
+      height:auto;overflow:visible}
+    /* Short pages: content stretches so the footer sits at the same
+       bottom position as on the dashboard */
+    html:not(.is-phone) main>.page.active{flex:1 0 auto}
+    html:not(.is-phone) main>#page-dashboard.active{flex:1 1 auto;min-height:0}
+    html:not(.is-phone) main>.site-foot{margin-top:10px;padding:10px 2px 2px}
+
+    /* Header: same position and height on every page */
+    html:not(.is-phone) .brand,
+    html:not(.is-phone) body:has(#page-dashboard.active) .brand{
+      left:max(36px,calc(50% - 640px));top:16px;height:46px;min-height:46px;padding:0}
+    html:not(.is-phone) .brand .logo{width:40px;height:40px;flex:0 0 40px}
+    html:not(.is-phone) .sidebar,
+    html:not(.is-phone) body:has(#page-dashboard.active) .sidebar{
+      right:max(36px,calc(50% - 640px));top:14px;height:56px;padding:6px}
+    html:not(.is-phone) #sideNav{gap:2px}
+    html:not(.is-phone) #sideNav button{
+      width:128px;height:44px;min-height:44px;flex:0 0 128px;
+      justify-content:center;gap:7px;padding:0 10px;
+      font-size:14.5px;font-weight:600;white-space:nowrap}
+    html:not(.is-phone) #sideNav button svg{
+      display:block;width:19px;height:19px;flex:0 0 19px}
+
+    /* Page titles: one standard size on Sheet / Pay / Settings */
+    html:not(.is-phone) h1.page-title{
+      font-size:44px;line-height:1.1;font-weight:300;margin:4px 0 6px}
+    html:not(.is-phone) .page-sub{font-size:15px;margin:0 0 20px}
+
+    /* Settings uses the full container width like the other pages:
+       two equal card columns instead of a narrow left column */
+    html:not(.is-phone) #page-settings.active{
+      display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+    html:not(.is-phone) #page-settings>.label,
+    html:not(.is-phone) #page-settings>.page-title,
+    html:not(.is-phone) #page-settings>.page-sub{grid-column:1/-1}
+    html:not(.is-phone) #page-settings>.page-sub{margin-bottom:4px}
+    html:not(.is-phone) #page-settings .form-card,
+    html:not(.is-phone) #page-settings .appearance-card,
+    html:not(.is-phone) #page-settings .install-card,
+    html:not(.is-phone) #page-settings .guide-card,
+    html:not(.is-phone) #page-settings .social-card,
+    html:not(.is-phone) #page-settings .danger{
+      max-width:none;width:100%;margin-top:0}
+    html:not(.is-phone) #page-settings .danger{margin-top:0;padding-top:6px}
+
+    /* Selected-box bar aligns to the same container edges */
+    html:not(.is-phone) .actionbar{
+      left:max(36px,calc(50% - 640px));right:max(36px,calc(50% - 640px));
+      max-width:none;bottom:20px}
+    html:not(.is-phone) .actionbar .btn{min-height:48px;padding:0 22px}
+    html:not(.is-phone) #page-dashboard .surprise-btn{min-height:52px}
+  }
+  @media(min-width:900px) and (max-height:720px){
+    /* Short windows keep the same container; only dashboard internals
+       (already handled above) squeeze, header/footer stay put */
+    html:not(.is-phone) main,
+    html:not(.is-phone) main:has(>#page-dashboard.active){padding-top:58px}
+  }
+
+  /* Mobile: identical container, header and bottom nav on every page */
+  @media(max-width:899px){
+    main{max-width:560px;margin:0 auto;min-height:100dvh;
+      display:flex;flex-direction:column;
+      padding:14px 14px calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    main>.mobile-brand{flex:0 0 auto;height:44px;min-height:44px;margin:0 0 10px}
+    main>.page.active{flex:1 0 auto}
+    main>.site-foot{margin-top:18px}
+    .btn{min-height:48px;padding:0 20px;font-size:14.5px}
+    h1.page-title{font-size:30px;line-height:1.15;margin:2px 0 4px}
+    .page-sub{font-size:13.5px;margin:0 0 13px}
+    #bottomBar{left:50%;right:auto;transform:translateX(-50%);
+      width:min(532px,calc(100% - 20px));height:58px;padding:5px 6px;
+      bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    #bottomBar button{flex:1 1 0;height:48px;min-height:48px;padding:4px 2px}
+  }
+  html.is-phone main{max-width:560px;margin:0 auto;min-height:100dvh;
+    display:flex;flex-direction:column;
+    padding:14px 14px calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html.is-phone main>.mobile-brand{flex:0 0 auto;height:44px;min-height:44px;margin:0 0 10px}
+  html.is-phone main>.page.active{flex:1 0 auto}
+  html.is-phone main>.site-foot{margin-top:18px;padding:14px 2px 4px}
+  html.is-phone .btn{min-height:48px;padding:0 20px;font-size:14.5px}
+  html.is-phone h1.page-title{font-size:30px;line-height:1.15;margin:2px 0 4px}
+  html.is-phone .page-sub{font-size:13.5px;margin:0 0 13px}
+  html.is-phone #bottomBar{left:50%;right:auto;transform:translateX(-50%);
+    width:min(532px,calc(100% - 20px));height:58px;padding:5px 6px;
+    bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html.is-phone #bottomBar button{flex:1 1 0;height:48px;min-height:48px;padding:4px 2px}
 </style>
 </head>
 <body>
@@ -1998,20 +2118,6 @@ window.KUDUKA_IMAGES = {
           <div class="recent-list" id="recentList"></div>
         </div>
       </div>
-      <footer class="dash-foot site-foot">
-        <div class="foot-top">
-          <button class="foot-brand" type="button" data-home aria-label="Chillarakudukka — go to dashboard"><span class="foot-logo" aria-hidden="true"><img data-kuduka="logo" alt="" width="494" height="495" /></span><span>Chillarakudukka</span></button>
-          <nav class="foot-links" aria-label="Footer">
-            <button class="foot-link" type="button" data-guide-open>Guide</button>
-            <button class="foot-link" type="button" id="footTerms">Terms &amp; privacy</button>
-            <a class="foot-link" id="footLinkedin" href="#settings" aria-label="LinkedIn — add your link in Settings"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>LinkedIn</a>
-            <a class="foot-link" id="footInstagram" href="#settings" aria-label="Instagram — add your link in Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
-            <a class="foot-link" id="footEmail" href="#settings" aria-label="Email — add your email in Settings">Add your email</a>
-          </nav>
-        </div>
-        <p class="foot-legal">© 2026 Chillarakudukka · all rights reserved · runs entirely in your browser</p>
-        <p class="foot-legal">Chillarakudukka is a personal savings challenge tracker. Your money stays in your own bank/UPI account — this app never holds your money.</p>
-      </footer>
     </section>
 
     <!-- ============ SHEET ============ -->
@@ -2443,6 +2549,20 @@ window.KUDUKA_IMAGES = {
         </div>
       </div>
     </section>
+    <footer class="site-foot">
+      <div class="foot-top">
+        <button class="foot-brand" type="button" data-home aria-label="Chillarakudukka — go to dashboard"><span class="foot-logo" aria-hidden="true"><img data-kuduka="logo" alt="" width="494" height="495" /></span><span>Chillarakudukka</span></button>
+        <nav class="foot-links" aria-label="Footer">
+          <button class="foot-link" type="button" data-guide-open>Guide</button>
+          <button class="foot-link" type="button" id="footTerms">Terms &amp; privacy</button>
+          <a class="foot-link" id="footLinkedin" href="#settings" aria-label="LinkedIn — add your link in Settings"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>LinkedIn</a>
+          <a class="foot-link" id="footInstagram" href="#settings" aria-label="Instagram — add your link in Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+          <a class="foot-link" id="footEmail" href="#settings" aria-label="Email — add your email in Settings">Add your email</a>
+        </nav>
+      </div>
+      <p class="foot-legal">© 2026 Chillarakudukka · all rights reserved · runs entirely in your browser</p>
+      <p class="foot-legal">Chillarakudukka is a personal savings challenge tracker. Your money stays in your own bank/UPI account — this app never holds your money.</p>
+    </footer>
   </main>
 </div>
 
