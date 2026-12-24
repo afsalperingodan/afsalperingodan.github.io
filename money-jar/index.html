@@ -737,6 +737,230 @@
     html:not(.is-phone) .side-nav button svg{display:block;width:19px;height:19px;flex:0 0 19px}
     html:not(.is-phone) .side-nav button.active svg{color:var(--red)}
   }
+
+  /* ===== Compact mobile =====
+     Everything on the phone is much smaller: small logo/title, small
+     dotted total, small stats, small sheet dots (the whole 10x10 fits
+     in a short card), tight cards/gaps. The bottom nav is a small pill
+     sitting low, just above the bottom edge. PC is unchanged. */
+  @media(max-width:899px){
+    main{max-width:560px;padding:14px 14px calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mobile-brand{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+    .mobile-brand .logo{width:28px;height:28px;flex:0 0 28px}
+    .mobile-brand-name{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+    .label{font-size:10.5px;letter-spacing:.2em}
+    .dash-top{display:block}
+    .total-wrap{padding-top:2px}
+    .total{font-size:clamp(38px,11vw,50px);margin:3px 0 0 -2px}
+    .stats{margin-top:12px;padding:10px 2px;gap:0;border-radius:0;align-items:start}
+    .stat{flex-direction:column;align-items:flex-start;gap:2px;padding:0 12px}
+    .stat:first-child{padding-left:2px}
+    .stat:last-child{padding-right:2px}
+    .stat .num{font-size:27px}
+    .stat .cap{font-size:11px;white-space:normal;line-height:1.25}
+    .cards{grid-template-columns:1fr;gap:10px;margin-top:10px}
+    .card{padding:16px;border-radius:22px;min-height:0}
+    .card-streak{min-height:0}
+    .card-streak .flame{top:14px;right:14px;width:20px;height:20px}
+    .streak-msg{font-size:13.5px;margin-top:5px;min-height:0}
+    .streak-big{font-size:40px;margin-top:10px;padding-top:0}
+    .streak-big small{font-size:13px}
+    .streak-motivate{font-size:13.5px;line-height:1.4;margin-top:7px;max-width:none}
+    .week{margin-top:13px;gap:6px}
+    .week .wdot{max-width:30px;font-size:11px}
+    .week .wlab{font-size:9px;margin-top:3px}
+    .dots{width:min(200px,100%);gap:5px;margin:13px auto 0}
+    .sheet-count{font-size:30px;padding-top:11px;justify-content:center;gap:7px}
+    .sheet-count small{font-size:12.5px}
+    .save-sub{font-size:13.5px;line-height:1.4;margin-top:6px}
+    .save-form{margin-top:13px;gap:8px}
+    .save-input{min-height:46px;padding:0 14px;gap:6px}
+    .save-input span{font-size:15px}
+    .save-input input{font-size:16px}
+    .find-btn{min-height:46px;padding:5px 5px 5px 16px;gap:8px;font-size:13.5px}
+    .find-arrow{width:34px;height:34px;flex:0 0 34px;font-size:16px}
+    .surprise-btn{margin-top:9px;min-height:44px;padding:11px 14px;font-size:13.5px}
+    .save-selected{margin-top:12px;padding:14px;border-radius:18px}
+    .save-selected .amt{font-size:32px}
+    .save-selected .sub{font-size:12.5px}
+    .save-selected-actions{margin-top:11px;gap:8px}
+    .save-selected-actions .btn{min-height:44px}
+    .btn{padding:11px 20px;font-size:14.5px}
+    h1.page-title{font-size:30px;margin:2px 0 4px}
+    .page-sub{font-size:13.5px;margin:0 0 13px;line-height:1.4}
+    .segmented{display:flex;width:100%;margin-bottom:12px;padding:3px}
+    .segmented button{flex:1;min-height:36px;padding:6px 10px;font-size:13px}
+    .grid{grid-template-columns:repeat(5,1fr);gap:5px}
+    .box{height:42px;min-height:42px;border-radius:999px;padding:2px 4px}
+    .box .bamt{font-size:14px}
+    .box.done::after{top:5px;right:10px;font-size:9px}
+    .pay-layout{grid-template-columns:1fr;gap:10px}
+    .pay-card, .qr-card, .form-card{padding:16px;border-radius:22px}
+    .pay-amt{font-size:clamp(42px,12vw,54px);margin:2px 0 0 -2px}
+    .pay-to{font-size:14px;margin-top:4px}
+    .pay-actions{flex-direction:column;gap:8px;margin-top:14px}
+    .pay-actions .btn{width:100%;min-height:48px;padding:12px 16px;font-size:15px}
+    .warn{padding:12px 14px;font-size:13.5px;border-radius:14px;margin-bottom:10px}
+    .qr-box{padding:12px;border-radius:14px}
+    .qr-box canvas, .qr-box img{width:178px;height:178px}
+    .qr-empty{width:178px;height:178px;font-size:13px}
+    .qr-cap{font-size:12.5px;margin:11px 2px 0}
+    .copy-row{gap:8px;margin-top:12px}
+    .field{margin-bottom:13px}
+    .field label{font-size:13px;margin-bottom:5px}
+    .field input{padding:11px 13px;font-size:15px;border-radius:13px}
+    .field .hint{font-size:12px;margin-top:5px}
+    .install-card{margin-top:10px;padding:16px;border-radius:22px}
+    .danger{margin-top:22px}
+    .selected-card{margin-top:10px;padding:16px;border-radius:22px;gap:10px;flex-direction:column;align-items:stretch}
+    .selected-card .amt{font-size:32px}
+    .selected-card .spacer{display:none}
+    .selected-card .btn{width:100%;min-height:46px;font-size:15px}
+    .bottombar{display:flex;left:10px;right:10px;border-radius:24px;padding:5px 6px;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 10px 26px rgba(0,0,0,.24)}
+    .bottombar button{gap:2px;font-size:11px;font-weight:600;padding:5px 2px 4px;border-radius:18px;min-height:46px}
+    .bottombar button svg{width:19px;height:19px;flex:0 0 19px}
+    .actionbar{left:10px;right:10px;max-width:none;border-radius:18px;padding:10px 12px;gap:9px;bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .actionbar .aamt{font-size:22px}
+    .actionbar .asub{font-size:11.5px}
+    .actionbar .btn{flex:1;min-height:44px;padding:10px 16px}
+    .toast{bottom:calc(130px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:13px;padding:10px 16px}
+    .install-banner{left:10px;right:10px;width:auto;border-radius:22px;padding:14px;bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .install-icon{width:44px;height:44px;flex:0 0 44px;border-radius:13px}
+    .install-icon svg{width:44px;height:44px}
+    .install-title{font-size:15px}
+    .install-sub{font-size:12.5px}
+    .install-actions{margin-top:11px;gap:8px}
+    .install-actions .btn{min-height:44px}
+    .sheet{left:0;right:0;width:auto;margin-left:0;bottom:0;border-radius:22px 22px 0 0;padding:16px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .sheet-amt{font-size:38px}
+    .sheet-to{font-size:13.5px}
+    .close-x{width:36px;height:36px;flex:0 0 36px;font-size:16px}
+    .app-list{gap:8px;margin-top:13px}
+    .app-link{gap:11px;padding:10px 12px;min-height:56px;border-radius:16px}
+    .app-badge{width:48px;height:34px;flex:0 0 48px;border-radius:9px}
+    .app-link .aname{font-size:15px}
+    .app-link .asub2{font-size:12px}
+    .picker-qr{border-radius:18px;padding:14px 12px;margin-top:12px}
+    .picker-qr-box{margin-top:10px}
+    .picker-qr-box img{width:min(200px,58vw)}
+    .picker-qr-amt{font-size:15px;margin-top:10px}
+    .picker-steps{font-size:13px;margin-top:9px}
+    .picker-qr-actions{gap:8px;margin-top:12px}
+    .picker-qr-actions .btn{min-height:46px;padding:11px 8px;font-size:14px}
+    .app-try{margin-top:16px}
+    .app-list-secondary .app-link{min-height:52px;padding:8px 12px;border-radius:16px}
+    .app-list-secondary .app-badge{width:48px;height:34px;flex-basis:48px}
+    .app-list-secondary .aname{font-size:14px}
+    .paid-confirm{margin-top:12px;padding:13px;border-radius:14px}
+  }
+  html.is-phone main{max-width:560px;padding:14px 14px calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html.is-phone .mobile-brand{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+  html.is-phone .mobile-brand .logo{width:28px;height:28px;flex:0 0 28px}
+  html.is-phone .mobile-brand-name{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+  html.is-phone .label{font-size:10.5px;letter-spacing:.2em}
+  html.is-phone .dash-top{display:block}
+  html.is-phone .total-wrap{padding-top:2px}
+  html.is-phone .total{font-size:clamp(38px,11vw,50px);margin:3px 0 0 -2px}
+  html.is-phone .stats{margin-top:12px;padding:10px 2px;gap:0;border-radius:0;align-items:start}
+  html.is-phone .stat{flex-direction:column;align-items:flex-start;gap:2px;padding:0 12px}
+  html.is-phone .stat:first-child{padding-left:2px}
+  html.is-phone .stat:last-child{padding-right:2px}
+  html.is-phone .stat .num{font-size:27px}
+  html.is-phone .stat .cap{font-size:11px;white-space:normal;line-height:1.25}
+  html.is-phone .cards{grid-template-columns:1fr;gap:10px;margin-top:10px}
+  html.is-phone .card{padding:16px;border-radius:22px;min-height:0}
+  html.is-phone .card-streak{min-height:0}
+  html.is-phone .card-streak .flame{top:14px;right:14px;width:20px;height:20px}
+  html.is-phone .streak-msg{font-size:13.5px;margin-top:5px;min-height:0}
+  html.is-phone .streak-big{font-size:40px;margin-top:10px;padding-top:0}
+  html.is-phone .streak-big small{font-size:13px}
+  html.is-phone .streak-motivate{font-size:13.5px;line-height:1.4;margin-top:7px;max-width:none}
+  html.is-phone .week{margin-top:13px;gap:6px}
+  html.is-phone .week .wdot{max-width:30px;font-size:11px}
+  html.is-phone .week .wlab{font-size:9px;margin-top:3px}
+  html.is-phone .dots{width:min(200px,100%);gap:5px;margin:13px auto 0}
+  html.is-phone .sheet-count{font-size:30px;padding-top:11px;justify-content:center;gap:7px}
+  html.is-phone .sheet-count small{font-size:12.5px}
+  html.is-phone .save-sub{font-size:13.5px;line-height:1.4;margin-top:6px}
+  html.is-phone .save-form{margin-top:13px;gap:8px}
+  html.is-phone .save-input{min-height:46px;padding:0 14px;gap:6px}
+  html.is-phone .save-input span{font-size:15px}
+  html.is-phone .save-input input{font-size:16px}
+  html.is-phone .find-btn{min-height:46px;padding:5px 5px 5px 16px;gap:8px;font-size:13.5px}
+  html.is-phone .find-arrow{width:34px;height:34px;flex:0 0 34px;font-size:16px}
+  html.is-phone .surprise-btn{margin-top:9px;min-height:44px;padding:11px 14px;font-size:13.5px}
+  html.is-phone .save-selected{margin-top:12px;padding:14px;border-radius:18px}
+  html.is-phone .save-selected .amt{font-size:32px}
+  html.is-phone .save-selected .sub{font-size:12.5px}
+  html.is-phone .save-selected-actions{margin-top:11px;gap:8px}
+  html.is-phone .save-selected-actions .btn{min-height:44px}
+  html.is-phone .btn{padding:11px 20px;font-size:14.5px}
+  html.is-phone h1.page-title{font-size:30px;margin:2px 0 4px}
+  html.is-phone .page-sub{font-size:13.5px;margin:0 0 13px;line-height:1.4}
+  html.is-phone .segmented{display:flex;width:100%;margin-bottom:12px;padding:3px}
+  html.is-phone .segmented button{flex:1;min-height:36px;padding:6px 10px;font-size:13px}
+  html.is-phone .grid{grid-template-columns:repeat(5,1fr);gap:5px}
+  html.is-phone .box{height:42px;min-height:42px;border-radius:999px;padding:2px 4px}
+  html.is-phone .box .bamt{font-size:14px}
+  html.is-phone .box.done::after{top:5px;right:10px;font-size:9px}
+  html.is-phone .pay-layout{grid-template-columns:1fr;gap:10px}
+  html.is-phone .pay-card, html.is-phone .qr-card, html.is-phone .form-card{padding:16px;border-radius:22px}
+  html.is-phone .pay-amt{font-size:clamp(42px,12vw,54px);margin:2px 0 0 -2px}
+  html.is-phone .pay-to{font-size:14px;margin-top:4px}
+  html.is-phone .pay-actions{flex-direction:column;gap:8px;margin-top:14px}
+  html.is-phone .pay-actions .btn{width:100%;min-height:48px;padding:12px 16px;font-size:15px}
+  html.is-phone .warn{padding:12px 14px;font-size:13.5px;border-radius:14px;margin-bottom:10px}
+  html.is-phone .qr-box{padding:12px;border-radius:14px}
+  html.is-phone .qr-box canvas, html.is-phone .qr-box img{width:178px;height:178px}
+  html.is-phone .qr-empty{width:178px;height:178px;font-size:13px}
+  html.is-phone .qr-cap{font-size:12.5px;margin:11px 2px 0}
+  html.is-phone .copy-row{gap:8px;margin-top:12px}
+  html.is-phone .field{margin-bottom:13px}
+  html.is-phone .field label{font-size:13px;margin-bottom:5px}
+  html.is-phone .field input{padding:11px 13px;font-size:15px;border-radius:13px}
+  html.is-phone .field .hint{font-size:12px;margin-top:5px}
+  html.is-phone .install-card{margin-top:10px;padding:16px;border-radius:22px}
+  html.is-phone .danger{margin-top:22px}
+  html.is-phone .selected-card{margin-top:10px;padding:16px;border-radius:22px;gap:10px;flex-direction:column;align-items:stretch}
+  html.is-phone .selected-card .amt{font-size:32px}
+  html.is-phone .selected-card .spacer{display:none}
+  html.is-phone .selected-card .btn{width:100%;min-height:46px;font-size:15px}
+  html.is-phone .bottombar{display:flex;left:10px;right:10px;border-radius:24px;padding:5px 6px;bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 10px 26px rgba(0,0,0,.24)}
+  html.is-phone .bottombar button{gap:2px;font-size:11px;font-weight:600;padding:5px 2px 4px;border-radius:18px;min-height:46px}
+  html.is-phone .bottombar button svg{width:19px;height:19px;flex:0 0 19px}
+  html.is-phone .actionbar{left:10px;right:10px;max-width:none;border-radius:18px;padding:10px 12px;gap:9px;bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html.is-phone .actionbar .aamt{font-size:22px}
+  html.is-phone .actionbar .asub{font-size:11.5px}
+  html.is-phone .actionbar .btn{flex:1;min-height:44px;padding:10px 16px}
+  html.is-phone .toast{bottom:calc(130px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:13px;padding:10px 16px}
+  html.is-phone .install-banner{left:10px;right:10px;width:auto;border-radius:22px;padding:14px;bottom:calc(70px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html.is-phone .install-icon{width:44px;height:44px;flex:0 0 44px;border-radius:13px}
+  html.is-phone .install-icon svg{width:44px;height:44px}
+  html.is-phone .install-title{font-size:15px}
+  html.is-phone .install-sub{font-size:12.5px}
+  html.is-phone .install-actions{margin-top:11px;gap:8px}
+  html.is-phone .install-actions .btn{min-height:44px}
+  html.is-phone .sheet{left:0;right:0;width:auto;margin-left:0;bottom:0;border-radius:22px 22px 0 0;padding:16px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html.is-phone .sheet-amt{font-size:38px}
+  html.is-phone .sheet-to{font-size:13.5px}
+  html.is-phone .close-x{width:36px;height:36px;flex:0 0 36px;font-size:16px}
+  html.is-phone .app-list{gap:8px;margin-top:13px}
+  html.is-phone .app-link{gap:11px;padding:10px 12px;min-height:56px;border-radius:16px}
+  html.is-phone .app-badge{width:48px;height:34px;flex:0 0 48px;border-radius:9px}
+  html.is-phone .app-link .aname{font-size:15px}
+  html.is-phone .app-link .asub2{font-size:12px}
+  html.is-phone .picker-qr{border-radius:18px;padding:14px 12px;margin-top:12px}
+  html.is-phone .picker-qr-box{margin-top:10px}
+  html.is-phone .picker-qr-box img{width:min(200px,58vw)}
+  html.is-phone .picker-qr-amt{font-size:15px;margin-top:10px}
+  html.is-phone .picker-steps{font-size:13px;margin-top:9px}
+  html.is-phone .picker-qr-actions{gap:8px;margin-top:12px}
+  html.is-phone .picker-qr-actions .btn{min-height:46px;padding:11px 8px;font-size:14px}
+  html.is-phone .app-try{margin-top:16px}
+  html.is-phone .app-list-secondary .app-link{min-height:52px;padding:8px 12px;border-radius:16px}
+  html.is-phone .app-list-secondary .app-badge{width:48px;height:34px;flex-basis:48px}
+  html.is-phone .app-list-secondary .aname{font-size:14px}
+  html.is-phone .paid-confirm{margin-top:12px;padding:13px;border-radius:14px}
 </style>
 </head>
 <body>
