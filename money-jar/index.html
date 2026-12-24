@@ -1668,7 +1668,7 @@ window.KUDUKA_IMAGES = {
      100%-zoom window. Total Saved drops the dotted digits for a clean
      thin Jost number, a little smaller. Footer by "One box a day"
      carries a small Guide link plus Instagram / LinkedIn icons
-     (URLs edited in Settings). Mobile gets the same footer row. */
+     (hardcoded; LinkedIn placeholder for now). Mobile gets the same footer row. */
   #page-dashboard .total{
     font-family:inherit;
     font-weight:400;letter-spacing:0;line-height:1;margin:8px 0 0 -2px}
@@ -1695,16 +1695,9 @@ window.KUDUKA_IMAGES = {
     outline:2px solid var(--red);outline-offset:2px}
   html[data-theme="dark"] .foot-guide:hover,
   html[data-theme="dark"] .foot-social:hover{color:#ffb59d}
-  .social-card{margin-top:16px;background:var(--white);border-radius:var(--radius);
-    padding:24px;max-width:560px}
-  .social-card .install-sub{margin:8px 0 18px;font-size:15px}
   @media(max-width:899px){
-    .social-card{margin-top:10px;padding:16px;border-radius:22px}
-    .social-card .install-sub{font-size:13.5px;margin:6px 0 13px}
     #page-dashboard .total{font-size:clamp(40px,12vw,54px)}
   }
-  html.is-phone .social-card{margin-top:10px;padding:16px;border-radius:22px}
-  html.is-phone .social-card .install-sub{font-size:13.5px;margin:6px 0 13px}
   html.is-phone #page-dashboard .total{font-size:clamp(40px,12vw,54px)}
 
   @media(min-width:900px){
@@ -1768,8 +1761,8 @@ window.KUDUKA_IMAGES = {
 
   /* ===== Airloom-style footer below the dashboard =====
      Clean light-grey block: kuduka + name left, plain text links
-     right (Guide, Terms & privacy, LinkedIn, Instagram, email —
-     social + email edited in Settings), then the copyright and
+     right (Guide, Terms & privacy, LinkedIn placeholder, Instagram,
+     email — hardcoded), then the copyright and
      trust lines. Desktop cards shrink a touch so the whole
      dashboard still fits one 100%-zoom window. */
   #page-dashboard .site-foot{display:block;border-top:1px solid var(--line);
@@ -1949,7 +1942,6 @@ window.KUDUKA_IMAGES = {
     html:not(.is-phone) #page-settings .appearance-card,
     html:not(.is-phone) #page-settings .install-card,
     html:not(.is-phone) #page-settings .guide-card,
-    html:not(.is-phone) #page-settings .social-card,
     html:not(.is-phone) #page-settings .danger{
       max-width:none;width:100%;margin-top:0}
     html:not(.is-phone) #page-settings .danger{margin-top:0;padding-top:6px}
@@ -2651,29 +2643,6 @@ window.KUDUKA_IMAGES = {
              download="Chillarakudukka-Guide.pdf" data-guide-pdf>Download PDF</a>
         </div>
       </div>
-      <form class="social-card" id="socialForm" novalidate>
-        <div class="label">Footer links</div>
-        <p class="install-sub">Your LinkedIn, Instagram and email, shown in the footer
-          below the dashboard. Add yours here — until then, tapping one opens Settings.</p>
-        <div class="field">
-          <label for="instagramInput">Instagram link</label>
-          <input id="instagramInput" type="text" inputmode="url" autocomplete="off" autocapitalize="none"
-                 spellcheck="false" placeholder="https://instagram.com/yourname" />
-        </div>
-        <div class="field">
-          <label for="linkedinInput">LinkedIn link</label>
-          <input id="linkedinInput" type="text" inputmode="url" autocomplete="off" autocapitalize="none"
-                 spellcheck="false" placeholder="https://linkedin.com/in/yourname" />
-          <div class="err" id="socialErr">That doesn't look right — paste the full Instagram / LinkedIn address and a valid email, or leave a field empty.</div>
-        </div>
-        <div class="field">
-          <label for="emailInput">Email</label>
-          <input id="emailInput" type="text" inputmode="email" autocomplete="email" autocapitalize="none"
-                 spellcheck="false" placeholder="you@example.com" />
-        </div>
-        <button class="btn btn-black" type="submit" style="width:100%">Save links</button>
-        <div class="saved-note" id="socialSavedNote">Saved ✓</div>
-      </form>
       <div class="danger">
         <div class="label" style="margin-bottom:10px">Progress</div>
         <button class="btn btn-ghost" id="resetBtn">Reset all boxes &amp; streak</button>
@@ -2995,9 +2964,9 @@ window.KUDUKA_IMAGES = {
         <nav class="foot-links" aria-label="Footer">
           <button class="foot-link" type="button" data-guide-open>Guide</button>
           <button class="foot-link" type="button" id="footTerms">Terms &amp; privacy</button>
-          <a class="foot-link" id="footLinkedin" href="#settings" aria-label="LinkedIn — add your link in Settings"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>LinkedIn</a>
-          <a class="foot-link" id="footInstagram" href="#settings" aria-label="Instagram — add your link in Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
-          <a class="foot-link" id="footEmail" href="#settings" aria-label="Email — add your email in Settings">Add your email</a>
+          <a class="foot-link" id="footLinkedin" href="#" aria-label="LinkedIn — coming soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>LinkedIn</a>
+          <a class="foot-link" id="footInstagram" href="https://instagram.com/chillarakudukka" target="_blank" rel="noopener noreferrer" aria-label="Instagram @chillarakudukka (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+          <a class="foot-link" id="footEmail" href="mailto:chillarakudukka@gmail.com" aria-label="Email chillarakudukka@gmail.com">chillarakudukka@gmail.com</a>
         </nav>
       </div>
       <p class="foot-legal">© 2026 Chillarakudukka · all rights reserved · runs entirely in your browser</p>
@@ -3108,10 +3077,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     upi: load("scp_upi", ""),
     name: load("scp_name", ""),
     marked: load("scp_marked", {}),      /* { "20": "2026-12-23", ... } */
-    selected: load("scp_selected", null), /* amount number or null */
-    instagram: load("scp_instagram", ""),
-    linkedin: load("scp_linkedin", ""),
-    email: load("scp_email", "")
+    selected: load("scp_selected", null) /* amount number or null */
   };
   var page = "dashboard";
   var guideReturn = "dashboard";
@@ -3129,9 +3095,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     save("scp_name", state.name);
     save("scp_marked", state.marked);
     save("scp_selected", state.selected);
-    save("scp_instagram", state.instagram);
-    save("scp_linkedin", state.linkedin);
-    save("scp_email", state.email);
   }
 
   /* ---------- helpers ---------- */
@@ -4226,90 +4189,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     toast("UPI ID saved");
     setTimeout(function(){ $("savedNote").style.display = "none"; }, 3000);
   });
-  /* ---------- social links (footer icons, edited in Settings) ---------- */
-  function normalizeSocial(value, kind){
-    var v = String(value || "").trim();
-    if (!v) return "";
-    if (v.charAt(0) === "@"){
-      var handle = v.slice(1).trim().replace(/\/$/, "");
-      if (!handle) return null;
-      return kind === "instagram"
-        ? "https://instagram.com/" + handle
-        : "https://linkedin.com/in/" + handle;
-    }
-    if (!/^https?:\/\//i.test(v)){
-      if (v.indexOf(".") === -1) return null;
-      v = "https://" + v;
-    }
-    try {
-      var url = new URL(v);
-      if (url.protocol !== "https:" && url.protocol !== "http:") return null;
-      return url.href;
-    } catch(e){ return null; }
-  }
-  function renderSocialLinks(){
-    var em = $("footEmail");
-    if (em){
-      if (state.email){
-        em.href = "mailto:" + state.email;
-        em.textContent = state.email;
-        em.removeAttribute("data-empty");
-        em.setAttribute("aria-label", "Email " + state.email);
-      } else {
-        em.href = "#settings";
-        em.textContent = "Add your email";
-        em.setAttribute("data-empty", "1");
-        em.setAttribute("aria-label", "Email — add your email in Settings");
-      }
-    }
-    [["footInstagram", state.instagram, "Instagram"],
-     ["footLinkedin", state.linkedin, "LinkedIn"]].forEach(function(row){
-      var a = $(row[0]); if (!a) return;
-      if (row[1]){
-        a.href = row[1];
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        a.removeAttribute("data-empty");
-        a.setAttribute("aria-label", row[2] + " (opens in a new tab)");
-      } else {
-        a.href = "#settings";
-        a.removeAttribute("target");
-        a.removeAttribute("rel");
-        a.setAttribute("data-empty", "1");
-        a.setAttribute("aria-label", row[2] + " — add your link in Settings");
-      }
-    });
-  }
-  [["footInstagram", "instagramInput", "Instagram"],
-   ["footLinkedin", "linkedinInput", "LinkedIn"],
-   ["footEmail", "emailInput", "email"]].forEach(function(row){
-    $(row[0]).addEventListener("click", function(e){
-      if (!$(row[0]).getAttribute("data-empty")) return; /* real link: open it */
-      e.preventDefault();
-      go("settings");
-      toast(row[2] === "email" ? "Add your email here" : "Add your " + row[2] + " link here");
-      setTimeout(function(){ $(row[1]).focus(); }, 80);
-    });
-  });
-  $("socialForm").addEventListener("submit", function(e){
+  /* ---------- footer links (hardcoded) ----------
+     Email and Instagram are fixed in the footer markup.
+     LinkedIn is a placeholder until its username is shared. */
+  $("footLinkedin").addEventListener("click", function(e){
     e.preventDefault();
-    var ig = normalizeSocial($("instagramInput").value, "instagram");
-    var li = normalizeSocial($("linkedinInput").value, "linkedin");
-    var em = $("emailInput").value.trim();
-    var emailOk = !em || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
-    var valid = ig !== null && li !== null && emailOk;
-    $("socialErr").style.display = valid ? "none" : "block";
-    if (!valid){ $(ig === null ? "instagramInput" : li === null ? "linkedinInput" : "emailInput").focus(); return; }
-    state.instagram = ig;
-    state.linkedin = li;
-    state.email = em;
-    $("instagramInput").value = ig;
-    $("linkedinInput").value = li;
-    $("emailInput").value = em;
-    persist(); renderSocialLinks();
-    $("socialSavedNote").style.display = "block";
-    toast("Footer links saved");
-    setTimeout(function(){ $("socialSavedNote").style.display = "none"; }, 3000);
+    toast("LinkedIn coming soon");
   });
 
   var resetArmed = false, resetTimer = null;
@@ -4336,7 +4221,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------- render all + init ---------- */
   function renderAll(){
-    renderSocialLinks();
     renderDashboard();
     renderSheet();
     renderPay();
@@ -4344,9 +4228,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   $("upiInput").value = state.upi;
   $("nameInput").value = state.name;
-  $("instagramInput").value = state.instagram;
-  $("linkedinInput").value = state.linkedin;
-  $("emailInput").value = state.email;
   renderAll();
   var start = (location.hash || "").replace("#", "");
   go(["dashboard","sheet","pay","settings","guide"].indexOf(start) >= 0 ? start : "dashboard");
