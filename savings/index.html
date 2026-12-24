@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<script>
+/* Phones always get the mobile layout, even if the browser/viewer reports a
+   wide (desktop) layout viewport: a touch device whose smaller screen side
+   is phone-sized is tagged before first paint. PCs/tablets are untouched. */
+(function(){
+  try{
+    var s = window.screen || {};
+    var minSide = Math.min(s.width || 9999, s.height || 9999);
+    var touch = (navigator.maxTouchPoints || 0) > 0 || ("ontouchstart" in window);
+    if (touch && minSide <= 600) document.documentElement.classList.add("is-phone");
+  }catch(e){}
+})();
+</script>
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#e9e9e7" />
+<link rel="icon" href="data:," />
+<title>Savings Challenge Pay</title>
+<style>
+  /* DotGothic16 (latin subset, SIL OFL) embedded so the dotted numbers
+     always render — offline, in Safari, and inside in-app browsers. */
+  @font-face{
+    font-family:"DotGothic16";font-style:normal;font-weight:400;font-display:swap;
+    src:url(data:font/woff2;base64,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) format("woff2");
+  }
+  :root{
+    --bg:#e9e9e7; --card:#f6f6f4; --white:#ffffff; --ink:#111110; --muted:#7a7a76;
+    --line:#d8d8d4; --red:#e63b12; --red-dark:#c62f0c; --black:#0a0a0a;
+    --radius:24px; --bottom-padding:0px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  button,a,input{min-height:44px}
+  a{color:inherit}
+  .dotfont{font-family:"DotGothic16",ui-monospace,monospace;font-weight:400}
+  .label{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--muted)}
+  .app{display:flex;min-height:100dvh}
+
+  /* ---------- Sidebar (desktop) ---------- */
+  .sidebar{display:none}
+  @media(min-width:900px){
+    .sidebar{display:flex;flex-direction:column;width:264px;flex:0 0 264px;background:var(--black);color:#fff;
+      padding:32px 24px;position:sticky;top:0;height:100dvh}
+    .brand{display:flex;align-items:center;gap:10px;margin-bottom:44px}
+    .brand .bdot{width:12px;height:12px;border-radius:50%;background:var(--red);flex:0 0 12px}
+    .brand span{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase}
+    .side-nav{display:flex;flex-direction:column;gap:6px}
+    .side-nav button{display:flex;align-items:center;gap:14px;text-align:left;color:#bdbdb8;
+      padding:13px 14px;border-radius:14px;font-size:16px;font-weight:500;width:100%}
+    .side-nav button svg{width:21px;height:21px;flex:0 0 21px}
+    .side-nav button.active{background:#222220;color:#fff}
+    .side-nav button.active svg{color:var(--red)}
+    .side-foot{margin-top:auto;border-top:1px solid #2a2a28;padding-top:20px}
+    .side-foot .label{color:#8a8a85}
+    .side-total{font-size:34px;line-height:1.15;margin-top:6px}
+    .side-streak{color:#bdbdb8;font-size:14px;margin-top:6px}
+  }
+
+  /* ---------- Main ---------- */
+  main{flex:1;min-width:0;width:100%;max-width:1060px;margin:0 auto;padding:28px 20px 170px}
+  @media(min-width:900px){main{padding:44px 48px 150px}}
+  .page{display:none}
+  .page.active{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){.page.active{animation:none}html{scroll-behavior:auto}}
+
+  /* Dashboard */
+  .total-wrap{margin-top:6px}
+  .total{font-size:clamp(84px,22vw,168px);line-height:1.02;letter-spacing:.01em;margin:2px 0 0 -4px}
+  .total .rupee{font-size:.42em;vertical-align:.85em;margin-right:.08em}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:26px 0 22px}
+  .stat .num{font-size:clamp(40px,10vw,58px);font-weight:200;line-height:1}
+  .stat .cap{color:var(--muted);font-size:14px;margin-top:6px}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:560px){.cards{grid-template-columns:1fr 1fr;gap:10px}}
+  .card{border-radius:var(--radius);padding:20px;min-height:190px}
+  .card-streak{background:var(--red);color:#fff;position:relative;overflow:hidden}
+  .card-streak .label{color:rgba(255,255,255,.85)}
+  .card-streak .flame{position:absolute;top:16px;right:16px;width:30px;height:30px;color:#fff}
+  .streak-msg{font-size:15px;color:rgba(255,255,255,.9);margin-top:8px;min-height:20px}
+  .streak-big{font-size:64px;font-weight:200;line-height:1;margin-top:18px}
+  .streak-big small{font-size:16px;font-weight:400;color:rgba(255,255,255,.85)}
+  .week{display:flex;gap:6px;margin-top:16px}
+  .week .day{flex:1;text-align:center}
+  .week .wdot{width:100%;aspect-ratio:1;max-width:26px;margin:0 auto;border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.55)}
+  .week .day.done .wdot{background:#fff;border-color:#fff}
+  .week .day.today .wdot{box-shadow:0 0 0 2px var(--red),0 0 0 4px #fff}
+  .week .wlab{font-size:10px;color:rgba(255,255,255,.8);margin-top:5px;font-family:ui-monospace,monospace}
+  .card-sheet{background:var(--card);cursor:pointer;text-align:left;width:100%}
+  .card-sheet .label{color:var(--ink)}
+  .dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:16px;max-width:330px}
+  .dots i{display:block;aspect-ratio:1;border-radius:50%;background:#cfcfcb}
+  .dots i.done{background:var(--ink)}
+  .dots i.sel{background:var(--red)}
+  .sheet-cap{color:var(--muted);font-size:13px;margin-top:14px}
+
+  .selected-card{margin-top:14px;background:var(--white);border-radius:var(--radius);padding:20px;
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .selected-card .amt{font-size:44px;line-height:1}
+  .selected-card .sub{color:var(--muted);font-size:14px;margin-top:4px}
+  .selected-card .spacer{flex:1}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;
+    padding:14px 28px;font-size:16px;font-weight:600;text-decoration:none}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:active{background:var(--red-dark)}
+  .btn-black{background:var(--black);color:#fff}
+  .btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .btn[disabled]{opacity:.45;pointer-events:none}
+
+  /* Sheet */
+  h1.page-title{font-family:"DotGothic16",ui-monospace,monospace;font-size:38px;font-weight:400;letter-spacing:.01em;margin:4px 0 6px}
+  .page-sub{color:var(--muted);font-size:15px;margin:0 0 20px;line-height:1.45}
+  .safari-note{font-size:13px}
+  .segmented{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;margin-bottom:18px}
+  .segmented button{padding:8px 18px;border-radius:999px;font-size:14px;font-weight:550;color:var(--muted);min-height:38px}
+  .segmented button.active{background:var(--black);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+  @media(min-width:700px){.grid{grid-template-columns:repeat(10,1fr)}}
+  .box{background:var(--white);border:2px solid transparent;border-radius:16px;aspect-ratio:1/.92;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px;position:relative}
+  .box .bamt{font-size:clamp(13px,3.6vw,17px);font-weight:600}
+  .box .brs{font-size:10px;color:var(--muted)}
+  .box.done{background:var(--ink);color:#fff}
+  .box.done .brs{color:#a9a9a4}
+  .box.done::after{content:"✓";position:absolute;top:5px;right:8px;font-size:11px;color:var(--red);font-weight:700}
+  .box.sel{border-color:var(--red);background:#fff3ef}
+  .box.done.sel{background:var(--ink)}
+  .grid-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 0;font-size:15px}
+
+  /* Pay page */
+  .pay-layout{display:grid;gap:14px}
+  @media(min-width:900px){.pay-layout{grid-template-columns:1.15fr .85fr;align-items:start}}
+  .pay-card{background:var(--white);border-radius:var(--radius);padding:24px}
+  .pay-amt{font-size:clamp(64px,16vw,96px);line-height:1.05;margin:4px 0 2px -3px}
+  .pay-to{font-size:16px;margin-top:6px}
+  .pay-to .upi{color:var(--muted);word-break:break-all}
+  .pay-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .pay-actions .btn{flex:1;min-width:150px;padding:16px 20px;font-size:17px}
+  .warn{background:#fff3ef;border:1px solid #f3c4b4;border-radius:18px;padding:16px 18px;font-size:15px;line-height:1.5;margin-bottom:14px}
+  .warn button{color:var(--red);font-weight:700;padding:2px 0;min-height:32px;text-decoration:underline}
+  .qr-card{background:var(--card);border-radius:var(--radius);padding:24px;text-align:center}
+  .qr-box{background:#fff;border-radius:18px;padding:18px;display:inline-block;line-height:0}
+  .qr-box canvas{width:216px;height:216px;max-width:70vw;max-height:70vw}
+  .qr-empty{width:216px;height:216px;max-width:70vw;display:flex;align-items:center;justify-content:center;
+    color:var(--muted);font-size:14px;line-height:1.5;padding:20px;text-align:center}
+  .qr-cap{color:var(--muted);font-size:13.5px;line-height:1.55;margin:16px 4px 0}
+  .copy-row{display:flex;gap:10px;margin-top:18px}
+  .copy-row .btn{flex:1}
+
+  /* Settings */
+  .form-card{background:var(--white);border-radius:var(--radius);padding:24px;max-width:560px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+  .field input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;
+    font-size:16px;background:var(--card);color:var(--ink);outline:none}
+  .field input:focus{border-color:var(--ink)}
+  .field .hint{color:var(--muted);font-size:13px;margin-top:7px;line-height:1.45}
+  .field .err{color:var(--red);font-size:13.5px;margin-top:7px;display:none}
+  .saved-note{color:#1c7a3d;font-size:14px;font-weight:600;margin-top:14px;display:none}
+  .danger{margin-top:34px;max-width:560px}
+  .danger .btn{color:var(--red)}
+
+  /* Bottom bar (mobile) */
+  .bottombar{position:fixed;left:0;right:0;bottom:0;background:var(--black);color:#fff;z-index:40;
+    display:flex;padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottombar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:#9c9c97;
+    font-size:11px;font-weight:550;padding:7px 0 5px;border-radius:14px;min-height:52px}
+  .bottombar button svg{width:22px;height:22px}
+  .bottombar button.active{color:#fff}
+  .bottombar button.active svg{color:var(--red)}
+  @media(min-width:900px){.bottombar{display:none}}
+
+  /* Sticky action bar */
+  .actionbar{position:fixed;left:14px;right:14px;z-index:39;background:var(--black);color:#fff;border-radius:22px;
+    padding:14px 16px;display:none;align-items:center;gap:12px;flex-wrap:wrap;
+    bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    box-shadow:0 14px 34px rgba(0,0,0,.28)}
+  .actionbar.show{display:flex}
+  .actionbar .aamt{font-size:30px;line-height:1}
+  .actionbar .asub{color:#a9a9a4;font-size:12.5px;margin-top:3px}
+  .actionbar .spacer{flex:1}
+  .actionbar .btn{padding:13px 24px}
+  .actionbar .btn-ghost{background:#262624;color:#fff;border-color:#3a3a37}
+  @media(min-width:900px){.actionbar{left:calc(264px + 48px);right:48px;bottom:28px;max-width:964px;margin:0 auto}}
+
+  /* Picker sheet */
+  .scrim{position:fixed;inset:0;background:rgba(10,10,10,.55);z-index:50;display:none}
+  .scrim.show{display:block}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;background:var(--white);border-radius:28px 28px 0 0;
+    padding:24px 20px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-height:92dvh;overflow:auto;display:none}
+  .sheet.show{display:block;animation:sheetUp .26s ease}
+  @keyframes sheetUp{from{transform:translateY(48px);opacity:.4}to{transform:none;opacity:1}}
+  @media(min-width:900px){
+    .sheet{left:50%;right:auto;width:480px;margin-left:-240px;bottom:36px;border-radius:28px}
+  }
+  @media(prefers-reduced-motion:reduce){.sheet.show{animation:none}}
+  .sheet-head{display:flex;align-items:flex-start;gap:12px}
+  .sheet-head .grow{flex:1;min-width:0}
+  .sheet-amt{font-size:56px;line-height:1.05;margin:2px 0 0 -2px}
+  .sheet-to{font-size:15px;margin-top:4px}
+  .sheet-to .upi{color:var(--muted);word-break:break-all}
+  .close-x{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:var(--card);
+    display:flex;align-items:center;justify-content:center;font-size:19px}
+  .app-list{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+  .app-link{display:flex;align-items:center;gap:15px;background:var(--card);border-radius:18px;
+    padding:15px 16px;text-decoration:none;min-height:72px}
+  .app-link:active{background:#ececea}
+  .app-badge{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-weight:700;font-size:16px;color:#fff}
+  .badge-phonepe{background:#5f259f}
+  .badge-gpay{background:#fff;color:#4285f4;border:1.5px solid var(--line);font-size:21px}
+  .badge-paytm{background:#002e6e}
+  .badge-upi{background:var(--ink);font-size:12px;letter-spacing:.04em}
+  .app-link .aname{font-size:17px;font-weight:650}
+  .app-link .asub2{color:var(--muted);font-size:13.5px;margin-top:2px}
+  .app-link .chev{margin-left:auto;color:var(--muted);font-size:20px}
+  .paid-confirm{display:none;margin-top:18px;background:#eef7f0;border:1px solid #bfe0c9;border-radius:18px;padding:16px}
+  .paid-confirm.show{display:block}
+  .paid-confirm p{margin:0 0 12px;font-size:15px;line-height:1.45}
+  .paid-confirm .btn{width:100%}
+
+  .toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-size:14.5px;font-weight:550;
+    z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media(min-width:900px){.toast{bottom:120px}}
+
+  /* ---------- Mobile layout ----------
+     Mobile-first: the sidebar/wide PC layout above only applies at
+     min-width:900px. Below that — and on any phone (html.is-phone, set in
+     <head> from the real screen size) — it is a single column with the
+     bottom tab bar and no sidebar. */
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  @media(max-width:899px){
+    .app{display:block}
+    .sidebar{display:none !important}
+    .bottombar{display:flex}
+    main{max-width:560px;margin:0 auto;padding:22px 16px 170px}
+    .grid{grid-template-columns:repeat(5,1fr)}
+    .pay-layout{grid-template-columns:1fr}
+    .sheet{left:0;right:0;width:auto;margin-left:0;bottom:0;border-radius:28px 28px 0 0}
+    .actionbar{left:14px;right:14px;max-width:none;
+      bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .toast{bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+  @media(max-width:600px){
+    main{padding:20px 16px 170px}
+    .total{font-size:clamp(72px,21vw,104px)}
+    .stats{gap:8px;margin:22px 0 18px}
+    .stat .num{font-size:clamp(36px,11vw,48px)}
+    .cards{grid-template-columns:1fr;gap:12px}
+    .card{min-height:0;padding:20px}
+    .streak-big{font-size:56px;margin-top:14px}
+    .dots{max-width:none}
+    .selected-card{flex-direction:column;align-items:stretch;gap:14px}
+    .selected-card .spacer{display:none}
+    .selected-card .btn{width:100%;min-height:54px;font-size:17px}
+    .segmented{display:flex;width:100%}
+    .segmented button{flex:1;min-height:44px}
+    .pay-actions{flex-direction:column}
+    .pay-actions .btn{width:100%;min-height:56px}
+    .actionbar .btn{flex:1;min-height:52px}
+    h1.page-title{font-size:32px}
+  }
+  /* Same mobile layout forced on phones regardless of reported viewport width */
+  html.is-phone .app{display:block}
+  html.is-phone .sidebar{display:none !important}
+  html.is-phone .bottombar{display:flex}
+  html.is-phone main{max-width:560px;margin:0 auto;padding:20px 16px 170px}
+  html.is-phone .total{font-size:clamp(72px,21vw,104px)}
+  html.is-phone .stats{gap:8px;margin:22px 0 18px}
+  html.is-phone .stat .num{font-size:clamp(36px,11vw,48px)}
+  html.is-phone .cards{grid-template-columns:1fr;gap:12px}
+  html.is-phone .card{min-height:0;padding:20px}
+  html.is-phone .streak-big{font-size:56px;margin-top:14px}
+  html.is-phone .dots{max-width:none}
+  html.is-phone .selected-card{flex-direction:column;align-items:stretch;gap:14px}
+  html.is-phone .selected-card .spacer{display:none}
+  html.is-phone .selected-card .btn{width:100%;min-height:54px;font-size:17px}
+  html.is-phone .segmented{display:flex;width:100%}
+  html.is-phone .segmented button{flex:1;min-height:44px}
+  html.is-phone .grid{grid-template-columns:repeat(5,1fr)}
+  html.is-phone .pay-layout{grid-template-columns:1fr}
+  html.is-phone .pay-actions{flex-direction:column}
+  html.is-phone .pay-actions .btn{width:100%;min-height:56px}
+  html.is-phone .sheet{left:0;right:0;width:auto;margin-left:0;bottom:0;border-radius:28px 28px 0 0}
+  html.is-phone .actionbar{left:14px;right:14px;max-width:none;
+    bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html.is-phone .actionbar .btn{flex:1;min-height:52px}
+  html.is-phone .toast{bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html.is-phone h1.page-title{font-size:32px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Sidebar: desktop -->
+  <aside class="sidebar">
+    <div class="brand"><span class="bdot"></span><span>Savings</span></div>
+    <nav class="side-nav" id="sideNav">
+      <button data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>Dashboard</button>
+      <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Sheet</button>
+      <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12z" stroke-linejoin="round"/></svg>Pay</button>
+      <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Settings</button>
+    </nav>
+    <div class="side-foot">
+      <div class="label">Total saved · ₹</div>
+      <div class="side-total dotfont" id="sideTotal">0</div>
+      <div class="side-streak" id="sideStreak">0 day streak</div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ============ DASHBOARD ============ -->
+    <section class="page" id="page-dashboard">
+      <div class="total-wrap">
+        <div class="label">Total saved · ₹</div>
+        <div class="total dotfont"><span class="rupee">₹</span><span id="dashTotal">0</span></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="num" id="statStreak">0</div><div class="cap">Days streak</div></div>
+        <div class="stat"><div class="num" id="statBoxes">0</div><div class="cap">Boxes</div></div>
+        <div class="stat"><div class="num" id="statPct">0</div><div class="cap">% saved</div></div>
+      </div>
+      <div class="cards">
+        <div class="card card-streak">
+          <div class="label">Streak</div>
+          <svg class="flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.2-.6 4.9-1.9 6.4C8.9 9.8 8 11.1 8 12.7a4 4 0 0 0 8 0c0-1-.4-1.9-.9-2.7-.3 1-.9 1.7-1.8 2.1.3-2.9-.4-6.6-1.3-10.1zM12 22a7 7 0 0 1-7-7c0-2.4 1.2-4.3 2.5-6C9 7.3 10.4 5.6 10.6 3c2.9 1.6 4.4 4 4.9 6.6.5-.5.9-1.2 1.1-2 1.5 1.9 2.4 4.3 2.4 7.4a7 7 0 0 1-7 7z"/></svg>
+          <div class="streak-msg" id="streakMsg">Not saved yet today</div>
+          <div class="streak-big"><span id="streakBig">0</span> <small>days</small></div>
+          <div class="week" id="weekDots"></div>
+        </div>
+        <button class="card card-sheet" id="sheetCard" aria-label="Open the sheet">
+          <div class="label">Sheet</div>
+          <div class="dots" id="sheetDots"></div>
+          <div class="sheet-cap" id="sheetCap">Tap to pick an amount</div>
+        </button>
+      </div>
+      <div class="selected-card" id="dashSelected" hidden>
+        <div>
+          <div class="label">Selected</div>
+          <div class="amt dotfont" id="dashSelAmt">₹0</div>
+          <div class="sub" id="dashSelSub"></div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost" id="dashChangeBtn">Change</button>
+        <button class="btn btn-red" id="dashPayBtn">Pay</button>
+      </div>
+      <div class="selected-card" id="dashPick">
+        <div>
+          <div class="sub" style="margin:0;font-size:15.5px;color:var(--ink)">Pick an amount from the sheet, then pay it into your savings.</div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn btn-black" id="dashPickBtn">Pick amount</button>
+      </div>
+    </section>
+
+    <!-- ============ SHEET ============ -->
+    <section class="page" id="page-sheet">
+      <div class="label">100 boxes · ₹20 – ₹2,000</div>
+      <h1 class="page-title">Sheet</h1>
+      <p class="page-sub">Tap a box to select that amount. Then tap <b>Pay</b> — your UPI app opens with the amount filled in.</p>
+      <div class="segmented" id="filterSeg" role="tablist" aria-label="Filter boxes">
+        <button data-filter="all" class="active">All</button>
+        <button data-filter="left">Remaining</button>
+        <button data-filter="done">Done</button>
+      </div>
+      <div class="grid" id="boxGrid"></div>
+    </section>
+
+    <!-- ============ PAY ============ -->
+    <section class="page" id="page-pay">
+      <div class="label">Pay into savings</div>
+      <h1 class="page-title">Pay</h1>
+      <p class="page-sub">One tap on Pay, pick your app, and it opens ready to confirm.<br><span class="safari-note">Open this page in Safari for direct app payment.</span></p>
+      <div class="warn" id="payWarn" hidden></div>
+      <div class="pay-layout">
+        <div class="pay-card">
+          <div class="label">Amount</div>
+          <div class="pay-amt dotfont" id="payAmt">₹—</div>
+          <div class="pay-to" id="payTo"></div>
+          <div class="pay-actions">
+            <button class="btn btn-red" id="payMainBtn">Pay</button>
+            <button class="btn btn-ghost" id="payChangeBtn">Change amount</button>
+          </div>
+          <div class="pay-actions" id="payMarkRow" hidden>
+            <button class="btn btn-black" id="payMarkBtn">I've paid — mark as saved</button>
+          </div>
+        </div>
+        <div class="qr-card">
+          <div class="label" style="margin-bottom:16px">Or scan to pay</div>
+          <div class="qr-box" id="qrBox"></div>
+          <p class="qr-cap">Screenshot this QR, open your UPI app, tap Scan and choose the screenshot. The amount fills in automatically.</p>
+          <div class="copy-row">
+            <button class="btn btn-ghost" id="copyUpiBtn">Copy UPI ID</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="page" id="page-settings">
+      <div class="label">Your savings account</div>
+      <h1 class="page-title">Settings</h1>
+      <p class="page-sub">Payments go to this UPI ID. Saved only in this browser, on this device.</p>
+      <form class="form-card" id="settingsForm" novalidate>
+        <div class="field">
+          <label for="upiInput">UPI ID</label>
+          <input id="upiInput" type="text" inputmode="email" autocomplete="off" autocapitalize="none"
+                 spellcheck="false" placeholder="yourname@bank" />
+          <div class="err" id="upiErr">That doesn't look like a UPI ID — it should be like name@bank.</div>
+          <div class="hint">Use the UPI ID of the separate savings account you want the money to land in.</div>
+        </div>
+        <div class="field">
+          <label for="nameInput">Name on the account</label>
+          <input id="nameInput" type="text" autocomplete="name" placeholder="Your name" />
+          <div class="hint">Shown in your UPI app so you can check it's really your account before entering your PIN.</div>
+        </div>
+        <button class="btn btn-black" type="submit" style="width:100%">Save</button>
+        <div class="saved-note" id="savedNote">Saved ✓</div>
+      </form>
+      <div class="danger">
+        <div class="label" style="margin-bottom:10px">Progress</div>
+        <button class="btn btn-ghost" id="resetBtn">Reset all boxes &amp; streak</button>
+        <div class="label" style="margin-top:22px">Version · Pay fix 2</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Bottom bar: mobile -->
+<nav class="bottombar" id="bottomBar" aria-label="Main">
+  <button data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>Dashboard</button>
+  <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Sheet</button>
+  <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12z" stroke-linejoin="round"/></svg>Pay</button>
+  <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Settings</button>
+</nav>
+
+<!-- Sticky action bar for the selected box -->
+<div class="actionbar" id="actionBar">
+  <div>
+    <div class="aamt dotfont" id="actionAmt">₹0</div>
+    <div class="asub" id="actionSub">Selected</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn btn-ghost" id="actionMarkBtn">Mark saved</button>
+  <button class="btn btn-red" id="actionPayBtn">Pay</button>
+</div>
+
+<!-- ONE clean app picker -->
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="picker" role="dialog" aria-modal="true" aria-label="Pay via UPI">
+  <div class="sheet-head">
+    <div class="grow">
+      <div class="label">Pay via UPI</div>
+      <div class="sheet-amt dotfont" id="pickerAmt">₹0</div>
+      <div class="sheet-to" id="pickerTo"></div>
+    </div>
+    <button class="close-x" id="pickerClose" aria-label="Close">✕</button>
+  </div>
+  <div class="app-list" id="appList"></div>
+  <div class="paid-confirm" id="payFallback">
+    <p id="payFallbackText">App didn't open? Screenshot the QR on the Pay page, then scan that screenshot inside your UPI app — or copy your UPI ID and pay to it directly.</p>
+    <button class="btn btn-ghost" id="fallbackCopyBtn" style="width:100%">Copy UPI ID</button>
+  </div>
+  <div class="paid-confirm" id="paidConfirm">
+    <p id="paidConfirmText">Payment done in your app?</p>
+    <button class="btn btn-black" id="paidMarkBtn">Yes — mark as saved</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* QR Code Generator for JavaScript (qrcode-generator 1.4.4, MIT, Kazuhiko Arase) — inlined */
+/**
+ * Minified by jsDelivr using Terser v5.37.0.
+ * Original file: /npm/qrcode-generator@1.4.4/qrcode.js
+ *
+ * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
+ */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}((function(){return qrcode}));
+//# sourceMappingURL=/sm/26b4b0d0b1e283d6b3ec9857ac597d7a60c76ac17be1ef4c965f03086de426bb.map
+</script>
+<script>
+(function(){
+  "use strict";
+  var AMOUNTS = [];
+  for (var i = 1; i <= 100; i++) AMOUNTS.push(i * 20);
+  var TOTAL_GOAL = 101000;
+
+  /* ---------- state (localStorage: this browser only) ---------- */
+  function load(key, fallback){
+    try { var v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); }
+    catch(e){ return fallback; }
+  }
+  function save(key, value){
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch(e){}
+  }
+  var state = {
+    upi: load("scp_upi", ""),
+    name: load("scp_name", ""),
+    marked: load("scp_marked", {}),      /* { "20": "2026-12-23", ... } */
+    selected: load("scp_selected", null) /* amount number or null */
+  };
+  var page = "dashboard";
+  var filter = "all";
+  var pendingPaid = null;
+  var payFallbackTimer = null;
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) clearTimeout(payFallbackTimer);
+  });
+
+  function persist(){
+    save("scp_upi", state.upi);
+    save("scp_name", state.name);
+    save("scp_marked", state.marked);
+    save("scp_selected", state.selected);
+  }
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function fmt(n){ return n.toLocaleString("en-IN"); }
+  function todayStr(d){
+    d = d || new Date();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  function isDone(amt){ return Object.prototype.hasOwnProperty.call(state.marked, String(amt)); }
+  function doneCount(){ return Object.keys(state.marked).length; }
+  function totalSaved(){
+    return Object.keys(state.marked).reduce(function(s, k){ return s + Number(k); }, 0);
+  }
+  function savedDates(){
+    var set = {};
+    Object.keys(state.marked).forEach(function(k){ set[state.marked[k]] = true; });
+    return set;
+  }
+  function streakDays(){
+    var set = savedDates();
+    var d = new Date();
+    if (!set[todayStr(d)]) d.setDate(d.getDate() - 1); /* streak still alive if saved yesterday */
+    var n = 0;
+    while (set[todayStr(d)]){ n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------- UPI links: plain anchors, app opens directly ---------- */
+  function payeeName(){
+    var name = (state.name || "").trim();
+    if (name) return name;
+    var prefix = (state.upi || "").split("@")[0].trim();
+    return prefix || "Savings";
+  }
+  function upiParams(amt){
+    /* The @ in pa must stay literal (pa=name@bank): encodeURIComponent
+       turns it into %40, which PhonePe and other iOS UPI apps silently
+       ignore — the tap then does nothing. Spaces stay %20 (never +),
+       and the amount always carries two decimals. */
+    var pa = encodeURIComponent((state.upi || "").trim()).replace(/%40/g, "@");
+    return "pa=" + pa +
+           "&pn=" + encodeURIComponent(payeeName()) +
+           "&am=" + Number(amt).toFixed(2) +
+           "&cu=INR" +
+           "&tn=" + encodeURIComponent("Savings challenge");
+  }
+  var APPS = [
+    { name: "PhonePe",    sub: "Opens the PhonePe app",    badge: "Pe",  cls: "badge-phonepe", scheme: "phonepe://pay?" },
+    { name: "Google Pay", sub: "Opens the Google Pay app", badge: "G",   cls: "badge-gpay",    scheme: "gpay://upi/pay?" },
+    { name: "Paytm",      sub: "Opens the Paytm app",      badge: "Pt",  cls: "badge-paytm",   scheme: "paytmmp://pay?" },
+    { name: "Other UPI app", sub: "BHIM and other UPI apps", badge: "UPI", cls: "badge-upi",   scheme: "upi://pay?" }
+  ];
+
+  /* ---------- navigation ---------- */
+  function go(next){
+    page = next;
+    ["dashboard","sheet","pay","settings"].forEach(function(p){
+      $("page-" + p).classList.toggle("active", p === page);
+    });
+    document.querySelectorAll("#sideNav button, #bottomBar button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-page") === page);
+    });
+    try { history.replaceState(null, "", "#" + page); } catch(e){}
+    window.scrollTo(0, 0);
+    renderActionBar();
+  }
+  document.querySelectorAll("#sideNav button, #bottomBar button").forEach(function(b){
+    b.addEventListener("click", function(){ go(b.getAttribute("data-page")); });
+  });
+
+  /* ---------- dashboard ---------- */
+  function renderDashboard(){
+    var total = totalSaved(), boxes = doneCount(), streak = streakDays();
+    $("dashTotal").textContent = fmt(total);
+    $("sideTotal").textContent = fmt(total);
+    $("sideStreak").textContent = streak + (streak === 1 ? " day streak" : " day streak");
+    $("statStreak").textContent = streak;
+    $("statBoxes").textContent = boxes;
+    $("statPct").textContent = Math.round(total / TOTAL_GOAL * 100);
+    $("streakBig").textContent = streak;
+    var set = savedDates();
+    $("streakMsg").textContent = set[todayStr()] ? "Saved today ✓" : "Not saved yet today";
+
+    /* week dots, Monday first */
+    var now = new Date();
+    var monday = new Date(now);
+    monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+    var labs = ["M","T","W","T","F","S","S"];
+    var html = "";
+    for (var d = 0; d < 7; d++){
+      var dt = new Date(monday); dt.setDate(monday.getDate() + d);
+      var cls = "day" + (set[todayStr(dt)] ? " done" : "") + (todayStr(dt) === todayStr() ? " today" : "");
+      html += '<div class="' + cls + '"><div class="wdot"></div><div class="wlab">' + labs[d] + "</div></div>";
+    }
+    $("weekDots").innerHTML = html;
+
+    /* 100-dot sheet preview */
+    var dots = "";
+    AMOUNTS.forEach(function(amt){
+      var cls = isDone(amt) ? "done" : (state.selected === amt ? "sel" : "");
+      dots += '<i class="' + cls + '"></i>';
+    });
+    $("sheetDots").innerHTML = dots;
+    $("sheetCap").textContent = boxes === 0 ? "Tap to pick an amount"
+      : boxes + " of 100 boxes done — tap to open";
+
+    /* selected card */
+    var hasSel = state.selected !== null && !isDone(state.selected);
+    $("dashSelected").hidden = !hasSel;
+    $("dashPick").hidden = hasSel;
+    if (hasSel){
+      $("dashSelAmt").textContent = "₹" + fmt(state.selected);
+      $("dashSelSub").textContent = state.upi
+        ? "Ready to pay into " + (state.name || state.upi)
+        : "Add your UPI ID in Settings to pay";
+      $("dashPayBtn").textContent = "Pay ₹" + fmt(state.selected);
+    }
+  }
+
+  /* ---------- sheet grid ---------- */
+  function renderSheet(){
+    var html = "", shown = 0;
+    AMOUNTS.forEach(function(amt){
+      var done = isDone(amt);
+      if (filter === "left" && done) return;
+      if (filter === "done" && !done) return;
+      shown++;
+      var cls = "box" + (done ? " done" : "") + (state.selected === amt ? " sel" : "");
+      html += '<button class="' + cls + '" data-amt="' + amt + '" aria-label="₹' + fmt(amt) +
+              (done ? ", saved" : "") + '"><span class="brs">₹</span><span class="bamt">' +
+              fmt(amt) + "</span></button>";
+    });
+    if (!shown){
+      html = '<div class="grid-empty">' +
+        (filter === "done" ? "No boxes saved yet. Pick one and pay it." : "Every box is done. Challenge complete 🎉") +
+        "</div>";
+    }
+    $("boxGrid").innerHTML = html;
+    document.querySelectorAll("#boxGrid .box").forEach(function(b){
+      b.addEventListener("click", function(){
+        var amt = Number(b.getAttribute("data-amt"));
+        state.selected = (state.selected === amt) ? null : amt;
+        persist(); renderAll();
+      });
+    });
+  }
+  document.querySelectorAll("#filterSeg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      filter = b.getAttribute("data-filter");
+      document.querySelectorAll("#filterSeg button").forEach(function(x){
+        x.classList.toggle("active", x === b);
+      });
+      renderSheet();
+    });
+  });
+
+  /* ---------- sticky action bar ---------- */
+  function renderActionBar(){
+    var bar = $("actionBar");
+    var show = state.selected !== null && (page === "sheet" || page === "dashboard");
+    bar.classList.toggle("show", show);
+    if (!show) return;
+    var amt = state.selected, done = isDone(amt);
+    $("actionAmt").textContent = "₹" + fmt(amt);
+    $("actionSub").textContent = done
+      ? "Saved on " + state.marked[String(amt)]
+      : "Selected — tap Pay to open your UPI app";
+    $("actionPayBtn").style.display = done ? "none" : "";
+    $("actionPayBtn").textContent = "Pay ₹" + fmt(amt);
+    $("actionMarkBtn").textContent = done ? "Undo" : "Mark saved";
+  }
+
+  /* ---------- pay page + QR ---------- */
+  function renderQR(){
+    var box = $("qrBox");
+    if (!state.upi || state.selected === null || isDone(state.selected)){
+      box.innerHTML = '<div class="qr-empty">' +
+        (!state.upi ? "Add your UPI ID in Settings and the QR will appear here."
+                    : "Pick an amount from the sheet and the QR will appear here.") + "</div>";
+      return;
+    }
+    try {
+      var qr = qrcode(0, "M");
+      qr.addData("upi://pay?" + upiParams(state.selected));
+      qr.make();
+      var count = qr.getModuleCount(), quiet = 4, size = 432;
+      var cell = size / (count + quiet * 2);
+      var canvas = document.createElement("canvas");
+      canvas.width = size; canvas.height = size;
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", "QR code to pay ₹" + fmt(state.selected) + " to " + state.upi);
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = "#111110";
+      for (var r = 0; r < count; r++){
+        for (var c = 0; c < count; c++){
+          if (qr.isDark(r, c)){
+            ctx.fillRect(Math.round((c + quiet) * cell), Math.round((r + quiet) * cell),
+                         Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      }
+      box.innerHTML = "";
+      box.appendChild(canvas);
+    } catch(e){
+      box.innerHTML = '<div class="qr-empty">QR could not be drawn — use the Pay button or copy the UPI ID.</div>';
+    }
+  }
+  function renderPay(){
+    var amt = state.selected;
+    var warn = $("payWarn");
+    if (!state.upi){
+      warn.hidden = false;
+      warn.innerHTML = 'Add your savings account UPI ID first, then Pay will open your app with everything filled in. ' +
+        '<button type="button" id="warnSettingsBtn">Open Settings</button>';
+      $("warnSettingsBtn").addEventListener("click", function(){ go("settings"); });
+    } else if (amt === null){
+      warn.hidden = false;
+      warn.innerHTML = 'Pick an amount from the sheet first. ' +
+        '<button type="button" id="warnSheetBtn">Open Sheet</button>';
+      $("warnSheetBtn").addEventListener("click", function(){ go("sheet"); });
+    } else {
+      warn.hidden = true;
+    }
+    $("payAmt").textContent = amt === null ? "₹—" : "₹" + fmt(amt);
+    $("payTo").innerHTML = state.upi
+      ? "to <b>" + escapeHtml(payeeName()) + '</b> · <span class="upi">' + escapeHtml(state.upi) + "</span>"
+      : "No UPI ID saved yet";
+    var done = amt !== null && isDone(amt);
+    $("payMainBtn").textContent = amt === null ? "Pay" : (done ? "Already saved ✓" : "Pay ₹" + fmt(amt));
+    $("payMainBtn").disabled = done;
+    $("payMarkRow").hidden = !(amt !== null && !done);
+    if (amt !== null) $("payMarkBtn").textContent = "I've paid — mark ₹" + fmt(amt) + " as saved";
+    $("copyUpiBtn").disabled = !state.upi;
+    renderQR();
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(ch){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch];
+    });
+  }
+
+  /* ---------- the ONE picker ---------- */
+  function openPicker(){
+    if (state.selected === null){ go("sheet"); toast("Pick an amount first"); return; }
+    if (isDone(state.selected)){ toast("₹" + fmt(state.selected) + " is already saved"); return; }
+    if (!state.upi){ go("settings"); toast("Add your UPI ID first"); return; }
+    var amt = state.selected;
+    $("pickerAmt").textContent = "₹" + fmt(amt);
+    $("pickerTo").innerHTML = "to <b>" + escapeHtml(payeeName()) +
+      '</b> · <span class="upi">' + escapeHtml(state.upi) + "</span>";
+    var params = upiParams(amt);
+    $("payFallback").classList.remove("show");
+    $("appList").innerHTML = APPS.map(function(app){
+      return '<a class="app-link" href="' + app.scheme + params.replace(/&/g, "&amp;") + '">' +
+        '<span class="app-badge ' + app.cls + '">' + app.badge + "</span>" +
+        "<span><span class=\"aname\">" + app.name + '</span><div class="asub2">' + app.sub + "</div></span>" +
+        '<span class="chev">›</span></a>';
+    }).join("");
+    /* Plain anchors with app schemes, NO target attribute. On the shared
+       link this page runs inside a sandboxed iframe: target="_top" (and
+       "_blank") navigations are silently blocked by the sandbox, so the
+       tap did nothing at all — that was the bug. A plain same-frame
+       navigation to a custom scheme (phonepe://, gpay://, …) from a real
+       user tap is handed off by Safari to the UPI app, and the page
+       itself stays put for when the user comes back. The click listener
+       below never calls preventDefault; it only arms a fallback note in
+       case the app still doesn't open (e.g. inside an in-app browser). */
+    document.querySelectorAll("#appList .app-link").forEach(function(link){
+      link.addEventListener("click", function(){
+        clearTimeout(payFallbackTimer);
+        payFallbackTimer = setTimeout(function(){
+          if (!document.hidden) $("payFallback").classList.add("show");
+        }, 2000);
+      });
+    });
+    pendingPaid = amt;
+    $("paidConfirmText").textContent = "After paying ₹" + fmt(amt) + " in your app, come back and mark it saved:";
+    $("paidConfirm").classList.add("show");
+    $("scrim").classList.add("show");
+    $("picker").classList.add("show");
+  }
+  function closePicker(){
+    $("scrim").classList.remove("show");
+    $("picker").classList.remove("show");
+  }
+  $("pickerClose").addEventListener("click", closePicker);
+  $("scrim").addEventListener("click", closePicker);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closePicker(); });
+
+  /* ---------- marking boxes ---------- */
+  function markSaved(amt){
+    state.marked[String(amt)] = todayStr();
+    if (pendingPaid === amt) pendingPaid = null;
+    if (state.selected === amt) state.selected = null;
+    persist(); renderAll();
+    toast("₹" + fmt(amt) + " saved ✓");
+  }
+  function unmark(amt){
+    delete state.marked[String(amt)];
+    persist(); renderAll();
+    toast("₹" + fmt(amt) + " unmarked");
+  }
+  $("actionPayBtn").addEventListener("click", openPicker);
+  $("dashPayBtn").addEventListener("click", openPicker);
+  $("payMainBtn").addEventListener("click", openPicker);
+  $("actionMarkBtn").addEventListener("click", function(){
+    if (state.selected === null) return;
+    if (isDone(state.selected)) unmark(state.selected);
+    else markSaved(state.selected);
+  });
+  $("paidMarkBtn").addEventListener("click", function(){
+    if (pendingPaid === null) return;
+    var amt = pendingPaid;
+    closePicker();
+    markSaved(amt);
+    go("dashboard");
+  });
+  $("payMarkBtn").addEventListener("click", function(){
+    if (state.selected === null) return;
+    markSaved(state.selected);
+    go("dashboard");
+  });
+  $("dashChangeBtn").addEventListener("click", function(){ go("sheet"); });
+  $("dashPickBtn").addEventListener("click", function(){ go("sheet"); });
+  $("sheetCard").addEventListener("click", function(){ go("sheet"); });
+  $("payChangeBtn").addEventListener("click", function(){ go("sheet"); });
+
+  /* ---------- copy UPI ID ---------- */
+  function copyUpiId(){
+    if (!state.upi) return;
+    function done(){ toast("UPI ID copied"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(state.upi).then(done, function(){ fallbackCopy(); });
+    } else fallbackCopy();
+    function fallbackCopy(){
+      var ta = document.createElement("textarea");
+      ta.value = state.upi;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toast(state.upi); }
+      document.body.removeChild(ta);
+    }
+  }
+  $("copyUpiBtn").addEventListener("click", copyUpiId);
+  $("fallbackCopyBtn").addEventListener("click", copyUpiId);
+
+  /* ---------- settings ---------- */
+  $("settingsForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var upi = $("upiInput").value.trim();
+    var name = $("nameInput").value.trim();
+    var valid = /^[a-zA-Z0-9.\-_]{2,}@[a-zA-Z][a-zA-Z0-9.\-]*$/.test(upi);
+    $("upiErr").style.display = valid ? "none" : "block";
+    if (!valid){ $("upiInput").focus(); return; }
+    state.upi = upi;
+    state.name = name;
+    persist(); renderAll();
+    $("savedNote").style.display = "block";
+    toast("UPI ID saved");
+    setTimeout(function(){ $("savedNote").style.display = "none"; }, 3000);
+  });
+  var resetArmed = false, resetTimer = null;
+  $("resetBtn").addEventListener("click", function(){
+    if (!resetArmed){
+      resetArmed = true;
+      $("resetBtn").textContent = "Tap again to reset everything";
+      resetTimer = setTimeout(function(){
+        resetArmed = false;
+        $("resetBtn").textContent = "Reset all boxes & streak";
+      }, 4000);
+      return;
+    }
+    clearTimeout(resetTimer);
+    resetArmed = false;
+    $("resetBtn").textContent = "Reset all boxes & streak";
+    state.marked = {};
+    state.selected = null;
+    pendingPaid = null;
+    persist(); renderAll();
+    toast("Progress reset");
+    go("dashboard");
+  });
+
+  /* ---------- render all + init ---------- */
+  function renderAll(){
+    renderDashboard();
+    renderSheet();
+    renderPay();
+    renderActionBar();
+  }
+  $("upiInput").value = state.upi;
+  $("nameInput").value = state.name;
+  renderAll();
+  var start = (location.hash || "").replace("#", "");
+  go(["dashboard","sheet","pay","settings"].indexOf(start) >= 0 ? start : "dashboard");
+})();
+</script>
+</body>
+</html>
