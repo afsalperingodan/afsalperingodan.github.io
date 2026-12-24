@@ -610,6 +610,21 @@
   html.is-phone .find-arrow{width:42px;height:42px;flex-basis:42px}
   html.is-phone .surprise-btn{min-height:56px;padding:16px}
   html.is-phone .save-selected{margin-top:18px;padding:20px}
+
+  /* Sheet boxes: mouse-over colour (mouse/trackpad only, touch unaffected) */
+  .box{cursor:pointer;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+  @media(hover:hover) and (pointer:fine){
+    .box:hover,.box:focus-visible{background:#ffede6;border-color:rgba(240,74,35,.55);color:var(--red-dark);
+      transform:translateY(-3px);box-shadow:0 10px 22px rgba(240,74,35,.16);outline:none}
+    .box.sel:hover,.box.sel:focus-visible{background:#ffe4da;border-color:var(--ink)}
+    .box.done:hover,.box.done:focus-visible{background:var(--red-dark);border-color:var(--red-dark);color:#fff;
+      box-shadow:0 10px 22px rgba(214,61,26,.28)}
+    .box.done.sel:hover,.box.done.sel:focus-visible{background:var(--red-dark);border-color:var(--ink)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .box{transition:none}
+    .box:hover,.box:focus-visible{transform:none}
+  }
 </style>
 </head>
 <body>
