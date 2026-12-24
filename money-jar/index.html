@@ -35,8 +35,30 @@
   }catch(e){}
 })();
 </script>
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#e8e8e6" />
+<script>
+/* Appearance (Settings): Light / Dark / Auto, saved on this device.
+   Applied before first paint so there is no flash of the wrong theme.
+   Default is Light — the original design — until the user chooses. */
+(function(){
+  var pref = "light";
+  try {
+    var saved = localStorage.getItem("scp_theme");
+    if (saved === "dark" || saved === "auto" || saved === "light") pref = saved;
+  } catch(e){}
+  var dark = pref === "dark" ||
+    (pref === "auto" && window.matchMedia &&
+     window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var root = document.documentElement;
+  root.dataset.themePref = pref;
+  root.dataset.theme = dark ? "dark" : "light";
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", dark ? "#101010" : "#e8e8e6");
+  var scheme = document.querySelector('meta[name="color-scheme"]');
+  if (scheme) scheme.setAttribute("content", dark ? "dark" : "light");
+})();
+</script>
 <meta name="description" content="Chillarakudukka — save a little every day with the 100-box savings challenge." />
 <meta name="application-name" content="Chillarakudukka" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -1142,6 +1164,133 @@
     html:not(.is-phone) .how-text{font-size:12.5px}
     html:not(.is-phone) .dash-foot-note{display:none}
   }
+
+  /* ===== Appearance: Light / Dark / Auto (Settings) =====
+     Light is the original design, untouched. Dark swaps the palette
+     variables (black background, grey cards, white text, same red
+     accent) and fixes the few hard-coded light colours. The dotted
+     total uses currentColor, so it turns white on black by itself. */
+  :root{color-scheme:light}
+  html{background:var(--bg)}
+  .appearance-card{margin-top:16px;background:var(--white);border-radius:var(--radius);
+    padding:24px;max-width:560px}
+  .appearance-card .install-sub{margin:8px 0 18px;font-size:15px}
+  .theme-seg{display:flex;background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:4px;gap:2px}
+  .theme-seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:10px 8px;border-radius:999px;font-size:15px;font-weight:600;
+    color:var(--muted)}
+  .theme-seg button svg{width:18px;height:18px;flex:0 0 18px}
+  .theme-seg button.active{background:var(--black);color:#fff}
+  .theme-hint{color:var(--muted);font-size:13.5px;line-height:1.45;margin:12px 2px 0}
+  @media(max-width:899px){
+    .appearance-card{margin-top:10px;padding:16px;border-radius:22px}
+    .appearance-card .install-sub{font-size:13.5px;margin:6px 0 13px}
+    .theme-seg button{min-height:44px;font-size:14px;gap:6px}
+    .theme-hint{font-size:12.5px;margin-top:10px}
+  }
+  html.is-phone .appearance-card{margin-top:10px;padding:16px;border-radius:22px}
+  html.is-phone .appearance-card .install-sub{font-size:13.5px;margin:6px 0 13px}
+  html.is-phone .theme-seg button{min-height:44px;font-size:14px;gap:6px}
+  html.is-phone .theme-hint{font-size:12.5px;margin-top:10px}
+
+  /* Gentle cross-fade when the theme changes (not on first paint:
+     the theme is set in <head> before this CSS is parsed). */
+  body,.card,.box,.form-card,.pay-card,.qr-card,.install-card,.appearance-card,
+  .selected-card,.sheet,.sidebar,.bottombar,.actionbar,.segmented,.theme-seg,
+  .theme-seg button,.btn,.app-link,.save-input,.surprise-btn,.save-selected,
+  .how-card,.recent-card,.widget,.dots i,.field input,.install-banner,
+  .picker-qr,.warn,.paid-confirm{
+    transition:background-color .22s ease,color .22s ease,border-color .22s ease}
+  .box{transition:background-color .18s ease,border-color .18s ease,color .18s ease,
+    transform .18s ease,box-shadow .18s ease}
+  @media(prefers-reduced-motion:reduce){
+    body,.card,.box,.form-card,.pay-card,.qr-card,.install-card,.appearance-card,
+    .selected-card,.sheet,.sidebar,.bottombar,.actionbar,.segmented,.theme-seg,
+    .theme-seg button,.btn,.app-link,.save-input,.surprise-btn,.save-selected,
+    .how-card,.recent-card,.widget,.dots i,.field input,.install-banner,
+    .picker-qr,.warn,.paid-confirm{transition:none}
+  }
+
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#101010;--card:#262624;--white:#1c1c1b;--ink:#f5f5f2;
+    --muted:#a8a8a2;--line:#353532;--red:#f04a23;--red-dark:#d63d1a;--black:#0a0a0a;
+  }
+  html[data-theme="dark"] .label{color:var(--muted)}
+  html[data-theme="dark"] .card .label{color:var(--ink)}
+  html[data-theme="dark"] .card-streak .label{color:#fff}
+  html[data-theme="dark"] .logo{filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+  /* Black buttons invert to white so they stay visible on black */
+  html[data-theme="dark"] .btn-black{background:#f5f5f2;color:#111110}
+  html[data-theme="dark"] .find-btn{background:#f5f5f2;color:#111110}
+  html[data-theme="dark"] .segmented button{color:var(--muted)}
+  html[data-theme="dark"] .segmented button.active{background:#f5f5f2;color:#111110}
+  html[data-theme="dark"] .theme-seg button.active{background:#f5f5f2;color:#111110}
+  html[data-theme="dark"] .toast{background:#f5f5f2;color:#111110}
+  /* PC top pill nav */
+  html[data-theme="dark"] .sidebar{background:#1c1c1b;box-shadow:0 8px 28px rgba(0,0,0,.45)}
+  html[data-theme="dark"] .side-nav button{color:var(--muted)}
+  html[data-theme="dark"] .side-nav button.active{background:#f5f5f2;color:#111110}
+  html[data-theme="dark"] .side-nav button.active svg{color:var(--red)}
+  /* Floating bars sit a shade above the black background */
+  html[data-theme="dark"] .bottombar{background:#1e1e1c;border:1px solid #2f2f2c;
+    box-shadow:0 16px 38px rgba(0,0,0,.55)}
+  html[data-theme="dark"] .actionbar{background:#1e1e1c;border:1px solid #2f2f2c;
+    box-shadow:0 14px 34px rgba(0,0,0,.55)}
+  html[data-theme="dark"] .actionbar .btn-ghost{background:#2c2c2a;border-color:#3d3d3a}
+  html[data-theme="dark"] .install-banner{box-shadow:0 20px 48px rgba(0,0,0,.55)}
+  /* Dashboard details */
+  html[data-theme="dark"] .stat + .stat{border-left-color:var(--line)}
+  html[data-theme="dark"] .stats{border-top-color:var(--line);border-bottom-color:var(--line)}
+  html[data-theme="dark"] .dots i{background:#3d3d3a}
+  html[data-theme="dark"] .dots i.done{background:var(--red)}
+  html[data-theme="dark"] .dots i.sel{background:var(--ink)}
+  html[data-theme="dark"] .save-input{background:var(--card)}
+  html[data-theme="dark"] .save-input input::placeholder{color:#8a8a85}
+  html[data-theme="dark"] .recent-card{background:#222220}
+  html[data-theme="dark"] .recent-card .label{color:#9a9a94}
+  html[data-theme="dark"] .recent-row + .recent-row{border-top-color:#353532}
+  html[data-theme="dark"] .recent-date,html[data-theme="dark"] .recent-empty{color:var(--muted)}
+  html[data-theme="dark"] .dash-wordmark{color:#333331}
+  /* Sheet boxes */
+  html[data-theme="dark"] .box.sel{background:#33201a;border-color:var(--ink)}
+  html[data-theme="dark"] .box.done.sel{background:var(--red);border-color:var(--ink)}
+  @media(hover:hover) and (pointer:fine){
+    html[data-theme="dark"] .box:hover,html[data-theme="dark"] .box:focus-visible{
+      background:#2e1c15;border-color:rgba(240,74,35,.7);color:#ffb59d;
+      box-shadow:0 10px 22px rgba(0,0,0,.4)}
+    html[data-theme="dark"] .box.sel:hover,html[data-theme="dark"] .box.sel:focus-visible{
+      background:#3a2118;border-color:var(--ink)}
+    html[data-theme="dark"] .box.done:hover,html[data-theme="dark"] .box.done:focus-visible{
+      background:var(--red-dark);border-color:var(--red-dark);color:#fff}
+    html[data-theme="dark"] .box.done.sel:hover,html[data-theme="dark"] .box.done.sel:focus-visible{
+      background:var(--red-dark);border-color:var(--ink)}
+  }
+  /* Pay / picker / settings details. The QR tile itself stays white
+     in both themes so UPI apps can always scan it. */
+  html[data-theme="dark"] .warn{background:#2c1811;border-color:#71351f}
+  html[data-theme="dark"] .app-link:active{background:#30302d}
+  html[data-theme="dark"] .picker-steps{color:#d8d8d2}
+  html[data-theme="dark"] .paid-confirm{background:#12241a;border-color:#275c3a}
+  html[data-theme="dark"] .saved-note{color:#57c785}
+  html[data-theme="dark"] .scrim{background:rgba(0,0,0,.7)}
+  /* Widget follows the chosen appearance too; watch stays black */
+  html[data-theme="dark"][data-hatch-view="widget"] body{background:#141413}
+  html[data-theme="dark"][data-hatch-view="widget"] .widget{
+    --w-ink:#f5f5f2;--w-muted:#a8a8a2;--w-dot:#3d3d3a;background:#141413}
+  html[data-theme="light"][data-hatch-view="widget"] body{background:#e8e8e6}
+  html[data-theme="light"][data-hatch-view="widget"] .widget{
+    --w-ink:#111110;--w-muted:#7c7c78;--w-dot:#d3d3cf;background:#e8e8e6}
+  html[data-theme="dark"][data-hatch-size="watch"] body,
+  html[data-theme="dark"][data-hatch-size="watch_round"] body,
+  html[data-theme="light"][data-hatch-size="watch"] body,
+  html[data-theme="light"][data-hatch-size="watch_round"] body{background:#0a0a0a}
+  html[data-theme="dark"][data-hatch-size="watch"] .widget,
+  html[data-theme="dark"][data-hatch-size="watch_round"] .widget,
+  html[data-theme="light"][data-hatch-size="watch"] .widget,
+  html[data-theme="light"][data-hatch-size="watch_round"] .widget{
+    --w-ink:#f5f5f2;--w-muted:#a9a9a4;--w-dot:#3a3a37;background:#0a0a0a}
 </style>
 </head>
 <body>
@@ -1322,6 +1471,16 @@
         <button class="btn btn-black" type="submit" style="width:100%">Save</button>
         <div class="saved-note" id="savedNote">Saved ✓</div>
       </form>
+      <div class="appearance-card" id="appearanceCard">
+        <div class="label">Appearance</div>
+        <p class="install-sub">Choose how Chillarakudukka looks on this device — day, night, or following your phone or computer.</p>
+        <div class="theme-seg" id="themeSeg" role="group" aria-label="Appearance">
+          <button type="button" data-theme-pref="light" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>Light</button>
+          <button type="button" data-theme-pref="dark" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>Dark</button>
+          <button type="button" data-theme-pref="auto" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg>Auto</button>
+        </div>
+        <p class="theme-hint" id="themeHint" role="status"></p>
+      </div>
       <div class="install-card" id="installCard">
         <div class="label">Chillarakudukka app</div>
         <p class="install-sub" id="installCardSub">Add Chillarakudukka to your Home Screen so it opens full-screen like an app, right from your phone.</p>
@@ -2057,7 +2216,53 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("saveQrBtn").addEventListener("click", function(){ saveQrImage(pickerQrPng); });
   $("savePayQrBtn").addEventListener("click", function(){ saveQrImage(payQrPng); });
 
-  /* ---------- settings ---------- */
+  /* ---------- settings: appearance (Light / Dark / Auto) ---------- */
+  var themeQuery = window.matchMedia
+    ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function applyTheme(pref, announce){
+    if (pref !== "dark" && pref !== "auto") pref = "light";
+    var dark = pref === "dark" || (pref === "auto" && themeQuery && themeQuery.matches);
+    var root = document.documentElement;
+    root.dataset.themePref = pref;
+    root.dataset.theme = dark ? "dark" : "light";
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#101010" : "#e8e8e6");
+    var scheme = document.querySelector('meta[name="color-scheme"]');
+    if (scheme) scheme.setAttribute("content", dark ? "dark" : "light");
+    document.querySelectorAll("#themeSeg button").forEach(function(b){
+      var on = b.getAttribute("data-theme-pref") === pref;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $("themeHint").textContent = pref === "auto"
+      ? "Auto follows your device — currently " + (dark ? "dark" : "light") + "."
+      : (pref === "dark" ? "Dark mode is on, day and night."
+                         : "Light mode is on, day and night.");
+    if (announce){
+      try { localStorage.setItem("scp_theme", pref); } catch(e){}
+      toast(pref === "auto" ? "Auto — following your device"
+            : pref === "dark" ? "Dark mode on" : "Light mode on");
+    }
+  }
+  document.querySelectorAll("#themeSeg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      applyTheme(b.getAttribute("data-theme-pref"), true);
+    });
+  });
+  /* Auto: follow the device live when it switches day/night */
+  if (themeQuery){
+    var onSchemeChange = function(){
+      if (document.documentElement.dataset.themePref === "auto") applyTheme("auto", false);
+    };
+    if (themeQuery.addEventListener) themeQuery.addEventListener("change", onSchemeChange);
+    else if (themeQuery.addListener) themeQuery.addListener(onSchemeChange);
+  }
+  /* Keep open tabs in step with each other */
+  window.addEventListener("storage", function(e){
+    if (e.key === "scp_theme") applyTheme(e.newValue, false);
+  });
+  applyTheme(document.documentElement.dataset.themePref, false);
+
   $("settingsForm").addEventListener("submit", function(e){
     e.preventDefault();
     var upi = $("upiInput").value.trim();
