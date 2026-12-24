@@ -220,12 +220,9 @@
   .app-link{display:flex;align-items:center;gap:15px;background:var(--card);border-radius:18px;
     padding:15px 16px;text-decoration:none;min-height:72px}
   .app-link:active{background:#ececea}
-  .app-badge{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:flex;align-items:center;
-    justify-content:center;font-weight:700;font-size:16px;color:#fff}
-  .badge-phonepe{background:#5f259f}
-  .badge-gpay{background:#fff;color:#4285f4;border:1.5px solid var(--line);font-size:21px}
-  .badge-paytm{background:#002e6e}
-  .badge-upi{background:var(--ink);font-size:12px;letter-spacing:.04em}
+  .app-badge{width:60px;height:42px;flex:0 0 60px;border-radius:11px;display:flex;overflow:hidden;
+    box-shadow:0 1px 3px rgba(0,0,0,.10)}
+  .app-badge svg{width:100%;height:100%;display:block}
   .app-link .aname{font-size:17px;font-weight:650}
   .app-link .asub2{color:var(--muted);font-size:13.5px;margin-top:2px}
   .app-link .chev{margin-left:auto;color:var(--muted);font-size:20px}
@@ -242,8 +239,8 @@
   .app-try{margin:24px 2px 0}
   .app-try-note{color:var(--muted);font-size:13.5px;line-height:1.45;margin:8px 0 0}
   .app-list-secondary{margin-top:12px;gap:8px}
-  .app-list-secondary .app-link{min-height:60px;padding:11px 14px;border-radius:20px}
-  .app-list-secondary .app-badge{width:40px;height:40px;flex-basis:40px;font-size:14px}
+  .app-list-secondary .app-link{min-height:64px;padding:11px 14px;border-radius:20px}
+  .app-list-secondary .app-badge{width:60px;height:42px;flex-basis:60px}
   .app-list-secondary .aname{font-size:16px}
   .paid-confirm{display:none;margin-top:18px;background:#eef7f0;border:1px solid #bfe0c9;border-radius:18px;padding:16px}
   .paid-confirm.show{display:block}
@@ -818,11 +815,48 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
            "&tn=" + encodeURIComponent("Savings challenge") +
            "&tr=" + makeTr();
   }
+  /* Brand logos drawn as inline SVG — self-contained, no external images.
+     PhonePe: purple tile, white पे. Google Pay: multicolour G + Pay.
+     Paytm: navy/cyan wordmark. UPI: navy wordmark, orange/green arrows. */
+  var LOGO_PHONEPE =
+    '<svg viewBox="0 0 60 42" aria-hidden="true" focusable="false">' +
+      '<rect width="60" height="42" rx="11" fill="#5F259F"/>' +
+      '<text x="30" y="22.5" text-anchor="middle" dominant-baseline="central" ' +
+        'font-size="25" font-weight="700" fill="#FFFFFF">\u092A\u0947</text>' +
+    '</svg>';
+  var LOGO_GPAY =
+    '<svg viewBox="0 0 60 42" aria-hidden="true" focusable="false">' +
+      '<rect x="0.5" y="0.5" width="59" height="41" rx="11" fill="#FFFFFF" stroke="#DEDEDB"/>' +
+      '<g fill="none" stroke-width="4.6">' +
+        '<path d="M10 15 A8.5 8.5 0 0 1 22 15" stroke="#EA4335"/>' +
+        '<path d="M10 27 A8.5 8.5 0 0 1 10 15" stroke="#FBBC05"/>' +
+        '<path d="M22 27 A8.5 8.5 0 0 1 10 27" stroke="#34A853"/>' +
+        '<path d="M22 15 A8.5 8.5 0 0 1 22 27" stroke="#4285F4"/>' +
+      '</g>' +
+      '<rect x="16" y="18.7" width="10.6" height="4.6" fill="#4285F4"/>' +
+      '<text x="29" y="21.5" dominant-baseline="central" font-size="15.5" ' +
+        'font-weight="600" letter-spacing="-0.3" fill="#5F6368">Pay</text>' +
+    '</svg>';
+  var LOGO_PAYTM =
+    '<svg viewBox="0 0 60 42" aria-hidden="true" focusable="false">' +
+      '<rect x="0.5" y="0.5" width="59" height="41" rx="11" fill="#FFFFFF" stroke="#DEDEDB"/>' +
+      '<text x="30" y="22" text-anchor="middle" dominant-baseline="central" ' +
+        'font-size="18" font-weight="800" letter-spacing="-0.8">' +
+        '<tspan fill="#002E6E">pay</tspan><tspan fill="#00B9F1">tm</tspan></text>' +
+    '</svg>';
+  var LOGO_UPI =
+    '<svg viewBox="0 0 60 42" aria-hidden="true" focusable="false">' +
+      '<rect x="0.5" y="0.5" width="59" height="41" rx="11" fill="#FFFFFF" stroke="#DEDEDB"/>' +
+      '<text x="23" y="21.5" text-anchor="middle" dominant-baseline="central" ' +
+        'font-size="16.5" font-weight="800" letter-spacing="0.4" fill="#17245E">UPI</text>' +
+      '<path d="M42 9.5 h7.5 l-4.2 6.5 h-7.5 z" fill="#F26522"/>' +
+      '<path d="M42 32.5 h7.5 l-4.2 -6.5 h-7.5 z" fill="#1E9E50"/>' +
+    '</svg>';
   var APPS = [
-    { name: "PhonePe",    sub: "Try the direct app link",  badge: "Pe",  cls: "badge-phonepe", scheme: "phonepe://pay?" },
-    { name: "Google Pay", sub: "Try the direct app link",  badge: "G",   cls: "badge-gpay",    scheme: "tez://upi/pay?" },
-    { name: "Paytm",      sub: "Try the direct app link",  badge: "Pt",  cls: "badge-paytm",   scheme: "paytmmp://pay?" },
-    { name: "Other UPI app", sub: "BHIM and other UPI apps", badge: "UPI", cls: "badge-upi", scheme: "upi://pay?" }
+    { name: "PhonePe",    sub: "Try the direct app link",  logo: LOGO_PHONEPE, scheme: "phonepe://pay?" },
+    { name: "Google Pay", sub: "Try the direct app link",  logo: LOGO_GPAY,    scheme: "tez://upi/pay?" },
+    { name: "Paytm",      sub: "Try the direct app link",  logo: LOGO_PAYTM,   scheme: "paytmmp://pay?" },
+    { name: "Other UPI app", sub: "BHIM and other UPI apps", logo: LOGO_UPI,  scheme: "upi://pay?" }
   ];
 
   /* ---------- navigation ---------- */
@@ -1115,7 +1149,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("saveQrBtn").disabled = !pickerQrPng;
     $("appList").innerHTML = APPS.map(function(app){
       return '<a class="app-link" href="' + app.scheme + params.replace(/&/g, "&amp;") + '">' +
-        '<span class="app-badge ' + app.cls + '">' + app.badge + "</span>" +
+        '<span class="app-badge">' + app.logo + "</span>" +
         "<span><span class=\"aname\">" + app.name + '</span><div class="asub2">' + app.sub + "</div></span>" +
         '<span class="chev">›</span></a>';
     }).join("");
