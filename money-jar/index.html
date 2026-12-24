@@ -1661,7 +1661,101 @@ window.KUDUKA_IMAGES = {
     html:not(.is-phone) #page-dashboard .recent-card{min-height:96px;padding:14px 20px}
     html:not(.is-phone) #page-dashboard .dash-wordmark{font-size:18px}
   }
+
+  /* ===== Smaller desktop, clean total, footer links =====
+     Desktop dashboard sits a little smaller again (narrower column,
+     tighter cards) like the reference screenshot, still filling one
+     100%-zoom window. Total Saved drops the dotted digits for a clean
+     thin Jost number, a little smaller. Footer by "One box a day"
+     carries a small Guide link plus Instagram / LinkedIn icons
+     (URLs edited in Settings). Mobile gets the same footer row. */
+  #page-dashboard .total{
+    font-family:"Jost",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-weight:200;letter-spacing:-.015em;line-height:1.02;margin:4px 0 0 -2px}
+  .dash-foot{display:flex;align-items:center;justify-content:space-between;
+    gap:16px;margin-top:14px}
+  .dash-wordmark{display:none}
+  .dash-foot-links{display:flex;align-items:center;justify-content:center;
+    gap:9px;flex-wrap:wrap;margin:0 auto}
+  .dash-foot-note{color:var(--muted);font-size:12.5px;white-space:nowrap}
+  .foot-guide{display:inline-flex;align-items:center;min-height:38px;
+    padding:8px 16px;border-radius:999px;background:var(--white);
+    border:1px solid var(--line);color:var(--ink);
+    font-size:13px;font-weight:650}
+  .foot-social{display:inline-flex;align-items:center;justify-content:center;
+    width:38px;height:38px;min-height:38px;border-radius:50%;
+    background:var(--white);border:1px solid var(--line);color:var(--ink);
+    text-decoration:none}
+  .foot-social svg{width:18px;height:18px}
+  .foot-guide:hover,.foot-social:hover{border-color:rgba(240,74,35,.55);color:var(--red-dark)}
+  .foot-guide:focus-visible,.foot-social:focus-visible{
+    outline:2px solid var(--red);outline-offset:2px}
+  html[data-theme="dark"] .foot-guide:hover,
+  html[data-theme="dark"] .foot-social:hover{color:#ffb59d}
+  .social-card{margin-top:16px;background:var(--white);border-radius:var(--radius);
+    padding:24px;max-width:560px}
+  .social-card .install-sub{margin:8px 0 18px;font-size:15px}
+  @media(max-width:899px){
+    .social-card{margin-top:10px;padding:16px;border-radius:22px}
+    .social-card .install-sub{font-size:13.5px;margin:6px 0 13px}
+    #page-dashboard .total{font-size:clamp(40px,12vw,54px)}
+  }
+  html.is-phone .social-card{margin-top:10px;padding:16px;border-radius:22px}
+  html.is-phone .social-card .install-sub{font-size:13.5px;margin:6px 0 13px}
+  html.is-phone #page-dashboard .total{font-size:clamp(40px,12vw,54px)}
+
+  @media(min-width:900px){
+    html:not(.is-phone) body:has(#page-dashboard.active) .brand{
+      left:max(36px,calc(50% - 640px));top:16px}
+    html:not(.is-phone) body:has(#page-dashboard.active) .sidebar{
+      right:max(36px,calc(50% - 640px));top:14px}
+    html:not(.is-phone) main:has(>#page-dashboard.active){
+      max-width:1352px;padding:58px 36px 10px}
+    html:not(.is-phone) #page-dashboard .total{font-size:clamp(56px,5.6vw,80px)}
+    html:not(.is-phone) #page-dashboard .mascot-badge{width:96px;height:96px}
+    html:not(.is-phone) #page-dashboard .stats{padding:2px 4px 8px}
+    html:not(.is-phone) #page-dashboard .stat .num{font-size:clamp(36px,4.6dvh,48px)}
+    html:not(.is-phone) #page-dashboard .cards{gap:14px;margin-top:12px}
+    html:not(.is-phone) #page-dashboard .card{padding:22px;border-radius:26px}
+    html:not(.is-phone) #page-dashboard .card-sheet .dots{width:min(100%,24dvh)}
+    html:not(.is-phone) #page-dashboard .sheet-count{font-size:34px}
+    html:not(.is-phone) #page-dashboard .streak-big{font-size:58px;padding-top:14px}
+    html:not(.is-phone) #page-dashboard .week{padding-top:14px}
+    html:not(.is-phone) #page-dashboard .week .wdot{max-width:36px}
+    html:not(.is-phone) #page-dashboard .save-input,
+    html:not(.is-phone) #page-dashboard .find-btn{min-height:52px}
+    html:not(.is-phone) #page-dashboard .find-arrow{width:38px;height:38px;flex-basis:38px}
+    html:not(.is-phone) #page-dashboard .surprise-btn{min-height:50px;padding:12px 16px}
+    html:not(.is-phone) #page-dashboard .dash-bottom{gap:14px;margin-top:12px}
+    html:not(.is-phone) #page-dashboard .how-card,
+    html:not(.is-phone) #page-dashboard .recent-card{
+      padding:14px 22px;border-radius:26px;min-height:clamp(96px,12dvh,136px)}
+    html:not(.is-phone) #page-dashboard .dash-foot{margin-top:6px}
+    html:not(.is-phone) #page-dashboard .dash-wordmark{display:block;
+      font-size:clamp(18px,2.3dvh,28px)}
+    html:not(.is-phone) #page-dashboard .dash-foot-links{margin:0;justify-content:flex-end}
+    html:not(.is-phone) #page-dashboard .dash-foot-note{font-size:13px}
+    html:not(.is-phone) #page-dashboard .foot-guide{min-height:34px;padding:6px 14px}
+    html:not(.is-phone) #page-dashboard .foot-social{width:34px;height:34px;min-height:34px}
+    html:not(.is-phone) #page-dashboard .foot-social svg{width:16px;height:16px}
+  }
+  /* Keep Guide + social visible even when the note drops at narrow PC widths */
+  @media(min-width:900px) and (max-width:1120px){
+    html:not(.is-phone) #page-dashboard .dash-foot-note{display:none}
+  }
+  @media(min-width:900px) and (max-height:720px){
+    html:not(.is-phone) main:has(>#page-dashboard.active){padding-top:52px}
+    html:not(.is-phone) #page-dashboard .total{font-size:clamp(50px,5vw,68px)}
+    html:not(.is-phone) #page-dashboard .mascot-badge{width:82px;height:82px}
+    html:not(.is-phone) #page-dashboard .card{padding:18px}
+    html:not(.is-phone) #page-dashboard .card-sheet .dots{width:min(100%,21dvh)}
+    html:not(.is-phone) #page-dashboard .streak-big{font-size:50px}
+    html:not(.is-phone) #page-dashboard .how-card,
+    html:not(.is-phone) #page-dashboard .recent-card{min-height:88px}
+    html:not(.is-phone) #page-dashboard .dash-wordmark{font-size:17px}
+  }
   @media print{
+    .dash-foot{display:none !important}
     .sidebar,.bottombar,.actionbar,.install-banner,.toast,.scrim,.sheet,
     .guide-top,.guide-actions,.guide-toc{display:none !important}
     body{background:#fff}
@@ -1692,7 +1786,7 @@ window.KUDUKA_IMAGES = {
     <nav class="side-nav" id="sideNav">
       <button data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>Dashboard</button>
       <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Sheet</button>
-      <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><g transform="translate(3.6 3.6) scale(0.7)" stroke-width="2.6"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></g></svg>Pay</button>
+      <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3"/><path d="M2.8 9.8h18.4"/><path d="M6.2 15h4"/></svg>Pay</button>
       <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
     </nav>
     <div class="side-foot">
@@ -1710,7 +1804,7 @@ window.KUDUKA_IMAGES = {
         <div class="total-wrap">
           <div class="total-main">
             <div class="label">Total saved · ₹</div>
-            <div class="total dotfont" id="dashTotal">0</div>
+            <div class="total" id="dashTotal">0</div>
           </div>
           <figure class="mascot" id="mascot" title="Tap kuduka">
             <div class="mascot-badge"><div class="mascot-jump"><div class="mascot-lean" id="mascotLean"><div class="mascot-stage" id="mascotStage" data-mood="angry">
@@ -1792,9 +1886,14 @@ window.KUDUKA_IMAGES = {
           <div class="recent-list" id="recentList"></div>
         </div>
       </div>
-      <div class="dash-foot" aria-hidden="true">
-        <span class="dash-wordmark">CHILLARAKUDUKKA</span>
-        <span class="dash-foot-note">One box a day · Savings Challenge</span>
+      <div class="dash-foot">
+        <span class="dash-wordmark" aria-hidden="true">CHILLARAKUDUKKA</span>
+        <div class="dash-foot-links">
+          <span class="dash-foot-note">One box a day · Savings Challenge</span>
+          <button class="foot-guide" type="button" data-guide-open aria-label="Open the guide">Guide</button>
+          <a class="foot-social" id="footInstagram" href="#settings" aria-label="Instagram — add your link in Settings" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a class="foot-social" id="footLinkedin" href="#settings" aria-label="LinkedIn — add your link in Settings" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M7.2 10.4V17"/><circle cx="7.2" cy="7.2" r="1.05" fill="currentColor" stroke="none"/><path d="M11 17v-6.6"/><path d="M11 13.6c.4-1.8 1.6-3.2 3.4-3.2 2 0 3 1.4 3 3.6V17"/></svg></a>
+        </div>
       </div>
     </section>
 
@@ -1889,6 +1988,24 @@ window.KUDUKA_IMAGES = {
              download="Chillarakudukka-Guide.pdf" data-guide-pdf>Download PDF</a>
         </div>
       </div>
+      <form class="social-card" id="socialForm" novalidate>
+        <div class="label">Social links</div>
+        <p class="install-sub">Your Instagram and LinkedIn, shown as icons in the footer.
+          Add yours here — until then, tapping an icon opens Settings.</p>
+        <div class="field">
+          <label for="instagramInput">Instagram link</label>
+          <input id="instagramInput" type="text" inputmode="url" autocomplete="off" autocapitalize="none"
+                 spellcheck="false" placeholder="https://instagram.com/yourname" />
+        </div>
+        <div class="field">
+          <label for="linkedinInput">LinkedIn link</label>
+          <input id="linkedinInput" type="text" inputmode="url" autocomplete="off" autocapitalize="none"
+                 spellcheck="false" placeholder="https://linkedin.com/in/yourname" />
+          <div class="err" id="socialErr">That doesn't look like a link — paste the full Instagram / LinkedIn address, or leave it empty.</div>
+        </div>
+        <button class="btn btn-black" type="submit" style="width:100%">Save links</button>
+        <div class="saved-note" id="socialSavedNote">Saved ✓</div>
+      </form>
       <div class="danger">
         <div class="label" style="margin-bottom:10px">Progress</div>
         <button class="btn btn-ghost" id="resetBtn">Reset all boxes &amp; streak</button>
@@ -2101,7 +2218,7 @@ window.KUDUKA_IMAGES = {
           <h2>Finding your way around</h2>
           <div class="guide-rows">
             <div class="guide-row"><div class="k">Dashboard</div>
-              <div class="v">Total saved in big dotted numbers, kuduka, your streak,
+              <div class="v">Total saved in clean thin numbers, kuduka, your streak,
                 boxes done and percent saved. The dotted sheet fills as boxes complete,
                 and <b>Save today</b> suggests the right box for the date.</div></div>
             <div class="guide-row"><div class="k">Sheet</div>
@@ -2211,7 +2328,7 @@ window.KUDUKA_IMAGES = {
 <nav class="bottombar" id="bottomBar" aria-label="Main">
   <button data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>Dashboard</button>
   <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Sheet</button>
-  <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><g transform="translate(3.6 3.6) scale(0.7)" stroke-width="2.6"><path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3"/><path d="M9 13c6.667 0 6.667-10 0-10"/></g></svg>Pay</button>
+  <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3"/><path d="M2.8 9.8h18.4"/><path d="M6.2 15h4"/></svg>Pay</button>
   <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
 </nav>
 
@@ -2309,7 +2426,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     upi: load("scp_upi", ""),
     name: load("scp_name", ""),
     marked: load("scp_marked", {}),      /* { "20": "2026-12-23", ... } */
-    selected: load("scp_selected", null) /* amount number or null */
+    selected: load("scp_selected", null), /* amount number or null */
+    instagram: load("scp_instagram", ""),
+    linkedin: load("scp_linkedin", "")
   };
   var page = "dashboard";
   var guideReturn = "dashboard";
@@ -2327,6 +2446,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     save("scp_name", state.name);
     save("scp_marked", state.marked);
     save("scp_selected", state.selected);
+    save("scp_instagram", state.instagram);
+    save("scp_linkedin", state.linkedin);
   }
 
   /* ---------- helpers ---------- */
@@ -2807,8 +2928,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   })();
 
   /* ---------- dashboard ---------- */
-  /* Size the dotted total to its column: big when the number is short,
-     shrinking as digits are added so it never wraps or overflows. */
+  /* Size the clean thin total to its column, shrinking as digits are
+     added so it never wraps or overflows. Kept a little small. */
   function fitDashTotal(){
     var el = $("dashTotal");
     if (!el || !el.parentElement) return;
@@ -2816,10 +2937,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!width) return; /* dashboard hidden — CSS clamp applies until shown */
     var text = el.getAttribute("aria-label") || "0";
     var units = 0;
-    text.split("").forEach(function(ch){ units += (ch === ",") ? 0.45 : 0.83; });
+    text.split("").forEach(function(ch){ units += (ch === ",") ? 0.30 : 0.54; });
     var phone = document.documentElement.classList.contains("is-phone") || window.innerWidth < 900;
-    var cap = phone ? 92 : Math.min(124, Math.max(80, Math.round(window.innerHeight * 0.125)));
-    el.style.fontSize = Math.max(40, Math.min(cap, Math.floor(width / units))) + "px";
+    var cap = phone ? 54 : Math.min(84, Math.max(62, Math.round(window.innerHeight * 0.10)));
+    el.style.fontSize = Math.max(34, Math.min(cap, Math.floor(width / units))) + "px";
   }
   var fitTimer = null;
   window.addEventListener("resize", function(){
@@ -2828,7 +2949,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
   function renderDashboard(){
     var total = totalSaved(), boxes = doneCount(), streak = streakDays();
-    setDot($("dashTotal"), fmt(total));
+    $("dashTotal").textContent = fmt(total);
+    $("dashTotal").setAttribute("aria-label", fmt(total));
     fitDashTotal();
     $("sideTotal").textContent = fmt(total);
     $("sideStreak").textContent = streak + (streak === 1 ? " day streak" : " day streak");
@@ -3405,6 +3527,73 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     toast("UPI ID saved");
     setTimeout(function(){ $("savedNote").style.display = "none"; }, 3000);
   });
+  /* ---------- social links (footer icons, edited in Settings) ---------- */
+  function normalizeSocial(value, kind){
+    var v = String(value || "").trim();
+    if (!v) return "";
+    if (v.charAt(0) === "@"){
+      var handle = v.slice(1).trim().replace(/\/$/, "");
+      if (!handle) return null;
+      return kind === "instagram"
+        ? "https://instagram.com/" + handle
+        : "https://linkedin.com/in/" + handle;
+    }
+    if (!/^https?:\/\//i.test(v)){
+      if (v.indexOf(".") === -1) return null;
+      v = "https://" + v;
+    }
+    try {
+      var url = new URL(v);
+      if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+      return url.href;
+    } catch(e){ return null; }
+  }
+  function renderSocialLinks(){
+    [["footInstagram", state.instagram, "Instagram"],
+     ["footLinkedin", state.linkedin, "LinkedIn"]].forEach(function(row){
+      var a = $(row[0]); if (!a) return;
+      if (row[1]){
+        a.href = row[1];
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.removeAttribute("data-empty");
+        a.setAttribute("aria-label", row[2] + " (opens in a new tab)");
+      } else {
+        a.href = "#settings";
+        a.removeAttribute("target");
+        a.removeAttribute("rel");
+        a.setAttribute("data-empty", "1");
+        a.setAttribute("aria-label", row[2] + " — add your link in Settings");
+      }
+    });
+  }
+  [["footInstagram", "instagramInput", "Instagram"],
+   ["footLinkedin", "linkedinInput", "LinkedIn"]].forEach(function(row){
+    $(row[0]).addEventListener("click", function(e){
+      if (!$(row[0]).getAttribute("data-empty")) return; /* real link: open it */
+      e.preventDefault();
+      go("settings");
+      toast("Add your " + row[2] + " link here");
+      setTimeout(function(){ $(row[1]).focus(); }, 80);
+    });
+  });
+  $("socialForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var ig = normalizeSocial($("instagramInput").value, "instagram");
+    var li = normalizeSocial($("linkedinInput").value, "linkedin");
+    var valid = ig !== null && li !== null;
+    $("socialErr").style.display = valid ? "none" : "block";
+    if (!valid){ $(ig === null ? "instagramInput" : "linkedinInput").focus(); return; }
+    state.instagram = ig;
+    state.linkedin = li;
+    $("instagramInput").value = ig;
+    $("linkedinInput").value = li;
+    persist(); renderSocialLinks();
+    $("socialSavedNote").style.display = "block";
+    toast("Social links saved");
+    setTimeout(function(){ $("socialSavedNote").style.display = "none"; }, 3000);
+  });
+
   var resetArmed = false, resetTimer = null;
   $("resetBtn").addEventListener("click", function(){
     if (!resetArmed){
@@ -3429,6 +3618,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------- render all + init ---------- */
   function renderAll(){
+    renderSocialLinks();
     renderDashboard();
     renderSheet();
     renderPay();
@@ -3436,6 +3626,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   $("upiInput").value = state.upi;
   $("nameInput").value = state.name;
+  $("instagramInput").value = state.instagram;
+  $("linkedinInput").value = state.linkedin;
   renderAll();
   var start = (location.hash || "").replace("#", "");
   go(["dashboard","sheet","pay","settings","guide"].indexOf(start) >= 0 ? start : "dashboard");
