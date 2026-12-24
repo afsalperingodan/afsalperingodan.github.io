@@ -2220,6 +2220,127 @@ window.KUDUKA_IMAGES = {
     .segmented::before{transition:none}
     #sideNav button.active svg,#bottomBar button.active svg{animation:none}
   }
+
+  /* ===== Smaller, simple, standard buttons =====
+     One standard size everywhere: action buttons 44px tall, desktop
+     nav 116×40, mobile nav 44px. Same size on every page, softer
+     shadows, gentler hover lift — the sliding-pill, press and icon
+     animations above are unchanged, and nothing shifts layout. */
+  .btn,.pay-actions .btn,.selected-card .btn,.save-selected-actions .btn,
+  .install-actions .btn,.install-card .btn,.picker-qr-actions .btn,
+  .guide-card-actions .btn,.guide-actions .btn,.actionbar .btn,
+  .copy-row .btn,.paid-confirm .btn{
+    min-height:44px;padding:10px 20px;font-size:14.5px;gap:7px}
+  .picker-qr-actions .btn{padding:10px 12px}
+  .guide-actions .btn svg{width:17px;height:17px;flex:0 0 17px}
+  .find-btn{min-height:46px;padding:5px 5px 5px 20px;gap:9px;font-size:14.5px}
+  .find-arrow{width:34px;height:34px;flex:0 0 34px;font-size:16px}
+  .surprise-btn{min-height:44px;padding:10px 16px;font-size:14.5px}
+  .suggest-btn{min-height:36px;padding:7px 14px;font-size:13.5px}
+  .segmented button{min-height:34px;padding:6px 16px;font-size:13.5px}
+  .theme-seg button{min-height:40px;padding:8px;font-size:14px;gap:6px}
+  .theme-seg button svg{width:16px;height:16px;flex:0 0 16px}
+  .guide-back{min-height:40px;padding:8px 16px;font-size:14px}
+  .guide-toc button{min-height:36px;padding:7px 14px;font-size:13px}
+  .foot-guide{min-height:34px;padding:6px 14px;font-size:12.5px}
+  .foot-social{width:34px;height:34px;min-height:34px}
+  .foot-social svg{width:16px;height:16px}
+  .close-x{width:38px;height:38px;flex:0 0 38px;font-size:17px}
+  .install-close{width:34px;height:34px;flex:0 0 34px}
+  /* Simpler depth: soft shadow, 1px hover lift */
+  .btn-red{box-shadow:0 3px 10px rgba(240,74,35,.22)}
+  .btn-black,.find-btn{box-shadow:0 3px 10px rgba(10,10,10,.14)}
+  @media(hover:hover) and (pointer:fine){
+    .btn:hover,.find-btn:hover,.suggest-btn:hover,.guide-back:hover,
+    .guide-toc button:hover,.foot-guide:hover,.foot-social:hover{
+      transform:translateY(-1px)}
+    .btn-red:hover{box-shadow:0 6px 16px rgba(240,74,35,.28)}
+    .btn-black:hover,.find-btn:hover{box-shadow:0 6px 16px rgba(10,10,10,.2)}
+    .btn-ghost:hover,.surprise-btn:hover,.guide-back:hover,
+    .guide-toc button:hover{box-shadow:0 5px 14px rgba(17,17,16,.1)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .btn:hover,.find-btn:hover,.suggest-btn:hover,.guide-back:hover,
+    .guide-toc button:hover,.foot-guide:hover,.foot-social:hover{
+      transform:none}
+  }
+
+  /* Desktop nav: 116×40 buttons in a 50px pill, same on every page */
+  @media(min-width:900px){
+    html:not(.is-phone) .sidebar,
+    html:not(.is-phone) body:has(#page-dashboard.active) .sidebar{
+      top:14px;height:50px;padding:5px}
+    html:not(.is-phone) #sideNav button{
+      width:116px;height:40px;min-height:40px;flex:0 0 116px;
+      gap:6px;padding:0 8px;font-size:14px}
+    html:not(.is-phone) #sideNav button svg{
+      width:17px;height:17px;flex:0 0 17px}
+    html:not(.is-phone) #sideNav::before{width:116px;height:40px}
+    html:not(.is-phone) #sideNav:has(>button:nth-child(2).active)::before{
+      transform:translateX(118px)}
+    html:not(.is-phone) #sideNav:has(>button:nth-child(3).active)::before{
+      transform:translateX(236px)}
+    html:not(.is-phone) #sideNav:has(>button:nth-child(4).active)::before{
+      transform:translateX(354px)}
+    html:not(.is-phone) #page-dashboard .save-input,
+    html:not(.is-phone) #page-dashboard .find-btn{min-height:46px}
+    html:not(.is-phone) #page-dashboard .find-arrow{
+      width:34px;height:34px;flex-basis:34px}
+    html:not(.is-phone) #page-dashboard .surprise-btn{
+      min-height:44px;padding:10px 16px;font-size:14.5px}
+    html:not(.is-phone) #page-dashboard .suggest-btn{
+      min-height:36px;padding:7px 14px;font-size:13.5px}
+    html:not(.is-phone) .actionbar .btn{min-height:44px;padding:10px 20px}
+  }
+
+  /* Mobile: 44px action buttons, 44px bottom-nav buttons in a 54px bar */
+  @media(max-width:899px){
+    main{padding-bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .btn,.pay-actions .btn,.selected-card .btn,.save-selected-actions .btn,
+    .install-actions .btn,.install-card .btn,.picker-qr-actions .btn,
+    .guide-card-actions .btn,.guide-actions .btn,.actionbar .btn,
+    .copy-row .btn,.paid-confirm .btn{
+      min-height:44px;padding:10px 18px;font-size:14px}
+    .pay-actions .btn{font-size:14.5px}
+    .picker-qr-actions .btn{padding:10px 10px;font-size:13.5px}
+    .save-input{min-height:44px}
+    .find-btn{min-height:44px;padding:4px 4px 4px 15px;font-size:13.5px}
+    .find-arrow{width:32px;height:32px;flex:0 0 32px;font-size:15px}
+    .surprise-btn{min-height:44px;padding:10px 14px;font-size:13.5px}
+    .segmented button{min-height:34px;padding:6px 10px;font-size:13px}
+    .theme-seg button{min-height:40px;font-size:13.5px}
+    .close-x{width:36px;height:36px;flex:0 0 36px}
+    #bottomBar{height:54px;padding:5px 6px}
+    #bottomBar button{height:44px;min-height:44px;padding:3px 2px;
+      gap:1px;font-size:10.5px}
+    #bottomBar button svg{width:18px;height:18px;flex:0 0 18px}
+    #bottomBar::before{height:44px}
+    .actionbar,.install-banner{
+      bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+  html.is-phone main{padding-bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  html.is-phone .btn,html.is-phone .pay-actions .btn,
+  html.is-phone .selected-card .btn,html.is-phone .save-selected-actions .btn,
+  html.is-phone .install-actions .btn,html.is-phone .install-card .btn,
+  html.is-phone .picker-qr-actions .btn,html.is-phone .guide-card-actions .btn,
+  html.is-phone .guide-actions .btn,html.is-phone .actionbar .btn,
+  html.is-phone .copy-row .btn,html.is-phone .paid-confirm .btn{
+    min-height:44px;padding:10px 18px;font-size:14px}
+  html.is-phone .pay-actions .btn{font-size:14.5px}
+  html.is-phone .picker-qr-actions .btn{padding:10px 10px;font-size:13.5px}
+  html.is-phone .save-input{min-height:44px}
+  html.is-phone .find-btn{min-height:44px;padding:4px 4px 4px 15px;font-size:13.5px}
+  html.is-phone .find-arrow{width:32px;height:32px;flex:0 0 32px;font-size:15px}
+  html.is-phone .surprise-btn{min-height:44px;padding:10px 14px;font-size:13.5px}
+  html.is-phone .segmented button{min-height:34px;padding:6px 10px;font-size:13px}
+  html.is-phone .theme-seg button{min-height:40px;font-size:13.5px}
+  html.is-phone .close-x{width:36px;height:36px;flex:0 0 36px}
+  html.is-phone #bottomBar{height:54px;padding:5px 6px}
+  html.is-phone #bottomBar button{height:44px;min-height:44px;padding:3px 2px;
+    gap:1px;font-size:10.5px}
+  html.is-phone #bottomBar button svg{width:18px;height:18px;flex:0 0 18px}
+  html.is-phone .actionbar,html.is-phone .install-banner{
+    bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 </style>
 </head>
 <body>
