@@ -674,6 +674,53 @@
   html.is-phone .mobile-brand{display:flex;align-items:center;gap:12px;margin:2px 0 20px}
   html.is-phone .mobile-brand .logo{width:44px;height:44px;flex-basis:44px}
   html.is-phone .mobile-brand-name{font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+
+  /* Stats row: no white box — sits directly on the grey background.
+     Three evenly spaced columns, thin number over a small label,
+     separated by hairline dividers. */
+  .stats{background:transparent;border-radius:0;box-shadow:none}
+  .stat{flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+  .stat .num{font-weight:200;line-height:1;letter-spacing:-.02em}
+  .stat .cap{color:var(--muted);margin:0;line-height:1.3;white-space:normal}
+  .stat + .stat{border-left:1px solid #d4d4d0}
+
+  /* PC: stats share the top row with the total, aligned to its baseline */
+  @media(min-width:900px){
+    html:not(.is-phone) .dash-top{align-items:end}
+    html:not(.is-phone) .stats{padding:6px 4px 14px;gap:0;border-radius:0}
+    html:not(.is-phone) .stat{padding:2px 26px}
+    html:not(.is-phone) .stat:first-child{padding-left:26px}
+    html:not(.is-phone) .stat:last-child{padding-right:2px}
+    html:not(.is-phone) .stat .num{font-size:56px}
+    html:not(.is-phone) .stat .cap{font-size:14px}
+  }
+  @media(min-width:900px) and (max-width:1120px){
+    html:not(.is-phone) .stats{padding:6px 0 12px}
+    html:not(.is-phone) .stat{padding:2px 18px}
+    html:not(.is-phone) .stat:first-child{padding-left:18px}
+    html:not(.is-phone) .stat .num{font-size:46px}
+    html:not(.is-phone) .stat .cap{font-size:13px}
+  }
+
+  /* Mobile: full-width row under the total, hairlines top and bottom */
+  @media(max-width:899px){
+    .stats{margin-top:22px;padding:18px 2px;border-radius:0;gap:0;
+      border-top:1px solid #d4d4d0;border-bottom:1px solid #d4d4d0;align-items:start}
+    .stat{padding:0 16px;gap:4px}
+    .stat:first-child{padding-left:2px}
+    .stat:last-child{padding-right:2px}
+    .stat .num{font-size:42px}
+    .stat .cap{font-size:12.5px}
+    .cards{margin-top:18px}
+  }
+  html.is-phone .stats{margin-top:22px;padding:18px 2px;border-radius:0;gap:0;
+    border-top:1px solid #d4d4d0;border-bottom:1px solid #d4d4d0;align-items:start}
+  html.is-phone .stat{flex-direction:column;align-items:flex-start;padding:0 16px;gap:4px}
+  html.is-phone .stat:first-child{padding-left:2px}
+  html.is-phone .stat:last-child{padding-right:2px}
+  html.is-phone .stat .num{font-size:42px}
+  html.is-phone .stat .cap{font-size:12.5px}
+  html.is-phone .cards{margin-top:18px}
 </style>
 </head>
 <body>
