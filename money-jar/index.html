@@ -1,6 +1,25 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      const target = params.get("hatch_target");
+      if (target === "tv" || target === "charm" || target === "display_glasses") root.dataset.hatchTarget = target;
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+  </script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <script>
@@ -748,7 +767,7 @@
     .mobile-brand{display:flex;align-items:center;gap:8px;margin:0 0 10px}
     .mobile-brand .logo{width:28px;height:28px;flex:0 0 28px}
     .mobile-brand-name{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-    .label{font-size:10.5px;letter-spacing:.2em}
+    .label{font-size:11px;letter-spacing:.2em}
     .dash-top{display:block}
     .total-wrap{padding-top:2px}
     .total{font-size:clamp(38px,11vw,50px);margin:3px 0 0 -2px}
@@ -857,7 +876,7 @@
   html.is-phone .mobile-brand{display:flex;align-items:center;gap:8px;margin:0 0 10px}
   html.is-phone .mobile-brand .logo{width:28px;height:28px;flex:0 0 28px}
   html.is-phone .mobile-brand-name{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-  html.is-phone .label{font-size:10.5px;letter-spacing:.2em}
+  html.is-phone .label{font-size:11px;letter-spacing:.2em}
   html.is-phone .dash-top{display:block}
   html.is-phone .total-wrap{padding-top:2px}
   html.is-phone .total{font-size:clamp(38px,11vw,50px);margin:3px 0 0 -2px}
@@ -961,9 +980,107 @@
   html.is-phone .app-list-secondary .app-badge{width:48px;height:34px;flex-basis:48px}
   html.is-phone .app-list-secondary .aname{font-size:14px}
   html.is-phone .paid-confirm{margin-top:12px;padding:13px;border-radius:14px}
+
+  /* ===== Muse widget / gadget =====
+     Sheet-dots progress only: money-bag logo + Money Jar, the 100 dots
+     (done = red, remaining = grey), total saved and boxes count.
+     No buttons, no bottom nav, no Dashboard/Sheet/Pay/Settings.
+     The normal mobile/PC app is untouched. */
+  .widget{display:none}
+  html[data-hatch-view="widget"],html[data-hatch-view="widget"] body{height:100%;overflow:hidden}
+  html[data-hatch-view="widget"] body{padding:0;background:#e8e8e6}
+  html[data-hatch-view="widget"] .app,
+  html[data-hatch-view="widget"] .bottombar,
+  html[data-hatch-view="widget"] .actionbar,
+  html[data-hatch-view="widget"] .scrim,
+  html[data-hatch-view="widget"] .sheet,
+  html[data-hatch-view="widget"] .toast,
+  html[data-hatch-view="widget"] .install-banner{display:none !important}
+  html[data-hatch-view="widget"] .widget{
+    --w-ink:#111110;--w-muted:#7c7c78;--w-dot:#d3d3cf;--w-done:#f04a23;
+    display:flex;flex-direction:column;align-items:stretch;gap:8px;
+    width:100vw;height:100dvh;box-sizing:border-box;
+    padding:16px 24px 12px;background:#e8e8e6;color:var(--w-ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .w-top{display:flex;align-items:center;gap:8px;min-height:24px}
+  .w-logo{width:24px;height:24px;flex:0 0 24px;line-height:0}
+  .w-logo svg{width:100%;height:100%;display:block}
+  .w-name{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+  .w-total{margin-left:auto;font-size:16px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+  .w-dots{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(10,1fr);
+    gap:4px;aspect-ratio:1;margin:auto;
+    width:min(calc(100vw - 48px),calc(100dvh - 92px))}
+  .w-dots i{display:block;border-radius:50%;background:var(--w-dot)}
+  .w-dots i.done{background:var(--w-done)}
+  .w-foot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    font-size:13px;line-height:18px;color:var(--w-muted);white-space:nowrap}
+  .w-foot b{color:var(--w-ink);font-weight:650}
+
+  /* Small (~168x168): logo, name, total, dots, boxes — nothing else fits */
+  html[data-hatch-size="small"] .widget{padding:14px 20px 10px;gap:6px}
+  html[data-hatch-size="small"] .w-top{min-height:20px;gap:6px}
+  html[data-hatch-size="small"] .w-logo{width:20px;height:20px;flex-basis:20px}
+  html[data-hatch-size="small"] .w-name{font-size:11px;letter-spacing:.16em}
+  html[data-hatch-size="small"] .w-total{font-size:13px}
+  html[data-hatch-size="small"] .w-dots{gap:3px;width:min(calc(100vw - 40px),calc(100dvh - 78px))}
+  html[data-hatch-size="small"] .w-foot{font-size:12px;line-height:16px}
+  html[data-hatch-size="small"] .w-pct{display:none}
+
+  /* Medium (~360x168): words on the left, the sheet square on the right */
+  html[data-hatch-size="medium"] .widget{display:grid;gap:4px 18px;padding:16px 16px 12px 24px;
+    grid-template-columns:1fr auto;grid-template-rows:auto 1fr;
+    grid-template-areas:"top dots" "foot dots";align-items:center}
+  html[data-hatch-size="medium"] .w-top{grid-area:top;flex-wrap:wrap;align-self:end}
+  html[data-hatch-size="medium"] .w-total{margin-left:0;width:100%;font-size:30px;line-height:34px;font-weight:600}
+  html[data-hatch-size="medium"] .w-dots{grid-area:dots;margin:0;gap:4px;
+    width:min(calc(100dvh - 28px),150px)}
+  html[data-hatch-size="medium"] .w-foot{grid-area:foot;align-self:start;justify-content:flex-start;gap:14px;font-size:13px}
+
+  /* Large (~360x360): the dots are the point, drawn big */
+  html[data-hatch-size="large"] .widget{padding:16px 24px 14px;gap:10px}
+  html[data-hatch-size="large"] .w-logo{width:28px;height:28px;flex-basis:28px}
+  html[data-hatch-size="large"] .w-name{font-size:13px}
+  html[data-hatch-size="large"] .w-total{font-size:22px;line-height:28px;font-weight:600}
+  html[data-hatch-size="large"] .w-dots{gap:6px;width:min(calc(100vw - 48px),calc(100dvh - 104px))}
+  html[data-hatch-size="large"] .w-foot{font-size:14px;line-height:20px}
+
+  /* Watch (~168x168, round clipped to a circle): dark, kept inside the circle */
+  html[data-hatch-size="watch"] body,html[data-hatch-size="watch_round"] body{background:#0a0a0a}
+  html[data-hatch-size="watch"] .widget,html[data-hatch-size="watch_round"] .widget{
+    --w-ink:#f5f5f2;--w-muted:#a9a9a4;--w-dot:#3a3a37;--w-done:#f04a23;
+    background:#0a0a0a;padding:16px 22px 12px;gap:6px}
+  html[data-hatch-size="watch_round"] .widget{padding:24px 30px 20px}
+  html[data-hatch-size="watch"] .w-top,html[data-hatch-size="watch_round"] .w-top{min-height:20px;gap:6px}
+  html[data-hatch-size="watch"] .w-logo,html[data-hatch-size="watch_round"] .w-logo{width:20px;height:20px;flex-basis:20px}
+  html[data-hatch-size="watch"] .w-name,html[data-hatch-size="watch_round"] .w-name{font-size:11px;letter-spacing:.14em}
+  html[data-hatch-size="watch"] .w-total,html[data-hatch-size="watch_round"] .w-total{font-size:13px}
+  html[data-hatch-size="watch"] .w-dots{gap:3px;width:min(calc(100vw - 44px),calc(100dvh - 80px))}
+  html[data-hatch-size="watch_round"] .w-dots{gap:3px;width:min(calc(100vw - 60px),calc(100dvh - 96px))}
+  html[data-hatch-size="watch"] .w-foot,html[data-hatch-size="watch_round"] .w-foot{font-size:12px;line-height:16px}
+  html[data-hatch-size="watch"] .w-pct,html[data-hatch-size="watch_round"] .w-pct{display:none}
+
+  @media(prefers-color-scheme:dark){
+    html[data-hatch-view="widget"] body{background:#171716}
+    html[data-hatch-view="widget"] .widget{--w-ink:#f5f5f2;--w-muted:#a9a9a4;--w-dot:#3d3d3a;background:#171716}
+    html[data-hatch-size="watch"] .widget,html[data-hatch-size="watch_round"] .widget{background:#0a0a0a}
+  }
 </style>
 </head>
 <body>
+<!-- Muse widget: sheet-dots progress only, no buttons -->
+<section class="widget" aria-label="Money Jar sheet progress">
+  <div class="w-top">
+    <span class="w-logo" aria-hidden="true"><svg viewBox="0 0 64 64" role="img" aria-label="Money Jar logo"><g fill="#a9c6a4" stroke="#4c7050" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24.5 21C19 29 12.5 38 12.5 46.5 12.5 54 18 57.5 32 57.5S51.5 54 51.5 46.5C51.5 38 45 29 39.5 21Z"/><path d="M24.5 21C20.5 15 20 7.5 25.5 6.5 29.5 5.8 32 10 32 13.5 32 10 34.5 5.8 38.5 6.5 44 7.5 43.5 15 39.5 21 35 23 29 23 24.5 21Z"/></g><path d="M23.5 21.5c5.5 2 11.5 2 17 0" fill="none" stroke="#4c7050" stroke-width="3.4" stroke-linecap="round"/><g fill="none" stroke="#4c7050" stroke-width="3.2" stroke-linecap="round"><path d="M32 29.5v21"/><path d="M37.2 34.2c-1.6-2.6-7.8-2.8-8.6.8-.8 3.8 7.4 3.4 7.6 7.4.2 4-6.8 4.6-9 1.4"/></g></svg></span>
+    <span class="w-name">Money Jar</span>
+    <span class="w-total" id="widgetTotal">₹0</span>
+  </div>
+  <div class="w-dots" id="widgetDots" aria-hidden="true"></div>
+  <div class="w-foot">
+    <span><b id="widgetBoxes">0</b> / 100 boxes</span>
+    <span class="w-pct"><b id="widgetPct">0%</b> saved</span>
+  </div>
+</section>
 <div class="app">
 
   <!-- Sidebar: desktop -->
@@ -1447,6 +1564,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     $("sheetDots").innerHTML = dots;
     $("sheetCount").textContent = boxes;
+
+    /* Muse widget: same 100 dots, done filled, the rest grey */
+    var wDots = "";
+    AMOUNTS.forEach(function(amt){
+      wDots += '<i class="' + (isDone(amt) ? "done" : "") + '"></i>';
+    });
+    $("widgetDots").innerHTML = wDots;
+    $("widgetTotal").textContent = "₹" + fmt(total);
+    $("widgetBoxes").textContent = boxes;
+    $("widgetPct").textContent = Math.round(total / TOTAL_GOAL * 100) + "%";
 
     /* selected card */
     var hasSel = state.selected !== null && !isDone(state.selected);
