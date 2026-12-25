@@ -2625,7 +2625,7 @@ window.KUDUKA_IMAGES = {
   #themeSeg button.active .ic-half{transform:rotate(180deg)}
   #themeSeg button.active svg.ic-sun{color:#ffb020}
   #themeSeg button.active svg.ic-moon{color:#9db8ff}
-  #themeSeg button.active svg.ic-auto{color:#2fbf8f}
+  #themeSeg button.active svg.ic-auto{color:currentColor}
   #themeSeg button.active .ic-core{fill:currentColor}
   @keyframes themeIconPop{
     0%{transform:scale(.8)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
@@ -2713,42 +2713,56 @@ window.KUDUKA_IMAGES = {
   .side-goal b{color:#fff;font-weight:650}
 
   /* Saved chart: week / month bars, on the Sheet page only.
-     Pinterest reference style: white Overview card, pale pill
-     toggle with a white raised segment, large metric with a
-     mint % badge, narrow rounded bars in pale grey diagonal
-     hatching over a faint grid (no y-axis). The highest /
-     current bar gets darker hatching, a black cap and dot,
-     and a black tooltip above it with period + amount.
-     Dark mode is the same card inverted. */
-  .chart-card{background:var(--white);border-radius:24px;padding:16px 18px 14px;
-    margin:14px 0 4px;display:flex;flex-direction:column;justify-content:center}
+     A small white card (capped width on desktop, full width on
+     mobile) matching the site: pale pill toggle with a white
+     raised segment, metric with a neutral grey % badge, narrow
+     rounded bars in pale grey diagonal hatching over a faint
+     grid. Every bar is a button — tapping one highlights it,
+     shows a black tooltip above it and puts that day's / month's
+     total in the headline; tapping it again returns to the
+     week / month total. Dark mode is the same card inverted. */
+  .chart-card{background:var(--white);border:1px solid var(--line);
+    border-radius:22px;padding:14px 16px 12px;width:min(100%,640px);
+    margin:12px 0 14px;display:flex;flex-direction:column;justify-content:center;
+    box-shadow:0 8px 24px rgba(17,17,16,.06)}
   .chart-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
-  .chart-title{font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .chart-title{font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
   .chart-seg{display:inline-flex;background:var(--card);border:0;
     border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}
-  .chart-seg button{min-height:30px;padding:4px 14px;border-radius:999px;
-    font-size:13px;font-weight:600;color:var(--muted)}
+  .chart-seg button{min-height:28px;padding:3px 12px;border-radius:999px;
+    font-size:12.5px;font-weight:600;color:var(--muted)}
   .chart-seg button.active{background:#fff;color:#111110;
     box-shadow:0 1px 4px rgba(17,17,16,.14)}
   html[data-theme="dark"] .chart-seg button.active{background:#3d3d3a;color:#f5f5f2;
     box-shadow:0 1px 4px rgba(0,0,0,.45)}
-  .chart-summary{display:flex;align-items:center;flex-wrap:wrap;gap:9px;
-    font-size:27px;font-weight:750;letter-spacing:-.02em;margin-top:8px;line-height:1.1}
+  .chart-summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+    font-size:23px;font-weight:750;letter-spacing:-.02em;margin-top:6px;line-height:1.15}
   .chart-summary .per{color:var(--muted);font-size:13.5px;font-weight:500;
     letter-spacing:0}
   .chart-badge{font-size:12px;font-weight:700;letter-spacing:0;line-height:1;
-    padding:5px 8px;border-radius:999px;background:#d9f2e2;color:#0e7a4d}
+    padding:5px 8px;border-radius:999px;background:#ececea;color:#111110}
   .chart-badge.down{background:#fde3da;color:#b23a17}
-  html[data-theme="dark"] .chart-badge{background:rgba(46,204,130,.16);color:#5fd598}
+  html[data-theme="dark"] .chart-badge{background:#333331;color:#f5f5f2}
   html[data-theme="dark"] .chart-badge.down{background:rgba(240,74,35,.18);color:#ff9a7a}
-  .chart-bars{position:relative;display:flex;align-items:flex-end;gap:6px;
-    margin-top:10px;min-height:134px}
-  .chart-bars::before{content:"";position:absolute;left:0;right:0;top:48px;bottom:19px;
-    background:repeating-linear-gradient(to top,transparent 0 21px,
-      var(--line) 21px 22px);opacity:.5;pointer-events:none}
+  .chart-detail{color:var(--muted);font-size:12.5px;line-height:16px;
+    min-height:16px;margin-top:2px}
+  .chart-bars{position:relative;display:flex;align-items:stretch;gap:4px;
+    margin-top:6px;min-height:108px}
+  .chart-bars::before{content:"";position:absolute;left:0;right:0;top:42px;bottom:18px;
+    background:repeating-linear-gradient(to top,transparent 0 17px,
+      var(--line) 17px 18px);opacity:.5;pointer-events:none}
   .chart-col{position:relative;z-index:1;flex:1 1 0;min-width:0;display:flex;
-    flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
-  .chart-tip{position:relative;background:#111110;color:#fff;font-size:11.5px;
+    flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;
+    padding:0;border-radius:12px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    transition:background-color .18s ease}
+  @media(hover:hover) and (pointer:fine){
+    .chart-col:hover{background:rgba(17,17,16,.04)}
+    html[data-theme="dark"] .chart-col:hover{background:rgba(255,255,255,.05)}
+  }
+  .chart-col:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+  .chart-col.sel .chart-lab{color:var(--ink);font-weight:700}
+  .chart-tip{display:block;position:relative;pointer-events:none;background:#111110;color:#fff;font-size:11.5px;
     font-weight:650;line-height:1.25;padding:5px 9px;border-radius:8px;
     white-space:nowrap;box-shadow:0 6px 16px rgba(17,17,16,.18)}
   .chart-tip::after{content:"";position:absolute;left:50%;bottom:-3px;width:8px;
@@ -2760,9 +2774,9 @@ window.KUDUKA_IMAGES = {
   .chart-col.tip-last .chart-tip::after{left:73%}
   html[data-theme="dark"] .chart-tip{background:#f5f5f2;color:#111110;
     box-shadow:0 6px 16px rgba(0,0,0,.45)}
-  .chart-dot{width:7px;height:7px;border-radius:50%;background:#111110;flex:0 0 auto}
+  .chart-dot{display:block;pointer-events:none;width:7px;height:7px;border-radius:50%;background:#111110;flex:0 0 auto}
   html[data-theme="dark"] .chart-dot{background:#f5f5f2}
-  .chart-bar{position:relative;width:100%;max-width:26px;min-height:5px;
+  .chart-bar{display:block;position:relative;width:100%;max-width:24px;min-height:5px;
     height:calc(var(--bh,5)*1px);border-radius:7px 7px 5px 5px;overflow:hidden;
     background-color:#f1f1ee;transition:height .35s ease;
     background-image:repeating-linear-gradient(45deg,
@@ -2784,10 +2798,10 @@ window.KUDUKA_IMAGES = {
     background-image:repeating-linear-gradient(45deg,
       rgba(245,245,242,.45) 0 2px,transparent 2px 6px)}
   html[data-theme="dark"] .chart-bar.hi::before{background:#f5f5f2}
-  .chart-lab{font-size:11px;color:var(--muted);line-height:14px;white-space:nowrap}
+  .chart-lab{display:block;font-size:10.5px;color:var(--muted);line-height:14px;white-space:nowrap}
   .chart-col.now .chart-lab{color:var(--ink);font-weight:700}
-  .chart-empty{color:var(--muted);font-size:13.5px;margin-top:8px}
-  @media(prefers-reduced-motion:reduce){.chart-bar{transition:none}}
+  .chart-empty{color:var(--muted);font-size:13px;margin-top:6px}
+  @media(prefers-reduced-motion:reduce){.chart-bar,.chart-col{transition:none}}
 
   /* Custom challenge selects, same input look as Settings fields */
   .challenge-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -2808,104 +2822,108 @@ window.KUDUKA_IMAGES = {
   .confetti-canvas{position:fixed;inset:0;z-index:65;pointer-events:none}
   @media print{.intro-scrim,.confetti-canvas{display:none !important}}
 
-  /* ===== Navigation: black capsule, lime active chip =====
-     Pinterest button model: one floating black capsule with no
-     border and a soft shadow; inactive icons/labels are light
-     grey, the selected icon sits in a lime/yellow-green circle
-     with a black glyph and a white label. The existing sliding
-     segment (now dark grey) glides behind the selected item.
-     Sizes/positions unchanged: desktop buttons stay 116x40 in
-     the 50px capsule, mobile buttons stay 44px in the 54px bar.
-     Dark mode keeps the same black capsule and lime chip. The
-     main "Find my box" CTA borrows the model too: black pill,
-     lime circle arrow with a black glyph. */
+  /* ===== Navigation: simple white capsule (reference image) =====
+     One floating white capsule with a soft shadow, matching the
+     site's white cards on the light-grey background. The selected
+     item is a light-grey oval with a black filled icon and its
+     label; the others are grey outline icons only. The capsule
+     keeps the same outer size on every page — the selected oval
+     simply grows inside it. No green anywhere. Dark mode is the
+     same capsule inverted. The "Find my box" arrow goes back to
+     the site's red. */
   #bottomBar{
-    background:#111110;border:0;border-radius:999px;color:#f5f5f2;
-    box-shadow:0 18px 40px rgba(17,17,16,.30),
-      0 4px 12px rgba(17,17,16,.18),
-      inset 0 1px 0 rgba(255,255,255,.09);
+    background:#ffffff;border:1px solid rgba(17,17,16,.06);
+    border-radius:999px;color:#111110;height:56px;padding:5px;
+    box-shadow:0 12px 32px rgba(17,17,16,.14),
+      0 2px 8px rgba(17,17,16,.06);
     transition:background-color .22s ease,box-shadow .22s ease}
-  #sideNav button,#bottomBar button{color:#a8a8a2;border-radius:999px}
+  #sideNav button,#bottomBar button{
+    display:flex;flex-direction:row;align-items:center;justify-content:center;
+    flex:1 1 0;min-width:0;width:auto;gap:0;border-radius:999px;
+    background:transparent;color:#8a8a86;font-weight:600;white-space:nowrap;
+    transition:flex-grow .42s cubic-bezier(.22,1,.36,1),
+      gap .32s cubic-bezier(.22,1,.36,1),
+      background-color .25s ease,color .2s ease,transform .18s ease}
+  #bottomBar button{height:44px;min-height:44px;padding:0 4px;font-size:13.5px}
   #sideNav button.active,#bottomBar button.active{
-    background:transparent !important;color:#ffffff;font-weight:700}
-  /* Every icon reserves the same circle-sized box so nothing
-     shifts when the selection moves — only the selected
-     circle fills lime. */
+    flex-grow:2.05;gap:7px;background:#ececea !important;
+    color:#111110;font-weight:650}
+  /* Only the selected item shows its label */
+  .nav-label{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;
+    line-height:1;transition:max-width .38s cubic-bezier(.22,1,.36,1),
+      opacity .22s ease}
+  #sideNav button.active .nav-label,
+  #bottomBar button.active .nav-label{max-width:150px;opacity:1}
+  /* Grey outline icon when inactive, black filled when selected */
   #sideNav button svg,#bottomBar button svg{
-    stroke-width:2.15;border-radius:50%;background:transparent;
-    transition:transform .22s cubic-bezier(.22,.9,.28,1),
-      color .2s ease,background-color .25s ease}
+    width:21px;height:21px;flex:0 0 21px;padding:0;border-radius:0;
+    background:transparent;stroke-width:1.9;
+    transition:transform .22s cubic-bezier(.22,.9,.28,1),color .2s ease}
   #sideNav button.active svg,#bottomBar button.active svg{
-    color:#111110;background:#cdf463;
-    box-shadow:0 3px 10px rgba(205,244,99,.35)}
-  /* Sliding dark-grey segment behind the selected item */
-  #bottomBar::before{
-    background:#2b2b28;box-shadow:none;
-    transition:transform .42s cubic-bezier(.22,1,.36,1),
-      opacity .2s ease,background-color .22s ease}
-  /* Mobile icon circle: 22px box, glyph stays 18px, label below */
-  #bottomBar button svg{
-    width:22px;height:22px;flex:0 0 22px;padding:2px}
+    color:#111110;fill:currentColor;stroke-width:1.7;box-shadow:none}
+  /* The oval is the button itself now — no sliding pill behind it */
+  #bottomBar::before{display:none}
   #bottomBar button:focus-visible,#sideNav button:focus-visible{
-    outline:2px solid #cdf463}
+    outline:2px solid var(--red);outline-offset:2px}
   @media(hover:hover) and (pointer:fine){
     #sideNav button:not(.active):hover,
     #bottomBar button:not(.active):hover{
-      background:rgba(255,255,255,.08);color:#ffffff}
+      background:rgba(17,17,16,.05);color:#444440}
+    #sideNav button.active:hover,#bottomBar button.active:hover{
+      background:#e6e6e3 !important}
   }
   @media(min-width:900px){
     html:not(.is-phone) .sidebar{
-      background:#111110;border:0;border-radius:999px;color:#f5f5f2;
+      background:#ffffff;border:1px solid rgba(17,17,16,.06);
+      border-radius:999px;color:#111110;width:482px;height:56px;padding:5px;
       -webkit-backdrop-filter:none;backdrop-filter:none;
-      box-shadow:0 18px 40px rgba(17,17,16,.30),
-        0 4px 12px rgba(17,17,16,.18),
-        inset 0 1px 0 rgba(255,255,255,.09);
+      box-shadow:0 12px 32px rgba(17,17,16,.12),
+        0 2px 8px rgba(17,17,16,.06);
       transition:background-color .22s ease,box-shadow .22s ease}
-    html:not(.is-phone) #sideNav::before{
-      background:#2b2b28;box-shadow:none;
-      transition:transform .42s cubic-bezier(.22,1,.36,1),
-        opacity .2s ease,background-color .22s ease}
-    /* Desktop icon circle: 24px box, glyph stays 17px */
-    html:not(.is-phone) #sideNav button{gap:5px}
+    html:not(.is-phone) #sideNav{width:100%}
+    html:not(.is-phone) #sideNav::before{display:none}
+    html:not(.is-phone) #sideNav button{
+      flex:1 1 0;width:auto;height:44px;min-height:44px;
+      padding:0 8px;font-size:14.5px}
+    html:not(.is-phone) #sideNav button.active{flex-grow:2.05}
     html:not(.is-phone) #sideNav button svg{
-      width:24px;height:24px;flex:0 0 24px;padding:3.5px}
+      width:21px;height:21px;flex:0 0 21px;padding:0}
   }
-  /* Main CTA arrow: lime circle, black glyph (both themes) */
-  .find-arrow{background:#cdf463;color:#111110}
-  /* Dark mode: same black capsule + lime chip, deeper shadow
-     and a faint top edge so it lifts off the dark page */
+  /* Malayalam labels are longer — give the selected oval more room */
+  html[data-lang="ml"] #sideNav button{font-size:13.5px}
+  html[data-lang="ml"] #bottomBar button{font-size:12px}
+  html[data-lang="ml"] #bottomBar button.active{flex-grow:2.4}
+  /* Main CTA arrow: back to the site red, white arrow */
+  .find-arrow{background:var(--red);color:#ffffff;box-shadow:none}
+  /* Dark mode: same capsule inverted, still no green */
   html[data-theme="dark"] #bottomBar{
-    background:#1a1a19;border:0;color:#f5f5f2;
-    box-shadow:0 18px 40px rgba(0,0,0,.65),
-      0 4px 12px rgba(0,0,0,.5),
-      inset 0 1px 0 rgba(255,255,255,.10)}
+    background:#1c1c1b;border:1px solid rgba(255,255,255,.09);color:#f5f5f2;
+    box-shadow:0 12px 32px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4)}
   html[data-theme="dark"] #sideNav button,
   html[data-theme="dark"] #bottomBar button{color:#a8a8a2}
   html[data-theme="dark"] #sideNav button.active,
-  html[data-theme="dark"] #bottomBar button.active{color:#ffffff}
+  html[data-theme="dark"] #bottomBar button.active{
+    background:#333331 !important;color:#f5f5f2}
   html[data-theme="dark"] #sideNav button.active svg,
-  html[data-theme="dark"] #bottomBar button.active svg{
-    color:#111110;background:#cdf463}
-  html[data-theme="dark"] #bottomBar::before{
-    background:#333331;box-shadow:none}
+  html[data-theme="dark"] #bottomBar button.active svg{color:#f5f5f2}
   @media(hover:hover) and (pointer:fine){
     html[data-theme="dark"] #sideNav button:not(.active):hover,
     html[data-theme="dark"] #bottomBar button:not(.active):hover{
-      background:rgba(255,255,255,.08);color:#ffffff}
+      background:rgba(255,255,255,.07);color:#ffffff}
+    html[data-theme="dark"] #sideNav button.active:hover,
+    html[data-theme="dark"] #bottomBar button.active:hover{
+      background:#3a3a37 !important}
   }
   @media(min-width:900px){
     html[data-theme="dark"]:not(.is-phone) .sidebar{
-      background:#1a1a19;border:0;color:#f5f5f2;
-      box-shadow:0 18px 40px rgba(0,0,0,.65),
-        0 4px 12px rgba(0,0,0,.5),
-        inset 0 1px 0 rgba(255,255,255,.10)}
-    html[data-theme="dark"]:not(.is-phone) #sideNav::before{
-      background:#333331;box-shadow:none}
+      background:#1c1c1b;border:1px solid rgba(255,255,255,.09);color:#f5f5f2;
+      box-shadow:0 12px 32px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4)}
   }
   @media(prefers-reduced-motion:reduce){
-    #sideNav::before,#bottomBar::before,
     html:not(.is-phone) .sidebar,#bottomBar,
+    #sideNav button,#bottomBar button,.nav-label,
     #sideNav button svg,#bottomBar button svg{transition:none}
+    #sideNav button.active svg,#bottomBar button.active svg{animation:none}
   }
 </style>
 </head>
@@ -2929,10 +2947,10 @@ window.KUDUKA_IMAGES = {
   <aside class="sidebar">
     <button class="brand" type="button" data-home aria-label="Chillarakudukka — go to dashboard"><span class="logo" aria-hidden="true"><img data-kuduka="logo" alt="" width="494" height="495" /></span><span class="brand-text"><span class="brand-name">Chillarakudukka</span><span class="brand-sub">Savings Challenge</span></span></button>
     <nav class="side-nav" id="sideNav">
-      <button data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>Dashboard</button>
-      <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Sheet</button>
-      <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3"/><path d="M2.8 9.8h18.4"/><path d="M6.2 15h4"/></svg>Pay</button>
-      <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
+      <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg><span class="nav-label">Dashboard</span></button>
+      <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span class="nav-label">Sheet</span></button>
+      <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3"/><path d="M2.8 9.8h18.4"/><path d="M6.2 15h4"/></svg><span class="nav-label">Pay</span></button>
+      <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Settings</span></button>
     </nav>
     <div class="side-foot">
       <div class="label total-label">Total saved</div>
@@ -3048,7 +3066,8 @@ window.KUDUKA_IMAGES = {
           </div>
         </div>
         <div class="chart-summary" id="chartSummary"></div>
-        <div class="chart-bars" id="chartBars" role="img" aria-label="Saved amounts chart"></div>
+        <div class="chart-detail" id="chartDetail" aria-live="polite">Tap a bar to see its total</div>
+        <div class="chart-bars" id="chartBars" role="group" aria-label="Saved amounts chart — tap a bar to see its total"></div>
         <div class="chart-empty" id="chartEmpty" hidden>Save a box and it will show here.</div>
       </div>
       <div class="segmented" id="filterSeg" role="tablist" aria-label="Filter boxes">
@@ -3782,10 +3801,10 @@ window.KUDUKA_IMAGES = {
 
 <!-- Bottom bar: mobile -->
 <nav class="bottombar" id="bottomBar" aria-label="Main">
-  <button data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>Dashboard</button>
-  <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>Sheet</button>
-  <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3"/><path d="M2.8 9.8h18.4"/><path d="M6.2 15h4"/></svg>Pay</button>
-  <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
+  <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg><span class="nav-label">Dashboard</span></button>
+  <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span class="nav-label">Sheet</span></button>
+  <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3"/><path d="M2.8 9.8h18.4"/><path d="M6.2 15h4"/></svg><span class="nav-label">Pay</span></button>
+  <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Settings</span></button>
 </nav>
 
 <!-- Sticky action bar for the selected box -->
@@ -4291,8 +4310,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("shareAppBtn").addEventListener("click", shareApp);
   $("footShare").addEventListener("click", shareApp);
 
-  /* ---------- saved chart: this week / last 6 months ---------- */
+  /* ---------- saved chart: this week / last 6 months ----------
+     Tapping a bar selects it: the headline shows that day's /
+     month's total and the detail line keeps the week / month
+     total. Tapping it again (or switching Week/Month) returns
+     the headline to the week / month total. */
   var chartMode = "week";
+  var chartSel = null;
   function chartData(){
     var now = new Date(); now.setHours(0, 0, 0, 0);
     var cols = [];
@@ -4358,46 +4382,74 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     } else {
       prevTotal = cols[cols.length - 2].value;
     }
+    if (chartSel !== null && !cols[chartSel]) chartSel = null;
+    var selCol = chartSel !== null ? cols[chartSel] : null;
     var badge = "";
-    if (prevTotal > 0){
+    if (!selCol && prevTotal > 0){
       var pct = Math.round((periodTotal - prevTotal) / prevTotal * 100);
       badge = '<span class="chart-badge' + (pct < 0 ? " down" : "") + '">' +
         (pct < 0 ? "▼ " : "▲ ") + Math.abs(pct) + "%</span>";
-    } else if (periodTotal > 0){
+    } else if (!selCol && periodTotal > 0){
       badge = '<span class="chart-badge">▲ New</span>';
     }
-    $("chartSummary").innerHTML = "₹" + fmt(periodTotal) + badge +
-      '<span class="per">' +
-      (chartMode === "week" ? "this week" : "this month") + "</span>";
+    if (selCol){
+      $("chartSummary").innerHTML = "₹" + fmt(selCol.value) +
+        '<span class="per">' + selCol.title + "</span>";
+      $("chartDetail").textContent =
+        (chartMode === "week" ? "This week total ₹" : "This month total ₹") +
+        fmt(periodTotal);
+    } else {
+      $("chartSummary").innerHTML = "₹" + fmt(periodTotal) + badge +
+        '<span class="per">' +
+        (chartMode === "week" ? "this week" : "this month") + "</span>";
+      $("chartDetail").textContent = "Tap a bar to see its total";
+    }
     $("chartBars").setAttribute("aria-label",
       "Saved ₹" + fmt(periodTotal) +
-      (chartMode === "week" ? " this week" : " this month"));
+      (chartMode === "week" ? " this week" : " this month") +
+      " — tap a bar to see its total");
     /* Highlight the highest bar; today / this month wins ties,
        and is highlighted when nothing is saved yet. */
     var nowIdx = cols.reduce(function(a, c, i){ return c.now ? i : a; }, 0);
     var hiIdx = (max > 0 && cols[nowIdx].value < max)
       ? cols.reduce(function(a, c, i){ return c.value > cols[a].value ? i : a; }, 0)
       : nowIdx;
+    var selIdx = chartSel !== null ? chartSel : hiIdx;
     $("chartBars").innerHTML = cols.map(function(c, i){
-      var h = c.value > 0 ? Math.max(12, Math.round(c.value / max * 74)) : 5;
-      var tip = i === hiIdx
-        ? '<div class="chart-tip">' + c.title + " · ₹" + fmt(c.value) +
-          '</div><div class="chart-dot"></div>'
+      var h = c.value > 0 ? Math.max(10, Math.round(c.value / max * 56)) : 5;
+      var tip = i === selIdx
+        ? '<span class="chart-tip">' + c.title + " · ₹" + fmt(c.value) +
+          '</span><span class="chart-dot"></span>'
         : "";
-      return '<div class="chart-col' + (c.now ? " now" : "") +
-        (i === hiIdx && i === 0 ? " tip-first" : "") +
-        (i === hiIdx && i === cols.length - 1 ? " tip-last" : "") +
-        '" title="' + c.title + ": ₹" + fmt(c.value) + '">' + tip +
-        '<div class="chart-bar' + (c.value > 0 ? " has" : "") +
-        (i === hiIdx ? " hi" : "") + '" style="--bh:' + h + '"></div>' +
-        '<div class="chart-lab">' + c.label + "</div></div>";
+      return '<button type="button" class="chart-col' + (c.now ? " now" : "") +
+        (i === chartSel ? " sel" : "") +
+        (i === selIdx && i === 0 ? " tip-first" : "") +
+        (i === selIdx && i === cols.length - 1 ? " tip-last" : "") +
+        '" data-chart-idx="' + i + '" aria-pressed="' +
+        (i === chartSel ? "true" : "false") +
+        '" aria-label="' + c.title + ": ₹" + fmt(c.value) + ' saved">' + tip +
+        '<span class="chart-bar' + (c.value > 0 ? " has" : "") +
+        (i === selIdx ? " hi" : "") + '" style="--bh:' + h + '"></span>' +
+        '<span class="chart-lab">' + c.label + "</span></button>";
     }).join("");
     $("chartEmpty").hidden =
       cols.reduce(function(s, c){ return s + c.value; }, 0) > 0;
   }
+  $("chartBars").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-chart-idx]") : null;
+    if (!b) return;
+    var idx = Number(b.getAttribute("data-chart-idx"));
+    chartSel = chartSel === idx ? null : idx;
+    renderChart();
+    if (typeof applyLang === "function") applyLang();
+    var nb = document.querySelector(
+      '#chartBars [data-chart-idx="' + idx + '"]');
+    if (nb) nb.focus({ preventScroll: true });
+  });
   document.querySelectorAll("#chartSeg button").forEach(function(b){
     b.addEventListener("click", function(){
       chartMode = b.getAttribute("data-chart");
+      chartSel = null;
       document.querySelectorAll("#chartSeg button").forEach(function(x){
         var on = x === b;
         x.classList.toggle("active", on);
@@ -5649,6 +5701,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Saved":"സേവ് ചെയ്തത്","Week":"ആഴ്ച","Month":"മാസം",
     "this week":"ഈ ആഴ്ച","this month":"ഈ മാസം","▲ New":"▲ പുതിയത്",
     "Save a box and it will show here.":"ഒരു ബോക്സ് സേവ് ചെയ്യൂ, അത് ഇവിടെ കാണിക്കും.",
+    "Tap a bar to see its total":"ആകെ തുക കാണാൻ ഒരു ബാറിൽ തൊടുക",
     "Challenge":"ചലഞ്ച്","Custom challenge":"ഇഷ്ടാനുസൃത ചലഞ്ച്",
     "Choose your boxes. Default is 100 boxes, ₹20 to ₹2,000. Changing it resets your boxes and streak.":
       "നിങ്ങളുടെ ബോക്സുകൾ തിരഞ്ഞെടുക്കുക. ഡിഫോൾട്ട് 100 ബോക്സുകൾ, ₹20 മുതൽ ₹2,000 വരെ. മാറ്റിയാൽ ബോക്സുകളും സ്ട്രീക്കും റീസെറ്റ് ആകും.",
@@ -5674,6 +5727,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     [/^New challenge started — (\d+) boxes 🎉$/,
      "പുതിയ ചലഞ്ച് തുടങ്ങി — $1 ബോക്സുകൾ 🎉"],
     [/^All (\d+) done — kuduka is full!$/, "$1-ഉം പൂർത്തിയായി — കുടുക്ക നിറഞ്ഞു!"],
+    [/^This week total ₹([\d,]+)$/, "ഈ ആഴ്ച ആകെ ₹$1"],
+    [/^This month total ₹([\d,]+)$/, "ഈ മാസം ആകെ ₹$1"],
     [/^(\d+) day streak$/, "$1 ദിവസ സ്ട്രീക്ക്"],
     [/^(\d+)\/5 save days this week · Freeze ready$/, "$1/5 സേവ് ദിവസങ്ങൾ ഈ ആഴ്ച · ഫ്രീസ് തയ്യാറാണ്"],
     [/^(\d+)\/5 save days this week · Freeze used$/, "$1/5 സേവ് ദിവസങ്ങൾ ഈ ആഴ്ച · ഫ്രീസ് ഉപയോഗിച്ചു"],
