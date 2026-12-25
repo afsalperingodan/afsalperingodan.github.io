@@ -2766,6 +2766,109 @@ window.KUDUKA_IMAGES = {
   @media print{.intro-scrim,.confetti-canvas{display:none !important}}
   /* Compact bars everywhere now that the chart sits on Sheet */
   .chart-bar{height:calc(var(--bh,4)*.62px)}
+
+  /* ===== Navigation: floating capsule (Pinterest reference) =====
+     Navigation only — desktop top nav + mobile bottom nav.
+     One long light-grey capsule with no hard border and a soft
+     diffuse shadow; the selected item sits on a white raised
+     segment (the existing sliding pill, restyled) with its icon
+     in a darker grey circle. Icons are bold black, labels stay.
+     Sizes, positions and the one-window dashboard shell are
+     unchanged: desktop buttons stay 116×40 in the 50px capsule,
+     mobile buttons stay 44px in the 54px bar. Dark mode is the
+     same capsule inverted: dark grey shell, lighter raised
+     segment, darker circle behind the selected icon. */
+  #bottomBar{
+    background:#e2e2df;border:0;border-radius:999px;color:#111110;
+    box-shadow:0 14px 34px rgba(17,17,16,.15),
+      0 3px 10px rgba(17,17,16,.08),
+      inset 0 1px 0 rgba(255,255,255,.65);
+    transition:background-color .22s ease,box-shadow .22s ease}
+  #sideNav button,#bottomBar button{color:#4a4a46;border-radius:999px}
+  #sideNav button.active,#bottomBar button.active{
+    background:transparent !important;color:#111110;font-weight:700}
+  /* Bold black icons; every icon reserves the same circle-sized
+     box so nothing shifts when the selection moves — only the
+     selected circle fills with the darker grey. */
+  #sideNav button svg,#bottomBar button svg{
+    stroke-width:2.15;border-radius:50%;background:transparent;
+    transition:transform .22s cubic-bezier(.22,.9,.28,1),
+      color .2s ease,background-color .25s ease}
+  #sideNav button.active svg,#bottomBar button.active svg{
+    color:#111110;background:#d6d6d2}
+  /* Sliding white raised segment behind the selected item */
+  #bottomBar::before{
+    background:#ffffff;box-shadow:0 4px 14px rgba(17,17,16,.16),
+      0 1px 4px rgba(17,17,16,.10),
+      inset 0 1px 0 rgba(255,255,255,.9);
+    transition:transform .42s cubic-bezier(.22,1,.36,1),
+      opacity .2s ease,background-color .22s ease,box-shadow .22s ease}
+  /* Mobile icon circle: 22px box, glyph stays 18px, label below */
+  #bottomBar button svg{
+    width:22px;height:22px;flex:0 0 22px;padding:2px}
+  @media(hover:hover) and (pointer:fine){
+    #sideNav button:not(.active):hover,
+    #bottomBar button:not(.active):hover{
+      background:rgba(255,255,255,.5);color:#111110}
+  }
+  @media(min-width:900px){
+    html:not(.is-phone) .sidebar{
+      background:#e2e2df;border:0;border-radius:999px;color:#111110;
+      -webkit-backdrop-filter:none;backdrop-filter:none;
+      box-shadow:0 14px 34px rgba(17,17,16,.15),
+        0 3px 10px rgba(17,17,16,.08),
+        inset 0 1px 0 rgba(255,255,255,.65);
+      transition:background-color .22s ease,box-shadow .22s ease}
+    html:not(.is-phone) #sideNav::before{
+      background:#ffffff;box-shadow:0 4px 14px rgba(17,17,16,.16),
+        0 1px 4px rgba(17,17,16,.10),
+        inset 0 1px 0 rgba(255,255,255,.9);
+      transition:transform .42s cubic-bezier(.22,1,.36,1),
+        opacity .2s ease,background-color .22s ease,box-shadow .22s ease}
+    /* Desktop icon circle: 24px box, glyph stays 17px */
+    html:not(.is-phone) #sideNav button{gap:5px}
+    html:not(.is-phone) #sideNav button svg{
+      width:24px;height:24px;flex:0 0 24px;padding:3.5px}
+  }
+  /* Dark equivalent: dark grey capsule, lighter raised segment,
+     darker circle behind the selected (white) icon */
+  html[data-theme="dark"] #bottomBar{
+    background:#242422;border:0;color:#f5f5f2;
+    box-shadow:0 14px 34px rgba(0,0,0,.55),
+      0 3px 10px rgba(0,0,0,.4),
+      inset 0 1px 0 rgba(255,255,255,.07)}
+  html[data-theme="dark"] #sideNav button,
+  html[data-theme="dark"] #bottomBar button{color:#bdbdb6}
+  html[data-theme="dark"] #sideNav button.active,
+  html[data-theme="dark"] #bottomBar button.active{color:#ffffff}
+  html[data-theme="dark"] #sideNav button.active svg,
+  html[data-theme="dark"] #bottomBar button.active svg{
+    color:#ffffff;background:#2b2b28}
+  html[data-theme="dark"] #bottomBar::before{
+    background:#3f3f3c;box-shadow:0 4px 14px rgba(0,0,0,.5),
+      0 1px 4px rgba(0,0,0,.4),
+      inset 0 1px 0 rgba(255,255,255,.09)}
+  @media(hover:hover) and (pointer:fine){
+    html[data-theme="dark"] #sideNav button:not(.active):hover,
+    html[data-theme="dark"] #bottomBar button:not(.active):hover{
+      background:rgba(255,255,255,.08);color:#ffffff}
+  }
+  @media(min-width:900px){
+    html[data-theme="dark"]:not(.is-phone) .sidebar{
+      background:#242422;border:0;color:#f5f5f2;
+      box-shadow:0 14px 34px rgba(0,0,0,.55),
+        0 3px 10px rgba(0,0,0,.4),
+        inset 0 1px 0 rgba(255,255,255,.07)}
+    html[data-theme="dark"]:not(.is-phone) #sideNav::before{
+      background:#3f3f3c;box-shadow:0 4px 14px rgba(0,0,0,.5),
+        0 1px 4px rgba(0,0,0,.4),
+        inset 0 1px 0 rgba(255,255,255,.09)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    #sideNav::before,#bottomBar::before,
+    html:not(.is-phone) .sidebar,#bottomBar,
+    #sideNav button svg,#bottomBar button svg{transition:none}
+  }
 </style>
 </head>
 <body>
