@@ -1678,9 +1678,11 @@ window.KUDUKA_IMAGES = {
   #page-dashboard .total{
     font-family:inherit;
     font-weight:400;letter-spacing:0;line-height:1;margin:8px 0 0 -2px}
-  /* "total saved" label: all small letters in the standard page font */
+  /* "Total saved" label: same font as the "Days streak" caption
+     (.stat .cap) — standard page font, regular weight, muted */
   .label.total-label{font-family:inherit;text-transform:none;
-    letter-spacing:.01em;font-weight:600;font-size:14px}
+    letter-spacing:-.01em;font-weight:400;font-size:14px;
+    line-height:1.3;color:var(--muted)}
   .dash-foot{display:flex;align-items:center;justify-content:space-between;
     gap:16px;margin-top:14px}
   .dash-wordmark{display:none}
@@ -2433,6 +2435,53 @@ window.KUDUKA_IMAGES = {
     main>.mobile-brand{position:static;background:none;
       -webkit-backdrop-filter:none;backdrop-filter:none;border-bottom:0}
   }
+
+  /* ===== Streak day circles fully visible + "Total saved" label =====
+     On shorter desktop windows the red streak card was squeezed by
+     the one-window dashboard, so the week circles at its bottom
+     were cut in half. The streak card's insides now scale with the
+     window height (big number, spacing, circle size), the circles
+     never shrink, and on very short windows the dashboard scrolls
+     instead of clipping them. The "Total saved" label matches the
+     "Days streak" caption size at every width. */
+  .card-streak .week{flex:0 0 auto}
+  .card-streak .week .wdot{flex:0 0 auto}
+  @media(min-width:900px) and (max-width:1120px){
+    .label.total-label{font-size:13px}
+  }
+  @media(max-width:899px){
+    .label.total-label{font-size:11px;letter-spacing:-.01em}
+  }
+  html.is-phone .label.total-label{font-size:11px;letter-spacing:-.01em}
+  @media(min-width:900px){
+    html:not(.is-phone) #page-dashboard .streak-msg{margin-top:5px}
+    html:not(.is-phone) #page-dashboard .streak-big{
+      font-size:clamp(42px,7dvh,58px);
+      padding-top:clamp(6px,1.6dvh,14px)}
+    html:not(.is-phone) #page-dashboard .streak-meta{margin-top:8px}
+    html:not(.is-phone) #page-dashboard .week{
+      margin-top:auto;padding-top:clamp(8px,1.8dvh,14px)}
+    html:not(.is-phone) #page-dashboard .week .wdot{
+      max-width:clamp(28px,4.6dvh,36px)}
+  }
+  @media(min-width:900px) and (max-height:860px){
+    html:not(.is-phone) #page-dashboard .streak-motivate{
+      font-size:14.5px;line-height:1.4;margin-top:8px;max-width:none}
+  }
+  @media(min-width:900px) and (max-height:760px){
+    html:not(.is-phone) #page-dashboard .card{padding:16px}
+    html:not(.is-phone) #page-dashboard .streak-big{
+      font-size:clamp(38px,6.4dvh,50px);padding-top:6px}
+    html:not(.is-phone) #page-dashboard .week{padding-top:8px}
+    html:not(.is-phone) #page-dashboard .week .wdot{max-width:30px}
+  }
+  /* Too short to fit one window: scroll rather than clip the circles */
+  @media(min-width:900px) and (max-height:640px){
+    html:not(.is-phone) main:has(>#page-dashboard.active){
+      height:auto;min-height:100dvh;overflow:visible}
+    html:not(.is-phone) #page-dashboard .cards{
+      flex:0 0 auto;min-height:340px}
+  }
 </style>
 </head>
 <body>
@@ -2461,7 +2510,7 @@ window.KUDUKA_IMAGES = {
       <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
     </nav>
     <div class="side-foot">
-      <div class="label total-label">total saved</div>
+      <div class="label total-label">Total saved</div>
       <div class="side-total dotfont" id="sideTotal">0</div>
       <div class="side-streak" id="sideStreak">0 day streak</div>
     </div>
@@ -2474,7 +2523,7 @@ window.KUDUKA_IMAGES = {
       <div class="dash-top">
         <div class="total-wrap">
           <div class="total-main">
-            <div class="label total-label">total saved</div>
+            <div class="label total-label">Total saved</div>
             <div class="total" id="dashTotal">0</div>
           </div>
           <figure class="mascot" id="mascot" title="Tap kuduka">
@@ -2868,7 +2917,7 @@ window.KUDUKA_IMAGES = {
           <h2>Finding your way around</h2>
           <div class="guide-rows">
             <div class="guide-row"><div class="k">Dashboard</div>
-              <div class="v">“total saved” in dotted numbers, kuduka, your streak,
+              <div class="v">“Total saved” in dotted numbers, kuduka, your streak,
                 boxes done and percent saved. The dotted sheet fills as boxes complete,
                 and <b>Save today</b> suggests the right box for the date.</div></div>
             <div class="guide-row"><div class="k">Sheet</div>
@@ -2888,9 +2937,9 @@ window.KUDUKA_IMAGES = {
           <div class="label guide-kicker">What's new</div>
           <h2>Simple, standard, same everywhere</h2>
           <div class="guide-rows">
-            <div class="guide-row"><div class="k">total saved</div>
+            <div class="guide-row"><div class="k">Total saved</div>
               <div class="v">The dashboard total is shown in dotted numbers under a
-                small lowercase <b>total saved</b> label — no rupee symbol, just the
+                small <b>Total saved</b> label — no rupee symbol, just the
                 amount you have filled so far.</div></div>
             <div class="guide-row"><div class="k">Sticky header</div>
               <div class="v">The logo and title stay at the top while you scroll, on a
