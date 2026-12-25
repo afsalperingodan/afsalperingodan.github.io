@@ -2925,6 +2925,18 @@ window.KUDUKA_IMAGES = {
     #sideNav button svg,#bottomBar button svg{transition:none}
     #sideNav button.active svg,#bottomBar button.active svg{animation:none}
   }
+
+  /* ===== Total saved amount: fixed size =====
+     Exactly 60px on desktop and 40px on mobile/phone, at every
+     window width and height — no responsive scaling. Placed last
+     so it wins over every earlier .total rule. */
+  @media(min-width:900px){
+    html:not(.is-phone) #page-dashboard .total{font-size:60px}
+  }
+  @media(max-width:899px){
+    #page-dashboard .total{font-size:40px}
+  }
+  html.is-phone #page-dashboard .total{font-size:40px}
 </style>
 </head>
 <body>
