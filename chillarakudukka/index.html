@@ -3352,7 +3352,7 @@ window.KUDUKA_IMAGES = {
   }
   /* 200-box challenge: 20 across, tighter gap so dots stay round
      and readable instead of being eaten by the spacing */
-  #page-dashboard .card-sheet .dots:has(>i:nth-child(101)){gap:4.25px}
+  #page-dashboard .card-sheet .dots:has(>:nth-child(101)){gap:4.25px}
 
   /* ===== Guide v4 (2026-12-26): current-UI diagram + plan cards =====
      The diagram mirrors the live dashboard: Total saved + kuduka,
@@ -3420,6 +3420,60 @@ window.KUDUKA_IMAGES = {
   html.is-phone .gd-cards{grid-template-columns:1fr}
   html.is-phone .gd-dots{width:min(85%,250px)}
   html.is-phone .guide-moods{grid-template-columns:repeat(3,1fr)}
+  /* ===== Dashboard dot pay + surprised kuduka (2026-12-26) =====
+     The Sheet card dots are tappable: an unsaved dot selects its
+     box (black, a little bigger), a black amount + Pay bar appears
+     directly below the card, and kuduka melts to his surprised /
+     excited face. Saved (red) dots never select. The wrapper is
+     the grid item (order 1, where the Sheet card sat), so the
+     desktop three-card row and the mobile stack are unchanged;
+     on desktop the card simply gives the bar its height. */
+  .sheet-col{order:1;display:flex;flex-direction:column;gap:10px;
+    min-width:0;min-height:0}
+  .sheet-col .card-sheet{flex:1 1 auto;order:initial;cursor:pointer}
+  .sheet-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .sheet-hint{color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap}
+  #page-dashboard .card-sheet .dots button.dot{
+    appearance:none;-webkit-appearance:none;border:0;padding:0;margin:0;
+    display:block;width:100%;min-height:0;aspect-ratio:1;border-radius:50%;
+    background:#d9d9d6;cursor:pointer;position:relative;touch-action:manipulation;
+    transition:transform .2s cubic-bezier(.34,1.56,.64,1),background-color .18s ease}
+  /* bigger touch target than the visible dot, without moving it */
+  #page-dashboard .card-sheet .dots button.dot::after{
+    content:"";position:absolute;inset:-4px;border-radius:50%}
+  #page-dashboard .card-sheet .dots button.dot:active{transform:scale(1.22)}
+  @media(hover:hover) and (pointer:fine){
+    #page-dashboard .card-sheet .dots button.dot:hover{transform:scale(1.2);
+      background:#bdbdb8}
+    #page-dashboard .card-sheet .dots button.dot.sel:hover{background:var(--ink)}
+  }
+  #page-dashboard .card-sheet .dots button.dot.sel{
+    background:var(--ink);transform:scale(1.38)}
+  #page-dashboard .card-sheet .dots button.dot:focus-visible{
+    outline:2px solid var(--red);outline-offset:3px}
+  html[data-theme="dark"] #page-dashboard .card-sheet .dots button.dot{background:#3d3d3a}
+  html[data-theme="dark"] #page-dashboard .card-sheet .dots button.dot.sel{background:var(--ink)}
+  .dot-pay{display:flex;align-items:center;gap:14px;background:#171716;color:#f5f5f2;
+    border-radius:24px;padding:12px 12px 12px 20px;
+    animation:dotPayIn .32s cubic-bezier(.22,1,.36,1)}
+  @keyframes dotPayIn{from{opacity:0;transform:translateY(-8px) scale(.98)}
+    to{opacity:1;transform:none}}
+  .dot-pay-amt{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1}
+  .dot-pay-amt .label{color:#a8a8a2}
+  .dot-pay-amt strong{font-size:30px;font-weight:300;line-height:1;white-space:nowrap}
+  .dot-pay .btn{flex:0 0 auto;min-height:50px;padding:12px 30px;font-size:16px}
+  @media(max-width:899px){
+    .dot-pay{border-radius:22px;padding:10px 10px 10px 18px}
+    .dot-pay-amt strong{font-size:27px}
+    .dot-pay .btn{min-height:48px;padding:11px 26px}
+  }
+  html.is-phone .dot-pay{border-radius:22px;padding:10px 10px 10px 18px}
+  html.is-phone .dot-pay-amt strong{font-size:27px}
+  html.is-phone .dot-pay .btn{min-height:48px;padding:11px 26px}
+  @media(prefers-reduced-motion:reduce){
+    .dot-pay{animation:none}
+    #page-dashboard .card-sheet .dots button.dot{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -3490,11 +3544,17 @@ window.KUDUKA_IMAGES = {
           <div class="streak-meta" id="streakMeta">0/5 save days this week · Freeze ready</div>
           <div class="week" id="weekDots"></div>
         </div>
-        <button class="card card-sheet" id="sheetCard" aria-label="Open the sheet">
-          <div class="label">Sheet</div>
-          <div class="dots" id="sheetDots"></div>
-          <div class="sheet-count"><span id="sheetCount">0</span><small id="sheetCountTotal">/ 100 boxes</small></div>
-        </button>
+        <div class="sheet-col">
+          <div class="card card-sheet" id="sheetCard" title="Open the sheet">
+            <div class="sheet-head"><div class="label">Sheet</div><span class="sheet-hint">Tap a dot to pick</span></div>
+            <div class="dots" id="sheetDots" role="group" aria-label="Savings boxes — tap an unsaved dot to select that amount"></div>
+            <div class="sheet-count"><span id="sheetCount">0</span><small id="sheetCountTotal">/ 100 boxes</small></div>
+          </div>
+          <div class="dot-pay" id="dotPay" hidden>
+            <div class="dot-pay-amt"><span class="label">Your box</span><strong id="dotPayAmt">₹0</strong></div>
+            <button class="btn btn-red" id="dotPayBtn" type="button">Pay</button>
+          </div>
+        </div>
         <div class="card card-save">
           <div class="label">Save today</div>
           <p class="save-sub" id="saveSub">Any box, any order — small on tight days, big on good days.</p>
@@ -3946,7 +4006,14 @@ window.KUDUKA_IMAGES = {
             small box on a tight day — the order is entirely yours. Tap the selected box
             again to deselect it. Use the <b>All / Remaining / Done</b> filter to see what
             is left.</p>
-          <p>On the <b>Dashboard</b>, <b>Save today</b> helps you choose:</p>
+          <p>Quick pick, without leaving the <b>Dashboard</b>: tap any grey dot on
+            the <b>Sheet</b> card. The dot turns black and grows a little, the amount
+            and a <b>Pay</b> button appear right below the card, and kuduka looks
+            surprised. Tap <b>Pay</b> to open the Pay page with that amount and its QR
+            already ready. Tap the black dot again to deselect it, or tap another dot
+            to change the amount. Red dots are already saved, so they never select —
+            tapping the card itself still opens the full Sheet.</p>
+          <p>On the <b>Dashboard</b>, <b>Save today</b> also helps you choose:</p>
           <div class="guide-rows">
             <div class="guide-row"><div class="k">Kuduka suggests</div>
               <div class="v">One tap picks a box that fits the day of the month — bigger in
@@ -5724,6 +5791,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
     }
     if (Date.now() < celebrateUntil){ mood = celebrateMood; moodCap = celebrateCap; }
+    /* a dashboard-dot surprise holds while that dot stays selected;
+       any other selection change (sheet, Save today, marking saved)
+       ends it and kuduka melts back to his activity mood */
+    if (kuduka.dotSurpriseAmt != null && state.selected !== kuduka.dotSurpriseAmt){
+      kuduka.dotSurpriseAmt = null;
+      clearTimeout(kuduka.tempTimer); kuduka.tempUntil = 0;
+    }
     if (Date.now() < kuduka.tempUntil){
       kuduka.mood = mood; kuduka.cap = moodCap;  /* flash keeps the face */
     } else setMascotMood(mood, moodCap);
@@ -5753,10 +5827,32 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "repeat(" + (challenge.count > 100 ? 20 : 10) + ",1fr)";
     var dots = "";
     AMOUNTS.forEach(function(amt){
-      var cls = isDone(amt) ? "done" : (state.selected === amt ? "sel" : "");
-      dots += '<i class="' + cls + '"></i>';
+      if (isDone(amt)){
+        dots += '<i class="done" data-amt="' + amt + '" title="₹' + fmt(amt) +
+                ' saved" aria-hidden="true"></i>';
+      } else {
+        var sel = state.selected === amt;
+        dots += '<button type="button" class="dot' + (sel ? " sel" : "") +
+                '" data-amt="' + amt + '" aria-pressed="' + (sel ? "true" : "false") +
+                '" aria-label="' + (sel
+                  ? "₹" + fmt(amt) + " box selected — tap to deselect"
+                  : "Select the ₹" + fmt(amt) + " box") +
+                '" title="₹' + fmt(amt) + '"></button>';
+      }
     });
     $("sheetDots").innerHTML = dots;
+    document.querySelectorAll("#sheetDots button.dot").forEach(function(b){
+      b.addEventListener("click", function(e){
+        e.stopPropagation();   /* a dot picks a box; the card opens the Sheet */
+        pickDashboardDot(Number(b.getAttribute("data-amt")));
+      });
+    });
+    document.querySelectorAll("#sheetDots i.done").forEach(function(d){
+      d.addEventListener("click", function(e){
+        e.stopPropagation();   /* saved dots never select */
+        toast("₹" + fmt(Number(d.getAttribute("data-amt"))) + " is already saved ✓");
+      });
+    });
     $("sheetCount").textContent = boxes;
 
     /* Muse widget: same dots, done filled, the rest grey */
@@ -5791,8 +5887,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     renderChart();
 
-    /* selected card */
+    /* selected card + the amount/Pay bar below the Sheet card */
     var hasSel = state.selected !== null && !isDone(state.selected);
+    $("dotPay").hidden = !hasSel;
+    if (hasSel) $("dotPayAmt").textContent = "₹" + fmt(state.selected);
     $("dashSelected").hidden = !hasSel;
     $("dashPick").hidden = hasSel;
     if (hasSel){
@@ -6132,6 +6230,33 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("dashChangeBtn").addEventListener("click", function(){ go("sheet"); });
   $("dashPickBtn").addEventListener("click", function(){ go("sheet"); });
   $("sheetCard").addEventListener("click", function(){ go("sheet"); });
+  /* Dashboard dots: tap an unsaved dot to select its box — it turns
+     black and grows, the amount + Pay bar appears below the Sheet
+     card, and kuduka melts live to his surprised/excited face.
+     Tap the black dot again to deselect; tap another dot to move
+     the selection (and the surprise) to that amount. */
+  function pickDashboardDot(amt){
+    if (isDone(amt)) return;          /* saved dots never select */
+    if (state.selected === amt){
+      state.selected = null;
+      kuduka.dotSurpriseAmt = null;
+      clearTimeout(kuduka.tempTimer); kuduka.tempUntil = 0;
+      persist(); renderAll();         /* kuduka melts back to his mood */
+      return;
+    }
+    state.selected = amt;
+    $("saveAmtInput").value = amt;
+    persist();
+    kuduka.dotSurpriseAmt = amt;   /* surprise holds while selected */
+    kudukaFlash("excited",
+      amt >= maxBox() / 2 ? "Wow! ₹" + fmt(amt) + "?!"
+                          : "Oh! A ₹" + fmt(amt) + " box!", 600000);
+    renderAll();
+  }
+  $("dotPayBtn").addEventListener("click", function(){
+    if (state.selected === null || isDone(state.selected)) return;
+    go("pay");   /* Pay page, amount + QR already preselected */
+  });
   $("payChangeBtn").addEventListener("click", function(){ go("sheet"); });
 
 
@@ -6391,6 +6516,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Find my box":"എന്റെ ബോക്സ് കണ്ടെത്തുക",
     "Surprise me — pick a random box":"സർപ്രൈസ് — ഒരു ബോക്സ് തിരഞ്ഞെടുക്കുക",
     "Your box":"നിങ്ങളുടെ ബോക്സ്","Change":"മാറ്റുക","Pick amount":"തുക തിരഞ്ഞെടുക്കുക",
+    "Tap a dot to pick":"തിരഞ്ഞെടുക്കാൻ ഒരു ഡോട്ടിൽ തൊടുക",
     "How it works":"എങ്ങനെ പ്രവർത്തിക്കുന്നു","Pick a box":"ഒരു ബോക്സ് തിരഞ്ഞെടുക്കുക",
     "Bigger boxes in salary week (days 1–10), small ones at month-end.":
       "ശമ്പള ആഴ്ചയിൽ (ദിവസം 1–10) വലിയ ബോക്സുകൾ, മാസാവസാനം ചെറിയവ.",
@@ -6676,6 +6802,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     [/^₹([\d,]+) unmarked$/, "₹$1 അടയാളം നീക്കി"],
     [/^₹([\d,]+) is already saved$/, "₹$1 ഇതിനകം സേവ് ചെയ്തു"],
     [/^Your box: ₹([\d,]+)$/, "നിങ്ങളുടെ ബോക്സ്: ₹$1"],
+    [/^Oh! A ₹([\d,]+) box!$/, "ഓ! ₹$1 ബോക്സ്!"],
+    [/^Wow! ₹([\d,]+)\?!$/, "വാവ്! ₹$1?!"],
     [/^Closest box to ₹([\d,]+): ₹([\d,]+)$/, "₹$1-ന് ഏറ്റവും അടുത്ത ബോക്സ്: ₹$2"],
     [/^Suggested box: ₹([\d,]+)$/, "നിർദ്ദേശിച്ച ബോക്സ്: ₹$1"],
     [/^Surprise box: ₹([\d,]+)$/, "സർപ്രൈസ് ബോക്സ്: ₹$1"],
@@ -7156,7 +7284,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function(){
   "use strict";
 
-  /* Service worker + one-time cache purge (build 2026-12-26-guidev4).
+  /* Service worker + one-time cache purge (build 2026-12-26-dotpay).
      Phones were stuck on an old cached index.html (old nav design)
      because the previous service worker kept serving its cache.
      On the first load of this build we unregister any service
@@ -7168,7 +7296,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      once. Scoped strictly to this app's folder — a root-scope or
      foreign registration (e.g. an embedding host's) is untouched,
      and every step is guarded so previews keep working. */
-  var SW_BUILD = "2026-12-26-guidev4";
+  var SW_BUILD = "2026-12-26-dotpay";
   function registerSW(){
     try {
       var reg = navigator.serviceWorker.register(
