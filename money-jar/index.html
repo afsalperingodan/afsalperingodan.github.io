@@ -3327,6 +3327,31 @@ window.KUDUKA_IMAGES = {
   }
   html.is-phone .card-streak .week{gap:6px;margin-top:14px}
   html.is-phone .card-streak .week .wdot{max-width:34px}
+
+  /* ===== Sheet card dots sized to the card (2026-12-26) =====
+     The 10x10 preview was a tiny cluster in the middle of a big
+     card (200px cap on mobile, ~22dvh on desktop). It now fills
+     the card width, centred: full inner width on phones (capped
+     so wide screens don't get an over-tall card), and on desktop
+     full width capped by window height so the one-window
+     dashboard never clips the count below it. */
+  @media(max-width:899px){
+    #page-dashboard .card-sheet .dots{
+      width:min(100%,340px);gap:8px;margin:16px auto 0}
+  }
+  html.is-phone #page-dashboard .card-sheet .dots{
+    width:min(100%,340px);gap:8px;margin:16px auto 0}
+  @media(min-width:900px){
+    html:not(.is-phone) #page-dashboard .card-sheet .dots{
+      width:min(100%,40dvh);gap:9px;margin:auto}
+  }
+  @media(min-width:900px) and (max-height:760px){
+    html:not(.is-phone) #page-dashboard .card-sheet .dots{
+      width:min(100%,38dvh)}
+  }
+  /* 200-box challenge: 20 across, tighter gap so dots stay round
+     and readable instead of being eaten by the spacing */
+  #page-dashboard .card-sheet .dots:has(>i:nth-child(101)){gap:5px}
 </style>
 </head>
 <body>
