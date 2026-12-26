@@ -2989,16 +2989,16 @@ window.KUDUKA_IMAGES = {
   }
 
   /* ===== Total saved amount: fixed size =====
-     Exactly 60px on desktop and 40px on mobile/phone, at every
+     Exactly 52px on desktop and 36px on mobile/phone, at every
      window width and height — no responsive scaling. Placed last
      so it wins over every earlier .total rule. */
   @media(min-width:900px){
-    html:not(.is-phone) #page-dashboard .total{font-size:60px}
+    html:not(.is-phone) #page-dashboard .total{font-size:52px}
   }
   @media(max-width:899px){
-    #page-dashboard .total{font-size:40px}
+    #page-dashboard .total{font-size:36px}
   }
-  html.is-phone #page-dashboard .total{font-size:40px}
+  html.is-phone #page-dashboard .total{font-size:36px}
 
   /* ===== Nav selected oval: one exact size, outline icons =====
      Final word on the capsule (2026-12-26). The little curved grey
@@ -3112,6 +3112,54 @@ window.KUDUKA_IMAGES = {
     #sideNav button svg,#bottomBar button svg,.nav-label{
       transition:none !important}
   }
+
+  /* ===== Sheet page arrangement (2026-12-26) =====
+     Overview graph and amounts sheet as one balanced layout.
+     Desktop: side by side, graph ~40% / sheet ~60%, both starting
+     on the same top line; the graph card sticks while the sheet
+     scrolls, and its bars grow taller so the card holds its own
+     next to the 100 boxes. Mobile/phone: one column — compact
+     graph card on top, then the filter and the amounts sheet.
+     One spacing rhythm throughout (20px desktop, 14px mobile). */
+  #page-sheet .sheet-layout{display:flex;flex-direction:column;gap:14px}
+  #page-sheet .sheet-main{min-width:0}
+  #page-sheet .chart-card{width:100%;margin:0}
+  @media(min-width:900px){
+    html:not(.is-phone) #page-sheet .sheet-layout{
+      display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+      gap:20px;align-items:start}
+    html:not(.is-phone) #page-sheet .chart-card{
+      position:sticky;top:78px;padding:18px 20px 16px;border-radius:24px}
+    html:not(.is-phone) #page-sheet .chart-summary{font-size:26px;margin-top:8px}
+    html:not(.is-phone) #page-sheet .chart-bars{min-height:152px;margin-top:10px}
+    html:not(.is-phone) #page-sheet .chart-bars::before{top:46px}
+    html:not(.is-phone) #page-sheet .chart-bar{
+      height:calc(var(--bh,5)*1.65px);max-width:30px}
+    html:not(.is-phone) #page-sheet .segmented{margin-bottom:14px}
+    html:not(.is-phone) #page-sheet .grid{gap:6px}
+  }
+  @media(min-width:900px) and (max-width:1150px){
+    /* Narrow desktop: the sheet column is ~60%, keep 4-digit
+       amounts comfortably inside their pills. */
+    html:not(.is-phone) #page-sheet .box{padding:2px 2px}
+    html:not(.is-phone) #page-sheet .box .bamt{font-size:13px}
+  }
+  @media(max-width:899px){
+    #page-sheet .chart-card{padding:12px 14px 10px;border-radius:20px}
+    #page-sheet .chart-summary{font-size:21px;margin-top:5px}
+    #page-sheet .chart-bars{min-height:96px;margin-top:4px}
+    #page-sheet .segmented{margin-bottom:12px}
+  }
+  html.is-phone #page-sheet .sheet-layout{
+    display:flex;flex-direction:column;gap:14px}
+  html.is-phone #page-sheet .chart-card{
+    position:static;width:100%;margin:0;padding:12px 14px 10px;
+    border-radius:20px}
+  html.is-phone #page-sheet .chart-summary{font-size:21px;margin-top:5px}
+  html.is-phone #page-sheet .chart-bars{min-height:96px;margin-top:4px}
+  html.is-phone #page-sheet .chart-bar{
+    height:calc(var(--bh,5)*1px);max-width:24px}
+  html.is-phone #page-sheet .segmented{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -3244,6 +3292,7 @@ window.KUDUKA_IMAGES = {
     <section class="page" id="page-sheet">
       <h1 class="page-title">Sheet</h1>
       <p class="page-sub">Tap a box to select that amount. Then tap <b>Pay</b>, save the QR, and scan it from your UPI app — the amount fills in.</p>
+      <div class="sheet-layout">
       <div class="chart-card sheet-chart">
         <div class="chart-head">
           <div class="chart-title">Saved</div>
@@ -3257,12 +3306,15 @@ window.KUDUKA_IMAGES = {
         <div class="chart-bars" id="chartBars" role="group" aria-label="Saved amounts chart — tap a bar to see its total"></div>
         <div class="chart-empty" id="chartEmpty" hidden>Save a box and it will show here.</div>
       </div>
+      <div class="sheet-main">
       <div class="segmented" id="filterSeg" role="tablist" aria-label="Filter boxes">
         <button data-filter="all" class="active">All</button>
         <button data-filter="left">Remaining</button>
         <button data-filter="done">Done</button>
       </div>
       <div class="grid" id="boxGrid"></div>
+      </div>
+      </div>
     </section>
 
     <!-- ============ PAY ============ -->
@@ -6414,7 +6466,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function(){
   "use strict";
 
-  /* Service worker + one-time cache purge (build 2026-12-26-nav2).
+  /* Service worker + one-time cache purge (build 2026-12-26-sheet3).
      Phones were stuck on an old cached index.html (old nav design)
      because the previous service worker kept serving its cache.
      On the first load of this build we unregister any service
@@ -6426,7 +6478,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      once. Scoped strictly to this app's folder — a root-scope or
      foreign registration (e.g. an embedding host's) is untouched,
      and every step is guarded so previews keep working. */
-  var SW_BUILD = "2026-12-26-nav2";
+  var SW_BUILD = "2026-12-26-sheet3";
   function registerSW(){
     try {
       var reg = navigator.serviceWorker.register(
