@@ -3139,6 +3139,22 @@ window.KUDUKA_IMAGES = {
       background:#333331 !important}
   }
 
+  /* Pay coin (2026-12-26): a real 3D coin, like the reference
+     picture — face turned slightly, ridged thickness down the
+     left edge, a solid ₹ on the face
+     (the reference's $ is solid too). The one exception to the
+     stroke-only rule above: the edge crescent gets a whisper of
+     fill for depth and the ₹ is filled, both in currentColor,
+     so the coin is grey when inactive and black when selected
+     (white in dark mode) and the grey oval still shows through
+     the face. Same 18px/21px box as every other nav icon. */
+  #sideNav button[data-page="pay"] svg .coin-edge,
+  #bottomBar button[data-page="pay"] svg .coin-edge{
+    fill:currentColor !important}
+  #sideNav button[data-page="pay"] svg .coin-rupee,
+  #bottomBar button[data-page="pay"] svg .coin-rupee{
+    fill:currentColor !important;stroke:none !important}
+
   /* ===== Nav motion: spring slide, transform/opacity only =====
      Apple-style: the grey oval glides with a soft spring overshoot,
      the selected icon eases left and the label fades/scales in.
@@ -3335,7 +3351,7 @@ window.KUDUKA_IMAGES = {
     <nav class="side-nav" id="sideNav">
       <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg><span class="nav-label">Dashboard</span></button>
       <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/></svg><span class="nav-label">Sheet</span></button>
-      <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none"/><circle cx="12" cy="12" r="4.7" fill="none"/></svg><span class="nav-label">Pay</span></button>
+      <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="coin-edge" fill-opacity=".12" stroke-width="1.85" d="M13.4 3.2 10.6 3.8A7.9 8.5 0 1 0 10.6 20.8L13.4 20.2A7.9 8.5 0 1 1 13.4 3.2Z"/><path stroke-width="1.25" opacity=".85" d="M5.15 6.6 7.15 6M3.85 8.9 5.9 8.3M3.15 11.4 5.15 10.9M3.35 13.9 5.3 13.4M4.05 16.3 6.05 15.7M5.6 18.5 7.6 17.9"/><ellipse cx="13.4" cy="11.7" rx="7.9" ry="8.5" stroke-width="1.85"/><text class="coin-rupee" x="13.5" y="16.6" text-anchor="middle" font-size="13" font-weight="700">&#8377;</text></svg><span class="nav-label">Pay</span></button>
       <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none"/><path fill="none" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Settings</span></button>
     </nav>
     <div class="side-foot">
@@ -4306,7 +4322,7 @@ window.KUDUKA_IMAGES = {
 <nav class="bottombar" id="bottomBar" aria-label="Main">
   <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg><span class="nav-label">Dashboard</span></button>
   <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/></svg><span class="nav-label">Sheet</span></button>
-  <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none"/><circle cx="12" cy="12" r="4.7" fill="none"/></svg><span class="nav-label">Pay</span></button>
+  <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="coin-edge" fill-opacity=".12" stroke-width="1.85" d="M13.4 3.2 10.6 3.8A7.9 8.5 0 1 0 10.6 20.8L13.4 20.2A7.9 8.5 0 1 1 13.4 3.2Z"/><path stroke-width="1.25" opacity=".85" d="M5.15 6.6 7.15 6M3.85 8.9 5.9 8.3M3.15 11.4 5.15 10.9M3.35 13.9 5.3 13.4M4.05 16.3 6.05 15.7M5.6 18.5 7.6 17.9"/><ellipse cx="13.4" cy="11.7" rx="7.9" ry="8.5" stroke-width="1.85"/><text class="coin-rupee" x="13.5" y="16.6" text-anchor="middle" font-size="13" font-weight="700">&#8377;</text></svg><span class="nav-label">Pay</span></button>
   <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none"/><path fill="none" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Settings</span></button>
 </nav>
 
@@ -4546,7 +4562,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var p = String(str).split("-");
     return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
   }
-  /* Streak = days you saved ANY amount (even \u20B920) \u2014 never the
+  /* Streak = days you saved ANY amount (even ₹20) \u2014 never the
      next, bigger box. One missed day a week is a freeze day and does
      not break the streak; freezes must sit at least 7 days apart, so
      two misses in a row (or two in one week) still end it. Today not
@@ -4599,7 +4615,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* Salary cycle: days 1\u201310 suggest a bigger box, days 22\u2013month-end
      (the tough salary-end stretch) suggest only the smallest box with
      no pressure, mid-month a moderate one. If a good amount already
-     went in during days 1\u201310 this month (\u2265\u20B92,000 or \u22653 boxes),
+     went in during days 1\u201310 this month (\u2265₹2,000 or \u22653 boxes),
      stop suggesting big \u2014 smallest box, relaxed, all month. */
   function salaryInfo(){
     var now = new Date(), day = now.getDate();
@@ -5738,7 +5754,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!canvas) return null;
     var img = document.createElement("img");
     img.src = canvas.toDataURL("image/png");
-    img.alt = "QR code to pay \u20B9" + fmt(amt) + " to " + state.upi;
+    img.alt = "QR code to pay ₹" + fmt(amt) + " to " + state.upi;
     return img;
   }
   function dataUrlToBlob(dataUrl){
@@ -5760,7 +5776,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ctx.drawImage(qr, 70, 50);
     ctx.fillStyle = "#111110"; ctx.textAlign = "center";
     ctx.font = "700 66px -apple-system, Helvetica, Arial, sans-serif";
-    ctx.fillText("\u20B9" + fmt(amt), 450, 905);
+    ctx.fillText("₹" + fmt(amt), 450, 905);
     ctx.font = "600 38px -apple-system, Helvetica, Arial, sans-serif";
     ctx.fillText("to " + payeeName(), 450, 965);
     ctx.fillStyle = "#7a7a76";
@@ -5789,7 +5805,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var file = null;
     try { file = new File([png.blob], png.filename, { type: "image/png" }); } catch(e){}
     if (file && navigator.canShare && navigator.canShare({ files: [file] })){
-      navigator.share({ files: [file], title: "Savings QR \u20B9" + fmt(png.amt) })
+      navigator.share({ files: [file], title: "Savings QR ₹" + fmt(png.amt) })
         .catch(function(err){
           if (!err || err.name !== "AbortError") downloadQr(png);
         });
@@ -5868,7 +5884,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var pickerImg = qrImg(qrText, 720, amt);
     $("pickerQrBox").innerHTML = "";
     if (pickerImg) $("pickerQrBox").appendChild(pickerImg);
-    $("pickerQrAmt").textContent = "\u20B9" + fmt(amt) + " to " + payeeName();
+    $("pickerQrAmt").textContent = "₹" + fmt(amt) + " to " + payeeName();
     pickerQrPng = qrPng(amt, qrText);
     $("saveQrBtn").disabled = !pickerQrPng;
     $("appList").innerHTML = APPS.map(function(app){
