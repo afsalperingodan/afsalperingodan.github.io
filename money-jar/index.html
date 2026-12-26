@@ -2810,6 +2810,83 @@ window.KUDUKA_IMAGES = {
   .chart-empty{color:var(--muted);font-size:13px;margin-top:6px}
   @media(prefers-reduced-motion:reduce){.chart-bar,.chart-col{transition:none}}
 
+  /* Challenge plan presets: Classic / Student / Pocket money.
+     Same simple look everywhere — grey row, black outline +
+     filled check when chosen. Selecting a plan only previews
+     it; nothing resets until the user confirms the switch. */
+  .plan-list{display:grid;gap:8px;margin-top:12px;text-align:left}
+  .plan-btn{display:flex;align-items:center;justify-content:space-between;
+    gap:12px;width:100%;box-sizing:border-box;padding:11px 14px;
+    border:1px solid var(--line);border-radius:16px;background:var(--card);
+    color:var(--ink);font:inherit;cursor:pointer;text-align:left;
+    -webkit-tap-highlight-color:transparent;
+    transition:border-color .18s ease,background-color .18s ease}
+  .plan-btn[aria-pressed="true"]{border-color:var(--ink);background:var(--white)}
+  .plan-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .plan-name{display:block;font-weight:700;font-size:15px;line-height:1.3}
+  .plan-detail{display:block;color:var(--muted);font-size:13px;
+    line-height:1.4;margin-top:2px}
+  .plan-check{flex:0 0 22px;width:22px;height:22px;border-radius:50%;
+    border:1.5px solid var(--line);display:flex;align-items:center;
+    justify-content:center;color:transparent;
+    transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+  .plan-check svg{width:12px;height:12px}
+  .plan-btn[aria-pressed="true"] .plan-check{background:var(--ink);
+    border-color:var(--ink);color:var(--white)}
+  @media(hover:hover) and (pointer:fine){
+    .plan-btn:hover{border-color:var(--muted)}
+    .plan-btn[aria-pressed="true"]:hover{border-color:var(--ink)}
+  }
+  .intro-plans{margin-top:20px;text-align:left}
+  .intro-plan-label{font-size:13px;font-weight:700;color:var(--muted);
+    margin:0 2px}
+  .intro-plans .plan-list{margin-top:8px}
+  .intro-note{color:var(--red-dark);font-size:13.5px;line-height:1.5;
+    margin:14px 0 0;text-align:left}
+  html[data-theme="dark"] .intro-note{color:#ff8a66}
+  .intro-note:empty{display:none}
+  /* Keep the intro (now with plan choices) on one phone screen:
+     compact spacing, and Start / Skip stick to the card's bottom
+     edge so they are always reachable even if the card scrolls. */
+  .intro-logo{width:64px;height:64px}
+  .intro-steps{margin-top:20px;gap:13px}
+  .intro-actions{margin-top:18px;position:sticky;bottom:-22px;
+    background:var(--white);padding:12px 0 22px}
+  @media(max-width:899px){
+    .intro-card{padding:20px 18px 0}
+    .intro-logo{width:50px;height:50px;margin-bottom:8px}
+    .intro-card h2{font-size:21px}
+    .intro-tag{margin-top:5px;font-size:14px}
+    .intro-lede{font-size:14px;margin-top:8px}
+    .intro-plans{margin-top:14px}
+    .intro-plans .plan-btn{padding:8px 12px;border-radius:14px}
+    .intro-plans .plan-name{font-size:14px}
+    .intro-plans .plan-detail{font-size:12.5px}
+    .intro-steps{margin-top:16px;gap:10px}
+    .intro-num{flex-basis:28px;width:28px;height:28px;font-size:13.5px}
+    .intro-step-title{font-size:14.5px}
+    .intro-step-text{font-size:13px}
+    .intro-actions{bottom:0;padding-bottom:14px}
+    .intro-actions .btn{min-height:50px}
+    .intro-skip{min-height:40px}
+  }
+  html.is-phone .intro-card{padding:20px 18px 0}
+  html.is-phone .intro-logo{width:50px;height:50px;margin-bottom:8px}
+  html.is-phone .intro-card h2{font-size:21px}
+  html.is-phone .intro-tag{margin-top:5px;font-size:14px}
+  html.is-phone .intro-lede{font-size:14px;margin-top:8px}
+  html.is-phone .intro-plans{margin-top:14px}
+  html.is-phone .intro-plans .plan-btn{padding:8px 12px;border-radius:14px}
+  html.is-phone .intro-plans .plan-name{font-size:14px}
+  html.is-phone .intro-plans .plan-detail{font-size:12.5px}
+  html.is-phone .intro-steps{margin-top:16px;gap:10px}
+  html.is-phone .intro-num{flex-basis:28px;width:28px;height:28px;font-size:13.5px}
+  html.is-phone .intro-step-title{font-size:14.5px}
+  html.is-phone .intro-step-text{font-size:13px}
+  html.is-phone .intro-actions{bottom:0;padding-bottom:14px}
+  html.is-phone .intro-actions .btn{min-height:50px}
+  html.is-phone .intro-skip{min-height:40px}
+
   /* Custom challenge selects, same input look as Settings fields */
   .challenge-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
   .challenge-controls label{display:block;font-size:13px;font-weight:600;
@@ -3017,7 +3094,7 @@ window.KUDUKA_IMAGES = {
      earlier designs) can resize it or flood an icon solid.
      Sheet/Pay/Settings shapes are stroke-only: fill:none on the
      svg AND on every shape inside it, selected or not, so the
-     card stripe and gear centre always show the grey oval
+     coin centre and gear centre always show the grey oval
      through them. Dashboard dots keep their fill (they are dots). */
   #bottomBar,html.is-phone #bottomBar{
     grid-template-columns:repeat(4,minmax(0,1fr)) !important;
@@ -3191,7 +3268,7 @@ window.KUDUKA_IMAGES = {
     <nav class="side-nav" id="sideNav">
       <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg><span class="nav-label">Dashboard</span></button>
       <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/></svg><span class="nav-label">Sheet</span></button>
-      <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3" fill="none"/><path d="M2.8 9.8h18.4" fill="none"/><path d="M6.2 15h4" fill="none"/></svg><span class="nav-label">Pay</span></button>
+      <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none"/><circle cx="12" cy="12" r="4.7" fill="none"/></svg><span class="nav-label">Pay</span></button>
       <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none"/><path fill="none" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Settings</span></button>
     </nav>
     <div class="side-foot">
@@ -3280,7 +3357,7 @@ window.KUDUKA_IMAGES = {
             </div></div>
             <div class="how-step"><span class="how-num" aria-hidden="true">3</span><div>
               <div class="how-title">Watch it fill</div>
-              <div class="how-text">Any amount counts — even ₹20. One missed day a week won’t break your streak.</div>
+              <div class="how-text" id="howSmallText">Any amount counts — even ₹20. One missed day a week won’t break your streak.</div>
             </div></div>
           </div>
         </div>
@@ -3440,8 +3517,13 @@ window.KUDUKA_IMAGES = {
               <div class="set-row" id="challengeCard">
                 <span class="set-icon tint-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/></svg></span>
                 <div class="set-main">
-                  <span class="set-title">Custom challenge</span>
-                  <p class="set-desc">Choose your boxes. Default is 100 boxes, ₹20 to ₹2,000. Changing it resets your boxes and streak.</p>
+                  <span class="set-title">Challenge plan</span>
+                  <p class="set-desc">Pick a plan, or build your own below. Switching resets your boxes and streak — nothing changes until you confirm.</p>
+                  <div class="plan-list" id="settingsPlans">
+                    <button class="plan-btn" type="button" data-plan-count="100" data-plan-step="20" aria-pressed="true"><span><span class="plan-name">Classic</span><span class="plan-detail">100 boxes · ₹20–₹2,000 · total ₹1,01,000</span></span><span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
+                    <button class="plan-btn" type="button" data-plan-count="100" data-plan-step="5" aria-pressed="false"><span><span class="plan-name">Student</span><span class="plan-detail">100 boxes · ₹5–₹500 · total ₹25,250</span></span><span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
+                    <button class="plan-btn" type="button" data-plan-count="50" data-plan-step="5" aria-pressed="false"><span><span class="plan-name">Pocket money</span><span class="plan-detail">50 boxes · ₹5–₹250 · total ₹6,375</span></span><span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
+                  </div>
                   <div class="challenge-controls">
                     <label>Boxes
                       <select class="set-select" id="challengeCount">
@@ -3452,6 +3534,7 @@ window.KUDUKA_IMAGES = {
                     </label>
                     <label>Amount step
                       <select class="set-select" id="challengeStep">
+                        <option value="5">₹5 steps</option>
                         <option value="10">₹10 steps</option>
                         <option value="20" selected>₹20 steps</option>
                         <option value="50">₹50 steps</option>
@@ -3655,6 +3738,11 @@ window.KUDUKA_IMAGES = {
           <p class="muted">One box a day finishes in about three months, but there is no
             deadline. Miss days, double up on good days, finish when you finish — the
             total is the same.</p>
+          <p><b>Student?</b> Pick a smaller plan in the intro or in
+            <b>Settings → Challenge</b>: <b>Student</b> is 100 boxes from ₹5 to ₹500
+            (₹25,250 in all) and <b>Pocket money</b> is 50 boxes from ₹5 to ₹250
+            (₹6,375 in all). Same kuduka, same streak — just amounts that fit a
+            student's pocket.</p>
           <p><b>New here?</b> The first time you open Chillarakudukka, a short
             <b>intro</b> explains it in three steps — add your UPI ID, pick a box,
             pay by QR and mark it saved. Tap <b>Start saving</b> when you are ready,
@@ -3872,6 +3960,11 @@ window.KUDUKA_IMAGES = {
           <div class="label guide-kicker">What's new</div>
           <h2>Simple, standard, same everywhere</h2>
           <div class="guide-rows">
+            <div class="guide-row"><div class="k">Student plans</div>
+              <div class="v">Two smaller plans for students, in the intro and
+                <b>Settings → Challenge</b>: <b>Student</b> (100 boxes, ₹5–₹500,
+                ₹25,250) and <b>Pocket money</b> (50 boxes, ₹5–₹250, ₹6,375),
+                next to the <b>Classic</b> ₹20–₹2,000 sheet.</div></div>
             <div class="guide-row"><div class="k">Total saved</div>
               <div class="v">The dashboard total is shown in dotted numbers under a
                 small <b>Total saved</b> label — no rupee symbol, just the
@@ -3931,13 +4024,17 @@ window.KUDUKA_IMAGES = {
             amount counts. Reminders are set on this device only and depend on your
             browser, so keep Chillarakudukka on your Home Screen for the best chance
             they arrive.</p>
-          <h3>Custom challenge</h3>
-          <p>The classic sheet is <b>100 boxes in ₹20 steps</b> (₹20 to ₹2,000,
-            ₹1,01,000 in all). In <b>Settings → Challenge</b> you can build your own:
-            <b>50, 100 or 200 boxes</b> in <b>₹10, ₹20 or ₹50 steps</b> — the preview
-            shows the biggest box and the total before you start. Starting a new
-            challenge <b>resets your boxes and streak</b> (it asks you to tap twice
-            to confirm), so export a backup first if you want to keep the old sheet.</p>
+          <h3>Challenge plans</h3>
+          <p>Three ready plans, in the intro and in <b>Settings → Challenge</b>:
+            <b>Classic</b> — 100 boxes, ₹20 to ₹2,000 (₹1,01,000 in all);
+            <b>Student</b> — 100 boxes, ₹5 to ₹500 (₹25,250 in all);
+            <b>Pocket money</b> — 50 boxes, ₹5 to ₹250 (₹6,375 in all).
+            Or build your own below the plans: <b>50, 100 or 200 boxes</b> in
+            <b>₹5, ₹10, ₹20 or ₹50 steps</b> — the preview shows the biggest box
+            and the total before you start. Picking a plan only previews it;
+            starting it <b>resets your boxes and streak</b> (it asks you to tap
+            twice to confirm), so your current sheet stays safe until you
+            confirm — and export a backup first if you want to keep it.</p>
           <h3>Share progress &amp; share app</h3>
           <p><b>Share progress</b> (Settings → Data) makes a simple square image of
             your total, boxes and streak for Instagram or WhatsApp — your UPI ID is
@@ -4013,9 +4110,11 @@ window.KUDUKA_IMAGES = {
                 Switch between <b>Week</b> and <b>Month</b>, then <b>tap a bar</b> —
                 its exact total appears above the chart.</p></details>
             <details><summary>Can I change the box amounts?</summary>
-              <p>Yes — <b>Settings → Challenge</b> lets you choose 50, 100 or 200
-                boxes in ₹10, ₹20 or ₹50 steps. Starting a new challenge resets your
-                boxes and streak, so export a backup first if you want to keep them.</p></details>
+              <p>Yes — <b>Settings → Challenge</b> has three plans (Classic
+                ₹20–₹2,000, Student ₹5–₹500, Pocket money ₹5–₹250), or choose
+                50, 100 or 200 boxes in ₹5, ₹10, ₹20 or ₹50 steps. Starting a
+                new challenge resets your boxes and streak after a confirming
+                second tap, so export a backup first if you want to keep them.</p></details>
             <details><summary>My reminder did not come. Why?</summary>
               <p>Reminders live on this device and depend on your browser — they are
                 best effort, not guaranteed. Add Chillarakudukka to your Home Screen,
@@ -4157,7 +4256,7 @@ window.KUDUKA_IMAGES = {
 <nav class="bottombar" id="bottomBar" aria-label="Main">
   <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg><span class="nav-label">Dashboard</span></button>
   <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/></svg><span class="nav-label">Sheet</span></button>
-  <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3" fill="none"/><path d="M2.8 9.8h18.4" fill="none"/><path d="M6.2 15h4" fill="none"/></svg><span class="nav-label">Pay</span></button>
+  <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4" fill="none"/><circle cx="12" cy="12" r="4.7" fill="none"/></svg><span class="nav-label">Pay</span></button>
   <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none"/><path fill="none" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Settings</span></button>
 </nav>
 
@@ -4231,6 +4330,15 @@ window.KUDUKA_IMAGES = {
     <h2 id="introTitle">What is Chillarakudukka?</h2>
     <p class="intro-tag">Your piggy bank, now digital</p>
     <p class="intro-lede" id="introLede">100 boxes from ₹20 to ₹2,000. Fill them all and you save ₹1,01,000 — into your own savings account, at your own pace.</p>
+    <div class="intro-plans">
+      <p class="intro-plan-label">Choose your plan</p>
+      <div class="plan-list" id="introPlans">
+        <button class="plan-btn" type="button" data-plan-count="100" data-plan-step="20" aria-pressed="true"><span><span class="plan-name">Classic</span><span class="plan-detail">100 boxes · ₹20–₹2,000 · total ₹1,01,000</span></span><span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
+        <button class="plan-btn" type="button" data-plan-count="100" data-plan-step="5" aria-pressed="false"><span><span class="plan-name">Student</span><span class="plan-detail">100 boxes · ₹5–₹500 · total ₹25,250</span></span><span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
+        <button class="plan-btn" type="button" data-plan-count="50" data-plan-step="5" aria-pressed="false"><span><span class="plan-name">Pocket money</span><span class="plan-detail">50 boxes · ₹5–₹250 · total ₹6,375</span></span><span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
+      </div>
+      <p class="intro-note" id="introNote" role="status"></p>
+    </div>
     <ol class="intro-steps">
       <li><span class="intro-num" aria-hidden="true">1</span><div>
         <div class="intro-step-title">Add your UPI ID</div>
@@ -4292,7 +4400,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   var savedChallenge = load("scp_challenge", null);
   if (savedChallenge && [50,100,200].indexOf(savedChallenge.count) >= 0 &&
-      [10,20,50].indexOf(savedChallenge.step) >= 0){
+      [5,10,20,50].indexOf(savedChallenge.step) >= 0){
     challenge = { count: savedChallenge.count, step: savedChallenge.step };
     buildAmounts();
   }
@@ -4603,12 +4711,51 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      never see it uninvited. Reopen any time from
      Settings -> About -> "What is Chillarakudukka?". */
   var introSeen = load("scp_intro_seen", false) === true;
+  /* Plan picked in the intro is only a preview: it is applied on
+     Start saving, and if boxes are already marked the first tap
+     warns that switching resets them — Skip / tap outside keeps
+     the current plan and every box untouched. */
+  var introPlan = null, introArmed = false, introArmTimer = null;
+  function syncIntroPlans(){
+    document.querySelectorAll("#introPlans .plan-btn").forEach(function(b){
+      var on = !!introPlan &&
+        Number(b.getAttribute("data-plan-count")) === introPlan.count &&
+        Number(b.getAttribute("data-plan-step")) === introPlan.step;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var plan = introPlan || challenge;
+    $("introLede").textContent = plan.count + " boxes from ₹" +
+      fmt(plan.step) + " to ₹" + fmt(plan.count * plan.step) +
+      ". Fill them all and you save ₹" +
+      fmt(plan.step * plan.count * (plan.count + 1) / 2) +
+      " — into your own savings account, at your own pace.";
+    if (!introArmed){
+      $("introNote").textContent = "";
+      $("introStartBtn").textContent = "Start saving";
+    }
+    if (typeof applyLang === "function") applyLang();
+  }
+  function disarmIntro(){
+    introArmed = false;
+    clearTimeout(introArmTimer);
+    syncIntroPlans();
+  }
+  document.querySelectorAll("#introPlans .plan-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      introPlan = { count: Number(b.getAttribute("data-plan-count")),
+                    step: Number(b.getAttribute("data-plan-step")) };
+      disarmIntro();
+    });
+  });
   function openIntro(){
     var scrim = $("introScrim");
     if (!scrim) return;
+    introPlan = { count: challenge.count, step: challenge.step };
+    introArmed = false;
+    clearTimeout(introArmTimer);
     scrim.hidden = false;
     document.body.classList.add("intro-open");
-    if (typeof applyLang === "function") applyLang();
+    syncIntroPlans();
     var btn = $("introStartBtn");
     if (btn) btn.focus({ preventScroll: true });
   }
@@ -4624,7 +4771,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       } else go("dashboard");
     }
   }
-  $("introStartBtn").addEventListener("click", function(){ closeIntro(true); });
+  $("introStartBtn").addEventListener("click", function(){
+    var plan = introPlan;
+    if (plan && (plan.count !== challenge.count || plan.step !== challenge.step)){
+      if (doneCount() > 0 && !introArmed){
+        introArmed = true;
+        $("introStartBtn").textContent = "Tap again — reset & start";
+        $("introNote").textContent =
+          "This clears your marked boxes and streak. Your UPI ID and goal stay.";
+        if (typeof applyLang === "function") applyLang();
+        clearTimeout(introArmTimer);
+        introArmTimer = setTimeout(disarmIntro, 6000);
+        return;
+      }
+      clearTimeout(introArmTimer);
+      introArmed = false;
+      applyChallenge(plan.count, plan.step);
+    }
+    closeIntro(true);
+  });
   $("introSkipBtn").addEventListener("click", function(){ closeIntro(false); });
   $("introScrim").addEventListener("click", function(e){
     if (e.target === $("introScrim")) closeIntro(false);
@@ -5249,6 +5414,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (goal) $("sideGoalText").textContent = goal;
     $("sheetCountTotal").textContent = "/ " + challenge.count + " boxes";
     $("widgetBoxesTotal").textContent = "/ " + challenge.count + " boxes";
+    $("howSmallText").textContent = "Any amount counts — even ₹" +
+      fmt(challenge.step) + ". One missed day a week won’t break your streak.";
     $("introLede").textContent = challenge.count + " boxes from ₹" +
       fmt(challenge.step) + " to ₹" + fmt(maxBox()) +
       ". Fill them all and you save ₹" + fmt(TOTAL_GOAL) +
@@ -5270,7 +5437,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("streakMotivate").textContent = savedToday
       ? "Nice — saved today. Any amount counts, streak safe."
       : sInfo.freezeYesterday
-        ? "Yesterday was your freeze day. Any box today — even ₹20 — keeps the streak."
+        ? "Yesterday was your freeze day. Any box today — even ₹" + fmt(challenge.step) + " — keeps the streak."
       : sal.goodEarly
         ? "You already saved well this month. No pressure today — a small box is plenty."
       : sal.phase === "tough"
@@ -5278,7 +5445,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       : sal.phase === "early"
         ? "Salary week (days 1–10) — good time for a bigger box."
       : streak > 0
-        ? "Any box today keeps the streak — even ₹20."
+        ? "Any box today keeps the streak — even ₹" + fmt(challenge.step) + "."
         : "Mark your first box today to start a streak. Any amount counts.";
     $("streakMeta").textContent =
       (weekDays >= 5 ? "★ Perfect week · " + weekDays + " save days"
@@ -5429,7 +5596,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       : sal.phase === "tough"
         ? (sal.day <= 29 ? "Salary-end days (22–29) — the smallest box is enough. No pressure."
                          : "Month-end — the smallest box is enough. No pressure.")
-      : "Any box, any order — even ₹20 keeps your streak.";
+      : "Any box, any order — even ₹" + fmt(challenge.step) + " keeps your streak.";
     $("saveAmtInput").placeholder = sal.suggested ? fmt(sal.suggested) : "500";
     var suggestBtn = $("suggestBtn");
     suggestBtn.hidden = savedToday || hasSel || !sal.suggested;
@@ -5874,9 +6041,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     setTimeout(function(){ $("savedNote").style.display = "none"; }, 3000);
   });
 
-  /* ---------- custom challenge (Settings) ----------
+  /* ---------- challenge plans + custom challenge (Settings) ----------
+     Presets: Classic 100×₹20, Student 100×₹5, Pocket money 50×₹5.
+     Picking a preset (here or in the intro) only previews it.
      Changing count/step starts fresh: boxes + streak reset after a
      two-tap warning. UPI ID, name and goal are kept. */
+  function applyChallenge(count, step){
+    challenge = { count: count, step: step };
+    buildAmounts();
+    state.marked = {};
+    state.selected = null;
+    pendingPaid = null;
+    $("challengeCount").value = String(count);
+    $("challengeStep").value = String(step);
+    persist(); renderAll(); updateChallengeUI();
+    toast("New challenge started — " + count + " boxes 🎉");
+  }
   var challengeArmed = false, challengeArmTimer = null;
   function challengePreviewText(count, step){
     return count + " boxes · ₹" + fmt(step) + " to ₹" + fmt(count * step) +
@@ -5889,10 +6069,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var same = count === challenge.count && step === challenge.step;
     var btn = $("challengeApplyBtn");
     btn.disabled = same;
+    document.querySelectorAll("#settingsPlans .plan-btn").forEach(function(b){
+      var on = Number(b.getAttribute("data-plan-count")) === count &&
+               Number(b.getAttribute("data-plan-step")) === step;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
     if (same){
       challengeArmed = false;
       btn.textContent = "Start new challenge";
       $("challengeNote").textContent = "";
+    } else if (!challengeArmed){
+      $("challengeNote").textContent =
+        "Your current boxes stay until you confirm the switch.";
     }
     if (typeof applyLang === "function") applyLang();
   }
@@ -5905,6 +6093,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   ["challengeCount", "challengeStep"].forEach(function(id){
     $(id).addEventListener("change", disarmChallenge);
+  });
+  document.querySelectorAll("#settingsPlans .plan-btn").forEach(function(b){
+    b.addEventListener("click", function(){
+      $("challengeCount").value = b.getAttribute("data-plan-count");
+      $("challengeStep").value = b.getAttribute("data-plan-step");
+      disarmChallenge();
+    });
   });
   $("challengeApplyBtn").addEventListener("click", function(){
     var count = Number($("challengeCount").value);
@@ -5922,13 +6117,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     clearTimeout(challengeArmTimer);
     challengeArmed = false;
-    challenge = { count: count, step: step };
-    buildAmounts();
-    state.marked = {};
-    state.selected = null;
-    pendingPaid = null;
-    persist(); renderAll(); updateChallengeUI();
-    toast("New challenge started — " + count + " boxes 🎉");
+    applyChallenge(count, step);
   });
   /* ---------- footer links (hardcoded) ----------
      Guide, Terms & privacy, LinkedIn, Instagram and email are
@@ -6208,11 +6397,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Save a box and it will show here.":"ഒരു ബോക്സ് സേവ് ചെയ്യൂ, അത് ഇവിടെ കാണിക്കും.",
     "Tap a bar to see its total":"ആകെ തുക കാണാൻ ഒരു ബാറിൽ തൊടുക",
     "Challenge":"ചലഞ്ച്","Custom challenge":"ഇഷ്ടാനുസൃത ചലഞ്ച്",
-    "Choose your boxes. Default is 100 boxes, ₹20 to ₹2,000. Changing it resets your boxes and streak.":
-      "നിങ്ങളുടെ ബോക്സുകൾ തിരഞ്ഞെടുക്കുക. ഡിഫോൾട്ട് 100 ബോക്സുകൾ, ₹20 മുതൽ ₹2,000 വരെ. മാറ്റിയാൽ ബോക്സുകളും സ്ട്രീക്കും റീസെറ്റ് ആകും.",
+    "Pick a plan, or build your own below. Switching resets your boxes and streak — nothing changes until you confirm.":
+      "ഒരു പ്ലാൻ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ താഴെ സ്വന്തമായി ഉണ്ടാക്കുക. മാറ്റിയാൽ ബോക്സുകളും സ്ട്രീക്കും റീസെറ്റ് ആകും — ഉറപ്പാക്കുന്നതുവരെ ഒന്നും മാറില്ല.",
+    "Challenge plan":"ചലഞ്ച് പ്ലാൻ","Classic":"ക്ലാസിക്","Student":"വിദ്യാർത്ഥി",
+    "Pocket money":"പോക്കറ്റ് മണി","Choose your plan":"നിങ്ങളുടെ പ്ലാൻ തിരഞ്ഞെടുക്കുക",
+    "100 boxes · ₹20–₹2,000 · total ₹1,01,000":"100 ബോക്സുകൾ · ₹20–₹2,000 · ആകെ ₹1,01,000",
+    "100 boxes · ₹5–₹500 · total ₹25,250":"100 ബോക്സുകൾ · ₹5–₹500 · ആകെ ₹25,250",
+    "50 boxes · ₹5–₹250 · total ₹6,375":"50 ബോക്സുകൾ · ₹5–₹250 · ആകെ ₹6,375",
+    "Your current boxes stay until you confirm the switch.":
+      "മാറ്റം ഉറപ്പാക്കുന്നതുവരെ നിലവിലെ ബോക്സുകൾ അതുപോലെ നിലനിൽക്കും.",
     "Amount step":"തുകയുടെ സ്റ്റെപ്പ്",
     "50 boxes":"50 ബോക്സുകൾ","100 boxes":"100 ബോക്സുകൾ","200 boxes":"200 ബോക്സുകൾ",
-    "₹10 steps":"₹10 വീതം","₹20 steps":"₹20 വീതം","₹50 steps":"₹50 വീതം",
+    "₹5 steps":"₹5 വീതം","₹10 steps":"₹10 വീതം","₹20 steps":"₹20 വീതം","₹50 steps":"₹50 വീതം",
     "Start new challenge":"പുതിയ ചലഞ്ച് തുടങ്ങുക",
     "Tap again — reset & start":"വീണ്ടും തൊടുക — റീസെറ്റ് ചെയ്ത് തുടങ്ങുക",
     "This clears your marked boxes and streak. Your UPI ID and goal stay.":
@@ -6229,6 +6425,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      "$2 ബോക്സുകളിൽ $1 — $3% പൂർത്തിയായി 🎉"],
     [/^(\d+) of (\d+) boxes — (\d+)% done!$/,
      "$2 ബോക്സുകളിൽ $1 — $3% പൂർത്തിയായി!"],
+    [/^Any amount counts — even ₹([\d,]+)\. One missed day a week won’t break your streak\.$/,
+     "ഏത് തുകയും മതി — ₹$1 പോലും. ആഴ്ചയിൽ ഒരു ദിവസം വിട്ടാലും സ്ട്രീക്ക് പൊട്ടില്ല."],
+    [/^Yesterday was your freeze day\. Any box today — even ₹([\d,]+) — keeps the streak\.$/,
+     "ഇന്നലെ നിങ്ങളുടെ ഫ്രീസ് ദിവസമായിരുന്നു. ഇന്ന് ഏത് ബോക്സും — ₹$1 പോലും — സ്ട്രീക്ക് നിലനിർത്തും."],
+    [/^Any box today keeps the streak — even ₹([\d,]+)\.$/,
+     "ഇന്ന് ഏത് ബോക്സും സ്ട്രീക്ക് നിലനിർത്തും — ₹$1 പോലും."],
+    [/^Any box, any order — even ₹([\d,]+) keeps your streak\.$/,
+     "ഏത് ബോക്സും, ഏത് ക്രമത്തിലും — ₹$1 പോലും സ്ട്രീക്ക് നിലനിർത്തും."],
+    [/^Time to save a box — even ₹([\d,]+) keeps your streak\.$/,
+     "ഒരു ബോക്സ് സേവ് ചെയ്യാൻ സമയമായി — ₹$1 പോലും സ്ട്രീക്ക് നിലനിർത്തും."],
     [/^New challenge started — (\d+) boxes 🎉$/,
      "പുതിയ ചലഞ്ച് തുടങ്ങി — $1 ബോക്സുകൾ 🎉"],
     [/^All (\d+) done — kuduka is full!$/, "$1-ഉം പൂർത്തിയായി — കുടുക്ക നിറഞ്ഞു!"],
@@ -6360,7 +6566,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         typeof data.marked !== "object" || Array.isArray(data.marked)) return null;
     var ch = (data.challenge &&
         [50,100,200].indexOf(data.challenge.count) >= 0 &&
-        [10,20,50].indexOf(data.challenge.step) >= 0)
+        [5,10,20,50].indexOf(data.challenge.step) >= 0)
       ? { count: data.challenge.count, step: data.challenge.step }
       : { count: 100, step: 20 }; /* older backups: the default challenge */
     var amounts = [];
@@ -6626,7 +6832,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var title = "Chillarakudukka";
     var body = lang === "ml"
       ? "ഒരു ബോക്സ് സേവ് ചെയ്യാൻ സമയമായി — ₹20 പോലും സ്ട്രീക്ക് നിലനിർത്തും."
-      : "Time to save a box — even ₹20 keeps your streak.";
+      : "Time to save a box — even ₹" + fmt(challenge.step) + " keeps your streak.";
     if ("Notification" in window && Notification.permission === "granted"){
       var shown = false;
       try {
@@ -6732,7 +6938,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function(){
   "use strict";
 
-  /* Service worker + one-time cache purge (build 2026-12-26-smooth1).
+  /* Service worker + one-time cache purge (build 2026-12-26-student1).
      Phones were stuck on an old cached index.html (old nav design)
      because the previous service worker kept serving its cache.
      On the first load of this build we unregister any service
@@ -6744,7 +6950,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      once. Scoped strictly to this app's folder — a root-scope or
      foreign registration (e.g. an embedding host's) is untouched,
      and every step is guarded so previews keep working. */
-  var SW_BUILD = "2026-12-26-smooth1";
+  var SW_BUILD = "2026-12-26-student1";
   function registerSW(){
     try {
       var reg = navigator.serviceWorker.register(
