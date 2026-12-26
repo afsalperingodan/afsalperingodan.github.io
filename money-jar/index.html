@@ -3244,6 +3244,73 @@ window.KUDUKA_IMAGES = {
   html.is-phone #page-sheet .chart-bar{
     height:calc(var(--bh,5)*1px);max-width:24px}
   html.is-phone #page-sheet .segmented{margin-bottom:12px}
+
+  /* ===== Dashboard without "How it works" (2026-12-26) =====
+     The How-it-works card is gone on desktop and mobile (the intro
+     and the Guide already explain it). Recent activity stays as one
+     slim full-width strip under the cards, and the height it frees
+     goes to the cards row, so the streak card has room for its day
+     circles. Streak text of any length fits: the message uses the
+     full card width (fewer wrapped lines), the meta pill wraps
+     inside the card, nothing in the card shrinks, and the circles
+     size to both the card width and the window height, always
+     sitting inside the card padding. Very short desktop windows
+     scroll rather than clip the circles. */
+  .card-streak>*{flex:0 0 auto}
+  .card-streak .streak-msg{overflow-wrap:anywhere}
+  .card-streak .streak-motivate{max-width:none;overflow-wrap:anywhere}
+  .card-streak .streak-meta{max-width:100%;overflow-wrap:anywhere}
+  .card-streak .week{width:100%}
+  .card-streak .week .day{flex:1 1 0;min-width:0}
+  .card-streak .week .wdot{width:100%;height:auto;aspect-ratio:1;margin:0 auto}
+
+  @media(min-width:900px){
+    /* Recent activity: one slim strip, entries side by side */
+    html:not(.is-phone) #page-dashboard .dash-bottom{
+      grid-template-columns:1fr;margin-top:12px}
+    html:not(.is-phone) #page-dashboard .recent-card{
+      grid-column:1/-1;min-height:0;padding:14px 24px;border-radius:26px;
+      flex-direction:row;align-items:center;justify-content:flex-start;gap:28px}
+    html:not(.is-phone) #page-dashboard .recent-card .label{
+      flex:0 0 auto;white-space:nowrap}
+    html:not(.is-phone) #page-dashboard .recent-list{
+      flex:1;min-width:0;margin-top:0;display:flex;align-items:center}
+    html:not(.is-phone) #page-dashboard .recent-row{
+      flex:1;min-width:0;padding:2px 22px;justify-content:flex-start;gap:12px}
+    html:not(.is-phone) #page-dashboard .recent-row:first-child{padding-left:0}
+    html:not(.is-phone) #page-dashboard .recent-row + .recent-row{
+      border-top:0;border-left:1px solid #2a2a28}
+    html[data-theme="dark"]:not(.is-phone) #page-dashboard .recent-row + .recent-row{
+      border-left-color:#353532}
+    html:not(.is-phone) #page-dashboard .recent-empty{padding:2px 0}
+    html:not(.is-phone) #page-dashboard .recent-empty br{display:none}
+    /* Streak: circles clear of every edge, sized by height too */
+    html:not(.is-phone) #page-dashboard .week{
+      margin-top:auto;padding-top:14px;gap:8px}
+    html:not(.is-phone) #page-dashboard .week .wdot{
+      max-width:clamp(28px,5dvh,40px)}
+  }
+  @media(min-width:900px) and (max-height:760px){
+    html:not(.is-phone) #page-dashboard .recent-card{padding:11px 20px}
+    html:not(.is-phone) #page-dashboard .week{padding-top:10px}
+    html:not(.is-phone) #page-dashboard .week .wdot{max-width:32px}
+  }
+  /* Too short for one window: scroll, never clip the circles */
+  @media(min-width:900px) and (max-height:660px){
+    html:not(.is-phone) main:has(>#page-dashboard.active){
+      height:auto;min-height:100dvh;overflow:visible}
+    html:not(.is-phone) #page-dashboard .cards{
+      flex:0 0 auto;min-height:360px}
+  }
+
+  /* Mobile / phone: circles fully inside the card at any width,
+     however long the streak text wraps */
+  @media(max-width:899px){
+    .card-streak .week{gap:6px;margin-top:14px}
+    .card-streak .week .wdot{max-width:34px}
+  }
+  html.is-phone .card-streak .week{gap:6px;margin-top:14px}
+  html.is-phone .card-streak .week .wdot{max-width:34px}
 </style>
 </head>
 <body>
@@ -3342,25 +3409,8 @@ window.KUDUKA_IMAGES = {
           <div id="dashPick" hidden><button id="dashPickBtn" type="button">Pick amount</button></div>
         </div>
       </div>
-      <!-- How it works + recent activity, below the cards (PC) -->
+      <!-- Recent activity strip below the cards (PC) -->
       <div class="dash-bottom">
-        <div class="how-card">
-          <div class="label">How it works</div>
-          <div class="how-steps">
-            <div class="how-step"><span class="how-num" aria-hidden="true">1</span><div>
-              <div class="how-title">Pick a box</div>
-              <div class="how-text">Bigger boxes in salary week (days 1–10), small ones at month-end.</div>
-            </div></div>
-            <div class="how-step"><span class="how-num" aria-hidden="true">2</span><div>
-              <div class="how-title">Pay by QR</div>
-              <div class="how-text">Save the QR and scan it in PhonePe, Google Pay or Paytm.</div>
-            </div></div>
-            <div class="how-step"><span class="how-num" aria-hidden="true">3</span><div>
-              <div class="how-title">Watch it fill</div>
-              <div class="how-text" id="howSmallText">Any amount counts — even ₹20. One missed day a week won’t break your streak.</div>
-            </div></div>
-          </div>
-        </div>
         <div class="recent-card">
           <div class="label">Recent activity</div>
           <div class="recent-list" id="recentList"></div>
@@ -5414,8 +5464,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (goal) $("sideGoalText").textContent = goal;
     $("sheetCountTotal").textContent = "/ " + challenge.count + " boxes";
     $("widgetBoxesTotal").textContent = "/ " + challenge.count + " boxes";
-    $("howSmallText").textContent = "Any amount counts — even ₹" +
-      fmt(challenge.step) + ". One missed day a week won’t break your streak.";
     $("introLede").textContent = challenge.count + " boxes from ₹" +
       fmt(challenge.step) + " to ₹" + fmt(maxBox()) +
       ". Fill them all and you save ₹" + fmt(TOTAL_GOAL) +
@@ -5569,7 +5617,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "");
       return '<div class="recent-row"><span class="recent-amt"><b>✓</b>₹' + fmt(r.amt) +
         '</span><span class="recent-date">' + when + "</span></div>";
-    }).join("") : '<div class="recent-empty">No boxes saved yet.<br>Your first save will show here.</div>';
+    }).join("") : '<div class="recent-empty">No boxes saved yet. <br>Your first save will show here.</div>';
 
     renderChart();
 
@@ -6938,7 +6986,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function(){
   "use strict";
 
-  /* Service worker + one-time cache purge (build 2026-12-26-student1).
+  /* Service worker + one-time cache purge (build 2026-12-26-streakfit1).
      Phones were stuck on an old cached index.html (old nav design)
      because the previous service worker kept serving its cache.
      On the first load of this build we unregister any service
@@ -6950,7 +6998,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      once. Scoped strictly to this app's folder — a root-scope or
      foreign registration (e.g. an embedding host's) is untouched,
      and every step is guarded so previews keep working. */
-  var SW_BUILD = "2026-12-26-student1";
+  var SW_BUILD = "2026-12-26-streakfit1";
   function registerSW(){
     try {
       var reg = navigator.serviceWorker.register(
