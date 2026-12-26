@@ -2822,105 +2822,167 @@ window.KUDUKA_IMAGES = {
   .confetti-canvas{position:fixed;inset:0;z-index:65;pointer-events:none}
   @media print{.intro-scrim,.confetti-canvas{display:none !important}}
 
-  /* ===== Navigation: simple white capsule (reference image) =====
-     One floating white capsule with a soft shadow, matching the
-     site's white cards on the light-grey background. The selected
-     item is a light-grey oval with a black filled icon and its
-     label; the others are grey outline icons only. The capsule
-     keeps the same outer size on every page — the selected oval
-     simply grows inside it. No green anywhere. Dark mode is the
-     same capsule inverted. The "Find my box" arrow goes back to
-     the site's red. */
-  #bottomBar{
+  /* ===== Navigation: simple white capsule, fixed equal slots =====
+     One floating white capsule, exactly the same width, height and
+     position on every page and for every selection. Inside it are
+     four fixed equal slots (a 4-column grid): selecting Dashboard,
+     Sheet, Pay or Settings never grows or shrinks a slot or the
+     capsule. The light-grey oval is one slot-sized indicator that
+     slides between the slots; the selected label sits inside its
+     own slot, so it cannot resize anything. Selected icons stay
+     outline drawings in black — the card and gear details remain
+     visible, never a filled black blob (the dashboard dots are
+     dots by design). No green anywhere. Dark mode is the same
+     capsule inverted. */
+  #bottomBar,html.is-phone #bottomBar{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;
+    position:fixed;left:50%;right:auto;transform:translateX(-50%);
+    width:min(532px,calc(100% - 20px));height:56px;padding:5px;
+    bottom:calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:#ffffff;border:1px solid rgba(17,17,16,.06);
-    border-radius:999px;color:#111110;height:56px;padding:5px;
+    border-radius:999px;color:#111110;
     box-shadow:0 12px 32px rgba(17,17,16,.14),
       0 2px 8px rgba(17,17,16,.06);
     transition:background-color .22s ease,box-shadow .22s ease}
-  #sideNav button,#bottomBar button{
+  /* The sliding grey oval: always exactly one slot wide/tall */
+  #bottomBar::before{
+    content:"";display:block;position:absolute;left:5px;top:5px;
+    width:calc((100% - 16px)/4);height:44px;border-radius:999px;
+    background:#ececea;opacity:0;pointer-events:none;
+    transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .2s ease,
+      background-color .22s ease}
+  #bottomBar:has(>button.active)::before{opacity:1}
+  #bottomBar:has(>button:nth-child(2).active)::before{
+    transform:translateX(calc(100% + 2px))}
+  #bottomBar:has(>button:nth-child(3).active)::before{
+    transform:translateX(calc(200% + 4px))}
+  #bottomBar:has(>button:nth-child(4).active)::before{
+    transform:translateX(calc(300% + 6px))}
+  #sideNav button,#bottomBar button,html.is-phone #bottomBar button{
     display:flex;flex-direction:row;align-items:center;justify-content:center;
-    flex:1 1 0;min-width:0;width:auto;gap:0;border-radius:999px;
+    position:relative;z-index:1;flex:none;flex-grow:0;
+    width:auto;min-width:0;height:44px;min-height:44px;
+    gap:0;padding:0 4px;border-radius:999px;overflow:hidden;
     background:transparent;color:#8a8a86;font-weight:600;white-space:nowrap;
-    transition:flex-grow .42s cubic-bezier(.22,1,.36,1),
-      gap .32s cubic-bezier(.22,1,.36,1),
-      background-color .25s ease,color .2s ease,transform .18s ease}
-  #bottomBar button{height:44px;min-height:44px;padding:0 4px;font-size:13.5px}
+    transition:gap .32s cubic-bezier(.22,1,.36,1),
+      background-color .2s ease,color .2s ease}
+  #bottomBar button,html.is-phone #bottomBar button{font-size:11.5px;letter-spacing:-.01em;padding:0 2px}
   #sideNav button.active,#bottomBar button.active{
-    flex-grow:2.05;gap:7px;background:#ececea !important;
+    gap:6px;background:transparent !important;
     color:#111110;font-weight:650}
-  /* Only the selected item shows its label */
+  /* Pressing a nav button never changes its size */
+  #sideNav button:active,#bottomBar button:active{transform:none}
+  /* Only the selected item shows its label, inside its fixed slot */
   .nav-label{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;
     line-height:1;transition:max-width .38s cubic-bezier(.22,1,.36,1),
       opacity .22s ease}
   #sideNav button.active .nav-label,
-  #bottomBar button.active .nav-label{max-width:150px;opacity:1}
-  /* Grey outline icon when inactive, black filled when selected */
-  #sideNav button svg,#bottomBar button svg{
-    width:21px;height:21px;flex:0 0 21px;padding:0;border-radius:0;
-    background:transparent;stroke-width:1.9;
-    transition:transform .22s cubic-bezier(.22,.9,.28,1),color .2s ease}
+  #bottomBar button.active .nav-label{max-width:96px;opacity:1}
+  /* Grey outline icon when inactive; black outline when selected.
+     fill:none is the whole point — Pay's card stripe and the
+     Settings gear teeth/centre stay visible instead of flooding
+     solid black. Dashboard dots carry their own fill. */
+  #sideNav button svg,#bottomBar button svg,
+  html.is-phone #bottomBar button svg{
+    display:block;width:20px;height:20px;flex:0 0 20px;padding:0;
+    border-radius:0;background:transparent;fill:none;
+    stroke:currentColor;stroke-width:1.9;box-shadow:none;
+    transition:color .2s ease}
   #sideNav button.active svg,#bottomBar button.active svg{
-    color:#111110;fill:currentColor;stroke-width:1.7;box-shadow:none}
-  /* The oval is the button itself now — no sliding pill behind it */
-  #bottomBar::before{display:none}
-  #bottomBar button:focus-visible,#sideNav button:focus-visible{
+    color:#111110;fill:none;stroke:currentColor;stroke-width:2.05;
+    box-shadow:none;animation:none}
+  /* Mobile slots are narrower: smaller icon, gap and label so
+     "Dashboard" fits whole inside its fixed slot */
+  #bottomBar button.active{gap:4px}
+  #bottomBar button svg,html.is-phone #bottomBar button svg{
+    width:18px;height:18px;flex:0 0 18px}
+  #sideNav button:hover svg,#bottomBar button:hover svg{transform:none}
+  #sideNav button:focus-visible,#bottomBar button:focus-visible{
     outline:2px solid var(--red);outline-offset:2px}
   @media(hover:hover) and (pointer:fine){
     #sideNav button:not(.active):hover,
     #bottomBar button:not(.active):hover{
       background:rgba(17,17,16,.05);color:#444440}
     #sideNav button.active:hover,#bottomBar button.active:hover{
-      background:#e6e6e3 !important}
+      background:transparent !important}
   }
   @media(min-width:900px){
-    html:not(.is-phone) .sidebar{
+    /* Desktop capsule: fixed 500×56, same spot on every page,
+       dashboard included */
+    html:not(.is-phone) .sidebar,
+    html:not(.is-phone) body:has(#page-dashboard.active) .sidebar{
+      top:14px;right:max(36px,calc(50% - 640px));
+      width:500px;height:56px;padding:5px;
       background:#ffffff;border:1px solid rgba(17,17,16,.06);
-      border-radius:999px;color:#111110;width:482px;height:56px;padding:5px;
+      border-radius:999px;color:#111110;
       -webkit-backdrop-filter:none;backdrop-filter:none;
       box-shadow:0 12px 32px rgba(17,17,16,.12),
         0 2px 8px rgba(17,17,16,.06);
       transition:background-color .22s ease,box-shadow .22s ease}
-    html:not(.is-phone) #sideNav{width:100%}
-    html:not(.is-phone) #sideNav::before{display:none}
+    html:not(.is-phone) #sideNav{
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;
+      position:relative;width:100%;height:44px}
+    html:not(.is-phone) #sideNav::before{
+      content:"";display:block;position:absolute;left:0;top:0;
+      width:calc((100% - 6px)/4);height:44px;border-radius:999px;
+      background:#ececea;box-shadow:none;opacity:0;pointer-events:none;
+      transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .2s ease,
+        background-color .22s ease}
+    html:not(.is-phone) #sideNav:has(>button.active)::before{opacity:1}
+    html:not(.is-phone) #sideNav:has(>button:nth-child(2).active)::before{
+      transform:translateX(calc(100% + 2px))}
+    html:not(.is-phone) #sideNav:has(>button:nth-child(3).active)::before{
+      transform:translateX(calc(200% + 4px))}
+    html:not(.is-phone) #sideNav:has(>button:nth-child(4).active)::before{
+      transform:translateX(calc(300% + 6px))}
     html:not(.is-phone) #sideNav button{
-      flex:1 1 0;width:auto;height:44px;min-height:44px;
-      padding:0 8px;font-size:14.5px}
-    html:not(.is-phone) #sideNav button.active{flex-grow:2.05}
+      width:auto;height:44px;min-height:44px;padding:0 6px;font-size:14.5px}
     html:not(.is-phone) #sideNav button svg{
       width:21px;height:21px;flex:0 0 21px;padding:0}
+    /* Bottom bar is mobile-only; the grid above must not revive it */
+    html:not(.is-phone) #bottomBar{display:none}
   }
-  /* Malayalam labels are longer — give the selected oval more room */
-  html[data-lang="ml"] #sideNav button{font-size:13.5px}
-  html[data-lang="ml"] #bottomBar button{font-size:12px}
-  html[data-lang="ml"] #bottomBar button.active{flex-grow:2.4}
+  /* Malayalam labels are longer — smaller type, same fixed slots */
+  html[data-lang="ml"] #sideNav button{font-size:13px}
+  html[data-lang="ml"] #bottomBar button{font-size:11px}
+  html[data-lang="ml"] #bottomBar button.active{gap:4px}
+  html[data-lang="ml"] #bottomBar button svg{
+    width:18px;height:18px;flex:0 0 18px}
   /* Main CTA arrow: back to the site red, white arrow */
   .find-arrow{background:var(--red);color:#ffffff;box-shadow:none}
   /* Dark mode: same capsule inverted, still no green */
   html[data-theme="dark"] #bottomBar{
     background:#1c1c1b;border:1px solid rgba(255,255,255,.09);color:#f5f5f2;
     box-shadow:0 12px 32px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4)}
+  html[data-theme="dark"] #bottomBar::before{background:#333331}
   html[data-theme="dark"] #sideNav button,
   html[data-theme="dark"] #bottomBar button{color:#a8a8a2}
   html[data-theme="dark"] #sideNav button.active,
   html[data-theme="dark"] #bottomBar button.active{
-    background:#333331 !important;color:#f5f5f2}
+    background:transparent !important;color:#f5f5f2}
   html[data-theme="dark"] #sideNav button.active svg,
-  html[data-theme="dark"] #bottomBar button.active svg{color:#f5f5f2}
+  html[data-theme="dark"] #bottomBar button.active svg{
+    color:#f5f5f2;fill:none;stroke:currentColor}
   @media(hover:hover) and (pointer:fine){
     html[data-theme="dark"] #sideNav button:not(.active):hover,
     html[data-theme="dark"] #bottomBar button:not(.active):hover{
       background:rgba(255,255,255,.07);color:#ffffff}
     html[data-theme="dark"] #sideNav button.active:hover,
     html[data-theme="dark"] #bottomBar button.active:hover{
-      background:#3a3a37 !important}
+      background:transparent !important}
   }
   @media(min-width:900px){
-    html[data-theme="dark"]:not(.is-phone) .sidebar{
+    html[data-theme="dark"]:not(.is-phone) .sidebar,
+    html[data-theme="dark"]:not(.is-phone)
+      body:has(#page-dashboard.active) .sidebar{
       background:#1c1c1b;border:1px solid rgba(255,255,255,.09);color:#f5f5f2;
       box-shadow:0 12px 32px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4)}
+    html[data-theme="dark"]:not(.is-phone) #sideNav::before{
+      background:#333331}
   }
   @media(prefers-reduced-motion:reduce){
-    html:not(.is-phone) .sidebar,#bottomBar,
+    html:not(.is-phone) .sidebar,#bottomBar,#bottomBar::before,
+    html:not(.is-phone) #sideNav::before,
     #sideNav button,#bottomBar button,.nav-label,
     #sideNav button svg,#bottomBar button svg{transition:none}
     #sideNav button.active svg,#bottomBar button.active svg{animation:none}
