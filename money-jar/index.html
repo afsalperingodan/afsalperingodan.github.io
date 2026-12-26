@@ -1370,61 +1370,74 @@ window.KUDUKA_IMAGES = {
   .install-icon{background:transparent;border-radius:0;overflow:visible;padding:0;box-shadow:none}
   .total-wrap{display:flex;align-items:center;gap:20px}
   .total-main{flex:1;min-width:0}
-  .mascot{flex:0 0 auto;margin:0;text-align:center;cursor:pointer;
+  .mascot{flex:0 0 auto;margin:0;text-align:center;cursor:pointer;overflow:visible;
     -webkit-user-select:none;user-select:none}
   .mascot-badge{width:118px;height:118px;border-radius:0;background:transparent;
-    display:flex;align-items:center;justify-content:center;box-shadow:none}
+    display:flex;align-items:center;justify-content:center;box-shadow:none;
+    overflow:visible;padding:3px;box-sizing:border-box}
   img[data-kuduka]:not([src]){visibility:hidden}
-  /* Live kuduka: the transparent mood PNGs stay the character; layered
-     copies of the same image do the acting. A feather-clipped eye band
-     shifts toward the pointer, a clipped right hand waves (the base
-     layers have that hand masked out so it never doubles), terracotta
-     eyelids blink, and the whole pot breathes, leans and jumps.
-     No video, no extra files — every layer reuses the embedded PNG. */
-  .mascot-jump,.mascot-lean{height:100%;display:flex;justify-content:center}
-  .mascot-lean{transform-origin:50% 90%}
+  /* Live kuduka, one character morphing between expressions: two
+     full-frame faces sit in exactly the same box (same size, same
+     body position — every PNG is stretched to the identical frame,
+     so the pot never shifts) and dissolve into each other over
+     .72s. The incoming face melts in on top while the outgoing one
+     stays solid underneath, then fades only at the end, so there
+     is no ghost double-body and no frame jump. Nothing is clipped:
+     hands are part of each full face and are never cut, masked or
+     swapped separately. A feathered eye band inside each face
+     shifts toward the pointer, terracotta eyelids blink, and the
+     whole pot breathes, leans, rocks and jumps as one piece. */
+  .mascot-jump,.mascot-lean,.mascot-rock{height:100%;display:flex;
+    justify-content:center;overflow:visible}
+  .mascot-lean{transform-origin:50% 90%;will-change:transform}
+  .mascot-rock{transform-origin:50% 92%}
   .mascot-stage{position:relative;height:100%;aspect-ratio:382/414;
-    transform-origin:50% 96%;animation:kudukaBreathe 3.6s ease-in-out infinite}
-  .mascot.sleepy .mascot-stage{animation-duration:5.8s}
+    overflow:visible;transform-origin:50% 96%;will-change:transform;
+    animation:kudukaBreathe 4.2s ease-in-out infinite}
   @keyframes kudukaBreathe{0%,100%{transform:translateY(0) scale(1,1)}
-    50%{transform:translateY(1px) scale(1.012,.987)}}
+    50%{transform:translateY(.8px) scale(1.008,.993)}}
+  .mascot-face{position:absolute;inset:0;display:block;overflow:visible;
+    pointer-events:none;--fs:1;--fx:0%;--ms:1;opacity:0;
+    transform:translateX(var(--fx)) scale(calc(var(--fs)*var(--ms)));
+    transform-origin:50% 100%;will-change:opacity,transform;
+    transition:opacity .72s cubic-bezier(.33,1,.68,1),
+      transform .72s cubic-bezier(.33,1,.68,1)}
+  .mascot-face.is-on{opacity:1;--ms:1;z-index:2}
+  /* outgoing: hold solid while the new face covers it, fade at the
+     end only — clean dissolve, hands melt away instead of cutting */
+  .mascot-face.is-off{opacity:0;--ms:1.012;z-index:1;
+    transition:opacity .3s cubic-bezier(.55,0,.85,.36) .42s,
+      transform .72s cubic-bezier(.33,1,.68,1)}
+  .mascot-face.pre{transition:none;opacity:0;--ms:.986}
+  /* party art is drawn smaller (hat room): scale the body up to the
+     same size/position as every other face, hat overflows upward */
+  .mascot-face[data-face="party"]{--fs:1.3;--fx:2.2%}
   .mascot-layer{position:absolute;inset:0;width:100%;height:100%;
-    object-fit:contain;display:block;background:transparent;pointer-events:none}
-  /* base + crossfade front: right hand masked out (hand layer owns it) */
-  .mascot-base,.mascot-front{
-    -webkit-mask-image:radial-gradient(ellipse 10% 12% at 92% 65%,transparent 60%,#000 74%);
-    mask-image:radial-gradient(ellipse 10% 12% at 92% 65%,transparent 60%,#000 74%)}
-  .mascot-front{transition:opacity .38s ease}
-  .mascot-front.fading{opacity:0}
-  .mascot-front.no-trans{transition:none}
+    object-fit:fill;display:block;background:transparent;pointer-events:none}
   .mascot-eyes{clip-path:inset(25% 21% 43% 21%);
     transform:translate(var(--look-x,0px),var(--look-y,0px));
-    transition:opacity .16s ease;
     -webkit-mask-image:linear-gradient(to right,transparent 19%,#000 30%,#000 70%,transparent 81%),
       linear-gradient(to bottom,transparent 23%,#000 34%,#000 47%,transparent 58%);
     -webkit-mask-composite:source-in;
     mask-image:linear-gradient(to right,transparent 19%,#000 30%,#000 70%,transparent 81%),
       linear-gradient(to bottom,transparent 23%,#000 34%,#000 47%,transparent 58%);
     mask-composite:intersect}
-  .mascot-hand{clip-path:inset(52% 0 23% 81%);transform-origin:86.5% 59.5%;
-    transition:opacity .16s ease;
-    -webkit-mask-image:linear-gradient(to right,transparent 80%,#000 87%),
-      linear-gradient(to bottom,transparent 52%,#000 59%,#000 70%,transparent 77%);
-    -webkit-mask-composite:source-in;
-    mask-image:linear-gradient(to right,transparent 80%,#000 87%),
-      linear-gradient(to bottom,transparent 52%,#000 59%,#000 70%,transparent 77%);
-    mask-composite:intersect}
-  .mascot-eyes.swap,.mascot-hand.swap{opacity:0}
-  .mascot.waving .mascot-hand{animation:kudukaWave 1.2s ease-in-out}
-  @keyframes kudukaWave{0%,100%{transform:rotate(0deg)}
-    18%{transform:rotate(-31deg)}38%{transform:rotate(-13deg)}
-    58%{transform:rotate(-33deg)}78%{transform:rotate(-16deg)}}
+  /* wave = a happy whole-body rock; the hands stay whole, always */
+  .mascot.waving .mascot-rock{animation:kudukaWave 1.15s ease-in-out}
+  @keyframes kudukaWave{0%,100%{transform:rotate(0deg) translateY(0)}
+    20%{transform:rotate(-3.6deg) translateY(-2px)}
+    42%{transform:rotate(2.6deg) translateY(-1px)}
+    64%{transform:rotate(-2.8deg) translateY(-2px)}
+    84%{transform:rotate(1.4deg) translateY(0)}}
   .mascot-lid{position:absolute;top:var(--lid-top,31%);width:22%;
     height:var(--lid-h,17%);pointer-events:none;
     background:linear-gradient(165deg,#cb6339,#b24b29 74%);
     border-radius:50% 50% 46% 46%/62% 62% 38% 38%;
     border-bottom:2px solid rgba(96,38,18,.45);
-    transform:scaleY(0);transform-origin:50% 0;transition:transform .07s ease-in}
+    transform:scaleY(0);transform-origin:50% 0;opacity:1;
+    transition:transform .08s ease-in,opacity .25s ease,
+      top .72s ease,height .72s ease,left .72s ease,width .72s ease}
+  .mascot-stage.morphing .mascot-lid{opacity:0}
   .lid-l{left:28.6%}.lid-r{left:49.9%}
   .mascot-stage[data-mood="angry"]{--lid-top:35%;--lid-h:15%}
   .mascot-stage[data-mood="sad"]{--lid-top:37%;--lid-h:13%}
@@ -1442,44 +1455,35 @@ window.KUDUKA_IMAGES = {
   /* closed-eye faces: no blink lids or shifting eye band on top */
   .mascot-stage[data-mood="sleepy"] .mascot-lid,
   .mascot-stage[data-mood="yawning"] .mascot-lid,
-  .mascot-stage[data-mood="party"] .mascot-lid,
-  .mascot-stage[data-mood="sleepy"] .mascot-eyes,
-  .mascot-stage[data-mood="yawning"] .mascot-eyes,
-  .mascot-stage[data-mood="party"] .mascot-eyes{display:none}
-  .mascot-stage[data-mood="sleepy"],
-  .mascot-stage[data-mood="yawning"]{animation-duration:5.8s}
-  /* party arms are raised: no waving-hand layer and no hand mask,
-     and scale up a touch so the body matches the other faces (the
-     hat makes the image taller, so it would render smaller) */
-  .mascot-stage[data-mood="party"] .mascot-hand{display:none}
-  .mascot-stage[data-mood="party"] .mascot-base,
-  .mascot-stage[data-mood="party"] .mascot-front{
-    -webkit-mask-image:none;mask-image:none;
-    transform:scale(1.12);transform-origin:50% 100%}
-  .guide-mood img[data-kuduka="party"]{transform:scale(1.12);
+  .mascot-stage[data-mood="party"] .mascot-lid{opacity:0}
+  .mascot-face[data-face="sleepy"] .mascot-eyes,
+  .mascot-face[data-face="yawning"] .mascot-eyes,
+  .mascot-face[data-face="party"] .mascot-eyes{display:none}
+  .guide-mood img[data-kuduka="party"]{transform:scale(1.18);
     transform-origin:50% 100%}
   .mascot.blinking .mascot-lid{transform:scaleY(1.04)}
   .mascot.sleepy .mascot-lid{transform:scaleY(.55);transition:transform .7s ease}
-  .mascot.pop .mascot-jump{animation:kudukaPop .45s ease}
-  @keyframes kudukaPop{0%{transform:scale(.88) rotate(-3deg)}
-    55%{transform:scale(1.07) rotate(2deg)}100%{transform:scale(1)}}
   .mascot.jumping .mascot-jump{animation:kudukaJump .74s cubic-bezier(.28,.84,.42,1)}
   @keyframes kudukaJump{0%{transform:translateY(0) scale(1,1)}
-    16%{transform:translateY(2px) scale(1.07,.89)}
-    42%{transform:translateY(-17px) scale(.95,1.06)}
-    62%{transform:translateY(0) scale(1.03,.96)}
-    79%{transform:translateY(-5px) scale(.99,1.015)}
+    16%{transform:translateY(1.5px) scale(1.045,.93)}
+    42%{transform:translateY(-13px) scale(.97,1.04)}
+    62%{transform:translateY(0) scale(1.02,.97)}
+    79%{transform:translateY(-4px) scale(.995,1.01)}
     100%{transform:translateY(0) scale(1,1)}}
-  .mascot.shaking .mascot-lean{animation:kudukaShake .5s ease-in-out}
+  .mascot.shaking .mascot-rock{animation:kudukaShake .5s ease-in-out}
   @keyframes kudukaShake{0%,100%{transform:rotate(0deg)}
     25%{transform:rotate(-3.4deg)}55%{transform:rotate(3deg)}
     80%{transform:rotate(-1.6deg)}}
   /* small logo: a quiet bob so the header kuduka feels alive too */
   .logo img{animation:kudukaLogoBob 4.6s ease-in-out infinite;transform-origin:50% 92%}
-  @keyframes kudukaLogoBob{0%,100%{transform:rotate(-1.3deg) scale(1)}
-    50%{transform:rotate(1.3deg) scale(1.035)}}
-  .mascot-cap{margin-top:8px;font-size:13px;font-weight:600;color:var(--muted);
-    line-height:1.3;max-width:128px}
+  @keyframes kudukaLogoBob{0%,100%{transform:rotate(-1deg) scale(1)}
+    50%{transform:rotate(1deg) scale(1.02)}}
+  /* fixed-height caption: text fades, the layout never jumps/wraps */
+  .mascot-cap{margin-top:6px;font-size:13px;font-weight:600;color:var(--muted);
+    line-height:1.25;max-width:128px;height:3.75em;overflow:hidden;
+    display:flex;align-items:flex-start;justify-content:center;text-align:center;
+    transition:opacity .28s ease}
+  .mascot-cap.cap-swap{opacity:0}
   @media(min-width:900px){
     html:not(.is-phone) .total-wrap{flex-direction:row;align-items:center}
   }
@@ -1492,10 +1496,10 @@ window.KUDUKA_IMAGES = {
   html.is-phone .mascot-badge{width:78px;height:78px}
   html.is-phone .mascot-cap{font-size:11.5px;max-width:86px;margin-top:6px}
   @media(prefers-reduced-motion:reduce){
-    .mascot-stage,.mascot.waving .mascot-hand,.mascot.pop .mascot-jump,
-    .mascot.jumping .mascot-jump,.mascot.shaking .mascot-lean,
+    .mascot-stage,.mascot.waving .mascot-rock,
+    .mascot.jumping .mascot-jump,.mascot.shaking .mascot-rock,
     .logo img{animation:none}
-    .mascot-front,.mascot-eyes,.mascot-hand,.mascot-lid{transition:none}
+    .mascot-face,.mascot-lid,.mascot-cap{transition:none}
     .mascot-eyes{transform:none}
   }
 
@@ -3243,14 +3247,12 @@ window.KUDUKA_IMAGES = {
             <div class="goal-line" id="goalLine" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg><span>Saving for</span><b id="goalNameText"></b></div>
           </div>
           <figure class="mascot" id="mascot" title="Tap kuduka">
-            <div class="mascot-badge"><div class="mascot-jump"><div class="mascot-lean" id="mascotLean"><div class="mascot-stage" id="mascotStage" data-mood="angry">
-              <img id="mascotImg" class="mascot-layer mascot-base" data-kuduka="angry" alt="Kuduka mascot looking angry — no boxes saved yet" width="382" height="414" />
-              <img id="mascotImgFront" class="mascot-layer mascot-front" alt="" aria-hidden="true" width="382" height="414" />
-              <img id="mascotEyes" class="mascot-layer mascot-eyes" alt="" aria-hidden="true" width="382" height="414" />
-              <img id="mascotHand" class="mascot-layer mascot-hand" alt="" aria-hidden="true" width="382" height="414" />
+            <div class="mascot-badge"><div class="mascot-jump"><div class="mascot-lean" id="mascotLean"><div class="mascot-rock"><div class="mascot-stage" id="mascotStage" data-mood="angry">
+              <span class="mascot-face is-on" data-face="angry"><img id="mascotImg" class="mascot-layer mascot-base" data-kuduka="angry" alt="Kuduka mascot looking angry — no boxes saved yet" width="382" height="414" /><img class="mascot-layer mascot-eyes" alt="" aria-hidden="true" width="382" height="414" /></span>
+              <span class="mascot-face is-off" data-face=""><img id="mascotImgFront" class="mascot-layer mascot-base" alt="" aria-hidden="true" width="382" height="414" /><img class="mascot-layer mascot-eyes" alt="" aria-hidden="true" width="382" height="414" /></span>
               <span class="mascot-lid lid-l" aria-hidden="true"></span>
               <span class="mascot-lid lid-r" aria-hidden="true"></span>
-            </div></div></div></div>
+            </div></div></div></div></div>
             <figcaption class="mascot-cap" id="mascotCap">Feed me a box!</figcaption>
           </figure>
         </div>
@@ -4835,71 +4837,128 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var kudukaReduced = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var kuduka = {
-    mood: null, cap: "", shown: null, ready: false, token: 0,
-    tempTimer: null, tempUntil: 0, context: {},
+    mood: null, cap: "", shown: null, ready: false, token: 0, faceIdx: 0,
+    tempTimer: null, tempUntil: 0, context: {}, morphTimer: null,
+    capTimer: null, lastFrame: 0,
     lookX: 0, lookY: 0, targetX: 0, targetY: 0, lean: 0, targetLean: 0,
     glanceUntil: 0, lastPointer: Date.now(), lastInteract: Date.now(),
     pendingCelebrate: 0, raf: null, timers: []
   };
   function kudukaEls(){
-    return { wrap: $("mascot"), stage: $("mascotStage"), lean: $("mascotLean"),
-      base: $("mascotImg"), front: $("mascotImgFront"),
-      eyes: $("mascotEyes"), hand: $("mascotHand"), cap: $("mascotCap") };
+    var stage = $("mascotStage");
+    return { wrap: $("mascot"), stage: stage, lean: $("mascotLean"),
+      faces: stage ? stage.querySelectorAll(".mascot-face") : [],
+      cap: $("mascotCap") };
   }
   function kudukaSrc(mood){
     return (window.KUDUKA_IMAGES && window.KUDUKA_IMAGES[mood]) || "";
   }
-  /* decode every face up front so expression changes never flash */
+  /* preload + decode every face up front so a morph never waits on
+     an image, flashes, or swaps a half-loaded frame */
   ["angry","sad","smile","happy","excited","cry",
    "sleepy","yawning","down","sideways","wink","proud","eating","party"]
   .forEach(function(m){
-    var im = new Image(); im.src = kudukaSrc(m);
+    var im = new Image(); im.decoding = "async"; im.src = kudukaSrc(m);
+    if (im.decode) im.decode().catch(function(){});
   });
+  function kudukaFaceParts(face){
+    return { base: face.querySelector(".mascot-base"),
+             eyes: face.querySelector(".mascot-eyes") };
+  }
   (function kudukaInitLayers(){
     var el = kudukaEls(), src = kudukaSrc("angry");
-    if (!el.stage || !src) return;
-    el.front.src = src; el.eyes.src = src; el.hand.src = src;
+    if (!el.stage || !src || !el.faces.length) return;
+    var p = kudukaFaceParts(el.faces[0]);
+    if (p.base) p.base.src = src;
+    if (p.eyes) p.eyes.src = src;
   })();
+  /* caption: fade out, swap text, fade in — fixed height, no jump */
+  function kudukaSetCap(cap, instant){
+    var el = kudukaEls();
+    if (!el.cap || el.cap.textContent === cap) return;
+    clearTimeout(kuduka.capTimer);
+    if (instant || kudukaReduced){
+      el.cap.classList.remove("cap-swap");
+      el.cap.textContent = cap;
+      return;
+    }
+    el.cap.classList.add("cap-swap");
+    kuduka.capTimer = setTimeout(function(){
+      el.cap.textContent = cap;
+      el.cap.classList.remove("cap-swap");
+      if (typeof applyLang === "function") applyLang();
+    }, 170);
+  }
 
+  /* One live morph, expression to expression: the incoming face
+     (same box, same body position) melts in over the outgoing one
+     across .72s with a barely-there scale settle (.986 -> 1 while
+     the old face eases to 1.012 and fades only at the end). No pop,
+     no clipped hand/eye swap, no frame change. A change requested
+     mid-morph reverses the dissolve from wherever it currently is,
+     so it still never cuts. */
   function setMascotMood(mood, cap){
     var el = kudukaEls();
-    if (!el.stage || !kudukaSrc(mood)) return;
+    if (!el.stage || el.faces.length < 2 || !kudukaSrc(mood)) return;
+    var sameFace = el.stage.getAttribute("data-mood") === mood && kuduka.ready;
     kuduka.mood = mood; kuduka.cap = cap; kuduka.shown = mood;
-    if (el.cap) el.cap.textContent = cap;
-    if (el.stage.getAttribute("data-mood") === mood && kuduka.ready) return;
+    kudukaSetCap(cap, !kuduka.ready);
+    if (sameFace) return;
     var src = kudukaSrc(mood);
-    el.base.src = src;
-    el.base.setAttribute("data-mood", mood);
-    el.base.alt = "Kuduka mascot (" + mood + ") — " + cap;
+    var current = el.faces[kuduka.faceIdx];
+    var next = el.faces[1 - kuduka.faceIdx];
+    var np = kudukaFaceParts(next), cp = kudukaFaceParts(current);
+    function fill(face, parts, on){
+      face.setAttribute("data-face", on ? mood : face.getAttribute("data-face"));
+      if (parts.base){
+        if (on){
+          parts.base.src = src;
+          parts.base.alt = "Kuduka mascot (" + mood + ") — " + cap;
+          parts.base.removeAttribute("aria-hidden");
+        } else {
+          parts.base.alt = "";
+          parts.base.setAttribute("aria-hidden", "true");
+        }
+      }
+      if (parts.eyes && on) parts.eyes.src = src;
+    }
     if (!kuduka.ready || kudukaReduced){
       /* first paint / reduced motion: land on the face, no morph */
-      kuduka.ready = true;
-      el.front.src = src; el.eyes.src = src; el.hand.src = src;
+      fill(current, cp, true);
+      current.classList.remove("is-off", "pre");
+      current.classList.add("is-on");
+      next.classList.remove("is-on", "pre");
+      next.classList.add("is-off");
       el.stage.setAttribute("data-mood", mood);
+      kuduka.ready = true;
       return;
     }
     var token = ++kuduka.token;
-    el.front.classList.add("fading");           /* old face melts away */
-    el.eyes.classList.add("swap");
-    el.hand.classList.add("swap");
-    setTimeout(function(){
+    var midMorph = el.stage.classList.contains("morphing");
+    if (!midMorph){
+      /* park the incoming face invisible, a hair smaller, then let
+         the transition carry it in — no transition on the park */
+      next.classList.add("pre");
+      next.classList.remove("is-on");
+      next.classList.add("is-off");
+    }
+    fill(next, np, true);
+    fill(current, cp, false);
+    el.stage.setAttribute("data-mood", mood);
+    el.stage.classList.add("morphing");
+    kuduka.faceIdx = 1 - kuduka.faceIdx;
+    void next.offsetWidth;              /* commit the parked state */
+    requestAnimationFrame(function(){
       if (token !== kuduka.token) return;
-      el.eyes.src = src; el.hand.src = src;
-      el.stage.setAttribute("data-mood", mood);
-      el.eyes.classList.remove("swap");
-      el.hand.classList.remove("swap");
-    }, 170);
-    setTimeout(function(){
-      if (token !== kuduka.token) return;
-      el.front.classList.add("no-trans");
-      el.front.src = src;
-      el.front.classList.remove("fading");
-      void el.front.offsetWidth;
-      el.front.classList.remove("no-trans");
-    }, 400);
-    el.wrap.classList.remove("pop"); void el.wrap.offsetWidth;
-    el.wrap.classList.add("pop");
-    setTimeout(function(){ el.wrap.classList.remove("pop"); }, 480);
+      next.classList.remove("pre", "is-off");
+      next.classList.add("is-on");
+      current.classList.remove("is-on");
+      current.classList.add("is-off");
+    });
+    clearTimeout(kuduka.morphTimer);
+    kuduka.morphTimer = setTimeout(function(){
+      if (token === kuduka.token) el.stage.classList.remove("morphing");
+    }, 780);
   }
 
   /* Brief expression over the activity face — eating a coin, a
@@ -4985,13 +5044,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (page === "dashboard") kudukaPointAt(e.clientX, e.clientY);
     }, { passive: true });
   }
-  function kudukaFrame(){
+  function kudukaFrame(now){
     kuduka.raf = null;
-    if (kudukaReduced || page !== "dashboard" || document.hidden) return;
+    if (kudukaReduced || page !== "dashboard" || document.hidden){
+      kuduka.lastFrame = 0;
+      return;
+    }
     var el = kudukaEls(); if (!el.stage) return;
-    kuduka.lookX += (kuduka.targetX - kuduka.lookX) * 0.085;
-    kuduka.lookY += (kuduka.targetY - kuduka.lookY) * 0.085;
-    kuduka.lean += (kuduka.targetLean - kuduka.lean) * 0.06;
+    /* time-based easing: identical smoothness at 60Hz and 120Hz */
+    var dt = kuduka.lastFrame ? Math.min(64, now - kuduka.lastFrame) : 16.7;
+    kuduka.lastFrame = now;
+    var aLook = 1 - Math.exp(-dt / 150), aLean = 1 - Math.exp(-dt / 190);
+    kuduka.lookX += (kuduka.targetX - kuduka.lookX) * aLook;
+    kuduka.lookY += (kuduka.targetY - kuduka.lookY) * aLook;
+    kuduka.lean += (kuduka.targetLean - kuduka.lean) * aLean;
     var range = el.stage.clientWidth < 90 ? 2.1 : 3.1;
     el.stage.style.setProperty("--look-x", (kuduka.lookX * range).toFixed(2) + "px");
     el.stage.style.setProperty("--look-y", (kuduka.lookY * range * 0.72).toFixed(2) + "px");
@@ -6608,7 +6674,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function(){
   "use strict";
 
-  /* Service worker + one-time cache purge (build 2026-12-26-moods1).
+  /* Service worker + one-time cache purge (build 2026-12-26-smooth1).
      Phones were stuck on an old cached index.html (old nav design)
      because the previous service worker kept serving its cache.
      On the first load of this build we unregister any service
@@ -6620,7 +6686,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      once. Scoped strictly to this app's folder — a root-scope or
      foreign registration (e.g. an embedding host's) is untouched,
      and every step is guarded so previews keep working. */
-  var SW_BUILD = "2026-12-26-moods1";
+  var SW_BUILD = "2026-12-26-smooth1";
   function registerSW(){
     try {
       var reg = navigator.serviceWorker.register(
