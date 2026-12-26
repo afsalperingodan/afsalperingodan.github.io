@@ -3492,6 +3492,39 @@ window.KUDUKA_IMAGES = {
     #page-dashboard .card-sheet .dots i.done{transition:none}
     .mascot.dot-hover .mascot-jump{transform:none}
   }
+
+  /* ===== Kuduka stays in one place (2026-12-26) =====
+     The mascot area is one fixed size at all times: the caption
+     changing ("Ooh, ₹20!" vs "Small box is enough today") no
+     longer widens or narrows his space, and his body never
+     leans, sways, breathes, blinks-squashes, waves, jumps or
+     scales up on dot hover. Only the face expression melts
+     (opacity/blur, no scale warp) inside the same fixed area,
+     so kuduka is in exactly the same place on every mood,
+     hover and tap. The header logo is still too. */
+  .mascot{flex:0 0 128px;width:128px}
+  .mascot-badge{margin:0 auto}
+  .mascot-cap{width:128px;max-width:128px;height:3.75em;min-height:3.75em}
+  @media(max-width:899px){
+    .mascot{flex-basis:86px;width:86px}
+    .mascot-cap{width:86px;max-width:86px}
+  }
+  html.is-phone .mascot{flex-basis:86px;width:86px}
+  html.is-phone .mascot-cap{width:86px;max-width:86px}
+  .mascot-jump,.mascot-lean,.mascot-rock,.mascot-stage,
+  .mascot-face,.mascot-face.is-on,.mascot-face.is-off,
+  .mascot-face.pre,.mascot.blinking .mascot-jump,
+  .mascot.dot-hover .mascot-jump,
+  .mascot.dot-hover.blinking .mascot-jump,
+  .logo img{
+    transform:none !important;animation:none !important}
+  .mascot-face{
+    transition:opacity 1.2s cubic-bezier(.33,1,.68,1),
+      filter 1.2s cubic-bezier(.33,1,.68,1)}
+  .mascot-face.is-off{
+    transition:opacity .45s cubic-bezier(.55,0,.85,.36) .75s,
+      filter 1.2s cubic-bezier(.33,1,.68,1)}
+  .mascot-face.pre{transition:none}
 </style>
 </head>
 <body>
@@ -4023,7 +4056,7 @@ window.KUDUKA_IMAGES = {
             the <b>Sheet</b> card. The dot turns black and grows a little, the amount
             and <b>Pay</b> show in the <b>Save today</b> card, and kuduka looks
             surprised. On a computer, just moving your mouse over the dots makes
-            kuduka happy — excited for a big box — and his eyes follow the dot.
+            kuduka happy — excited for a big box — right where he always sits.
             Tap the black dot again to deselect it, or tap another dot
             to change the amount. Red dots are already saved, so they never select —
             tapping the card itself still opens the full Sheet.</p>
@@ -4146,8 +4179,8 @@ window.KUDUKA_IMAGES = {
         <article class="guide-sec" id="guide-kuduka">
           <div class="label guide-kicker">Kuduka</div>
           <h2>Reading kuduka's mood</h2>
-          <p>Kuduka is alive on the dashboard — he leans toward your mouse or finger, he
-            blinks, waves, and jumps when a box is saved. He eats the coin, gets sleepy
+          <p>Kuduka sits in the same place on the dashboard, always — only his
+            face changes. He eats the coin, gets sleepy
             late at night — yawning after 10 pm if today's box is still missing — and
             wears a party hat at milestones. Tap him. He has <b>14 expressions</b>, and
             he <b>melts smoothly from one to the next</b>: it is one same kuduka, only
@@ -5583,12 +5616,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     kuduka.lookX += (kuduka.targetX - kuduka.lookX) * aLook;
     kuduka.lookY += (kuduka.targetY - kuduka.lookY) * aLook;
     kuduka.lean += (kuduka.targetLean - kuduka.lean) * aLean;
-    var eyeX = kuduka.hoverAmt != null ? 2.8 : 1.6;
-    var eyeY = kuduka.hoverAmt != null ? 2 : 1.1;
-    if (el.lean) el.lean.style.transform =
-      "rotate(" + kuduka.lean.toFixed(2) + "deg) translate(" +
-      (kuduka.lookX * eyeX).toFixed(2) + "px," +
-      (kuduka.lookY * eyeY).toFixed(2) + "px)";
+    /* Kuduka stays in one place: no lean/translate is ever applied
+       to his body — only the face expression changes. */
+    if (el.lean) el.lean.style.transform = "";
     kuduka.raf = requestAnimationFrame(kudukaFrame);
   }
   function kudukaStartLoop(){
