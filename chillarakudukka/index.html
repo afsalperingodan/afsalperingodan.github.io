@@ -2999,6 +2999,119 @@ window.KUDUKA_IMAGES = {
     #page-dashboard .total{font-size:40px}
   }
   html.is-phone #page-dashboard .total{font-size:40px}
+
+  /* ===== Nav selected oval: one exact size, outline icons =====
+     Final word on the capsule (2026-12-26). The little curved grey
+     box behind the selected button is a single indicator whose
+     width/height are fixed by the slot maths below — it is the
+     SAME pixel size for Dashboard, Sheet, Pay and Settings, on
+     mobile and desktop; only its translateX changes. !important
+     throughout so no earlier nav rule (there are several from
+     earlier designs) can resize it or flood an icon solid.
+     Sheet/Pay/Settings shapes are stroke-only: fill:none on the
+     svg AND on every shape inside it, selected or not, so the
+     card stripe and gear centre always show the grey oval
+     through them. Dashboard dots keep their fill (they are dots). */
+  #bottomBar,html.is-phone #bottomBar{
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    width:min(532px,calc(100% - 16px)) !important;
+    height:56px !important;padding:5px !important;gap:2px !important}
+  #bottomBar::before{
+    left:5px !important;top:5px !important;
+    width:calc((100% - 16px)/4) !important;height:44px !important;
+    background:#e7e7e4 !important}
+  #bottomBar button,html.is-phone #bottomBar button{
+    width:auto !important;min-width:0 !important;max-width:none !important;
+    height:44px !important;min-height:44px !important;
+    flex:none !important;font-size:11px !important;letter-spacing:-.02em}
+  @media(min-width:900px){
+    html:not(.is-phone) .sidebar,
+    html:not(.is-phone) body:has(#page-dashboard.active) .sidebar{
+      width:500px !important;height:56px !important;padding:5px !important}
+    html:not(.is-phone) #sideNav{
+      grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+      gap:2px !important;height:44px !important}
+    html:not(.is-phone) #sideNav::before{
+      left:0 !important;top:0 !important;
+      width:calc((100% - 6px)/4) !important;height:44px !important;
+      background:#e7e7e4 !important}
+    html:not(.is-phone) #sideNav button{
+      width:auto !important;min-width:0 !important;max-width:none !important;
+      height:44px !important;min-height:44px !important;flex:none !important}
+  }
+  #sideNav button:not([data-page="dashboard"]) svg,
+  #bottomBar button:not([data-page="dashboard"]) svg,
+  #sideNav button:not([data-page="dashboard"]) svg *,
+  #bottomBar button:not([data-page="dashboard"]) svg *{
+    fill:none !important;stroke:currentColor !important}
+  #sideNav button.active:not([data-page="dashboard"]) svg,
+  #bottomBar button.active:not([data-page="dashboard"]) svg,
+  #sideNav button.active:not([data-page="dashboard"]) svg *,
+  #bottomBar button.active:not([data-page="dashboard"]) svg *{
+    fill:none !important;stroke:currentColor !important}
+  html[data-theme="dark"] #bottomBar::before{background:#333331 !important}
+  @media(min-width:900px){
+    html[data-theme="dark"]:not(.is-phone) #sideNav::before{
+      background:#333331 !important}
+  }
+
+  /* ===== Nav motion: spring slide, transform/opacity only =====
+     Apple-style: the grey oval glides with a soft spring overshoot,
+     the selected icon eases left and the label fades/scales in.
+     Nothing animates width, max-width, gap or padding, so there
+     is no layout work per frame and no jump — 60fps transforms.
+     The label is absolutely centred at 50% + half(icon+gap); the
+     icon shifts left by half the label width (--lw, measured in
+     JS per button; fallbacks below) so icon+label stay centred
+     as a group inside the fixed slot. */
+  #bottomBar::before{will-change:transform;
+    transition:transform .52s cubic-bezier(.32,1.18,.36,1),
+      opacity .18s ease,background-color .22s ease !important}
+  #sideNav button,#bottomBar button{
+    gap:0 !important;transition:color .25s ease,
+      background-color .2s ease !important}
+  #sideNav button:active,#bottomBar button:active{
+    transform:none !important}
+  #sideNav button svg,#bottomBar button svg{
+    animation:none !important;
+    transition:transform .48s cubic-bezier(.34,1.22,.64,1),
+      color .25s ease !important}
+  #sideNav button:hover svg,#bottomBar button:hover svg{
+    transform:none}
+  .nav-label{
+    position:absolute;left:50%;top:50%;max-width:none !important;
+    opacity:0;pointer-events:none;
+    transform:translate(calc(-50% + 11px),-50%) scale(.82);
+    transition:transform .48s cubic-bezier(.34,1.22,.64,1),
+      opacity .26s ease !important}
+  #bottomBar button.active .nav-label{
+    opacity:1;transform:translate(calc(-50% + 11px),-50%) scale(1)}
+  #bottomBar button.active svg{
+    transform:translateX(calc(-2px - var(--lw,40px)/2))}
+  #bottomBar button[data-page="dashboard"]{--lw:60px}
+  #bottomBar button[data-page="sheet"]{--lw:32px}
+  #bottomBar button[data-page="pay"]{--lw:22px}
+  #bottomBar button[data-page="settings"]{--lw:46px}
+  @media(min-width:900px){
+    html:not(.is-phone) #sideNav::before{will-change:transform;
+      transition:transform .52s cubic-bezier(.32,1.18,.36,1),
+        opacity .18s ease,background-color .22s ease !important}
+    html:not(.is-phone) #sideNav .nav-label{
+      transform:translate(calc(-50% + 13.5px),-50%) scale(.82)}
+    html:not(.is-phone) #sideNav button.active .nav-label{
+      opacity:1;transform:translate(calc(-50% + 13.5px),-50%) scale(1)}
+    html:not(.is-phone) #sideNav button.active svg{
+      transform:translateX(calc(-3px - var(--lw,52px)/2))}
+    html:not(.is-phone) #sideNav button[data-page="dashboard"]{--lw:80px}
+    html:not(.is-phone) #sideNav button[data-page="sheet"]{--lw:42px}
+    html:not(.is-phone) #sideNav button[data-page="pay"]{--lw:30px}
+    html:not(.is-phone) #sideNav button[data-page="settings"]{--lw:60px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    #bottomBar::before,html:not(.is-phone) #sideNav::before,
+    #sideNav button svg,#bottomBar button svg,.nav-label{
+      transition:none !important}
+  }
 </style>
 </head>
 <body>
@@ -3022,9 +3135,9 @@ window.KUDUKA_IMAGES = {
     <button class="brand" type="button" data-home aria-label="Chillarakudukka — go to dashboard"><span class="logo" aria-hidden="true"><img data-kuduka="logo" alt="" width="494" height="495" /></span><span class="brand-text"><span class="brand-name">Chillarakudukka</span><span class="brand-sub">Savings Challenge</span></span></button>
     <nav class="side-nav" id="sideNav">
       <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg><span class="nav-label">Dashboard</span></button>
-      <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span class="nav-label">Sheet</span></button>
-      <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3"/><path d="M2.8 9.8h18.4"/><path d="M6.2 15h4"/></svg><span class="nav-label">Pay</span></button>
-      <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Settings</span></button>
+      <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/></svg><span class="nav-label">Sheet</span></button>
+      <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3" fill="none"/><path d="M2.8 9.8h18.4" fill="none"/><path d="M6.2 15h4" fill="none"/></svg><span class="nav-label">Pay</span></button>
+      <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none"/><path fill="none" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Settings</span></button>
     </nav>
     <div class="side-foot">
       <div class="label total-label">Total saved</div>
@@ -3270,7 +3383,7 @@ window.KUDUKA_IMAGES = {
             <h2 class="set-heading">Challenge</h2>
             <div class="set-group">
               <div class="set-row" id="challengeCard">
-                <span class="set-icon tint-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span>
+                <span class="set-icon tint-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/></svg></span>
                 <div class="set-main">
                   <span class="set-title">Custom challenge</span>
                   <p class="set-desc">Choose your boxes. Default is 100 boxes, ₹20 to ₹2,000. Changing it resets your boxes and streak.</p>
@@ -3876,9 +3989,9 @@ window.KUDUKA_IMAGES = {
 <!-- Bottom bar: mobile -->
 <nav class="bottombar" id="bottomBar" aria-label="Main">
   <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg><span class="nav-label">Dashboard</span></button>
-  <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg><span class="nav-label">Sheet</span></button>
-  <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3"/><path d="M2.8 9.8h18.4"/><path d="M6.2 15h4"/></svg><span class="nav-label">Pay</span></button>
-  <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Settings</span></button>
+  <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/></svg><span class="nav-label">Sheet</span></button>
+  <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="5" width="18.4" height="14" rx="3" fill="none"/><path d="M2.8 9.8h18.4" fill="none"/><path d="M6.2 15h4" fill="none"/></svg><span class="nav-label">Pay</span></button>
+  <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none"/><path fill="none" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Settings</span></button>
 </nav>
 
 <!-- Sticky action bar for the selected box -->
@@ -6301,15 +6414,76 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function(){
   "use strict";
 
-  /* Service worker: relative path, failures ignored. */
+  /* Service worker + one-time cache purge (build 2026-12-26-nav2).
+     Phones were stuck on an old cached index.html (old nav design)
+     because the previous service worker kept serving its cache.
+     On the first load of this build we unregister any service
+     worker scoped to this app's own folder, delete its caches,
+     reload once so the fresh page is what runs, then register
+     sw.js again under a versioned URL with updateViaCache:"none"
+     so the worker script itself is never served from HTTP cache.
+     Bump SW_BUILD on any future fix that must reach phones at
+     once. Scoped strictly to this app's folder — a root-scope or
+     foreign registration (e.g. an embedding host's) is untouched,
+     and every step is guarded so previews keep working. */
+  var SW_BUILD = "2026-12-26-nav2";
+  function registerSW(){
+    try {
+      var reg = navigator.serviceWorker.register(
+        "sw.js?v=" + SW_BUILD, { updateViaCache: "none" });
+      if (reg && reg.then) reg.then(function(r){
+        if (r && r.update) r.update().catch(function(){});
+      }).catch(function(){});
+    } catch(e){}
+  }
   try {
     if ("serviceWorker" in navigator &&
         (location.protocol === "https:" || location.protocol === "http:")) {
       window.addEventListener("load", function(){
-        try {
-          var reg = navigator.serviceWorker.register("sw.js");
-          if (reg && reg.catch) reg.catch(function(){});
-        } catch(e){}
+        var purged = null;
+        try { purged = localStorage.getItem("scp_sw_build"); } catch(e){}
+        if (purged === SW_BUILD){ registerSW(); return; }
+        var dir = location.pathname.replace(/[^/]*$/, "");
+        var didPurge = false;
+        var purge = Promise.resolve();
+        if (navigator.serviceWorker.getRegistrations){
+          purge = navigator.serviceWorker.getRegistrations()
+            .then(function(regs){
+              return Promise.all((regs || []).map(function(reg){
+                try {
+                  var scope = new URL(reg.scope);
+                  if (scope.origin === location.origin &&
+                      scope.pathname !== "/" &&
+                      dir.indexOf(scope.pathname) === 0){
+                    didPurge = true;
+                    return reg.unregister();
+                  }
+                } catch(e){}
+                return null;
+              }));
+            }).then(function(){
+              /* Only clear caches when this app's own worker was
+                 found — caches are origin-wide, so other apps on
+                 the same domain keep theirs when we have none. */
+              if (!didPurge || !window.caches || !caches.keys) return null;
+              return caches.keys().then(function(keys){
+                return Promise.all((keys || []).map(function(k){
+                  return caches.delete(k);
+                }));
+              });
+            }).catch(function(){});
+        }
+        purge.then(function(){
+          try { localStorage.setItem("scp_sw_build", SW_BUILD); } catch(e){}
+          var guard = null;
+          try { guard = sessionStorage.getItem("scp_sw_reloaded"); } catch(e){}
+          if (didPurge && guard !== SW_BUILD){
+            try { sessionStorage.setItem("scp_sw_reloaded", SW_BUILD); } catch(e){}
+            location.reload();
+          } else {
+            registerSW();
+          }
+        }).catch(registerSW);
       });
     }
   } catch(e){}
@@ -6467,6 +6641,39 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 "then tap Add to Home screen / Install app. If Chillarakudukka is " +
                 "already installed, open it from your Home Screen.");
       }
+    });
+  }
+})();
+</script>
+<script>
+/* Nav label widths for the transform-only icon shift (see the
+   "Nav motion" CSS): measure each label once and store it as --lw
+   on its button, so the selected icon+label group stays centred
+   without animating any layout property. Re-measured on resize,
+   after fonts settle, and when a label's text changes (language). */
+(function(){
+  "use strict";
+  var btns = document.querySelectorAll(
+    "#sideNav button, #bottomBar button");
+  function measure(){
+    btns.forEach(function(btn){
+      var label = btn.querySelector(".nav-label");
+      if (!label) return;
+      var w = label.scrollWidth;
+      if (w > 0) btn.style.setProperty("--lw", w + "px");
+    });
+  }
+  measure();
+  window.addEventListener("resize", measure);
+  window.addEventListener("load", measure);
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(measure).catch(function(){});
+  if (window.MutationObserver){
+    var mo = new MutationObserver(measure);
+    btns.forEach(function(btn){
+      var label = btn.querySelector(".nav-label");
+      if (label) mo.observe(label,
+        { childList: true, characterData: true, subtree: true });
     });
   }
 })();
