@@ -3420,19 +3420,21 @@ window.KUDUKA_IMAGES = {
   html.is-phone .gd-cards{grid-template-columns:1fr}
   html.is-phone .gd-dots{width:min(85%,250px)}
   html.is-phone .guide-moods{grid-template-columns:repeat(3,1fr)}
-  /* ===== Dashboard dot pay + surprised kuduka (2026-12-26) =====
+  /* ===== Dashboard dot pick + hover kuduka; Recent on Sheet (2026-12-26) =====
      The Sheet card dots are tappable: an unsaved dot selects its
-     box (black, a little bigger), a black amount + Pay bar appears
-     directly below the card, and kuduka melts to his surprised /
-     excited face. Saved (red) dots never select. The wrapper is
-     the grid item (order 1, where the Sheet card sat), so the
-     desktop three-card row and the mobile stack are unchanged;
-     on desktop the card simply gives the bar its height. */
+     box (black, a little bigger) and the amount + Pay show once,
+     in the Save today column — no second bar under the card and
+     no hint text. Kuduka melts to his surprised /
+     excited face on pick, and on mouse-over he turns happy (big
+     box: excited, saved dot: proud) while his eyes and lean
+     follow the dot under the pointer. Recent activity lives on
+     the Sheet page, under the Saved graph. The wrapper is the
+     grid item (order 1, where the Sheet card sat), so the
+     desktop three-card row and the mobile stack are unchanged. */
   .sheet-col{order:1;display:flex;flex-direction:column;gap:10px;
     min-width:0;min-height:0}
   .sheet-col .card-sheet{flex:1 1 auto;order:initial;cursor:pointer}
   .sheet-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-  .sheet-hint{color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap}
   #page-dashboard .card-sheet .dots button.dot{
     appearance:none;-webkit-appearance:none;border:0;padding:0;margin:0;
     display:block;width:100%;min-height:0;aspect-ratio:1;border-radius:50%;
@@ -3442,10 +3444,13 @@ window.KUDUKA_IMAGES = {
   #page-dashboard .card-sheet .dots button.dot::after{
     content:"";position:absolute;inset:-4px;border-radius:50%}
   #page-dashboard .card-sheet .dots button.dot:active{transform:scale(1.22)}
+  #page-dashboard .card-sheet .dots i.done{cursor:pointer;
+    transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
   @media(hover:hover) and (pointer:fine){
     #page-dashboard .card-sheet .dots button.dot:hover{transform:scale(1.2);
       background:#bdbdb8}
     #page-dashboard .card-sheet .dots button.dot.sel:hover{background:var(--ink)}
+    #page-dashboard .card-sheet .dots i.done:hover{transform:scale(1.2)}
   }
   #page-dashboard .card-sheet .dots button.dot.sel{
     background:var(--ink);transform:scale(1.38)}
@@ -3453,26 +3458,39 @@ window.KUDUKA_IMAGES = {
     outline:2px solid var(--red);outline-offset:3px}
   html[data-theme="dark"] #page-dashboard .card-sheet .dots button.dot{background:#3d3d3a}
   html[data-theme="dark"] #page-dashboard .card-sheet .dots button.dot.sel{background:var(--ink)}
-  .dot-pay{display:flex;align-items:center;gap:14px;background:#171716;color:#f5f5f2;
-    border-radius:24px;padding:12px 12px 12px 20px;
-    animation:dotPayIn .32s cubic-bezier(.22,1,.36,1)}
-  @keyframes dotPayIn{from{opacity:0;transform:translateY(-8px) scale(.98)}
-    to{opacity:1;transform:none}}
-  .dot-pay-amt{display:flex;align-items:baseline;gap:10px;min-width:0;flex:1}
-  .dot-pay-amt .label{color:#a8a8a2}
-  .dot-pay-amt strong{font-size:30px;font-weight:300;line-height:1;white-space:nowrap}
-  .dot-pay .btn{flex:0 0 auto;min-height:50px;padding:12px 30px;font-size:16px}
-  @media(max-width:899px){
-    .dot-pay{border-radius:22px;padding:10px 10px 10px 18px}
-    .dot-pay-amt strong{font-size:27px}
-    .dot-pay .btn{min-height:48px;padding:11px 26px}
+  /* kuduka perks up while the pointer is over the dots */
+  .mascot.dot-hover .mascot-jump{transform:scale(1.045)}
+  .mascot.dot-hover.blinking .mascot-jump{transform:scale(1.045,.995)}
+
+  /* Recent activity: Sheet page, below the Saved graph.
+     Desktop: graph + recent stack in the left column and stick
+     together while the boxes scroll. Mobile: graph, recent,
+     then the filter and boxes — same order, one column. */
+  #page-sheet .sheet-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+  #page-sheet .recent-card{background:#171716;color:#f5f5f2;border-radius:22px;
+    min-height:0;padding:16px 18px 12px;display:flex;flex-direction:column;justify-content:center}
+  #page-sheet .recent-card .label{color:#a8a8a2}
+  #page-sheet .recent-list{margin-top:8px}
+  #page-sheet .recent-row{display:flex;align-items:baseline;
+    justify-content:space-between;gap:16px;padding:7px 0}
+  #page-sheet .recent-row + .recent-row{border-top:1px solid #2a2a28}
+  #page-sheet .recent-amt{font-size:19px;font-weight:250;line-height:1.2}
+  #page-sheet .recent-amt b{color:var(--red);font-weight:700;font-size:14px;margin-right:8px}
+  #page-sheet .recent-date{color:#a9a9a4;font-size:13px;white-space:nowrap}
+  #page-sheet .recent-empty{color:#a9a9a4;font-size:14.5px;line-height:1.55;padding:6px 0}
+  html[data-theme="dark"] #page-sheet .recent-card{background:#222220}
+  html[data-theme="dark"] #page-sheet .recent-row + .recent-row{border-top-color:#353532}
+  @media(min-width:900px){
+    html:not(.is-phone) #page-sheet .sheet-side{
+      position:sticky;top:78px;gap:20px}
+    html:not(.is-phone) #page-sheet .sheet-side .chart-card{position:static}
+    html:not(.is-phone) #page-sheet .recent-card{
+      padding:18px 20px 14px;border-radius:24px}
   }
-  html.is-phone .dot-pay{border-radius:22px;padding:10px 10px 10px 18px}
-  html.is-phone .dot-pay-amt strong{font-size:27px}
-  html.is-phone .dot-pay .btn{min-height:48px;padding:11px 26px}
   @media(prefers-reduced-motion:reduce){
-    .dot-pay{animation:none}
-    #page-dashboard .card-sheet .dots button.dot{transition:none}
+    #page-dashboard .card-sheet .dots button.dot,
+    #page-dashboard .card-sheet .dots i.done{transition:none}
+    .mascot.dot-hover .mascot-jump{transform:none}
   }
 </style>
 </head>
@@ -3546,13 +3564,9 @@ window.KUDUKA_IMAGES = {
         </div>
         <div class="sheet-col">
           <div class="card card-sheet" id="sheetCard" title="Open the sheet">
-            <div class="sheet-head"><div class="label">Sheet</div><span class="sheet-hint">Tap a dot to pick</span></div>
+            <div class="sheet-head"><div class="label">Sheet</div></div>
             <div class="dots" id="sheetDots" role="group" aria-label="Savings boxes — tap an unsaved dot to select that amount"></div>
             <div class="sheet-count"><span id="sheetCount">0</span><small id="sheetCountTotal">/ 100 boxes</small></div>
-          </div>
-          <div class="dot-pay" id="dotPay" hidden>
-            <div class="dot-pay-amt"><span class="label">Your box</span><strong id="dotPayAmt">₹0</strong></div>
-            <button class="btn btn-red" id="dotPayBtn" type="button">Pay</button>
           </div>
         </div>
         <div class="card card-save">
@@ -3578,13 +3592,6 @@ window.KUDUKA_IMAGES = {
           <div id="dashPick" hidden><button id="dashPickBtn" type="button">Pick amount</button></div>
         </div>
       </div>
-      <!-- Recent activity strip below the cards (PC) -->
-      <div class="dash-bottom">
-        <div class="recent-card">
-          <div class="label">Recent activity</div>
-          <div class="recent-list" id="recentList"></div>
-        </div>
-      </div>
     </section>
 
     <!-- ============ SHEET ============ -->
@@ -3592,6 +3599,7 @@ window.KUDUKA_IMAGES = {
       <h1 class="page-title">Sheet</h1>
       <p class="page-sub">Tap a box to select that amount. Then tap <b>Pay</b>, save the QR, and scan it from your UPI app — the amount fills in.</p>
       <div class="sheet-layout">
+      <div class="sheet-side">
       <div class="chart-card sheet-chart">
         <div class="chart-head">
           <div class="chart-title">Saved</div>
@@ -3604,6 +3612,11 @@ window.KUDUKA_IMAGES = {
         <div class="chart-detail" id="chartDetail" aria-live="polite">Tap a bar to see its total</div>
         <div class="chart-bars" id="chartBars" role="group" aria-label="Saved amounts chart — tap a bar to see its total"></div>
         <div class="chart-empty" id="chartEmpty" hidden>Save a box and it will show here.</div>
+      </div>
+      <div class="recent-card">
+        <div class="label">Recent activity</div>
+        <div class="recent-list" id="recentList"></div>
+      </div>
       </div>
       <div class="sheet-main">
       <div class="segmented" id="filterSeg" role="tablist" aria-label="Filter boxes">
@@ -4008,9 +4021,10 @@ window.KUDUKA_IMAGES = {
             is left.</p>
           <p>Quick pick, without leaving the <b>Dashboard</b>: tap any grey dot on
             the <b>Sheet</b> card. The dot turns black and grows a little, the amount
-            and a <b>Pay</b> button appear right below the card, and kuduka looks
-            surprised. Tap <b>Pay</b> to open the Pay page with that amount and its QR
-            already ready. Tap the black dot again to deselect it, or tap another dot
+            and <b>Pay</b> show in the <b>Save today</b> card, and kuduka looks
+            surprised. On a computer, just moving your mouse over the dots makes
+            kuduka happy — excited for a big box — and his eyes follow the dot.
+            Tap the black dot again to deselect it, or tap another dot
             to change the amount. Red dots are already saved, so they never select —
             tapping the card itself still opens the full Sheet.</p>
           <p>On the <b>Dashboard</b>, <b>Save today</b> also helps you choose:</p>
@@ -4049,7 +4063,8 @@ window.KUDUKA_IMAGES = {
           </div>
           <p style="margin-top:18px">The <b>Dashboard</b> keeps the headline numbers:
             <b>Total saved</b> in dotted numbers, your goal name, days streak, boxes
-            done, percent saved, the week dots, and your recent activity.</p>
+            done, percent saved, and the week dots. Your <b>Recent activity</b>
+            sits on the Sheet page, right under the Saved chart.</p>
         </article>
 
         <article class="guide-sec" id="guide-salary">
@@ -4173,7 +4188,7 @@ window.KUDUKA_IMAGES = {
         <article class="guide-sec" id="guide-pages">
           <div class="label guide-kicker">The four pages</div>
           <h2>Finding your way around</h2>
-          <div class="guide-diagram" role="img" aria-label="The dashboard today: Total saved with kuduka, the red Streak card with its seven day circles inside, the Sheet card with its dotted boxes, Save today, one Recent activity strip, and the white capsule navigation with a coin icon for Pay">
+          <div class="guide-diagram" role="img" aria-label="The dashboard today: Total saved with kuduka, the red Streak card with its seven day circles inside, the Sheet card with its dotted boxes, Save today, and the white capsule navigation with a coin icon for Pay">
             <div class="gd-top">
               <div class="gd-total"><div class="label">Total saved</div><div class="n">2,040</div></div>
               <img data-kuduka="smile" alt="" width="382" height="452" />
@@ -4193,7 +4208,6 @@ window.KUDUKA_IMAGES = {
                 <div class="gd-btn"><span>Find my box →</span></div>
               </div>
             </div>
-            <div class="gd-recent"><span class="label">Recent activity</span><span>₹2,000 saved</span><span>₹40 saved</span></div>
             <div class="gd-nav"><span class="on">Dashboard</span><span>Sheet</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill-opacity=".12" stroke-width="1.85" d="M13.4 3.2 10.6 3.8A7.9 8.5 0 1 0 10.6 20.8L13.4 20.2A7.9 8.5 0 1 1 13.4 3.2Z"/><path stroke-width="1.25" opacity=".85" d="M5.15 6.6 7.15 6M3.85 8.9 5.9 8.3M3.15 11.4 5.15 10.9M3.35 13.9 5.3 13.4M4.05 16.3 6.05 15.7M5.6 18.5 7.6 17.9"/><ellipse cx="13.4" cy="11.7" rx="7.9" ry="8.5" stroke-width="1.85"/><path stroke-width="1.7" d="M10.6 8.2h5.6M10.6 10.4h5.6M11.2 8.2c2.6 0 4.2 1 4.2 2.5 0 1.8-2 2.7-4.4 2.7h-.4l4.6 3.4"/></svg>Pay</span><span>Settings</span></div>
             <div class="gd-cap">The dashboard today — no “How it works” card (that is in the intro and this guide),
               the streak circles inside their card, sheet dots sized to their card, and Pay shown as a coin.</div>
@@ -4203,13 +4217,13 @@ window.KUDUKA_IMAGES = {
               <div class="v">“Total saved” in dotted numbers, kuduka, your
                 <b>goal name</b>, streak, boxes done and percent saved. The dotted
                 <b>Sheet</b> card fills as boxes complete, <b>Save today</b> suggests
-                the right box for the date, and one <b>Recent activity</b> strip shows
-                your latest boxes. There is no “How it works” card here any more —
+                the right box for the date. There is no “How it works” card here any more —
                 the intro and this guide explain it, so the streak card has room for
                 its day circles.</div></div>
             <div class="guide-row"><div class="k">Sheet</div>
               <div class="v">The <b>Saved chart card</b> (Week / Month — tap a bar for
-                its total) above all your boxes. Tap a box to select it, filter by
+                its total), with <b>Recent activity</b> under it, above all your boxes.
+                Tap a box to select it, filter by
                 <b>All / Remaining / Done</b>, then Pay, Mark saved, or Undo from the bar
                 that appears.</div></div>
             <div class="guide-row"><div class="k">Pay</div>
@@ -4235,7 +4249,8 @@ window.KUDUKA_IMAGES = {
             <div class="guide-row"><div class="k">Cleaner dashboard</div>
               <div class="v">The “How it works” card is gone from the dashboard —
                 it lives in the intro and this guide. The space goes to the cards,
-                and <b>Recent activity</b> is one slim strip underneath.</div></div>
+                and <b>Recent activity</b> now sits on the Sheet page, under the
+                Saved chart.</div></div>
             <div class="guide-row"><div class="k">Streak circles fit</div>
               <div class="v">The seven day circles always sit inside the red
                 <b>Streak</b> card, however much text the card is showing.</div></div>
@@ -5568,10 +5583,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     kuduka.lookX += (kuduka.targetX - kuduka.lookX) * aLook;
     kuduka.lookY += (kuduka.targetY - kuduka.lookY) * aLook;
     kuduka.lean += (kuduka.targetLean - kuduka.lean) * aLean;
+    var eyeX = kuduka.hoverAmt != null ? 2.8 : 1.6;
+    var eyeY = kuduka.hoverAmt != null ? 2 : 1.1;
     if (el.lean) el.lean.style.transform =
       "rotate(" + kuduka.lean.toFixed(2) + "deg) translate(" +
-      (kuduka.lookX * 1.6).toFixed(2) + "px," +
-      (kuduka.lookY * 1.1).toFixed(2) + "px)";
+      (kuduka.lookX * eyeX).toFixed(2) + "px," +
+      (kuduka.lookY * eyeY).toFixed(2) + "px)";
     kuduka.raf = requestAnimationFrame(kudukaFrame);
   }
   function kudukaStartLoop(){
@@ -5615,7 +5632,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }, 8000, 8000);
     kudukaLater(function(){                       /* idle mood rotation */
       if (page !== "dashboard" || document.hidden) return;
-      if (Date.now() < kuduka.tempUntil ||
+      if (Date.now() < kuduka.tempUntil || kuduka.hoverAmt != null ||
           Date.now() < celebrateUntil) return;
       var ctx = kuduka.context || {};
       var hour = new Date().getHours();
@@ -5798,8 +5815,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       kuduka.dotSurpriseAmt = null;
       clearTimeout(kuduka.tempTimer); kuduka.tempUntil = 0;
     }
-    if (Date.now() < kuduka.tempUntil){
-      kuduka.mood = mood; kuduka.cap = moodCap;  /* flash keeps the face */
+    if (Date.now() < kuduka.tempUntil || kuduka.hoverAmt != null){
+      kuduka.mood = mood; kuduka.cap = moodCap;  /* flash / dot hover keeps the face */
     } else setMascotMood(mood, moodCap);
     var wImg = $("wLogoImg");
     if (wImg) wImg.src = window.KUDUKA_IMAGES[mood];
@@ -5869,7 +5886,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("widgetBoxes").textContent = boxes;
     $("widgetPct").textContent = Math.round(total / TOTAL_GOAL * 100) + "%";
 
-    /* PC bottom row: latest saved boxes, newest first */
+    /* Recent activity (Sheet page, under the Saved graph):
+       latest saved boxes, newest first */
     var recent = Object.keys(state.marked).map(function(k){
       return { amt: Number(k), date: state.marked[k] };
     }).sort(function(a, b){
@@ -5887,10 +5905,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     renderChart();
 
-    /* selected card + the amount/Pay bar below the Sheet card */
+    /* selected box: shown once, in the Save today column */
     var hasSel = state.selected !== null && !isDone(state.selected);
-    $("dotPay").hidden = !hasSel;
-    if (hasSel) $("dotPayAmt").textContent = "₹" + fmt(state.selected);
     $("dashSelected").hidden = !hasSel;
     $("dashPick").hidden = hasSel;
     if (hasSel){
@@ -6231,8 +6247,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("dashPickBtn").addEventListener("click", function(){ go("sheet"); });
   $("sheetCard").addEventListener("click", function(){ go("sheet"); });
   /* Dashboard dots: tap an unsaved dot to select its box — it turns
-     black and grows, the amount + Pay bar appears below the Sheet
-     card, and kuduka melts live to his surprised/excited face.
+     black and grows, the amount + Pay show in the Save today
+     column, and kuduka melts live to his surprised/excited face.
      Tap the black dot again to deselect; tap another dot to move
      the selection (and the surprise) to that amount. */
   function pickDashboardDot(amt){
@@ -6253,10 +6269,91 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                           : "Oh! A ₹" + fmt(amt) + " box!", 600000);
     renderAll();
   }
-  $("dotPayBtn").addEventListener("click", function(){
-    if (state.selected === null || isDone(state.selected)) return;
-    go("pay");   /* Pay page, amount + QR already preselected */
-  });
+  /* Mouse-over the sheet dots: kuduka turns happy — excited for a
+     big box, proud over a saved dot — and his eyes and lean follow
+     the dot under the pointer, across the whole dots area. Moving
+     away melts him back to his activity mood (or the selected
+     dot's surprise). Mouse/pen hover and keyboard focus only;
+     touch taps keep the pick behaviour above. */
+  function dotHoverLook(x, y){
+    var el = kudukaEls(); if (!el.stage) return;
+    var r = el.stage.getBoundingClientRect();
+    if (!r.width) return;
+    kuduka.targetX = Math.max(-1, Math.min(1,
+      (x - (r.left + r.width / 2)) / 260));
+    kuduka.targetY = Math.max(-.85, Math.min(1,
+      (y - (r.top + r.height / 2)) / 230));
+    kuduka.targetLean = kuduka.targetX * 3.4;
+    kuduka.glanceUntil = Date.now() + 500;  /* eyes stay on the dot */
+    kuduka.lastPointer = Date.now(); kudukaWake();
+  }
+  function dotHoverEnter(amt, x, y){
+    if (page !== "dashboard") return;
+    dotHoverLook(x, y);
+    if (kuduka.hoverAmt === amt) return;   /* same dot: eyes only */
+    kuduka.hoverAmt = amt;
+    var el = kudukaEls();
+    if (el.wrap) el.wrap.classList.add("dot-hover");
+    if (Date.now() < celebrateUntil) return;  /* party/proud wins */
+    var done = isDone(amt), big = amt >= maxBox() / 2;
+    var mood = done ? "proud" : big ? "excited" : "happy";
+    var cap = done ? "₹" + fmt(amt) + " already saved ✓"
+            : big ? "Wow, ₹" + fmt(amt) + "!"
+                  : "Ooh, ₹" + fmt(amt) + "!";
+    clearTimeout(kuduka.tempTimer); kuduka.tempUntil = 0;
+    var realMood = kuduka.mood, realCap = kuduka.cap;
+    setMascotMood(mood, cap);
+    kuduka.mood = realMood; kuduka.cap = realCap;  /* activity stays truth */
+    if (typeof applyLang === "function") applyLang();
+  }
+  function dotHoverLeave(){
+    if (kuduka.hoverAmt == null) return;
+    kuduka.hoverAmt = null;
+    kuduka.glanceUntil = 0;
+    var el = kudukaEls();
+    if (el.wrap) el.wrap.classList.remove("dot-hover");
+    if (kuduka.dotSurpriseAmt != null &&
+        state.selected === kuduka.dotSurpriseAmt){
+      var amt = kuduka.dotSurpriseAmt;
+      kudukaFlash("excited",
+        amt >= maxBox() / 2 ? "Wow! ₹" + fmt(amt) + "?!"
+                            : "Oh! A ₹" + fmt(amt) + " box!", 600000);
+      return;
+    }
+    renderAll();   /* melt back to the activity mood */
+  }
+  (function(){
+    var dotsEl = $("sheetDots"); if (!dotsEl) return;
+    function dotFrom(e){
+      var t = e.target && e.target.closest
+        ? e.target.closest("[data-amt]") : null;
+      return t && dotsEl.contains(t) ? t : null;
+    }
+    function fine(e){ return e.pointerType === "mouse" || e.pointerType === "pen"; }
+    dotsEl.addEventListener("pointerover", function(e){
+      if (!fine(e)) return;
+      var d = dotFrom(e);
+      if (d) dotHoverEnter(Number(d.getAttribute("data-amt")), e.clientX, e.clientY);
+    });
+    dotsEl.addEventListener("pointermove", function(e){
+      if (!fine(e)) return;
+      var d = dotFrom(e);
+      if (d) dotHoverEnter(Number(d.getAttribute("data-amt")), e.clientX, e.clientY);
+      else dotHoverLook(e.clientX, e.clientY);  /* gaps: eyes still follow */
+    });
+    dotsEl.addEventListener("pointerleave", function(e){
+      if (fine(e)) dotHoverLeave();
+    });
+    dotsEl.addEventListener("focusin", function(e){
+      var d = dotFrom(e); if (!d) return;
+      var r = d.getBoundingClientRect();
+      dotHoverEnter(Number(d.getAttribute("data-amt")),
+        r.left + r.width / 2, r.top + r.height / 2);
+    });
+    dotsEl.addEventListener("focusout", function(e){
+      if (!dotsEl.contains(e.relatedTarget)) dotHoverLeave();
+    });
+  })();
   $("payChangeBtn").addEventListener("click", function(){ go("sheet"); });
 
 
@@ -6516,7 +6613,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Find my box":"എന്റെ ബോക്സ് കണ്ടെത്തുക",
     "Surprise me — pick a random box":"സർപ്രൈസ് — ഒരു ബോക്സ് തിരഞ്ഞെടുക്കുക",
     "Your box":"നിങ്ങളുടെ ബോക്സ്","Change":"മാറ്റുക","Pick amount":"തുക തിരഞ്ഞെടുക്കുക",
-    "Tap a dot to pick":"തിരഞ്ഞെടുക്കാൻ ഒരു ഡോട്ടിൽ തൊടുക",
     "How it works":"എങ്ങനെ പ്രവർത്തിക്കുന്നു","Pick a box":"ഒരു ബോക്സ് തിരഞ്ഞെടുക്കുക",
     "Bigger boxes in salary week (days 1–10), small ones at month-end.":
       "ശമ്പള ആഴ്ചയിൽ (ദിവസം 1–10) വലിയ ബോക്സുകൾ, മാസാവസാനം ചെറിയവ.",
@@ -6804,6 +6900,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     [/^Your box: ₹([\d,]+)$/, "നിങ്ങളുടെ ബോക്സ്: ₹$1"],
     [/^Oh! A ₹([\d,]+) box!$/, "ഓ! ₹$1 ബോക്സ്!"],
     [/^Wow! ₹([\d,]+)\?!$/, "വാവ്! ₹$1?!"],
+    [/^Ooh, ₹([\d,]+)!$/, "ഓ, ₹$1!"],
+    [/^Wow, ₹([\d,]+)!$/, "വാവ്, ₹$1!"],
+    [/^₹([\d,]+) already saved ✓$/, "₹$1 ഇതിനകം സേവ് ചെയ്തു ✓"],
     [/^Closest box to ₹([\d,]+): ₹([\d,]+)$/, "₹$1-ന് ഏറ്റവും അടുത്ത ബോക്സ്: ₹$2"],
     [/^Suggested box: ₹([\d,]+)$/, "നിർദ്ദേശിച്ച ബോക്സ്: ₹$1"],
     [/^Surprise box: ₹([\d,]+)$/, "സർപ്രൈസ് ബോക്സ്: ₹$1"],
