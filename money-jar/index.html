@@ -1396,17 +1396,14 @@ window.KUDUKA_IMAGES = {
     display:flex;align-items:center;justify-content:center;box-shadow:none;
     overflow:visible;padding:3px;box-sizing:border-box}
   img[data-kuduka]:not([src]){visibility:hidden}
-  /* Live kuduka, ONE character morphing between expressions.
-     Every expression image shares the identical body — same pot,
-     arms, hands, feet and lid, pixel for pixel; only the face
-     region differs. A change is a slow 1.2s melt: the new face
-     fades in from a soft blur with a slight scale warp while the
-     old face stays solid underneath and only fades at the very
-     end, so there is never a hard swap, a ghost double-body, or
-     a cut hand. No clipped eye band and no eyelid overlays (they
-     read as a second image); instead the whole pot breathes and
-     sways continuously, leans toward the pointer, blinks with a
-     soft squash, waves, and jumps — one live character. */
+  /* Live kuduka, ONE animated character (rig in the script):
+     one clay body built from the original artwork, each
+     expression's own eyes and mouth as moving layers — the
+     exact same faces. He breathes, sways, blinks for real,
+     looks around and follows the pointer, chews, yawns and
+     laughs; an expression change is acted with a squash and
+     a blink, never an image fade. The still image below is
+     only the fallback until the rig loads / reduced motion. */
   .mascot-jump,.mascot-lean,.mascot-rock{height:100%;display:flex;
     justify-content:center;overflow:visible}
   .mascot-jump{transform-origin:50% 96%;transition:transform .1s ease-out}
@@ -1423,20 +1420,7 @@ window.KUDUKA_IMAGES = {
     0%,100%{transform:translateY(0) rotate(-.55deg) scale(1,1)}
     50%{transform:translateY(1px) rotate(.55deg) scale(1.011,.99)}}
   .mascot-face{position:absolute;inset:0;display:block;overflow:visible;
-    pointer-events:none;opacity:0;filter:blur(3.5px);
-    transform:scale(.962);transform-origin:50% 47%;
-    will-change:opacity,transform,filter;
-    transition:opacity 1.2s cubic-bezier(.33,1,.68,1),
-      transform 1.2s cubic-bezier(.33,1,.68,1),
-      filter 1.2s cubic-bezier(.33,1,.68,1)}
-  .mascot-face.is-on{opacity:1;filter:blur(0);transform:scale(1);z-index:2}
-  /* outgoing: hold solid while the new face melts over it, fade
-     only in the last stretch — the body never doubles or jumps */
-  .mascot-face.is-off{opacity:0;filter:blur(2.5px);transform:scale(1.02);z-index:1;
-    transition:opacity .45s cubic-bezier(.55,0,.85,.36) .75s,
-      transform 1.2s cubic-bezier(.33,1,.68,1),
-      filter 1.2s cubic-bezier(.33,1,.68,1)}
-  .mascot-face.pre{transition:none;opacity:0;filter:blur(3.5px);transform:scale(.962)}
+    pointer-events:none}
   .mascot-layer{position:absolute;inset:0;width:100%;height:100%;
     object-fit:fill;display:block;background:transparent;pointer-events:none}
   /* wave = a happy whole-body rock; the hands stay whole, always */
@@ -3720,13 +3704,12 @@ window.KUDUKA_IMAGES = {
 
   /* ===== Kuduka stays in one place (2026-12-26) =====
      The mascot area is one fixed size at all times: the caption
-     changing ("Ooh, ₹20!" vs "Small box is enough today") no
-     longer widens or narrows his space, and his body never
-     leans, sways, breathes, blinks-squashes, waves, jumps or
-     scales up on dot hover. Only the face expression melts
-     (opacity/blur, no scale warp) inside the same fixed area,
-     so kuduka is in exactly the same place on every mood,
-     hover and tap. The header logo is still too. */
+     changing ("Ooh, ₹20!" vs "Small box is enough today") never
+     widens or narrows his space, and the layout around him
+     never moves. Inside that fixed area he is now a live
+     animated character (canvas rig): breathing, blinking,
+     looking around, acting each expression. The header logo
+     stays still. */
   .mascot{flex:0 0 128px;width:128px}
   .mascot-badge{margin:0 auto}
   .mascot-cap{width:128px;max-width:128px;height:3.75em;min-height:3.75em}
@@ -3737,19 +3720,17 @@ window.KUDUKA_IMAGES = {
   html.is-phone .mascot{flex-basis:86px;width:86px}
   html.is-phone .mascot-cap{width:86px;max-width:86px}
   .mascot-jump,.mascot-lean,.mascot-rock,.mascot-stage,
-  .mascot-face,.mascot-face.is-on,.mascot-face.is-off,
-  .mascot-face.pre,.mascot.blinking .mascot-jump,
-  .mascot.dot-hover .mascot-jump,
-  .mascot.dot-hover.blinking .mascot-jump,
-  .logo img{
+  .mascot-face,.logo img{
     transform:none !important;animation:none !important}
-  .mascot-face{
-    transition:opacity 1.2s cubic-bezier(.33,1,.68,1),
-      filter 1.2s cubic-bezier(.33,1,.68,1)}
-  .mascot-face.is-off{
-    transition:opacity .45s cubic-bezier(.55,0,.85,.36) .75s,
-      filter 1.2s cubic-bezier(.33,1,.68,1)}
-  .mascot-face.pre{transition:none}
+  /* Live rig canvas: bigger than the stage so his hop, lean and
+     squash never clip, centred on the same fixed spot — the
+     layout around him never moves. The still expression image
+     underneath is the fallback until the rig is ready (and for
+     reduced motion); once he is alive it hides. */
+  .mascot-canvas{position:absolute;left:50%;top:50%;width:134%;height:134%;
+    transform:translate(-50%,-50%);pointer-events:none;opacity:0}
+  .mascot-stage.rig-on .mascot-canvas{opacity:1}
+  .mascot-stage.rig-on .mascot-face{visibility:hidden}
 
   /* ===== Settings: grouped, subtle glass (2026-12-27) =====
      Afsal: "Not this much bubble effect needed" — so the grouped
@@ -4383,9 +4364,9 @@ window.KUDUKA_IMAGES = {
             <div class="goal-line" id="goalLine" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg><span>Saving for</span><b id="goalNameText"></b></div>
           </div>
           <figure class="mascot" id="mascot" title="Tap kuduka">
-            <div class="mascot-badge"><div class="mascot-jump"><div class="mascot-lean" id="mascotLean"><div class="mascot-rock"><div class="mascot-stage" id="mascotStage" data-mood="angry">
-              <span class="mascot-face is-on" data-face="angry"><img id="mascotImg" class="mascot-layer mascot-base" data-kuduka="angry" alt="Kuduka mascot looking angry — no boxes saved yet" width="382" height="452" /></span>
-              <span class="mascot-face is-off" data-face=""><img id="mascotImgFront" class="mascot-layer mascot-base" alt="" aria-hidden="true" width="382" height="452" /></span>
+            <div class="mascot-badge"><div class="mascot-jump"><div class="mascot-lean" id="mascotLean"><div class="mascot-rock"><div class="mascot-stage" id="mascotStage" data-mood="angry" role="img" aria-label="Kuduka mascot looking angry — no boxes saved yet">
+              <span class="mascot-face is-on" data-face="angry"><img id="mascotImg" class="mascot-layer mascot-base" data-kuduka="angry" alt="" aria-hidden="true" width="382" height="452" /></span>
+              <canvas id="mascotCanvas" class="mascot-canvas" aria-hidden="true"></canvas>
             </div></div></div></div></div>
             <figcaption class="mascot-cap" id="mascotCap">Feed me a box!</figcaption>
           </figure>
@@ -5103,11 +5084,12 @@ window.KUDUKA_IMAGES = {
         <article class="guide-sec" id="guide-kuduka">
           <div class="label guide-kicker">Kuduka</div>
           <h2>Reading kuduka's mood</h2>
-          <p>Kuduka sits in the same place on the dashboard, always — only his
-            face changes. He eats the coin, gets sleepy
+          <p>Kuduka sits in the same place on the dashboard, always — but he
+            is alive there: he blinks, looks around, breathes, and his face
+            changes with a squash and a blink. He eats the coin, gets sleepy
             late at night — yawning after 10 pm if today's box is still missing — and
-            wears a party hat at milestones. Tap him. He has <b>14 expressions</b> — one same kuduka, only
-            his face changes. His
+            wears a party hat at milestones. Tap him and he jumps. He has <b>14 expressions</b> — one same kuduka,
+            acting each one live. His
             face tells you how the saving is going:</p>
           <div class="guide-moods">
             <div class="guide-mood"><img data-kuduka="angry" alt="Kuduka looking angry" width="382" height="452" />
@@ -7119,51 +7101,215 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     a.addEventListener("click", function(){ toast("Guide PDF downloading"); });
   });
 
-  /* ---------- live kuduka mascot ----------
-     The dashboard kuduka is alive, not a swapped picture: one
-     identical body in every expression, only the face melts from
-     mood to mood over 1.2s. It breathes and sways continuously,
-     leans toward the mouse / finger (and sometimes glances away
-     on its own), blinks, waves now and then, gets sleepy when
-     ignored, and jumps when a box is saved. Everything pauses
-     off-dashboard / when hidden, and reduced motion turns the
-     acting off entirely. */
+  /* ---------- live kuduka: one animated character ----------
+     Kuduka is a rigged clay character, not a picture swap and
+     never an image fade. His one clay body is built from the
+     original artwork (the clay-coloured pixel across all 14
+     expressions at each spot, softly blended where the face
+     sits), and each expression's own eyes and mouth are lifted
+     from that expression's original artwork as separate layers
+     — the exact same faces, pixel for pixel. The body breathes,
+     sways and squashes on springs with his feet planted; the
+     eyes blink for real (lids squash shut), dart and follow
+     the pointer; the mouth chews the coin, yawns, laughs and
+     sighs; the party hat lags and wobbles behind the body.
+     An expression change is acted, clay-style: he squashes
+     down and blinks shut, the new face is on as his eyes pop
+     open with a stretch and a jelly settle — no crossfade,
+     no blur, no ghost. He stays inside his one fixed area on
+     the dashboard; only the character inside it moves.
+     Everything pauses off-dashboard / when hidden, and
+     reduced motion (or no canvas) falls back to the still
+     expression image, swapped instantly. */
   var kudukaReduced = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var KUDUKA_MOODS = ["angry","sad","smile","happy","excited","cry",
+    "sleepy","yawning","down","sideways","wink","proud","eating","party"];
+  /* per-expression rig: where that face's eyes/mouth sit in the
+     382x452 artwork, and whether the eyes are already shut */
+  var KUDUKA_RIG = {
+    angry:   { eyeY:196, mouthY:270 },
+    sad:     { eyeY:200, mouthY:278 },
+    smile:   { eyeY:192, mouthY:272 },
+    happy:   { eyeY:192, mouthY:272, shut:true },
+    excited: { eyeY:190, mouthY:276 },
+    cry:     { eyeY:200, mouthY:282, eyeRY:74, mouthRY:62 },
+    sleepy:  { eyeY:212, mouthY:268, shut:true },
+    yawning: { eyeY:185, mouthY:292, mouthRY:74, shut:true },
+    down:    { eyeY:205, mouthY:282 },
+    sideways:{ eyeY:198, mouthY:274 },
+    wink:    { eyeY:196, mouthY:274 },
+    proud:   { eyeY:198, mouthY:276 },
+    eating:  { eyeY:196, mouthY:284, mouthRX:106, mouthRY:58 },
+    party:   { eyeY:224, mouthY:292, eyeRY:50, mouthRY:50, shut:true, hat:true }
+  };
   var kuduka = {
-    mood: null, cap: "", shown: null, ready: false, token: 0, faceIdx: 0,
-    tempTimer: null, tempUntil: 0, context: {}, morphTimer: null,
+    mood: null, cap: "", shown: null, ready: false,
+    tempTimer: null, tempUntil: 0, context: {},
     capTimer: null, lastFrame: 0,
-    lookX: 0, lookY: 0, targetX: 0, targetY: 0, lean: 0, targetLean: 0,
+    lookX: 0, lookY: 0, targetX: 0, targetY: 0,
     glanceUntil: 0, lastPointer: Date.now(), lastInteract: Date.now(),
-    pendingCelebrate: 0, raf: null, timers: []
+    pendingCelebrate: 0, raf: null, timers: [],
+    /* rig state */
+    rigReady: false, rigMood: null, pendingMood: null,
+    body: null, layers: {}, imgs: {},
+    gazeX: 0, gazeY: 0, gazeVX: 0, gazeVY: 0,
+    squash: 0, squashV: 0, rot: 0, rotV: 0,
+    hopY: 0, hopV: 0, perk: 1, perkV: 0,
+    faceLagX: 0, faceLagY: 0, faceLagVX: 0, faceLagVY: 0,
+    hatRot: 0, hatRotV: 0,
+    blinkT0: -1e9, blinkDur: 240, blinkDepth: 0.1,
+    morphAge: 0, morphSwapped: true, morphTo: null,
+    waveT0: -1e9, shakeT0: -1e9, moodT0: 0, drowsy: false,
+    canvasW: 0, canvasH: 0
   };
   function kudukaEls(){
     var stage = $("mascotStage");
     return { wrap: $("mascot"), stage: stage, lean: $("mascotLean"),
-      faces: stage ? stage.querySelectorAll(".mascot-face") : [],
+      img: $("mascotImg"), canvas: $("mascotCanvas"),
       cap: $("mascotCap") };
   }
   function kudukaSrc(mood){
     return (window.KUDUKA_IMAGES && window.KUDUKA_IMAGES[mood]) || "";
   }
-  /* preload + decode every face up front so a morph never waits on
-     an image, flashes, or swaps a half-loaded frame */
-  ["angry","sad","smile","happy","excited","cry",
-   "sleepy","yawning","down","sideways","wink","proud","eating","party"]
-  .forEach(function(m){
-    var im = new Image(); im.decoding = "async"; im.src = kudukaSrc(m);
-    if (im.decode) im.decode().catch(function(){});
-  });
-  function kudukaFaceParts(face){
-    return { base: face.querySelector(".mascot-base") };
+  function kudukaClamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+  function kudukaSmooth(a, b, x){
+    var t = kudukaClamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
   }
-  (function kudukaInitLayers(){
-    var el = kudukaEls(), src = kudukaSrc("angry");
-    if (!el.stage || !src || !el.faces.length) return;
-    var p = kudukaFaceParts(el.faces[0]);
-    if (p.base) p.base.src = src;
-  })();
+  /* spring: value/velocity toward target, dt in seconds */
+  function kudukaSpring(s, key, vKey, target, stiff, damp, dt){
+    var f = (target - s[key]) * stiff - s[vKey] * damp;
+    s[vKey] += f * dt;
+    s[key] += s[vKey] * dt;
+  }
+
+  /* ----- build the rig from the original artwork ----- */
+  function kudukaMakeCanvas(){
+    var c = document.createElement("canvas");
+    c.width = 382; c.height = 452;
+    return c;
+  }
+  /* one face layer: the expression's own pixels, kept inside a
+     feathered ellipse so it sits on the clay body seamlessly */
+  function kudukaLayer(img, cx, cy, rx, ry, cutTop, cutBottom){
+    var c = kudukaMakeCanvas(), ctx = c.getContext("2d");
+    ctx.drawImage(img, 0, 0, 382, 452);
+    var data = ctx.getImageData(0, 0, 382, 452), px = data.data;
+    for (var y = 0; y < 452; y++){
+      var dy = (y - cy) / ry;
+      var vFade = 1;
+      if (cutTop != null) vFade *= kudukaSmooth(cutTop, cutTop + 26, y);
+      if (cutBottom != null) vFade *= 1 - kudukaSmooth(cutBottom - 26, cutBottom, y);
+      if (vFade <= 0){
+        for (var x0 = 0; x0 < 382; x0++) px[(y * 382 + x0) * 4 + 3] = 0;
+        continue;
+      }
+      for (var x = 0; x < 382; x++){
+        var dx = (x - cx) / rx;
+        var e = dx * dx + dy * dy;
+        var m = kudukaClamp((1.18 - e) / 0.36, 0, 1) * vFade;
+        if (m < 1) px[(y * 382 + x) * 4 + 3] *= m;
+      }
+    }
+    ctx.putImageData(data, 0, 0);
+    return c;
+  }
+  function kudukaBuildLayers(mood){
+    if (kuduka.layers[mood] || !kuduka.imgs[mood]) return;
+    var r = KUDUKA_RIG[mood] || {}, img = kuduka.imgs[mood];
+    var eyeRY = r.eyeRY || 62, mouthRY = r.mouthRY || 56;
+    kuduka.layers[mood] = {
+      eyes: kudukaLayer(img, 191, r.eyeY, 114, eyeRY,
+        null, r.mouthY - mouthRY * 0.55),
+      mouth: kudukaLayer(img, 191, r.mouthY, r.mouthRX || 98, mouthRY,
+        r.eyeY + eyeRY * 0.62, null),
+      hat: r.hat ? kudukaLayer(img, 272, 38, 56, 54, null, 96) : null
+    };
+  }
+  /* the one clay body: at every pixel take the most clay-coloured
+     version across the 14 expressions (eyes, mouths, tears, the
+     coin and the hat are never clay-coloured, so they vanish),
+     soften it, and blend it into the smile body where the face
+     sits. Arms, feet, lid and band stay the original artwork. */
+  function kudukaBuildBody(){
+    var datas = KUDUKA_MOODS.map(function(m){
+      var c = kudukaMakeCanvas(), ctx = c.getContext("2d");
+      ctx.drawImage(kuduka.imgs[m], 0, 0, 382, 452);
+      return ctx.getImageData(0, 0, 382, 452).data;
+    });
+    var clay = kudukaMakeCanvas(), cctx = clay.getContext("2d");
+    var out = cctx.createImageData(382, 452), op = out.data;
+    var n = 382 * 452;
+    for (var i = 0; i < n; i++){
+      var o = i * 4, best = 0, bestScore = 1e18;
+      for (var k = 0; k < datas.length; k++){
+        var d = datas[k];
+        if (d[o + 3] < 200) continue;
+        var score = Math.abs((d[o] - d[o + 1]) - 100) +
+          Math.abs((d[o + 1] - d[o + 2]) - 45) * 1.5 +
+          Math.max(0, 140 - d[o]);
+        if (score < bestScore){ bestScore = score; best = k; }
+      }
+      var bd = datas[best];
+      op[o] = bd[o]; op[o + 1] = bd[o + 1];
+      op[o + 2] = bd[o + 2]; op[o + 3] = bd[o + 3];
+    }
+    cctx.putImageData(out, 0, 0);
+    /* soften the clay pick (downscale + upscale) so no ghost of
+       any eye or mouth survives under the face layers */
+    var small = document.createElement("canvas");
+    small.width = 48; small.height = 57;
+    small.getContext("2d").drawImage(clay, 0, 0, 48, 57);
+    var soft = kudukaMakeCanvas(), sctx = soft.getContext("2d");
+    sctx.imageSmoothingEnabled = true;
+    sctx.drawImage(small, 0, 0, 382, 452);
+    /* blend the soft clay into the smile body inside the face */
+    var body = kudukaMakeCanvas(), bctx = body.getContext("2d");
+    bctx.drawImage(kuduka.imgs.smile, 0, 0, 382, 452);
+    var bData = bctx.getImageData(0, 0, 382, 452), bp = bData.data;
+    var sData = sctx.getImageData(0, 0, 382, 452).data;
+    for (var y = 0; y < 452; y++){
+      for (var x = 0; x < 382; x++){
+        var dx = (x - 191) / 124, dy = (y - 232) / 118;
+        var w = kudukaClamp((1.14 - (dx * dx + dy * dy)) / 0.44, 0, 1);
+        if (w <= 0) continue;
+        var p = (y * 382 + x) * 4;
+        bp[p]     += (sData[p]     - bp[p]) * w;
+        bp[p + 1] += (sData[p + 1] - bp[p + 1]) * w;
+        bp[p + 2] += (sData[p + 2] - bp[p + 2]) * w;
+      }
+    }
+    bctx.putImageData(bData, 0, 0);
+    kuduka.body = body;
+  }
+  function kudukaInitRig(){
+    if (kudukaReduced) return;
+    var el = kudukaEls();
+    if (!el.canvas || !el.canvas.getContext) return;
+    var left = KUDUKA_MOODS.length, failed = false;
+    KUDUKA_MOODS.forEach(function(m){
+      var im = new Image();
+      im.onload = function(){
+        kuduka.imgs[m] = im;
+        if (--left === 0 && !failed){
+          try {
+            kudukaBuildBody();
+            kudukaBuildLayers(kuduka.shown || "angry");
+            kuduka.rigMood = kuduka.shown || "angry";
+            kuduka.rigReady = true;
+            kuduka.moodT0 = performance.now();
+            var e2 = kudukaEls();
+            if (e2.stage) e2.stage.classList.add("rig-on");
+            kudukaStartLoop();
+          } catch (err){ /* still image stays */ }
+        }
+      };
+      im.onerror = function(){ failed = true; };
+      im.src = kudukaSrc(m);
+    });
+  }
+
   /* caption: fade out, swap text, fade in — fixed height, no jump */
   function kudukaSetCap(cap, instant){
     var el = kudukaEls();
@@ -7182,74 +7328,36 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }, 300);
   }
 
-  /* One live morph, expression to expression. Every expression
-     shares the identical body, so only the face changes: the new
-     face melts in over 1.2s from a soft blur with a slight scale
-     warp (.962 -> 1) while the old face stays solid underneath
-     and fades only in the last stretch. No pop, no ghost body,
-     no cut hand, no instant swap anywhere. A change requested
-     mid-morph reverses the melt from wherever it currently is. */
+  /* Expression to expression, acted live: squash down, blink
+     shut, and the new face is simply there as he stretches
+     back up and his eyes pop open. No fade at any point. */
   function setMascotMood(mood, cap){
     var el = kudukaEls();
-    if (!el.stage || el.faces.length < 2 || !kudukaSrc(mood)) return;
-    var sameFace = el.stage.getAttribute("data-mood") === mood && kuduka.ready;
+    if (!el.stage || !kudukaSrc(mood)) return;
     kuduka.mood = mood; kuduka.cap = cap; kuduka.shown = mood;
     kudukaSetCap(cap, !kuduka.ready);
-    if (sameFace) return;
-    var src = kudukaSrc(mood);
-    var current = el.faces[kuduka.faceIdx];
-    var next = el.faces[1 - kuduka.faceIdx];
-    var np = kudukaFaceParts(next), cp = kudukaFaceParts(current);
-    function fill(face, parts, on){
-      face.setAttribute("data-face", on ? mood : face.getAttribute("data-face"));
-      if (parts.base){
-        if (on){
-          parts.base.src = src;
-          parts.base.alt = "Kuduka mascot (" + mood + ") — " + cap;
-          parts.base.removeAttribute("aria-hidden");
-        } else {
-          parts.base.alt = "";
-          parts.base.setAttribute("aria-hidden", "true");
-        }
-      }
-    }
-    if (!kuduka.ready || kudukaReduced){
-      /* first paint / reduced motion: land on the face, no morph */
-      fill(current, cp, true);
-      current.classList.remove("is-off", "pre");
-      current.classList.add("is-on");
-      next.classList.remove("is-on", "pre");
-      next.classList.add("is-off");
-      el.stage.setAttribute("data-mood", mood);
-      kuduka.ready = true;
+    el.stage.setAttribute("data-mood", mood);
+    el.stage.setAttribute("aria-label",
+      "Kuduka mascot (" + mood + ") — " + cap);
+    if (el.img) el.img.src = kudukaSrc(mood);   /* still fallback */
+    var first = !kuduka.ready;
+    kuduka.ready = true;
+    if (!kuduka.rigReady || kudukaReduced){
+      kuduka.rigMood = mood;
       return;
     }
-    var token = ++kuduka.token;
-    var midMorph = el.stage.classList.contains("morphing");
-    if (!midMorph){
-      /* park the incoming face invisible, a hair smaller, then let
-         the transition carry it in — no transition on the park */
-      next.classList.add("pre");
-      next.classList.remove("is-on");
-      next.classList.add("is-off");
+    if (mood === kuduka.rigMood && !kuduka.morphTo) return;
+    if (first){ kuduka.rigMood = mood; return; }
+    kudukaBuildLayers(mood);
+    if (kuduka.morphTo && !kuduka.morphSwapped){
+      kuduka.morphTo = mood;              /* retarget mid-blink */
+      return;
     }
-    fill(next, np, true);
-    fill(current, cp, false);
-    el.stage.setAttribute("data-mood", mood);
-    el.stage.classList.add("morphing");
-    kuduka.faceIdx = 1 - kuduka.faceIdx;
-    void next.offsetWidth;              /* commit the parked state */
-    requestAnimationFrame(function(){
-      if (token !== kuduka.token) return;
-      next.classList.remove("pre", "is-off");
-      next.classList.add("is-on");
-      current.classList.remove("is-on");
-      current.classList.add("is-off");
-    });
-    clearTimeout(kuduka.morphTimer);
-    kuduka.morphTimer = setTimeout(function(){
-      if (token === kuduka.token) el.stage.classList.remove("morphing");
-    }, 1260);
+    if (kuduka.morphTo){ kuduka.pendingMood = mood; return; }
+    kuduka.morphTo = mood;
+    kuduka.morphSwapped = false;
+    kuduka.morphAge = 0;
+    kudukaStartLoop();
   }
 
   /* Brief expression over the activity face — eating a coin, a
@@ -7269,42 +7377,39 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }, ms);
   }
   function kudukaBlink(doubleBlink){
-    if (kudukaReduced) return;
-    var el = kudukaEls(); if (!el.wrap) return;
-    el.wrap.classList.add("blinking");
-    setTimeout(function(){
-      el.wrap.classList.remove("blinking");
-      if (doubleBlink) setTimeout(function(){ kudukaBlink(false); }, 240);
-    }, 150);
+    if (kudukaReduced || !kuduka.rigReady) return;
+    var r = KUDUKA_RIG[kuduka.rigMood] || {};
+    kuduka.blinkT0 = performance.now();
+    kuduka.blinkDur = r.shut ? 460 : 230;
+    kuduka.blinkDepth = r.shut ? 0.5 : 0.08;
+    if (doubleBlink) setTimeout(function(){ kudukaBlink(false); }, 330);
+    kudukaStartLoop();
   }
   function kudukaWave(){
     if (kudukaReduced || page !== "dashboard" || document.hidden) return;
-    var el = kudukaEls(); if (!el.wrap) return;
-    el.wrap.classList.remove("waving"); void el.wrap.offsetWidth;
-    el.wrap.classList.add("waving");
-    setTimeout(function(){ el.wrap.classList.remove("waving"); }, 1250);
+    kuduka.waveT0 = performance.now();
+    kudukaStartLoop();
   }
   function kudukaCelebrate(){
     kuduka.pendingCelebrate = Date.now();
     if (page !== "dashboard") return;   /* go("dashboard") replays it */
     kuduka.pendingCelebrate = 0;
     if (kudukaReduced) return;
-    var el = kudukaEls(); if (!el.wrap) return;
-    el.wrap.classList.remove("sleepy");
-    el.wrap.classList.remove("jumping"); void el.wrap.offsetWidth;
-    el.wrap.classList.add("jumping");
-    setTimeout(function(){ el.wrap.classList.remove("jumping"); }, 780);
+    kuduka.drowsy = false;
+    if (kuduka.hopY === 0) kuduka.hopV = -460;   /* jump, feet leave */
+    kuduka.squashV -= 1.5;                       /* stretch up */
+    kuduka.faceLagVY += 60;
+    kuduka.hatRotV += 3.2;
     kudukaWave();
     kudukaBlink(false);
     kuduka.glanceUntil = Date.now() + 700;
-    kuduka.targetX = 0; kuduka.targetY = -1; kuduka.targetLean = 0;
+    kuduka.targetX = 0; kuduka.targetY = -1;
+    kudukaStartLoop();
   }
   function kudukaShake(){
     if (kudukaReduced) return;
-    var el = kudukaEls(); if (!el.wrap) return;
-    el.wrap.classList.remove("shaking"); void el.wrap.offsetWidth;
-    el.wrap.classList.add("shaking");
-    setTimeout(function(){ el.wrap.classList.remove("shaking"); }, 540);
+    kuduka.shakeT0 = performance.now();
+    kudukaStartLoop();
   }
 
   /* eyes follow the pointer; now and then he looks away instead */
@@ -7316,12 +7421,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var dy = (y - (r.top + r.height / 2)) / Math.max(160, window.innerHeight / 2);
     kuduka.targetX = Math.max(-1, Math.min(1, dx));
     kuduka.targetY = Math.max(-1, Math.min(1, dy));
-    kuduka.targetLean = kuduka.targetX * 2.4;
   }
   function kudukaWake(){
     kuduka.lastInteract = Date.now();
-    var el = kudukaEls();
-    if (el.wrap) el.wrap.classList.remove("sleepy");
+    kuduka.drowsy = false;
   }
   if (!kudukaReduced){
     window.addEventListener("pointermove", function(e){
@@ -7335,30 +7438,293 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (page === "dashboard") kudukaPointAt(e.clientX, e.clientY);
     }, { passive: true });
   }
+
+  /* ----- the acting: one frame of the living character ----- */
+  function kudukaDraw(now, dt){
+    var el = kudukaEls();
+    if (!el.canvas || !el.stage || !kuduka.body) return;
+    var mood = kuduka.rigMood || "angry";
+    kudukaBuildLayers(mood);
+    var layers = kuduka.layers[mood];
+    if (!layers) return;
+    var rig = KUDUKA_RIG[mood] || {};
+    var t = now / 1000;
+    var moodAge = (now - kuduka.moodT0) / 1000;
+
+    /* gaze: quick darting spring, mood bias underneath */
+    var biasX = mood === "sideways" ? -0.45 : 0;
+    var biasY = mood === "down" ? 0.55 :
+      (mood === "sleepy" || kuduka.drowsy) ? 0.3 :
+      mood === "proud" ? -0.25 : 0;
+    var gx = kudukaClamp(kuduka.targetX + biasX, -1, 1);
+    var gy = kudukaClamp(kuduka.targetY + biasY, -1, 1);
+    kudukaSpring(kuduka, "gazeX", "gazeVX", gx, 170, 21, dt);
+    kudukaSpring(kuduka, "gazeY", "gazeVY", gy, 170, 21, dt);
+    kuduka.lookX = kuduka.gazeX; kuduka.lookY = kuduka.gazeY;
+
+    /* springs: squash (jelly), lean, perk-up, face + hat lag */
+    kudukaSpring(kuduka, "squash", "squashV", 0, 95, 7.5, dt);
+    var leanTarget = kuduka.gazeX * 0.035 +
+      (el.wrap && el.wrap.classList.contains("dot-hover") ?
+        kuduka.gazeX * 0.02 : 0);
+    kudukaSpring(kuduka, "rot", "rotV", leanTarget, 60, 11, dt);
+    var perkTarget = (el.wrap &&
+      el.wrap.classList.contains("dot-hover")) ? 1.05 : 1;
+    kudukaSpring(kuduka, "perk", "perkV", perkTarget, 90, 13, dt);
+    kudukaSpring(kuduka, "faceLagX", "faceLagVX", 0, 120, 10, dt);
+    kudukaSpring(kuduka, "faceLagY", "faceLagVY", 0, 120, 10, dt);
+    kudukaSpring(kuduka, "hatRot", "hatRotV", -kuduka.rot * 1.6, 70, 6, dt);
+
+    /* hop: gravity, land with a squash */
+    if (kuduka.hopY < 0 || kuduka.hopV !== 0){
+      kuduka.hopV += 2100 * dt;
+      kuduka.hopY += kuduka.hopV * dt;
+      if (kuduka.hopY >= 0){
+        kuduka.hopY = 0;
+        if (kuduka.hopV > 120){
+          kuduka.squashV += kuduka.hopV * 0.0035;
+          kuduka.faceLagVY -= kuduka.hopV * 0.09;
+          kuduka.hatRotV -= 2.4;
+        }
+        kuduka.hopV = 0;
+      }
+    }
+
+    /* breathing + weight shift, tuned per mood */
+    var breathRate = mood === "sleepy" || kuduka.drowsy ? 0.55 :
+      mood === "excited" || mood === "party" ? 1.5 :
+      mood === "cry" ? 1.25 : 0.85;
+    var breath = Math.sin(t * Math.PI * 2 * breathRate * 0.42);
+    var sway = Math.sin(t * 0.9) * 0.012 + Math.sin(t * 0.53 + 1.7) * 0.01;
+    var bobY = breath * 1.6, droopY = 0, eyeBase = 1, mouthScale = 1,
+      mouthY = 0, faceY = 0, trembleX = 0, extraRot = 0, stretch = 0;
+
+    /* each mood acts itself, continuously */
+    if (mood === "angry"){
+      eyeBase = 0.9 + Math.sin(t * 2.1) * 0.03;
+      trembleX = Math.sin(t * 34) * 0.7 * (0.4 + 0.6 *
+        Math.max(0, Math.sin(t * 0.7)));
+      droopY = 2;
+    } else if (mood === "sad"){
+      droopY = 5; faceY = 4; eyeBase = 0.94;
+      var sigh = Math.pow(Math.max(0, Math.sin(t * 1.05)), 6);
+      mouthScale = 1 + sigh * 0.16; bobY += sigh * 3;
+    } else if (mood === "smile"){
+      bobY += Math.sin(t * 2.2) * 0.8;
+    } else if (mood === "happy"){
+      bobY += Math.abs(Math.sin(t * 5.2)) * -3.2;
+      mouthScale = 1 + Math.sin(t * 10.4) * 0.07;
+    } else if (mood === "excited"){
+      bobY += Math.abs(Math.sin(t * 7.4)) * -5;
+      eyeBase = 1.04 + Math.sin(t * 3.7) * 0.03;
+      mouthScale = 1 + Math.sin(t * 14.8) * 0.1;
+    } else if (mood === "cry"){
+      extraRot = Math.sin(t * 13) * 0.014;
+      bobY += Math.sin(t * 13) * 1.6;
+      faceY = 3 + Math.sin(t * 2.6) * 1.5;
+      mouthScale = 1 + Math.sin(t * 6.5) * 0.05;
+    } else if (mood === "sleepy" || kuduka.drowsy){
+      var nod = Math.pow(Math.max(0, Math.sin(t * 1.75)), 3);
+      droopY = 3 + nod * 7; faceY = nod * 6;
+      extraRot = nod * 0.045; eyeBase = 1 - nod * 0.25;
+    } else if (mood === "yawning"){
+      var yc = (t % 4.6) / 4.6;
+      var yawn = kudukaSmooth(0.08, 0.34, yc) *
+        (1 - kudukaSmooth(0.55, 0.85, yc));
+      mouthScale = 1 + yawn * 0.2;
+      eyeBase = 1 - yawn * 0.45;
+      stretch = yawn * 0.022;
+      trembleX = Math.sin(t * 26) * yawn * 0.8;
+      faceY = -yawn * 3;
+    } else if (mood === "down"){
+      droopY = 3; faceY = 4;
+    } else if (mood === "sideways"){
+      extraRot = -0.03 + Math.sin(t * 1.3) * 0.012;
+    } else if (mood === "wink"){
+      var wc = (t % 2.9) / 2.9;
+      eyeBase = 1 - Math.exp(-Math.pow((wc - 0.5) * 9, 2)) * 0.4;
+      bobY += Math.sin(t * 2.6) * 0.9;
+    } else if (mood === "proud"){
+      faceY = -4; droopY = -2; stretch = 0.014;
+      extraRot = Math.sin(t * 1.1) * 0.016;
+      eyeBase = 0.96;
+    } else if (mood === "eating"){
+      var chew = Math.abs(Math.sin(t * Math.PI * 2.3));
+      mouthScale = 0.8 + chew * 0.34;
+      mouthY = chew * 3.5;
+      bobY += chew * 2.2;
+      eyeBase = 0.94 + chew * 0.05;
+      var gulp = Math.exp(-Math.pow(((t % 3.4) - 3.1) * 6, 2));
+      mouthScale -= gulp * 0.22; droopY += gulp * 3;
+    } else if (mood === "party"){
+      extraRot = Math.sin(t * 6.4) * 0.055;
+      bobY += Math.abs(Math.sin(t * 6.4)) * -6;
+      mouthScale = 1 + Math.sin(t * 12.8) * 0.09;
+    }
+
+    /* wave: rock side to side, look up; shake: quick no-no */
+    var waveAge = (now - kuduka.waveT0) / 1000;
+    if (waveAge < 1.15){
+      var wEnv = Math.sin(Math.PI * waveAge / 1.15);
+      extraRot += Math.sin(waveAge * Math.PI * 5) * 0.06 * wEnv;
+      bobY -= wEnv * 3;
+    }
+    var shakeAge = (now - kuduka.shakeT0) / 1000;
+    if (shakeAge < 0.55){
+      trembleX += Math.sin(shakeAge * Math.PI * 14) * 5 *
+        (1 - shakeAge / 0.55);
+    }
+
+    /* expression morph: squash + blink shut, swap, pop open */
+    var morphSquash = 0, morphEye = 1, morphMouth = 1;
+    if (kuduka.morphTo){
+      /* frame-time, not wall-clock: a late frame can never skip
+         the swap and leave the old face on */
+      kuduka.morphAge += dt;
+      var mp = kuduka.morphAge / 0.64;
+      if (mp >= 1){
+        if (!kuduka.morphSwapped){
+          kuduka.rigMood = kuduka.morphTo;
+          kuduka.moodT0 = now;
+          kudukaBuildLayers(kuduka.rigMood);
+          layers = kuduka.layers[kuduka.rigMood] || layers;
+          rig = KUDUKA_RIG[kuduka.rigMood] || {};
+          mood = kuduka.rigMood;
+        }
+        kuduka.morphTo = null;
+        if (kuduka.pendingMood && kuduka.pendingMood !== kuduka.rigMood){
+          var nextMood = kuduka.pendingMood;
+          kuduka.pendingMood = null;
+          kudukaBuildLayers(nextMood);
+          kuduka.morphTo = nextMood;
+          kuduka.morphSwapped = false;
+          kuduka.morphAge = 0;
+        } else kuduka.pendingMood = null;
+      } else {
+        if (mp < 0.3){
+          var a = kudukaSmooth(0, 0.3, mp);
+          morphSquash = -0.06 * a;
+          morphEye = 1 - a * 0.94;
+          morphMouth = 1 - a * 0.35;
+        } else {
+          if (!kuduka.morphSwapped){
+            kuduka.morphSwapped = true;
+            kuduka.rigMood = kuduka.morphTo;
+            kuduka.moodT0 = now;
+            kuduka.squashV -= 1.9;         /* jelly settle */
+            kuduka.faceLagVY += 46;
+            kuduka.hatRotV += 2.6;
+            mood = kuduka.rigMood;
+            rig = KUDUKA_RIG[mood] || {};
+            kudukaBuildLayers(mood);
+            layers = kuduka.layers[mood] || layers;
+          }
+          var b = (mp - 0.3) / 0.7;
+          var pop = Math.sin(Math.min(1, b * 1.6) * Math.PI * 0.5);
+          morphSquash = -0.06 + pop * 0.1 * (1 - b * 0.55);
+          morphEye = 0.06 + pop * 1.1;
+          morphMouth = 0.65 + pop * 0.5;
+        }
+      }
+    }
+
+    /* blink: lids squash shut and open, fast down, slower up */
+    var blinkScale = 1;
+    var blinkAge = (now - kuduka.blinkT0) / kuduka.blinkDur;
+    if (blinkAge >= 0 && blinkAge < 1){
+      var bp2 = blinkAge < 0.42 ?
+        kudukaSmooth(0, 0.42, blinkAge) :
+        1 - kudukaSmooth(0.42, 1, blinkAge);
+      blinkScale = 1 - bp2 * (1 - kuduka.blinkDepth);
+    }
+
+    /* compose the character in artwork coordinates */
+    var stageW = el.stage.clientWidth || 104;
+    var dpr = Math.min(3, window.devicePixelRatio || 1);
+    var cssW = stageW * 1.34, cssH = cssW * 452 / 382;
+    var pxW = Math.round(cssW * dpr), pxH = Math.round(cssH * dpr);
+    if (pxW !== kuduka.canvasW || pxH !== kuduka.canvasH){
+      kuduka.canvasW = pxW; kuduka.canvasH = pxH;
+      el.canvas.width = pxW; el.canvas.height = pxH;
+    }
+    var ctx = el.canvas.getContext("2d");
+    var s = stageW * dpr / 382;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, pxW, pxH);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+
+    var jelly = kudukaClamp(kuduka.squash, -0.09, 0.09);
+    var squashY = 1 + breath * 0.008 + jelly + morphSquash + stretch;
+    var squashX = 1 - breath * 0.006 - jelly * 0.72 -
+      morphSquash * 0.72;
+    var rot = kuduka.rot + sway + extraRot;
+    var cx = 191, feetY = 446;
+    ctx.translate(pxW / 2, pxH * 0.863);
+    ctx.scale(s * kuduka.perk, s * kuduka.perk);
+    ctx.translate(trembleX, kuduka.hopY + bobY + droopY);
+    ctx.rotate(rot);
+    ctx.scale(squashX, squashY);
+    ctx.translate(-cx, -feetY);
+
+    ctx.drawImage(kuduka.body, 0, 0);
+
+    /* face layers ride the body, lag a touch behind it, and
+       move on their own: gaze, blink, chew, yawn, laugh */
+    var lagX = kudukaClamp(kuduka.faceLagX, -14, 14);
+    var lagY = kudukaClamp(kuduka.faceLagY, -14, 14) +
+      kudukaClamp(-kuduka.hopV * 0.014, -9, 9);
+    var eyeScaleY = Math.max(0.05, eyeBase * blinkScale * morphEye);
+    var eyeDX = kuduka.gazeX * 9 + lagX;
+    var eyeDY = kuduka.gazeY * 6 + faceY + lagY +
+      (1 - blinkScale) * 7;
+    ctx.save();
+    ctx.translate(cx + eyeDX, rig.eyeY + eyeDY);
+    ctx.scale(1, eyeScaleY);
+    ctx.translate(-cx, -rig.eyeY);
+    ctx.drawImage(layers.eyes, 0, 0);
+    ctx.restore();
+
+    var mScaleY = Math.max(0.3, mouthScale * morphMouth);
+    ctx.save();
+    ctx.translate(cx + kuduka.gazeX * 3.5 + lagX * 0.7,
+      rig.mouthY + faceY * 0.8 + mouthY + lagY * 0.7);
+    ctx.scale(1 + (mScaleY - 1) * 0.25, mScaleY);
+    ctx.translate(-cx, -rig.mouthY);
+    ctx.drawImage(layers.mouth, 0, 0);
+    ctx.restore();
+
+    if (layers.hat){
+      ctx.save();
+      ctx.translate(272 + lagX * 1.4, 62 + lagY * 1.4);
+      ctx.rotate(kuduka.hatRot + Math.sin(t * 6.4) * 0.03);
+      ctx.translate(-272, -62);
+      ctx.drawImage(layers.hat, 0, 0);
+      ctx.restore();
+    }
+    void moodAge;
+  }
+
   function kudukaFrame(now){
     kuduka.raf = null;
-    if (kudukaReduced || page !== "dashboard" || document.hidden){
+    if (kudukaReduced || page !== "dashboard" || document.hidden ||
+        !kuduka.rigReady){
       kuduka.lastFrame = 0;
       return;
     }
-    var el = kudukaEls(); if (!el.stage) return;
-    /* time-based easing: identical smoothness at 60Hz and 120Hz */
-    var dt = kuduka.lastFrame ? Math.min(64, now - kuduka.lastFrame) : 16.7;
+    var dt = kuduka.lastFrame ?
+      Math.min(0.05, (now - kuduka.lastFrame) / 1000) : 1 / 60;
     kuduka.lastFrame = now;
-    var aLook = 1 - Math.exp(-dt / 150), aLean = 1 - Math.exp(-dt / 190);
-    kuduka.lookX += (kuduka.targetX - kuduka.lookX) * aLook;
-    kuduka.lookY += (kuduka.targetY - kuduka.lookY) * aLook;
-    kuduka.lean += (kuduka.targetLean - kuduka.lean) * aLean;
-    /* Kuduka stays in one place: no lean/translate is ever applied
-       to his body — only the face expression changes. */
-    if (el.lean) el.lean.style.transform = "";
+    kudukaDraw(now, dt);
     kuduka.raf = requestAnimationFrame(kudukaFrame);
   }
   function kudukaStartLoop(){
-    if (!kudukaReduced && !kuduka.raf && page === "dashboard" && !document.hidden)
+    if (!kudukaReduced && !kuduka.raf && page === "dashboard" &&
+        !document.hidden && kuduka.rigReady)
       kuduka.raf = requestAnimationFrame(kudukaFrame);
   }
   document.addEventListener("visibilitychange", kudukaStartLoop);
+  kudukaInitRig();
 
   /* idle life: blinks, glances, waves, sleepiness */
   function kudukaLater(fn, min, max){
@@ -7372,25 +7738,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     kudukaLater(function(){                       /* blink, sometimes twice */
       if (page === "dashboard" && !document.hidden)
         kudukaBlink(Math.random() < 0.18);
-    }, 2400, 5400);
+    }, 2100, 4800);
     kudukaLater(function(){                       /* glance away / look around */
       if (page !== "dashboard" || document.hidden) return;
       var idle = Date.now() - kuduka.lastPointer > 6000;
       if (idle || Math.random() < 0.3){
-        kuduka.glanceUntil = Date.now() + 800 + Math.random() * 700;
-        kuduka.targetX = (Math.random() * 2 - 1) * (idle ? 0.85 : 0.6);
-        kuduka.targetY = Math.random() * 0.9 - 0.45;
-        kuduka.targetLean = kuduka.targetX * 1.6;
+        kuduka.glanceUntil = Date.now() + 900 + Math.random() * 900;
+        kuduka.targetX = (Math.random() * 2 - 1) * (idle ? 0.9 : 0.65);
+        kuduka.targetY = Math.random() * 0.95 - 0.5;
+        if (Math.random() < 0.4) kudukaBlink(false);
       }
-    }, 4200, 9000);
+    }, 3400, 7200);
     kudukaLater(function(){                       /* occasional wave */
       if (kuduka.mood !== "cry" && Math.random() < 0.75) kudukaWave();
     }, 13000, 24000);
     kudukaLater(function(){                       /* sleepy when ignored */
-      var el = kudukaEls();
-      if (el.wrap && Date.now() - kuduka.lastInteract > 50000){
-        el.wrap.classList.add("sleepy");
-        kuduka.targetX = 0; kuduka.targetY = 0.55; kuduka.targetLean = 0;
+      if (Date.now() - kuduka.lastInteract > 50000){
+        kuduka.drowsy = true;
+        kuduka.targetX = 0; kuduka.targetY = 0.55;
       }
     }, 8000, 8000);
     kudukaLater(function(){                       /* idle mood rotation */
@@ -7423,10 +7788,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       kudukaFlash(pick[0], pick[1], 4600);
       if (pick[0] === "down"){          /* glance down at the streak */
         kuduka.glanceUntil = Date.now() + 1400;
-        kuduka.targetX = 0.25; kuduka.targetY = 0.9; kuduka.targetLean = 0.6;
+        kuduka.targetX = 0.25; kuduka.targetY = 0.9;
       } else if (pick[0] === "sideways"){
         kuduka.glanceUntil = Date.now() + 1400;
-        kuduka.targetX = -0.9; kuduka.targetY = 0.1; kuduka.targetLean = -1.4;
+        kuduka.targetX = -0.9; kuduka.targetY = 0.1;
       }
     }, 17000, 29000);
     setTimeout(kudukaWave, 1900);                 /* greeting wave */
