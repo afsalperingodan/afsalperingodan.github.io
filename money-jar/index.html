@@ -3558,6 +3558,325 @@ window.KUDUKA_IMAGES = {
     transition:opacity .45s cubic-bezier(.55,0,.85,.36) .75s,
       filter 1.2s cubic-bezier(.33,1,.68,1)}
   .mascot-face.pre{transition:none}
+
+  /* ===== Settings: soft white glass, black line icons (2026-12-27) =====
+     Matched to Afsal's reference image: a soft white glass pill on
+     a plain light-grey ground, plain black line icons, and the
+     selected item raised inside a circular glass bubble with a
+     thin rim, a bright top edge and a soft shadow underneath.
+     No colour anywhere in the chrome — the old saturated Apple
+     icon tiles and the ambient colour wash are gone. Every
+     section is one inset grouped list: a small grey heading,
+     then a single frosted white-glass group whose rows are split
+     by hairlines starting under the text. Each row leads with
+     its black line icon inside the same glass bubble disc, all
+     discs one size on one left edge, so titles line up in a
+     column. Segmented controls are the reference pill itself:
+     white glass track, black icons, selected option in the
+     raised bubble. The tint-* classes stay in the markup but
+     every one renders neutral here. Dark mode is the same
+     glass smoked, with white line icons. Status colours that
+     carry meaning (sync dot, errors, the red Reset title) are
+     the only colour left. Nothing else on the page changes. */
+  #page-settings{position:relative;isolation:isolate}
+  #page-settings::before{content:"";position:absolute;z-index:-1;
+    inset:-70px -110px -70px;pointer-events:none;
+    background:
+      radial-gradient(540px 380px at 8% 0%,rgba(255,255,255,.80),transparent 70%),
+      radial-gradient(560px 420px at 96% 30%,rgba(255,255,255,.52),transparent 70%),
+      radial-gradient(540px 440px at 10% 80%,rgba(188,188,184,.30),transparent 70%)}
+  html[data-theme="dark"] #page-settings::before{
+    background:
+      radial-gradient(540px 380px at 8% 0%,rgba(255,255,255,.06),transparent 70%),
+      radial-gradient(560px 420px at 96% 30%,rgba(255,255,255,.04),transparent 70%),
+      radial-gradient(540px 440px at 10% 80%,rgba(0,0,0,.38),transparent 70%)}
+
+  /* Section rhythm + headings, aligned to the group edge */
+  #page-settings .set-section{margin-bottom:30px}
+  #page-settings .set-heading{font-size:13px;font-weight:600;
+    letter-spacing:.05em;color:#8a8a85;margin:0 20px 9px}
+  html[data-theme="dark"] #page-settings .set-heading{color:#989892}
+  #page-settings .set-foot{margin:9px 20px 0}
+
+  /* The glass group: the reference pill, grown into a list */
+  #page-settings .set-group{border-radius:30px;overflow:hidden;
+    background:linear-gradient(155deg,rgba(255,255,255,.88),
+      rgba(255,255,255,.62) 55%,rgba(248,248,246,.68));
+    -webkit-backdrop-filter:blur(20px) saturate(115%);
+    backdrop-filter:blur(20px) saturate(115%);
+    border:1px solid rgba(255,255,255,.92);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,1),
+      inset 0 -1px 0 rgba(255,255,255,.45),
+      0 26px 50px rgba(28,28,26,.09),0 4px 14px rgba(28,28,26,.05)}
+  html[data-theme="dark"] #page-settings .set-group{
+    background:linear-gradient(155deg,rgba(52,52,50,.62),
+      rgba(34,34,33,.48) 55%,rgba(30,30,29,.52));
+    border-color:rgba(255,255,255,.15);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.20),
+      inset 0 -1px 0 rgba(255,255,255,.05),
+      0 26px 50px rgba(0,0,0,.42),0 4px 14px rgba(0,0,0,.30)}
+  @supports not ((backdrop-filter:blur(1px)) or
+      (-webkit-backdrop-filter:blur(1px))){
+    #page-settings .set-group{background:rgba(255,255,255,.96)}
+    html[data-theme="dark"] #page-settings .set-group{
+      background:rgba(38,38,37,.96)}
+  }
+  @media(prefers-reduced-transparency:reduce){
+    #page-settings .set-group{background:var(--white);
+      -webkit-backdrop-filter:none;backdrop-filter:none}
+    #page-settings::before{display:none}
+  }
+
+  /* Rows: one padding, one gap, dividers under the text column.
+     Divider starts at padding 18 + disc 42 + gap 14 = 74px. */
+  #page-settings .set-row{padding:16px 18px;gap:14px;align-items:flex-start}
+  #page-settings .set-row.set-action{align-items:center;min-height:70px}
+  #page-settings .set-row + .set-row::before,
+  #page-settings .set-row + input + .set-row::before{
+    left:74px;background:rgba(17,17,16,.08);opacity:1}
+  html[data-theme="dark"] #page-settings .set-row + .set-row::before,
+  html[data-theme="dark"] #page-settings .set-row + input + .set-row::before{
+    background:rgba(255,255,255,.10)}
+  #page-settings .set-row-foot::before{left:18px !important}
+  #page-settings .set-title{font-size:16px;font-weight:600;
+    letter-spacing:-.01em;line-height:1.32;color:var(--ink)}
+  #page-settings .set-danger .set-title{color:var(--red)}
+  #page-settings .set-desc{font-size:13px;line-height:1.48;
+    color:#6f6f6a;margin-top:3px}
+  html[data-theme="dark"] #page-settings .set-desc{color:#a9a9a3}
+  #page-settings .set-chev{width:16px;height:16px;flex-basis:16px;
+    color:#b9b9b3;opacity:1;stroke-width:2.4}
+  html[data-theme="dark"] #page-settings .set-chev{color:#6d6d68}
+  #page-settings .set-action:focus-visible{
+    outline:2px solid var(--ink);outline-offset:-2px}
+  @media(hover:hover) and (pointer:fine){
+    #page-settings .set-action:hover{background:rgba(255,255,255,.52)}
+    html[data-theme="dark"] #page-settings .set-action:hover{
+      background:rgba(255,255,255,.06)}
+    #page-settings .set-action:hover .set-icon{
+      transform:translateY(-1px);
+      box-shadow:inset 0 1px 1px rgba(255,255,255,1),
+        inset 0 -7px 12px rgba(17,17,16,.07),
+        inset 0 7px 10px rgba(255,255,255,.9),
+        0 11px 22px rgba(28,28,26,.16),0 3px 6px rgba(28,28,26,.09)}
+  }
+  #page-settings .set-action:active{background:rgba(255,255,255,.78)}
+  html[data-theme="dark"] #page-settings .set-action:active{
+    background:rgba(255,255,255,.10)}
+
+  /* The glass bubble disc + black line icon, straight from the
+     reference: pale disc, thin rim, bright top, shaded foot,
+     soft shadow below, icon in plain black line. Every tint
+     renders this same neutral disc. */
+  #page-settings .set-icon,
+  #page-settings .tint-red,#page-settings .tint-amber,
+  #page-settings .tint-blue,#page-settings .tint-green,
+  #page-settings .tint-purple,#page-settings .tint-grey{
+    position:relative;overflow:hidden;
+    flex:0 0 42px;width:42px;height:42px;border-radius:50%;
+    margin-top:1px;color:#111110;
+    background:radial-gradient(120% 120% at 32% 24%,
+      #ffffff 0%,#f4f4f2 46%,#e7e7e4 100%);
+    border:1px solid rgba(17,17,16,.07);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,1),
+      inset 0 -7px 12px rgba(17,17,16,.07),
+      inset 0 7px 10px rgba(255,255,255,.9),
+      0 8px 18px rgba(28,28,26,.13),0 2px 5px rgba(28,28,26,.08);
+    transition:transform .25s cubic-bezier(.22,1,.36,1),
+      box-shadow .25s cubic-bezier(.22,1,.36,1)}
+  #page-settings .set-action .set-icon{margin-top:0}
+  #page-settings .set-icon svg{position:relative;z-index:1;
+    width:21px;height:21px;stroke-width:1.9}
+  html[data-theme="dark"] #page-settings .set-icon,
+  html[data-theme="dark"] #page-settings .tint-red,
+  html[data-theme="dark"] #page-settings .tint-amber,
+  html[data-theme="dark"] #page-settings .tint-blue,
+  html[data-theme="dark"] #page-settings .tint-green,
+  html[data-theme="dark"] #page-settings .tint-purple,
+  html[data-theme="dark"] #page-settings .tint-grey{
+    color:#f5f5f2;
+    background:radial-gradient(120% 120% at 32% 24%,
+      #4c4c49 0%,#3a3a37 48%,#2c2c2a 100%);
+    border-color:rgba(255,255,255,.16);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.28),
+      inset 0 -7px 12px rgba(0,0,0,.38),
+      inset 0 7px 10px rgba(255,255,255,.07),
+      0 8px 18px rgba(0,0,0,.45),0 2px 5px rgba(0,0,0,.35)}
+  @media(hover:hover) and (pointer:fine){
+    html[data-theme="dark"] #page-settings .set-action:hover .set-icon{
+      box-shadow:inset 0 1px 1px rgba(255,255,255,.28),
+        inset 0 -7px 12px rgba(0,0,0,.38),
+        inset 0 7px 10px rgba(255,255,255,.07),
+        0 11px 22px rgba(0,0,0,.55),0 3px 6px rgba(0,0,0,.40)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    #page-settings .set-icon{transition:none}
+    #page-settings .set-action:hover .set-icon{transform:none}
+  }
+
+  /* Glass fields inside the groups: soft inset white */
+  #page-settings .set-input,#page-settings .set-select,
+  #page-settings .reminder-controls input[type="time"]{
+    background:rgba(255,255,255,.62);
+    border:1px solid rgba(17,17,16,.08);border-radius:16px;
+    box-shadow:inset 0 2px 5px rgba(28,28,26,.05),
+      inset 0 1px 0 rgba(255,255,255,.8)}
+  #page-settings .set-input:focus,#page-settings .set-select:focus,
+  #page-settings .reminder-controls input[type="time"]:focus{
+    background:rgba(255,255,255,.95);border-color:var(--ink);
+    box-shadow:0 0 0 4px rgba(17,17,16,.10)}
+  html[data-theme="dark"] #page-settings .set-input,
+  html[data-theme="dark"] #page-settings .set-select,
+  html[data-theme="dark"] #page-settings .reminder-controls input[type="time"]{
+    background:rgba(255,255,255,.07);
+    border-color:rgba(255,255,255,.13);
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.28),
+      inset 0 1px 0 rgba(255,255,255,.08)}
+  html[data-theme="dark"] #page-settings .set-input:focus,
+  html[data-theme="dark"] #page-settings .set-select:focus,
+  html[data-theme="dark"] #page-settings .reminder-controls input[type="time"]:focus{
+    background:rgba(255,255,255,.12);border-color:#f5f5f2;
+    box-shadow:0 0 0 4px rgba(255,255,255,.14)}
+
+  /* Segmented controls = the reference pill: white glass track,
+     black line icons, selected option raised in the bubble. */
+  #page-settings .theme-seg{padding:5px;gap:2px;border-radius:999px;
+    background:linear-gradient(180deg,rgba(255,255,255,.66),
+      rgba(255,255,255,.40));
+    border:1px solid rgba(255,255,255,.88);
+    box-shadow:inset 0 2px 6px rgba(28,28,26,.07),
+      inset 0 1px 0 rgba(255,255,255,.9),
+      0 8px 20px rgba(28,28,26,.06)}
+  #page-settings .theme-seg::before{box-sizing:border-box;
+    left:5px;top:5px;bottom:5px;
+    width:calc((100% - 10px - (var(--seg-n) - 1) * 2px) / var(--seg-n));
+    background:radial-gradient(130% 170% at 50% 16%,
+      #ffffff 0%,#f3f3f1 55%,#e6e6e3 100%);
+    border:1px solid rgba(17,17,16,.06);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,1),
+      inset 0 -6px 10px rgba(17,17,16,.06),
+      0 8px 18px rgba(28,28,26,.16),0 2px 5px rgba(28,28,26,.10)}
+  #page-settings .theme-seg button{min-height:46px;color:#73736e;
+    font-weight:600}
+  #page-settings .theme-seg button.active{color:#111110}
+  #page-settings #themeSeg button.active svg.ic-sun,
+  #page-settings #themeSeg button.active svg.ic-moon,
+  #page-settings #themeSeg button.active svg.ic-auto{color:currentColor}
+  html[data-theme="dark"] #page-settings .theme-seg{
+    background:linear-gradient(180deg,rgba(255,255,255,.09),
+      rgba(255,255,255,.05));
+    border-color:rgba(255,255,255,.13);
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.35),
+      inset 0 1px 0 rgba(255,255,255,.10),
+      0 8px 20px rgba(0,0,0,.30)}
+  html[data-theme="dark"] #page-settings .theme-seg::before{
+    background:radial-gradient(130% 170% at 50% 16%,
+      #51514e 0%,#3d3d3a 55%,#2f2f2d 100%);
+    border-color:rgba(255,255,255,.16);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.28),
+      inset 0 -6px 10px rgba(0,0,0,.38),
+      0 8px 18px rgba(0,0,0,.50),0 2px 5px rgba(0,0,0,.40)}
+  html[data-theme="dark"] #page-settings .theme-seg button{color:#a9a9a3}
+  html[data-theme="dark"] #page-settings .theme-seg button.active{
+    color:#ffffff}
+
+  /* Challenge plans: glass rows, chosen plan brightest with its
+     check inside a small glass bubble, black line check. */
+  #page-settings .plan-btn{background:rgba(255,255,255,.44);
+    border:1px solid rgba(17,17,16,.06);border-radius:20px;
+    padding:13px 16px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+  #page-settings .plan-btn[aria-pressed="true"]{
+    background:rgba(255,255,255,.96);border-color:rgba(17,17,16,.14);
+    box-shadow:inset 0 1px 0 #ffffff,
+      0 10px 24px rgba(28,28,26,.10),0 2px 6px rgba(28,28,26,.06)}
+  #page-settings .plan-btn:focus-visible{
+    outline:2px solid var(--ink);outline-offset:2px}
+  #page-settings .plan-check{flex-basis:26px;width:26px;height:26px;
+    border-color:rgba(17,17,16,.14)}
+  #page-settings .plan-check svg{width:13px;height:13px}
+  #page-settings .plan-btn[aria-pressed="true"] .plan-check{
+    background:radial-gradient(120% 120% at 32% 24%,
+      #ffffff 0%,#f1f1ef 55%,#e4e4e1 100%);
+    border-color:rgba(17,17,16,.08);color:#111110;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,1),
+      inset 0 -4px 7px rgba(17,17,16,.07),
+      0 5px 12px rgba(28,28,26,.16),0 1px 3px rgba(28,28,26,.10)}
+  html[data-theme="dark"] #page-settings .plan-btn{
+    background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.10);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  html[data-theme="dark"] #page-settings .plan-btn[aria-pressed="true"]{
+    background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.42);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),
+      0 10px 24px rgba(0,0,0,.35)}
+  html[data-theme="dark"] #page-settings .plan-check{
+    border-color:rgba(255,255,255,.20)}
+  html[data-theme="dark"] #page-settings .plan-btn[aria-pressed="true"] .plan-check{
+    background:radial-gradient(120% 120% at 32% 24%,
+      #51514e 0%,#3d3d3a 55%,#2f2f2d 100%);
+    border-color:rgba(255,255,255,.16);color:#ffffff;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.28),
+      inset 0 -4px 7px rgba(0,0,0,.38),
+      0 5px 12px rgba(0,0,0,.45)}
+
+  /* Buttons: ghost = white glass pill, primary = plain black
+     pill (the red install button joins it — no colour chrome). */
+  #page-settings .btn-ghost{background:rgba(255,255,255,.62);
+    border:1px solid rgba(17,17,16,.08);
+    -webkit-backdrop-filter:blur(12px) saturate(120%);
+    backdrop-filter:blur(12px) saturate(120%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),
+      0 6px 16px rgba(28,28,26,.08)}
+  html[data-theme="dark"] #page-settings .btn-ghost{
+    background:rgba(255,255,255,.09);
+    border-color:rgba(255,255,255,.14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),
+      0 6px 16px rgba(0,0,0,.30)}
+  #page-settings .btn-black,#page-settings .btn-red{
+    background:#111110;color:#ffffff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22),
+      0 10px 22px rgba(28,28,26,.20)}
+  html[data-theme="dark"] #page-settings .btn-black,
+  html[data-theme="dark"] #page-settings .btn-red{
+    background:#f5f5f2;color:#111110;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),
+      0 10px 22px rgba(0,0,0,.45)}
+  #page-settings .sync-conflict{background:rgba(255,255,255,.52);
+    border:1px solid rgba(255,255,255,.75);border-radius:20px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+  html[data-theme="dark"] #page-settings .sync-conflict{
+    background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.13);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+
+  /* Desktop: two glass columns, wider air between them */
+  @media(min-width:900px){
+    html:not(.is-phone) #page-settings .set-grid{gap:0 30px}
+  }
+  /* Phone: same groups, one column, tighter rhythm.
+     Divider: padding 14 + disc 40 + gap 12 = 66px. */
+  @media(max-width:899px){
+    #page-settings::before{inset:-50px -70px -50px}
+    #page-settings .set-section{margin-bottom:24px}
+    #page-settings .set-row{padding:14px;gap:12px}
+    #page-settings .set-row + .set-row::before,
+    #page-settings .set-row + input + .set-row::before{left:66px}
+    #page-settings .set-icon{flex-basis:40px;width:40px;height:40px}
+    #page-settings .set-icon svg{width:20px;height:20px}
+    #page-settings .set-heading{margin:0 18px 8px}
+    #page-settings .set-foot{margin:8px 18px 0}
+    #page-settings .theme-seg button{min-height:44px}
+  }
+  html.is-phone #page-settings::before{inset:-50px -70px -50px}
+  html.is-phone #page-settings .set-section{margin-bottom:24px}
+  html.is-phone #page-settings .set-row{padding:14px;gap:12px}
+  html.is-phone #page-settings .set-row + .set-row::before,
+  html.is-phone #page-settings .set-row + input + .set-row::before{left:66px}
+  html.is-phone #page-settings .set-icon{flex-basis:40px;width:40px;
+    height:40px}
+  html.is-phone #page-settings .set-icon svg{width:20px;height:20px}
+  html.is-phone #page-settings .set-heading{margin:0 18px 8px}
+  html.is-phone #page-settings .set-foot{margin:8px 18px 0}
+  html.is-phone #page-settings .theme-seg button{min-height:44px}
 </style>
 </head>
 <body>
