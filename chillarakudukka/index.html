@@ -3796,6 +3796,380 @@ window.KUDUKA_IMAGES = {
     background:linear-gradient(180deg,#3e3e3b,#333331);
     box-shadow:0 2px 6px rgba(0,0,0,.5),
       inset 0 1px 0 rgba(255,255,255,.13)}
+
+  /* ===== Soft toggle button effect, everywhere (2026-12-27) =====
+     Afsal: "Make the button effect everywhere" — so the toggle
+     look above (a track pressed into the surface, one raised
+     off-white thumb with a hairline rim and a soft shadow) is
+     now the button language of the whole app, in each button's
+     own colour so Pay stays red and black stays black:
+       - main nav: the capsule is the recessed track and the
+         sliding selected oval is the raised thumb;
+       - white / ghost buttons are raised thumbs, black and red
+         buttons are raised thumbs in black and red;
+       - plan cards and the sheet filter sit in the track until
+         chosen, then rise as the thumb;
+       - sheet boxes, dashboard dots, settings icon discs, app
+         rows, guide/footer/close buttons all carry the same
+         rim, top highlight and soft shadow, sized to them.
+     Pressing any of them sinks it back into its track (shadow
+     collapses to an inset). Sizes, positions and layout are
+     untouched — backgrounds and shadows only. Kept subtle, per
+     "not this much bubble effect": shallow gradients, one soft
+     shadow, no glow. */
+  :root{
+    --thumb-bg:linear-gradient(180deg,#ffffff,#f1f1ee);
+    --thumb-rim:rgba(17,17,16,.07);
+    --thumb-shadow:0 3px 8px rgba(28,28,26,.14),
+      0 1px 2px rgba(28,28,26,.09),inset 0 1px 0 #ffffff,
+      inset 0 -1px 2px rgba(28,28,26,.05);
+    --thumb-shadow-hover:0 6px 14px rgba(28,28,26,.16),
+      0 2px 4px rgba(28,28,26,.09),inset 0 1px 0 #ffffff,
+      inset 0 -1px 2px rgba(28,28,26,.05);
+    --press-shadow:inset 0 2px 5px rgba(28,28,26,.16),
+      inset 0 -1px 0 rgba(255,255,255,.7);
+    --track-bg:linear-gradient(180deg,#e6e6e3,#eeeeeb);
+    --track-shadow:inset 0 2px 5px rgba(28,28,26,.13),
+      inset 0 -1px 0 rgba(255,255,255,.85);
+    --black-thumb-bg:linear-gradient(180deg,#2c2c2a,#131312);
+    --black-thumb-shadow:0 4px 12px rgba(10,10,10,.22),
+      0 1px 3px rgba(10,10,10,.16),
+      inset 0 1px 0 rgba(255,255,255,.22),
+      inset 0 -1px 2px rgba(0,0,0,.45);
+    --red-thumb-bg:linear-gradient(180deg,#f4532c,#d6330e);
+    --red-thumb-shadow:0 4px 12px rgba(230,59,18,.30),
+      0 1px 3px rgba(230,59,18,.20),
+      inset 0 1px 0 rgba(255,255,255,.35),
+      inset 0 -1px 2px rgba(120,20,0,.35);
+  }
+  html[data-theme="dark"]{
+    --thumb-bg:linear-gradient(180deg,#3e3e3b,#333331);
+    --thumb-rim:rgba(255,255,255,.09);
+    --thumb-shadow:0 3px 8px rgba(0,0,0,.5),
+      0 1px 2px rgba(0,0,0,.4),
+      inset 0 1px 0 rgba(255,255,255,.13),
+      inset 0 -1px 2px rgba(0,0,0,.3);
+    --thumb-shadow-hover:0 6px 14px rgba(0,0,0,.55),
+      0 2px 4px rgba(0,0,0,.4),
+      inset 0 1px 0 rgba(255,255,255,.15),
+      inset 0 -1px 2px rgba(0,0,0,.3);
+    --press-shadow:inset 0 2px 5px rgba(0,0,0,.55),
+      inset 0 -1px 0 rgba(255,255,255,.05);
+    --track-bg:linear-gradient(180deg,#1b1b1a,#232321);
+    --track-shadow:inset 0 2px 5px rgba(0,0,0,.55),
+      inset 0 -1px 0 rgba(255,255,255,.05);
+    /* Black buttons invert in dark mode, so their thumb does too */
+    --black-thumb-bg:linear-gradient(180deg,#ffffff,#ececea);
+    --black-thumb-shadow:0 4px 12px rgba(0,0,0,.5),
+      0 1px 3px rgba(0,0,0,.4),inset 0 1px 0 #ffffff,
+      inset 0 -1px 2px rgba(28,28,26,.10);
+  }
+
+  /* --- Main nav: recessed track, raised sliding thumb --- */
+  #bottomBar,html.is-phone #bottomBar{
+    background:var(--track-bg);
+    border:1px solid var(--thumb-rim);
+    box-shadow:var(--track-shadow),
+      0 12px 32px rgba(17,17,16,.13),0 2px 8px rgba(17,17,16,.06)}
+  #bottomBar::before{
+    background:var(--thumb-bg) !important;
+    border:1px solid var(--thumb-rim);
+    box-shadow:var(--thumb-shadow)}
+  @media(min-width:900px){
+    html:not(.is-phone) .sidebar,
+    html:not(.is-phone) body:has(#page-dashboard.active) .sidebar{
+      background:var(--track-bg);
+      border:1px solid var(--thumb-rim);
+      box-shadow:var(--track-shadow),
+        0 12px 32px rgba(17,17,16,.12),0 2px 8px rgba(17,17,16,.06)}
+    html:not(.is-phone) #sideNav::before{
+      background:var(--thumb-bg) !important;
+      border:1px solid var(--thumb-rim);
+      box-shadow:var(--thumb-shadow)}
+  }
+  html[data-theme="dark"] #bottomBar{
+    box-shadow:var(--track-shadow),
+      0 12px 32px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4)}
+  @media(min-width:900px){
+    html[data-theme="dark"]:not(.is-phone) .sidebar,
+    html[data-theme="dark"]:not(.is-phone)
+      body:has(#page-dashboard.active) .sidebar{
+      box-shadow:var(--track-shadow),
+        0 12px 32px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.4)}
+  }
+
+  /* --- Action buttons: raised thumbs in their own colour --- */
+  .btn-black,.find-btn,#page-settings .btn-black{
+    background:var(--black-thumb-bg);
+    border:1px solid rgba(10,10,10,.35);
+    box-shadow:var(--black-thumb-shadow)}
+  html[data-theme="dark"] .btn-black,html[data-theme="dark"] .find-btn,
+  html[data-theme="dark"] #page-settings .btn-black{
+    border-color:rgba(255,255,255,.14)}
+  .btn-red,#page-settings .btn-red{
+    background:var(--red-thumb-bg);
+    border:1px solid rgba(160,32,4,.35);
+    box-shadow:var(--red-thumb-shadow)}
+  .btn-ghost,.surprise-btn,.guide-back,.guide-toc button,
+  .foot-guide,.foot-social,.close-x,.install-close,
+  #page-settings .btn-ghost,.picker-qr-actions .btn-ghost,
+  .save-selected-actions .btn-ghost,.install-actions .btn-ghost{
+    background:var(--thumb-bg);
+    border:1px solid var(--thumb-rim);
+    box-shadow:var(--thumb-shadow)}
+  /* Ghost on the black action bar: a dark thumb, white label */
+  .actionbar .btn-ghost{
+    background:linear-gradient(180deg,#3a3a37,#2a2a28);
+    border:1px solid rgba(255,255,255,.10);color:#ffffff;
+    box-shadow:0 3px 8px rgba(0,0,0,.45),
+      inset 0 1px 0 rgba(255,255,255,.16),
+      inset 0 -1px 2px rgba(0,0,0,.4)}
+  /* The red arrow disc inside Find my box is a thumb too */
+  .find-arrow{
+    background:var(--red-thumb-bg);
+    border:1px solid rgba(160,32,4,.35);
+    box-shadow:0 2px 6px rgba(230,59,18,.35),
+      inset 0 1px 0 rgba(255,255,255,.35)}
+  /* Suggestion pill: the same thumb, tinted red */
+  .suggest-btn{
+    background:linear-gradient(180deg,#fff8f4,#ffe9df);
+    border:1px solid rgba(230,59,18,.20);
+    box-shadow:0 3px 8px rgba(230,59,18,.14),
+      inset 0 1px 0 #ffffff,inset 0 -1px 2px rgba(230,59,18,.08)}
+  html[data-theme="dark"] .suggest-btn{
+    background:linear-gradient(180deg,#3d241b,#33201a);
+    border-color:rgba(255,138,102,.28);
+    box-shadow:0 3px 8px rgba(0,0,0,.5),
+      inset 0 1px 0 rgba(255,255,255,.10)}
+
+  /* Small text buttons become small thumbs, same sizes around them */
+  .sync-link,.sync-delete,.intro-skip,.foot-link{
+    background:var(--thumb-bg);border:1px solid var(--thumb-rim);
+    border-radius:999px;box-shadow:var(--thumb-shadow);
+    text-decoration:none;padding:7px 16px;min-height:40px}
+  .sync-delete{color:var(--red)}
+  .intro-skip{color:var(--muted)}
+  .foot-links{gap:8px}
+  .foot-link{padding:6px 13px;min-height:36px}
+  .foot-link::after{display:none}
+  .warn button{
+    display:inline-flex;align-items:center;vertical-align:middle;
+    background:var(--thumb-bg);border:1px solid var(--thumb-rim);
+    border-radius:999px;box-shadow:var(--thumb-shadow);
+    text-decoration:none;padding:4px 13px;min-height:34px;
+    margin:2px 0 2px 5px}
+
+  /* --- Plan cards: in the track until chosen, then the thumb --- */
+  .plan-btn,#page-settings .plan-btn{
+    background:var(--track-bg);
+    border:1px solid var(--thumb-rim);
+    box-shadow:var(--track-shadow);
+    transition:box-shadow .22s ease,background-color .2s ease,
+      border-color .2s ease,transform .18s cubic-bezier(.22,.9,.28,1)}
+  .plan-btn[aria-pressed="true"],
+  #page-settings .plan-btn[aria-pressed="true"]{
+    background:var(--thumb-bg);
+    border-color:var(--thumb-rim);
+    box-shadow:var(--thumb-shadow)}
+  html[data-theme="dark"] .plan-btn[aria-pressed="true"],
+  html[data-theme="dark"] #page-settings .plan-btn[aria-pressed="true"]{
+    background:var(--thumb-bg);border-color:var(--thumb-rim)}
+  .plan-check{box-shadow:var(--press-shadow)}
+  .plan-btn[aria-pressed="true"] .plan-check,
+  #page-settings .plan-btn[aria-pressed="true"] .plan-check{
+    background:var(--black-thumb-bg);border-color:transparent;
+    box-shadow:var(--black-thumb-shadow)}
+  html[data-theme="dark"] .plan-btn[aria-pressed="true"] .plan-check,
+  html[data-theme="dark"]
+    #page-settings .plan-btn[aria-pressed="true"] .plan-check{
+    background:var(--black-thumb-bg);color:#111110}
+
+  /* --- Settings rows: icon discs are little thumbs; a pressed
+         row sinks into the group like a thumb into its track --- */
+  #page-settings .set-icon,
+  #page-settings .tint-red,#page-settings .tint-amber,
+  #page-settings .tint-blue,#page-settings .tint-green,
+  #page-settings .tint-purple,#page-settings .tint-grey{
+    background:var(--thumb-bg);
+    border:1px solid var(--thumb-rim);
+    box-shadow:var(--thumb-shadow)}
+  #page-settings .set-action:active{
+    background:var(--track-bg);box-shadow:var(--track-shadow)}
+
+  /* --- Pay app rows: raised thumb cards --- */
+  .app-link{
+    background:var(--thumb-bg);
+    border:1px solid var(--thumb-rim);
+    box-shadow:var(--thumb-shadow)}
+  .app-link:active{background:var(--track-bg);
+    box-shadow:var(--track-shadow)}
+  html[data-theme="dark"] .app-link:active{background:var(--track-bg)}
+
+  /* --- Sheet boxes: amount thumbs; selected is pressed in,
+         saved is the red thumb --- */
+  .box{
+    background:var(--thumb-bg);
+    border-color:var(--thumb-rim);
+    box-shadow:0 2px 5px rgba(28,28,26,.10),
+      inset 0 1px 0 rgba(255,255,255,.9),
+      inset 0 -1px 2px rgba(28,28,26,.05)}
+  html[data-theme="dark"] .box{
+    box-shadow:0 2px 5px rgba(0,0,0,.45),
+      inset 0 1px 0 rgba(255,255,255,.10)}
+  .box.sel{
+    background:var(--track-bg);border-color:var(--ink);
+    box-shadow:var(--track-shadow)}
+  html[data-theme="dark"] .box.sel{background:var(--track-bg)}
+  .box.done,.box.done.sel{
+    background:var(--red-thumb-bg);color:#ffffff;
+    border-color:rgba(160,32,4,.35);
+    box-shadow:0 2px 6px rgba(230,59,18,.28),
+      inset 0 1px 0 rgba(255,255,255,.32),
+      inset 0 -1px 2px rgba(120,20,0,.32)}
+  .box.done.sel{border-color:var(--ink)}
+  @media(hover:hover) and (pointer:fine){
+    .box:hover,.box:focus-visible{
+      background:linear-gradient(180deg,#fff6f1,#ffe9df);
+      border-color:rgba(240,74,35,.55);color:var(--red-dark);
+      box-shadow:0 5px 12px rgba(230,59,18,.18),
+        inset 0 1px 0 #ffffff}
+    .box.sel:hover,.box.sel:focus-visible{
+      background:var(--track-bg);border-color:var(--ink);
+      color:var(--ink);box-shadow:var(--track-shadow)}
+    .box.done:hover,.box.done:focus-visible,
+    .box.done.sel:hover,.box.done.sel:focus-visible{
+      background:linear-gradient(180deg,#e64a24,#c62f0c);
+      border-color:rgba(160,32,4,.4);color:#ffffff;
+      box-shadow:0 5px 12px rgba(230,59,18,.32),
+        inset 0 1px 0 rgba(255,255,255,.3)}
+    html[data-theme="dark"] .box:hover,
+    html[data-theme="dark"] .box:focus-visible{
+      background:linear-gradient(180deg,#3d241b,#33201a);
+      border-color:rgba(240,74,35,.7);color:#ffb59d;
+      box-shadow:0 5px 12px rgba(0,0,0,.5),
+        inset 0 1px 0 rgba(255,255,255,.08)}
+    html[data-theme="dark"] .box.sel:hover,
+    html[data-theme="dark"] .box.sel:focus-visible{
+      background:var(--track-bg);color:var(--ink);
+      box-shadow:var(--track-shadow)}
+    html[data-theme="dark"] .box.done:hover,
+    html[data-theme="dark"] .box.done:focus-visible,
+    html[data-theme="dark"] .box.done.sel:hover,
+    html[data-theme="dark"] .box.done.sel:focus-visible{
+      background:linear-gradient(180deg,#e64a24,#c62f0c);color:#ffffff}
+  }
+  .box:active{box-shadow:var(--press-shadow)}
+
+  /* --- Dashboard dots: tiny thumbs, black when picked,
+         red when saved --- */
+  #page-dashboard .card-sheet .dots button.dot{
+    background:linear-gradient(180deg,#e4e4e1,#cfcfcb);
+    box-shadow:0 1px 3px rgba(28,28,26,.18),
+      inset 0 1px 0 rgba(255,255,255,.85)}
+  html[data-theme="dark"] #page-dashboard .card-sheet .dots button.dot{
+    background:linear-gradient(180deg,#484845,#3d3d3a);
+    box-shadow:0 1px 3px rgba(0,0,0,.5),
+      inset 0 1px 0 rgba(255,255,255,.12)}
+  #page-dashboard .card-sheet .dots button.dot.sel{
+    background:var(--black-thumb-bg);
+    box-shadow:0 2px 5px rgba(10,10,10,.30),
+      inset 0 1px 0 rgba(255,255,255,.25)}
+  #page-dashboard .card-sheet .dots i.done{
+    background:var(--red-thumb-bg);
+    box-shadow:0 1px 3px rgba(230,59,18,.35),
+      inset 0 1px 0 rgba(255,255,255,.32)}
+  @media(hover:hover) and (pointer:fine){
+    #page-dashboard .card-sheet .dots button.dot:hover{
+      background:linear-gradient(180deg,#d6d6d2,#bdbdb8)}
+    #page-dashboard .card-sheet .dots button.dot.sel:hover{
+      background:var(--black-thumb-bg)}
+  }
+
+  /* --- Chart columns: the picked day is pressed into a track --- */
+  .chart-col{transition:background-color .18s ease,box-shadow .18s ease}
+  .chart-col.sel{
+    background:var(--track-bg);box-shadow:var(--track-shadow)}
+  @media(hover:hover) and (pointer:fine){
+    .chart-col:hover{background:var(--track-bg);
+      box-shadow:var(--track-shadow)}
+    html[data-theme="dark"] .chart-col:hover{background:var(--track-bg)}
+  }
+
+  /* --- Intro step numbers + guide diagram match the app --- */
+  .intro-num{
+    background:var(--red-thumb-bg);
+    border:1px solid rgba(160,32,4,.35);
+    box-shadow:var(--red-thumb-shadow)}
+  .gd-nav{background:var(--track-bg);box-shadow:var(--track-shadow)}
+  .gd-nav span.on{
+    background:var(--thumb-bg);border:1px solid var(--thumb-rim);
+    box-shadow:var(--thumb-shadow)}
+  .gd-save .gd-btn span{
+    background:var(--black-thumb-bg);color:#ffffff;
+    box-shadow:var(--black-thumb-shadow)}
+  html[data-theme="dark"] .gd-save .gd-btn span{color:#111110}
+
+  /* --- Hover lifts the thumb a touch; press sinks it --- */
+  @media(hover:hover) and (pointer:fine){
+    .btn-ghost:hover,.surprise-btn:hover,.guide-back:hover,
+    .guide-toc button:hover,.foot-guide:hover,.foot-social:hover,
+    .sync-link:hover,.sync-delete:hover,.intro-skip:hover,
+    .foot-link:hover,.warn button:hover{
+      background:var(--thumb-bg);border-color:var(--thumb-rim);
+      box-shadow:var(--thumb-shadow-hover)}
+    .actionbar .btn-ghost:hover{
+      background:linear-gradient(180deg,#43433f,#333331);
+      border-color:rgba(255,255,255,.14)}
+    .btn-black:hover,.find-btn:hover{
+      background:linear-gradient(180deg,#383836,#1c1c1b);
+      box-shadow:0 7px 18px rgba(10,10,10,.26),
+        inset 0 1px 0 rgba(255,255,255,.24),
+        inset 0 -1px 2px rgba(0,0,0,.45)}
+    html[data-theme="dark"] .btn-black:hover,
+    html[data-theme="dark"] .find-btn:hover{
+      background:linear-gradient(180deg,#ffffff,#f4f4f1);
+      box-shadow:0 7px 18px rgba(0,0,0,.55),
+        inset 0 1px 0 #ffffff}
+    .btn-red:hover{
+      background:linear-gradient(180deg,#f95a33,#e03a10);
+      box-shadow:0 7px 18px rgba(230,59,18,.36),
+        inset 0 1px 0 rgba(255,255,255,.38),
+        inset 0 -1px 2px rgba(120,20,0,.35)}
+    .suggest-btn:hover{
+      background:linear-gradient(180deg,#fff8f4,#ffe2d4);
+      box-shadow:0 6px 14px rgba(230,59,18,.20),
+        inset 0 1px 0 #ffffff}
+    html[data-theme="dark"] .suggest-btn:hover{
+      background:linear-gradient(180deg,#452a1f,#3a251c)}
+    .plan-btn:hover{border-color:var(--thumb-rim)}
+    .plan-btn[aria-pressed="true"]:hover{
+      box-shadow:var(--thumb-shadow-hover)}
+    .app-link:hover{box-shadow:var(--thumb-shadow-hover)}
+    #page-settings .set-action:hover{background:var(--track-bg)}
+  }
+  .btn:active,.find-btn:active,.surprise-btn:active,
+  .suggest-btn:active,.guide-back:active,.guide-toc button:active,
+  .foot-guide:active,.foot-social:active,.sync-link:active,
+  .sync-delete:active,.intro-skip:active,.foot-link:active,
+  .warn button:active,.plan-btn:active,.close-x:active,
+  .install-close:active{
+    box-shadow:var(--press-shadow)}
+  .btn-red:active{
+    background:linear-gradient(180deg,#d6330e,#c62f0c);
+    box-shadow:inset 0 2px 6px rgba(120,20,0,.45),
+      inset 0 -1px 0 rgba(255,255,255,.25)}
+  .btn-black:active,.find-btn:active{
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.55),
+      inset 0 -1px 0 rgba(255,255,255,.14)}
+  html[data-theme="dark"] .btn-black:active,
+  html[data-theme="dark"] .find-btn:active{
+    box-shadow:var(--press-shadow)}
+  .btn[disabled],.btn[disabled]:hover,.btn[disabled]:active,
+  #page-settings .btn[disabled]{
+    box-shadow:none}
+  @media(prefers-reduced-motion:reduce){
+    .plan-btn,.chart-col{transition:none}
+  }
 </style>
 </head>
 <body>
