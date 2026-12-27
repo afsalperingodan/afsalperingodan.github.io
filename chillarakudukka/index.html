@@ -3718,6 +3718,84 @@ window.KUDUKA_IMAGES = {
   html.is-phone #page-settings .set-heading{margin:0 14px 8px}
   html.is-phone #page-settings .set-foot{margin:8px 14px 0}
   html.is-phone #page-settings .theme-seg button{min-height:42px}
+
+  /* ===== Soft toggle buttons (2026-12-27) =====
+     Afsal's reference: a pill track pressed into the surface with
+     one big raised thumb sliding inside it. Applied to the toggle
+     controls — Log in / Create account, Light / Dark / Auto and
+     Language in Settings, the Sheet filter, and Week / Month —
+     at their existing sizes. Kept subtle after "not this much
+     bubble effect": a shallow inset track, an off-white thumb
+     with a hairline rim and one soft shadow, black label on the
+     thumb, grey labels in the track. The main nav keeps its
+     current pill (the reference thumb would be too big there),
+     and the black / red action buttons keep their colours. */
+  #page-settings .theme-seg,.segmented,.chart-seg{
+    background:linear-gradient(180deg,#e6e6e3,#eeeeeb);
+    border:1px solid rgba(17,17,16,.05);
+    box-shadow:inset 0 2px 5px rgba(28,28,26,.13),
+      inset 0 -1px 0 rgba(255,255,255,.85)}
+  #page-settings .theme-seg::before,.segmented::before{
+    box-sizing:border-box;
+    background:linear-gradient(180deg,#ffffff,#f2f2ef);
+    border:1px solid rgba(17,17,16,.06);
+    box-shadow:0 3px 8px rgba(28,28,26,.16),
+      0 1px 2px rgba(28,28,26,.10),
+      inset 0 1px 0 #ffffff,
+      inset 0 -1px 2px rgba(28,28,26,.05)}
+  #page-settings .theme-seg button{color:#7a7a75}
+  #page-settings .theme-seg button.active{color:#111110}
+
+  /* Sheet filter: same toggle on desktop too (equal thirds, so
+     the thumb lands exactly under All / Remaining / Done) */
+  .segmented{position:relative;display:flex;
+    width:min(340px,100%);padding:4px;gap:2px}
+  .segmented::before{content:"";position:absolute;left:4px;top:4px;
+    bottom:4px;width:calc((100% - 8px - 4px)/3);border-radius:999px;
+    transition:transform .38s cubic-bezier(.22,1,.36,1)}
+  .segmented:has(>button:nth-child(2).active)::before{
+    transform:translateX(calc(100% + 2px))}
+  .segmented:has(>button:nth-child(3).active)::before{
+    transform:translateX(calc(200% + 4px))}
+  .segmented button{position:relative;z-index:1;flex:1 1 0;min-width:0;
+    white-space:nowrap;color:#7a7a75;font-weight:600}
+  .segmented button.active{background:transparent !important;color:#111110}
+  @media(max-width:899px){.segmented{width:100%}}
+  html.is-phone .segmented{width:100%}
+
+  /* Week / Month: the raised thumb is the active button itself */
+  .chart-seg{padding:3px}
+  .chart-seg button{color:#7a7a75}
+  .chart-seg button.active{color:#111110;
+    background:linear-gradient(180deg,#ffffff,#f2f2ef);
+    box-shadow:0 2px 6px rgba(28,28,26,.16),
+      0 1px 2px rgba(28,28,26,.10),inset 0 1px 0 #ffffff}
+
+  /* Dark: track pressed into the dark surface, thumb one step up */
+  html[data-theme="dark"] #page-settings .theme-seg,
+  html[data-theme="dark"] .segmented,
+  html[data-theme="dark"] .chart-seg{
+    background:linear-gradient(180deg,#1b1b1a,#232321);
+    border-color:rgba(255,255,255,.06);
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.55),
+      inset 0 -1px 0 rgba(255,255,255,.05)}
+  html[data-theme="dark"] #page-settings .theme-seg::before,
+  html[data-theme="dark"] .segmented::before{
+    background:linear-gradient(180deg,#3e3e3b,#333331);
+    border-color:rgba(255,255,255,.08);
+    box-shadow:0 3px 8px rgba(0,0,0,.5),
+      0 1px 2px rgba(0,0,0,.4),
+      inset 0 1px 0 rgba(255,255,255,.13)}
+  html[data-theme="dark"] #page-settings .theme-seg button,
+  html[data-theme="dark"] .segmented button,
+  html[data-theme="dark"] .chart-seg button{color:#a9a9a3}
+  html[data-theme="dark"] #page-settings .theme-seg button.active,
+  html[data-theme="dark"] .segmented button.active,
+  html[data-theme="dark"] .chart-seg button.active{color:#ffffff}
+  html[data-theme="dark"] .chart-seg button.active{
+    background:linear-gradient(180deg,#3e3e3b,#333331);
+    box-shadow:0 2px 6px rgba(0,0,0,.5),
+      inset 0 1px 0 rgba(255,255,255,.13)}
 </style>
 </head>
 <body>
