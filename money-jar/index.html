@@ -3027,10 +3027,20 @@ window.KUDUKA_IMAGES = {
   body.cal-open{overflow:hidden}
   .card-streak{cursor:pointer}
   .card-streak:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-  .streak-cal-hint{position:absolute;right:18px;bottom:7px;display:inline-flex;
-    align-items:center;gap:5px;font-size:11px;font-weight:650;
-    color:rgba(255,255,255,.9);pointer-events:none}
-  .streak-cal-hint svg{width:13px;height:13px}
+  /* Calendar icon only, up top beside the flame — no text button */
+  .streak-top-icons{position:absolute;top:22px;right:22px;display:flex;
+    align-items:center;gap:10px;color:#fff;pointer-events:none}
+  .card-streak .streak-top-icons .flame{position:static}
+  .streak-cal-icon{width:24px;height:24px;flex:0 0 auto}
+  @media(max-width:899px){
+    .streak-top-icons{top:14px;right:14px;gap:8px}
+    .streak-cal-icon{width:19px;height:19px}
+  }
+  html.is-phone .streak-top-icons{top:14px;right:14px;gap:8px}
+  html.is-phone .streak-cal-icon{width:19px;height:19px}
+  @media(min-width:900px){
+    html:not(.is-phone) .streak-top-icons{top:24px;right:24px}
+  }
   .cal-scrim{position:fixed;inset:0;z-index:71;background:rgba(10,10,10,.55);
     display:flex;align-items:center;justify-content:center;
     padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -4028,7 +4038,7 @@ window.KUDUKA_IMAGES = {
       <div class="cards">
         <div class="card card-streak" id="streakCard" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Streak — tap to see your streak calendar" title="Tap to see your streak calendar">
           <div class="label">Streak</div>
-          <svg class="flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.2-.6 4.9-1.9 6.4C8.9 9.8 8 11.1 8 12.7a4 4 0 0 0 8 0c0-1-.4-1.9-.9-2.7-.3 1-.9 1.7-1.8 2.1.3-2.9-.4-6.6-1.3-10.1zM12 22a7 7 0 0 1-7-7c0-2.4 1.2-4.3 2.5-6C9 7.3 10.4 5.6 10.6 3c2.9 1.6 4.4 4 4.9 6.6.5-.5.9-1.2 1.1-2 1.5 1.9 2.4 4.3 2.4 7.4a7 7 0 0 1-7 7z"/></svg>
+          <span class="streak-top-icons" aria-hidden="true"><svg class="streak-cal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><svg class="flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.2-.6 4.9-1.9 6.4C8.9 9.8 8 11.1 8 12.7a4 4 0 0 0 8 0c0-1-.4-1.9-.9-2.7-.3 1-.9 1.7-1.8 2.1.3-2.9-.4-6.6-1.3-10.1zM12 22a7 7 0 0 1-7-7c0-2.4 1.2-4.3 2.5-6C9 7.3 10.4 5.6 10.6 3c2.9 1.6 4.4 4 4.9 6.6.5-.5.9-1.2 1.1-2 1.5 1.9 2.4 4.3 2.4 7.4a7 7 0 0 1-7 7z"/></svg></span>
           <div class="streak-msg" id="streakMsg">Not saved yet today</div>
           <div class="streak-big"><span id="streakBig">0</span> <small>Days</small></div>
           <p class="streak-motivate" id="streakMotivate">Mark your first box today to start a streak.</p>
@@ -4039,7 +4049,6 @@ window.KUDUKA_IMAGES = {
             <span class="pill-chev" aria-hidden="true">›</span>
           </button>
           <div class="week" id="weekDots"></div>
-          <span class="streak-cal-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar ›</span>
         </div>
         <div class="sheet-col">
           <div class="card card-sheet" id="sheetCard" title="Open the sheet">
