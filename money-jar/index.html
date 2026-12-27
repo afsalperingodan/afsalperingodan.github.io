@@ -2608,6 +2608,32 @@ window.KUDUKA_IMAGES = {
   .reminder-controls .btn{flex:1 1 170px}
   #page-settings .settings-note{margin-top:10px}
 
+  /* Login & sync (optional): guest mode is the default; the form
+     only appears in Settings and never blocks the app. */
+  .sync-status{display:flex;align-items:center;gap:8px;margin-top:11px;
+    font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.45}
+  .sync-dot{flex:0 0 9px;width:9px;height:9px;border-radius:50%;
+    background:#b9b9b4}
+  .sync-dot.on{background:#1c9650}
+  .sync-dot.busy{background:#f0a014;animation:syncPulse 1s ease-in-out infinite}
+  .sync-dot.off{background:var(--red)}
+  @keyframes syncPulse{50%{opacity:.35}}
+  @media(prefers-reduced-motion:reduce){.sync-dot.busy{animation:none}}
+  .sync-form{margin-top:4px}
+  .sync-form .set-input{margin-top:10px}
+  .sync-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .sync-actions .btn{flex:1 1 150px;min-height:48px}
+  .sync-err{color:var(--red);font-size:13.5px;line-height:1.45;margin-top:10px}
+  .sync-err:empty{display:none}
+  .sync-conflict{margin-top:12px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:13px 14px}
+  .sync-conflict p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink)}
+  .sync-conflict .sync-actions{margin-top:11px}
+  .sync-conflict .btn{min-height:44px;font-size:14px;padding:0 16px}
+  .sync-delete{margin-top:14px;background:none;border:0;padding:4px 0;
+    font:inherit;font-size:13px;font-weight:600;color:var(--red);cursor:pointer}
+  .sync-email{font-weight:700;color:var(--ink);word-break:break-all}
+
   /* Segmented control fix: the sliding pill is sized from the real
      number of options (--seg-n), so a 2-option control (Language)
      gets a half-width pill that lands exactly under the selected
@@ -3697,9 +3723,55 @@ window.KUDUKA_IMAGES = {
     <section class="page" id="page-settings">
       <div class="label">Your savings account</div>
       <h1 class="page-title">Settings</h1>
-      <p class="page-sub">Payments go to this UPI ID. Saved only in this browser, on this device.</p>
+      <p class="page-sub">Payments go to this UPI ID. Guest mode keeps everything on this device — log in only if you want sync.</p>
       <div class="set-grid">
         <div class="set-col">
+          <section class="set-section">
+            <h2 class="set-heading">Login &amp; sync</h2>
+            <div class="set-group">
+              <div class="set-row" id="syncCard">
+                <span class="set-icon tint-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg></span>
+                <div class="set-main">
+                  <span class="set-title">Optional login</span>
+                  <p class="set-desc" id="syncDesc">No login needed. As a guest, your boxes stay in this browser on this device. Log in to keep the same boxes, streak and UPI ID on your phone and computer.</p>
+                  <p class="sync-status" role="status"><span class="sync-dot" id="syncDot" aria-hidden="true"></span><span id="syncStatus">Checking sync…</span></p>
+
+                  <div id="syncGuest" hidden>
+                    <div class="theme-seg set-seg" id="syncModeSeg" role="group" aria-label="Log in or create account" style="--seg-n:2">
+                      <button type="button" class="active" data-sync-mode="login" aria-pressed="true">Log in</button>
+                      <button type="button" data-sync-mode="register" aria-pressed="false">Create account</button>
+                    </div>
+                    <form class="sync-form" id="syncForm" novalidate>
+                      <input class="set-input" id="syncEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-label="Email" />
+                      <input class="set-input" id="syncPassword" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" />
+                      <p class="sync-err" id="syncErr" role="alert"></p>
+                      <div class="sync-actions">
+                        <button class="btn btn-black" id="syncSubmitBtn" type="submit">Log in &amp; sync</button>
+                      </div>
+                      <p class="settings-note" id="syncGuestNote">Your current boxes on this device are kept and merged into your account — nothing is lost. There is no password reset yet, so keep your password safe.</p>
+                    </form>
+                  </div>
+
+                  <div id="syncUser" hidden>
+                    <p class="set-desc">Logged in as <span class="sync-email" id="syncUserEmail"></span></p>
+                    <div class="sync-conflict" id="syncConflict" hidden>
+                      <p id="syncConflictText"></p>
+                      <div class="sync-actions">
+                        <button class="btn btn-black" id="syncKeepLocalBtn" type="button">Keep this device</button>
+                        <button class="btn btn-ghost" id="syncUseRemoteBtn" type="button">Use account data</button>
+                      </div>
+                    </div>
+                    <div class="sync-actions">
+                      <button class="btn btn-black" id="syncNowBtn" type="button">Sync now</button>
+                      <button class="btn btn-ghost" id="syncLogoutBtn" type="button">Log out</button>
+                    </div>
+                    <p class="settings-note">Changes sync automatically. Logging out keeps your boxes on this device as a guest.</p>
+                    <button class="sync-delete" id="syncDeleteBtn" type="button">Delete account &amp; synced data</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
           <section class="set-section">
             <h2 class="set-heading">Account</h2>
             <form class="set-group" id="settingsForm" novalidate>
@@ -4387,13 +4459,16 @@ window.KUDUKA_IMAGES = {
 
         <article class="guide-sec" id="guide-data">
           <div class="label guide-kicker">Data, privacy &amp; safety</div>
-          <h2>Your data stays on your device</h2>
-          <p>Boxes, streak, UPI ID, name and appearance are saved <b>in this browser, on
-            this device</b>. There is no account and no sync yet — open Chillarakudukka on
+          <h2>Guest, or log in to sync</h2>
+          <p>Login is optional. As a guest, boxes, streak, UPI ID, name and appearance
+            are saved <b>in this browser, on this device</b> — open Chillarakudukka on
             another phone or browser and it starts empty there, and clearing your
-            browser's site data can erase your progress. Use <b>Settings → Data →
-            Export backup</b> before changing phones, then <b>Restore backup</b> on
-            the new one to bring your sheet across.</p>
+            browser's site data can erase your progress.</p>
+          <p>Log in from <b>Settings → Login &amp; sync</b> and the same boxes, streak
+            and UPI ID follow you across phone and computer. Your boxes on the device
+            you log in from are merged into your account, so nothing is lost. Changes
+            sync automatically; the status line in Settings shows when you last synced.
+            You can also keep using <b>Settings → Data → Export backup</b> any time.</p>
           <p><b>Reset</b> in Settings clears all boxes and the streak after a confirming
             second tap. Your UPI ID, name and appearance stay as they are.</p>
           <p>Keep the <b>backup file private</b> — it contains your UPI ID, name and
@@ -4433,11 +4508,13 @@ window.KUDUKA_IMAGES = {
                 same stretch ends the streak. Save any box today — even ₹20 — and a new
                 streak starts immediately.</p></details>
             <details><summary>I changed phones. Where is my progress?</summary>
-              <p>Progress lives in the browser on the old device; there is no account or
-                sync yet. On the old phone, tap <b>Settings → Export backup</b>, send the
-                file to yourself, then on the new phone tap <b>Restore backup</b> and
-                choose it. No backup? Set your UPI ID again and mark the boxes you
-                already saved — your savings account statement shows what you paid.</p></details>
+              <p>If you logged in, just log in on the new phone from
+                <b>Settings → Login &amp; sync</b> and your boxes come back. As a guest,
+                progress lives in the browser on the old device: tap
+                <b>Settings → Export backup</b> there, send the file to yourself, then
+                on the new phone tap <b>Restore backup</b> and choose it. No backup?
+                Set your UPI ID again and mark the boxes you already saved — your
+                savings account statement shows what you paid.</p></details>
             <details><summary>How do I see how much I saved this week or month?</summary>
               <p>Open the <b>Sheet</b> page and look at the <b>Saved</b> chart card.
                 Switch between <b>Week</b> and <b>Month</b>, then <b>tap a bar</b> —
@@ -4513,9 +4590,17 @@ window.KUDUKA_IMAGES = {
           <h2>Privacy</h2>
           <div class="guide-rows">
             <div class="guide-row"><div class="k">Your data</div>
-              <div class="v">Boxes, streak, UPI ID, name, appearance, language and
-                reminder settings are saved <b>in this browser, on this device</b>.
-                There is no account and no sync, so nothing is uploaded to us.</div></div>
+              <div class="v">As a guest, boxes, streak, UPI ID, name, appearance,
+                language and reminder settings are saved <b>in this browser, on this
+                device</b>, and nothing is uploaded. If you log in, your boxes, streak,
+                UPI ID, name and goal are synced to your account so they appear on
+                your other devices. Appearance, language and reminder stay on each
+                device. Your password is stored only as a secure hash, never in plain
+                text.</div></div>
+            <div class="guide-row"><div class="k">Your account</div>
+              <div class="v">Login is optional and free. Log out any time — your boxes
+                stay on that device as a guest. <b>Delete account &amp; synced data</b>
+                in Settings removes your account and its synced copy for good.</div></div>
             <div class="guide-row"><div class="k">Payments</div>
               <div class="v">The QR only carries your UPI ID, the box amount and a
                 short note. Payment happens inside your own UPI app
@@ -4581,7 +4666,7 @@ window.KUDUKA_IMAGES = {
           <a class="foot-link" id="footEmail" href="mailto:chillarakudukka@gmail.com" aria-label="Email chillarakudukka@gmail.com">chillarakudukka@gmail.com</a>
         </nav>
       </div>
-      <p class="foot-legal">© 2026 Chillarakudukka · all rights reserved · runs entirely in your browser</p>
+      <p class="foot-legal">© 2026 Chillarakudukka · all rights reserved · guest mode runs in your browser</p>
       <p class="foot-legal">Chillarakudukka is a personal savings challenge tracker. Your money stays in your own bank/UPI account — this app never holds your money.</p>
     </footer>
   </main>
@@ -4771,6 +4856,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     save("scp_challenge", challenge);
     save("scp_marked", state.marked);
     save("scp_selected", state.selected);
+    if (typeof queueSync === "function") queueSync();
   }
 
   /* ---------- helpers ---------- */
@@ -6682,8 +6768,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "QR could not be drawn — copy the UPI ID and pay to it directly.":
       "QR വരയ്ക്കാനായില്ല — UPI ID പകർത്തി നേരിട്ട് അടയ്ക്കുക.",
     "Your savings account":"നിങ്ങളുടെ സേവിംഗ്സ് അക്കൗണ്ട്",
-    "Payments go to this UPI ID. Saved only in this browser, on this device.":
-      "പേയ്‌മെന്റുകൾ ഈ UPI ID-യിലേക്കാണ് പോകുന്നത്. ഈ ബ്രൗസറിൽ, ഈ ഉപകരണത്തിൽ മാത്രം സേവ് ചെയ്യുന്നു.",
+    "Payments go to this UPI ID. Guest mode keeps everything on this device — log in only if you want sync.":
+      "പേയ്‌മെന്റുകൾ ഈ UPI ID-യിലേക്കാണ് പോകുന്നത്. ഗസ്റ്റ് മോഡിൽ എല്ലാം ഈ ഉപകരണത്തിൽ തന്നെ നിൽക്കും — സിങ്ക് വേണമെങ്കിൽ മാത്രം ലോഗിൻ ചെയ്യുക.",
     "That doesn't look like a UPI ID — it should be like name@bank.":
       "അത് UPI ID പോലെ തോന്നുന്നില്ല — name@bank പോലെ ആയിരിക്കണം.",
     "Use the UPI ID of the separate savings account you want the money to land in.":
@@ -6731,6 +6817,42 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Terms & privacy":"നിബന്ധനകളും സ്വകാര്യതയും",
     "Progress":"പുരോഗതി",
     "Account":"അക്കൗണ്ട്","General":"പൊതുവായത്","Data":"ഡാറ്റ","About":"വിവരങ്ങൾ",
+    "Login & sync":"ലോഗിൻ & സിങ്ക്","Optional login":"ഓപ്ഷണൽ ലോഗിൻ",
+    "No login needed. As a guest, your boxes stay in this browser on this device. Log in to keep the same boxes, streak and UPI ID on your phone and computer.":
+      "ലോഗിൻ ആവശ്യമില്ല. ഗസ്റ്റായി, നിങ്ങളുടെ ബോക്സുകൾ ഈ ഉപകരണത്തിലെ ഈ ബ്രൗസറിൽ തന്നെ നിൽക്കും. ഫോണിലും കമ്പ്യൂട്ടറിലും ഒരേ ബോക്സുകളും സ്ട്രീക്കും UPI ID-യും വേണമെങ്കിൽ ലോഗിൻ ചെയ്യുക.",
+    "Checking sync…":"സിങ്ക് പരിശോധിക്കുന്നു…",
+    "Guest mode — data stays on this device":"ഗസ്റ്റ് മോഡ് — ഡാറ്റ ഈ ഉപകരണത്തിൽ തന്നെ",
+    "Log in":"ലോഗിൻ ചെയ്യുക","Create account":"അക്കൗണ്ട് ഉണ്ടാക്കുക",
+    "Log in & sync":"ലോഗിൻ ചെയ്ത് സിങ്ക് ചെയ്യുക",
+    "Create account & sync":"അക്കൗണ്ട് ഉണ്ടാക്കി സിങ്ക് ചെയ്യുക",
+    "Your current boxes on this device are kept and merged into your account — nothing is lost. There is no password reset yet, so keep your password safe.":
+      "ഈ ഉപകരണത്തിലെ നിങ്ങളുടെ ബോക്സുകൾ നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് ചേർക്കും — ഒന്നും നഷ്ടപ്പെടില്ല. പാസ്‌വേഡ് റീസെറ്റ് ഇതുവരെ ഇല്ല, അതിനാൽ പാസ്‌വേഡ് സുരക്ഷിതമായി സൂക്ഷിക്കുക.",
+    "Logged in as":"ലോഗിൻ ചെയ്തിരിക്കുന്നത്",
+    "Keep this device":"ഈ ഉപകരണം നിലനിർത്തുക",
+    "Use account data":"അക്കൗണ്ട് ഡാറ്റ ഉപയോഗിക്കുക",
+    "Sync now":"ഇപ്പോൾ സിങ്ക് ചെയ്യുക","Log out":"ലോഗ് ഔട്ട്",
+    "Changes sync automatically. Logging out keeps your boxes on this device as a guest.":
+      "മാറ്റങ്ങൾ സ്വയം സിങ്ക് ചെയ്യും. ലോഗ് ഔട്ട് ചെയ്താലും നിങ്ങളുടെ ബോക്സുകൾ ഗസ്റ്റായി ഈ ഉപകരണത്തിൽ നിൽക്കും.",
+    "Delete account & synced data":"അക്കൗണ്ടും സിങ്ക് ചെയ്ത ഡാറ്റയും ഇല്ലാതാക്കുക",
+    "Tap again to delete account":"അക്കൗണ്ട് ഇല്ലാതാക്കാൻ വീണ്ടും തൊടുക",
+    "Syncing…":"സിങ്ക് ചെയ്യുന്നു…","Synced ✓":"സിങ്ക് ചെയ്തു ✓",
+    "Offline — changes will sync when you are back online":
+      "ഓഫ്‌ലൈൻ — ഓൺലൈനിൽ വരുമ്പോൾ മാറ്റങ്ങൾ സിങ്ക് ചെയ്യും",
+    "Sync is not switched on for this copy yet — guest mode keeps everything on this device.":
+      "ഈ കോപ്പിയിൽ സിങ്ക് ഇതുവരെ ഓണാക്കിയിട്ടില്ല — ഗസ്റ്റ് മോഡിൽ എല്ലാം ഈ ഉപകരണത്തിൽ തന്നെ നിൽക്കും.",
+    "Enter your email and a password of at least 8 characters.":
+      "നിങ്ങളുടെ ഇമെയിലും കുറഞ്ഞത് 8 അക്ഷരങ്ങളുള്ള പാസ്‌വേഡും നൽകുക.",
+    "Logged in — syncing your boxes ✓":"ലോഗിൻ ചെയ്തു — ബോക്സുകൾ സിങ്ക് ചെയ്യുന്നു ✓",
+    "Account created — syncing your boxes ✓":"അക്കൗണ്ട് ഉണ്ടാക്കി — ബോക്സുകൾ സിങ്ക് ചെയ്യുന്നു ✓",
+    "Logged out — guest mode, boxes stay on this device":
+      "ലോഗ് ഔട്ട് ചെയ്തു — ഗസ്റ്റ് മോഡ്, ബോക്സുകൾ ഈ ഉപകരണത്തിൽ തന്നെ",
+    "Account deleted — guest mode, boxes stay on this device":
+      "അക്കൗണ്ട് ഇല്ലാതാക്കി — ഗസ്റ്റ് മോഡ്, ബോക്സുകൾ ഈ ഉപകരണത്തിൽ തന്നെ",
+    "Choose which data to keep":"ഏത് ഡാറ്റ നിലനിർത്തണമെന്ന് തിരഞ്ഞെടുക്കുക",
+    "Your boxes are back ✓":"നിങ്ങളുടെ ബോക്സുകൾ തിരികെ വന്നു ✓",
+    "Account data loaded ✓":"അക്കൗണ്ട് ഡാറ്റ ലോഡ് ചെയ്തു ✓",
+    "No connection — check your internet and try again.":
+      "കണക്ഷൻ ഇല്ല — ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
     "Bring back your boxes, UPI ID and settings from a backup file.":
       "ബാക്കപ്പ് ഫയലിൽ നിന്ന് നിങ്ങളുടെ ബോക്സുകൾ, UPI ID, ക്രമീകരണങ്ങൾ എന്നിവ തിരികെ കൊണ്ടുവരിക.",
     "Save Guide v4 as a PDF to read offline.":"ഓഫ്‌ലൈനിൽ വായിക്കാൻ ഗൈഡ് v4 PDF ആയി സേവ് ചെയ്യുക.",
@@ -6757,8 +6879,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Open it full-screen like an app — no browser bars, one tap from your Home Screen.":
       "ആപ്പ് പോലെ ഫുൾ-സ്ക്രീനിൽ തുറക്കുക — ബ്രൗസർ ബാറുകളില്ല, ഹോം സ്ക്രീനിൽ നിന്ന് ഒരു തൊടൽ.",
     "Later":"പിന്നീട്","Got it":"മനസ്സിലായി",
-    "© 2026 Chillarakudukka · all rights reserved · runs entirely in your browser":
-      "© 2026 Chillarakudukka · എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം · പൂർണ്ണമായും നിങ്ങളുടെ ബ്രൗസറിൽ പ്രവർത്തിക്കുന്നു",
+    "© 2026 Chillarakudukka · all rights reserved · guest mode runs in your browser":
+      "© 2026 Chillarakudukka · എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം · ഗസ്റ്റ് മോഡ് നിങ്ങളുടെ ബ്രൗസറിൽ പ്രവർത്തിക്കുന്നു",
     "Chillarakudukka is a personal savings challenge tracker. Your money stays in your own bank/UPI account — this app never holds your money.":
       "Chillarakudukka ഒരു വ്യക്തിഗത സേവിംഗ്സ് ചലഞ്ച് ട്രാക്കറാണ്. നിങ്ങളുടെ പണം നിങ്ങളുടെ സ്വന്തം ബാങ്ക്/UPI അക്കൗണ്ടിൽ തന്നെ നിൽക്കും — ഈ ആപ്പ് ഒരിക്കലും നിങ്ങളുടെ പണം സൂക്ഷിക്കില്ല.",
     "Saved today ✓":"ഇന്ന് സേവ് ചെയ്തു ✓","Not saved yet today":"ഇന്ന് ഇതുവരെ സേവ് ചെയ്തിട്ടില്ല",
@@ -6944,6 +7066,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      "ഈ ബ്രൗസറിൽ അറിയിപ്പുകൾ തടഞ്ഞിരിക്കുന്നു, അതിനാൽ ഓർമ്മപ്പെടുത്തൽ $1-ന് Chillarakudukka-യ്ക്കുള്ളിൽ കാണിക്കും."],
     [/^This browser cannot show notifications, so the reminder will show inside Chillarakudukka at (.+)\. Add it to your Home Screen for notifications\.$/,
      "ഈ ബ്രൗസറിന് അറിയിപ്പുകൾ കാണിക്കാനാകില്ല, അതിനാൽ ഓർമ്മപ്പെടുത്തൽ $1-ന് Chillarakudukka-യ്ക്കുള്ളിൽ കാണിക്കും. അറിയിപ്പുകൾക്കായി ഹോം സ്ക്രീനിൽ ചേർക്കുക."],
+    [/^Synced ✓ · (.+)$/, "സിങ്ക് ചെയ്തു ✓ · $1"],
+    [/^This device has (\d+) boxes \((.+)\) and your account has (\d+) boxes \((.+)\)\. They use different plans or UPI IDs, so pick which one to keep — the other will be replaced\.$/,
+     function(m, a, ap, b, bp){
+       return "ഈ ഉപകരണത്തിൽ " + a + " ബോക്സുകളും (" + ap + ") നിങ്ങളുടെ അക്കൗണ്ടിൽ " +
+         b + " ബോക്സുകളും (" + bp + ") ഉണ്ട്. വ്യത്യസ്ത പ്ലാനുകളോ UPI ID-കളോ ആയതിനാൽ ഏത് നിലനിർത്തണമെന്ന് തിരഞ്ഞെടുക്കുക — മറ്റേത് മാറ്റിസ്ഥാപിക്കും.";
+     }],
     [/^Backup found: (\d+) boxes, ₹([\d,]+)(?:, exported (.+))?\. Tap Restore again to replace your current data\.$/,
      function(m, b, amt, when){
        return "ബാക്കപ്പ് കണ്ടെത്തി: " + b + " ബോക്സുകൾ, ₹" + amt +
@@ -7073,7 +7201,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       exportedAt: typeof data.exportedAt === "string" ? data.exportedAt : ""
     };
   }
-  function applyRestore(data){
+  function applyRestore(data, silent){
     state.upi = data.upi;
     state.name = data.name;
     state.goal = data.goal || "";
@@ -7101,7 +7229,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "Keep the backup file safe — it contains your UPI ID and progress.";
     renderAll();
     updateChallengeUI();
-    toast("Backup restored ✓");
+    if (!silent) toast("Backup restored ✓");
   }
   $("restoreBtn").addEventListener("click", function(){
     if (pendingRestore){ applyRestore(pendingRestore); return; }
@@ -7149,6 +7277,403 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     };
     reader.readAsText(file);
   });
+
+  /* ---------- optional login + sync ----------
+     Guest mode is the default and needs nothing: data stays in
+     localStorage exactly as before. Logging in (Settings) syncs the
+     same backup-shaped data to the account through the same-origin
+     API (Cloudflare Pages Functions + D1 on the hosted site), so
+     phone and computer share boxes, streak and UPI ID. Where that
+     API is not switched on (this preview, GitHub Pages copy), the
+     card says so plainly and guest mode carries on untouched.
+     Appearance, language and reminder stay per-device. */
+  var sync = {
+    available: null,      /* null = checking, true/false after */
+    user: null,           /* { email } when logged in */
+    version: 0,           /* last server version we know */
+    dirty: false,         /* local changes not yet pushed */
+    busy: false,
+    applying: false,      /* applying remote data: do not re-push */
+    mode: "login",
+    timer: null,
+    pendingRemote: null,  /* { data, version } awaiting a choice */
+    deleteArmed: false,
+    deleteTimer: null
+  };
+  function syncMetaSave(){
+    save("scp_sync_meta", {
+      email: sync.user ? sync.user.email : "",
+      version: sync.version,
+      lastSync: sync.lastSync || ""
+    });
+  }
+  function setSyncStatus(text, dot){
+    var el = $("syncStatus"), d = $("syncDot");
+    if (!el) return;
+    el.textContent = text;
+    if (d) d.className = "sync-dot" + (dot ? " " + dot : "");
+    if (typeof applyLang === "function") applyLang();
+  }
+  function syncedStatus(){
+    var t = sync.lastSync ? new Date(sync.lastSync) : null;
+    if (t && !isNaN(t)){
+      setSyncStatus("Synced ✓ · " + t.toLocaleTimeString("en-IN",
+        { hour: "numeric", minute: "2-digit" }), "on");
+    } else setSyncStatus("Synced ✓", "on");
+  }
+  function updateSyncUI(){
+    var guest = $("syncGuest"), user = $("syncUser");
+    if (!guest || !user) return;
+    if (sync.available === false){
+      guest.hidden = true; user.hidden = true;
+      setSyncStatus("Sync is not switched on for this copy yet — " +
+        "guest mode keeps everything on this device.", "");
+      return;
+    }
+    if (sync.user){
+      guest.hidden = true; user.hidden = false;
+      $("syncUserEmail").textContent = sync.user.email;
+    } else if (sync.available === true){
+      guest.hidden = false; user.hidden = true;
+      setSyncStatus("Guest mode — data stays on this device", "");
+    }
+  }
+  function syncApi(path, opts){
+    opts = opts || {};
+    var init = {
+      method: opts.method || "GET",
+      credentials: "same-origin",
+      cache: "no-store",
+      headers: { "Content-Type": "application/json" }
+    };
+    if (opts.body) init.body = JSON.stringify(opts.body);
+    var ctrl = null, timer = null;
+    if (window.AbortController){
+      ctrl = new AbortController();
+      init.signal = ctrl.signal;
+      timer = setTimeout(function(){ ctrl.abort(); }, 15000);
+    }
+    return fetch("api/" + path, init).then(function(res){
+      if (timer) clearTimeout(timer);
+      return res.text().then(function(text){
+        var data = null;
+        try { data = JSON.parse(text); } catch(e){}
+        if (!data || typeof data !== "object"){
+          var un = new Error("unavailable");
+          un.unavailable = true; un.status = res.status;
+          throw un;
+        }
+        if (!res.ok){
+          var err = new Error(data.error || "Something went wrong");
+          err.status = res.status; err.data = data;
+          if (res.status === 503) err.unavailable = true;
+          throw err;
+        }
+        return data;
+      });
+    }, function(e){
+      if (timer) clearTimeout(timer);
+      var err = new Error("offline");
+      err.offline = true;
+      throw err;
+    });
+  }
+  function localSyncData(){ return validBackup(backupData()); }
+  function boxCount(data){ return data ? Object.keys(data.marked).length : 0; }
+  function planLabel(data){
+    return data.challenge.count + " boxes · ₹" + fmt(data.challenge.step) +
+      " steps";
+  }
+  /* Merge two copies of the same plan: union of boxes (earliest date
+     wins), local UPI/name/goal when set. Null when plans differ. */
+  function mergeSyncData(local, remote){
+    if (local.challenge.count !== remote.challenge.count ||
+        local.challenge.step !== remote.challenge.step) return null;
+    var marked = {};
+    [remote.marked, local.marked].forEach(function(m){
+      Object.keys(m).forEach(function(k){
+        if (!marked[k] || m[k] < marked[k]) marked[k] = m[k];
+      });
+    });
+    var selected = null;
+    [local.selected, remote.selected].forEach(function(sel){
+      if (selected === null && sel !== null &&
+          !Object.prototype.hasOwnProperty.call(marked, String(sel)))
+        selected = sel;
+    });
+    return {
+      upi: local.upi || remote.upi,
+      name: local.name || remote.name,
+      goal: local.goal || remote.goal,
+      challenge: local.challenge,
+      marked: marked, selected: selected,
+      theme: null, lang: null, reminder: null, exportedAt: ""
+    };
+  }
+  function applySyncedData(data){
+    var clean = {
+      upi: data.upi, name: data.name, goal: data.goal,
+      challenge: data.challenge, marked: data.marked,
+      selected: data.selected,
+      theme: null, lang: null, reminder: null, exportedAt: ""
+    };
+    sync.applying = true;
+    applyRestore(clean, true);
+    sync.applying = false;
+  }
+  function queueSync(){
+    if (sync.applying) return;
+    sync.dirty = true;
+    if (!sync.user || sync.pendingRemote) return;
+    clearTimeout(sync.timer);
+    sync.timer = setTimeout(function(){ pushSync(); }, 1200);
+  }
+  function pushSync(){
+    if (!sync.user || sync.busy || sync.pendingRemote) return;
+    sync.busy = true;
+    setSyncStatus("Syncing…", "busy");
+    var payload = backupData();
+    syncApi("sync", { method: "PUT",
+      body: { data: payload, baseVersion: sync.version } })
+    .then(function(res){
+      sync.busy = false;
+      sync.version = res.version;
+      sync.lastSync = res.updatedAt || new Date().toISOString();
+      sync.dirty = false;
+      syncMetaSave();
+      syncedStatus();
+    })
+    .catch(function(err){
+      sync.busy = false;
+      if (err.status === 409 && err.data){
+        reconcileSync(err.data.data, err.data.version);
+      } else if (err.status === 401){
+        sync.user = null; syncMetaSave(); updateSyncUI();
+        setSyncStatus("Guest mode — data stays on this device", "");
+      } else {
+        setSyncStatus("Offline — changes will sync when you are back online",
+          "off");
+      }
+    });
+  }
+  function pullSync(){
+    if (!sync.user || sync.busy || sync.pendingRemote) return;
+    if (sync.dirty){ pushSync(); return; }
+    sync.busy = true;
+    syncApi("sync").then(function(res){
+      sync.busy = false;
+      if (!res.data){ sync.version = 0; sync.dirty = true; pushSync(); return; }
+      if (res.version !== sync.version)
+        reconcileSync(res.data, res.version);
+      else syncedStatus();
+    }).catch(function(err){
+      sync.busy = false;
+      if (err.status === 401){
+        sync.user = null; syncMetaSave(); updateSyncUI();
+      } else if (!err.unavailable){
+        setSyncStatus("Offline — changes will sync when you are back online",
+          "off");
+      }
+    });
+  }
+  /* First sync after login (or a version clash): never lose boxes.
+     Empty side gives way; same plan merges; different plan or a
+     different UPI ID asks the user which copy to keep. */
+  function reconcileSync(remoteRaw, remoteVersion){
+    var remote = remoteRaw ? validBackup(remoteRaw) : null;
+    var local = localSyncData();
+    if (!remote){
+      sync.version = remoteVersion || 0;
+      sync.dirty = true; pushSync(); return;
+    }
+    var localBoxes = boxCount(local), remoteBoxes = boxCount(remote);
+    if (remoteBoxes === 0 && !remote.upi){
+      sync.version = remoteVersion; sync.dirty = true; pushSync(); return;
+    }
+    if (localBoxes === 0 && !local.upi){
+      applySyncedData(remote);
+      sync.version = remoteVersion;
+      sync.lastSync = new Date().toISOString();
+      sync.dirty = false; syncMetaSave(); syncedStatus();
+      toast("Your boxes are back ✓");
+      return;
+    }
+    var merged = mergeSyncData(local, remote);
+    var upiClash = local.upi && remote.upi && local.upi !== remote.upi;
+    if (merged && !upiClash){
+      applySyncedData(merged);
+      sync.version = remoteVersion;
+      sync.dirty = true; pushSync();
+      return;
+    }
+    sync.pendingRemote = { data: remote, version: remoteVersion };
+    $("syncConflictText").textContent =
+      "This device has " + localBoxes + " boxes (" + planLabel(local) +
+      ") and your account has " + remoteBoxes + " boxes (" +
+      planLabel(remote) + "). They use different plans or UPI IDs, so " +
+      "pick which one to keep — the other will be replaced.";
+    $("syncConflict").hidden = false;
+    setSyncStatus("Choose which data to keep", "busy");
+    if (typeof applyLang === "function") applyLang();
+  }
+  function clearSyncConflict(){
+    sync.pendingRemote = null;
+    $("syncConflict").hidden = true;
+  }
+  $("syncKeepLocalBtn").addEventListener("click", function(){
+    if (!sync.pendingRemote) return;
+    sync.version = sync.pendingRemote.version;
+    clearSyncConflict();
+    sync.dirty = true; pushSync();
+  });
+  $("syncUseRemoteBtn").addEventListener("click", function(){
+    if (!sync.pendingRemote) return;
+    var remote = sync.pendingRemote.data;
+    sync.version = sync.pendingRemote.version;
+    clearSyncConflict();
+    applySyncedData(remote);
+    sync.lastSync = new Date().toISOString();
+    sync.dirty = false; syncMetaSave(); syncedStatus();
+    toast("Account data loaded ✓");
+  });
+  document.querySelectorAll("#syncModeSeg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      sync.mode = b.getAttribute("data-sync-mode") === "register"
+        ? "register" : "login";
+      document.querySelectorAll("#syncModeSeg button").forEach(function(x){
+        var on = x === b;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      $("syncSubmitBtn").textContent = sync.mode === "register"
+        ? "Create account & sync" : "Log in & sync";
+      $("syncPassword").autocomplete = sync.mode === "register"
+        ? "new-password" : "current-password";
+      $("syncErr").textContent = "";
+      if (typeof applyLang === "function") applyLang();
+    });
+  });
+  $("syncForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = $("syncEmail").value.trim().toLowerCase();
+    var password = $("syncPassword").value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 8){
+      $("syncErr").textContent =
+        "Enter your email and a password of at least 8 characters.";
+      if (typeof applyLang === "function") applyLang();
+      return;
+    }
+    var btn = $("syncSubmitBtn");
+    btn.disabled = true;
+    $("syncErr").textContent = "";
+    setSyncStatus("Syncing…", "busy");
+    syncApi("auth/" + sync.mode,
+      { method: "POST", body: { email: email, password: password } })
+    .then(function(res){
+      btn.disabled = false;
+      $("syncPassword").value = "";
+      sync.user = { email: res.user.email };
+      sync.available = true;
+      sync.version = 0;
+      syncMetaSave(); updateSyncUI();
+      toast(sync.mode === "register"
+        ? "Account created — syncing your boxes ✓"
+        : "Logged in — syncing your boxes ✓");
+      pullSync();
+    })
+    .catch(function(err){
+      btn.disabled = false;
+      if (err.unavailable){
+        sync.available = false; updateSyncUI(); return;
+      }
+      $("syncErr").textContent = err.offline
+        ? "No connection — check your internet and try again."
+        : err.message;
+      setSyncStatus("Guest mode — data stays on this device", "");
+    });
+  });
+  $("syncNowBtn").addEventListener("click", function(){
+    if (sync.dirty) pushSync(); else pullSync();
+  });
+  $("syncLogoutBtn").addEventListener("click", function(){
+    syncApi("auth/logout", { method: "POST", body: {} })
+      .catch(function(){})
+      .then(function(){
+        sync.user = null; sync.version = 0; sync.dirty = false;
+        clearSyncConflict(); syncMetaSave(); updateSyncUI();
+        toast("Logged out — guest mode, boxes stay on this device");
+      });
+  });
+  $("syncDeleteBtn").addEventListener("click", function(){
+    var btn = $("syncDeleteBtn");
+    if (!sync.deleteArmed){
+      sync.deleteArmed = true;
+      btn.textContent = "Tap again to delete account";
+      if (typeof applyLang === "function") applyLang();
+      clearTimeout(sync.deleteTimer);
+      sync.deleteTimer = setTimeout(function(){
+        sync.deleteArmed = false;
+        btn.textContent = "Delete account & synced data";
+        if (typeof applyLang === "function") applyLang();
+      }, 5000);
+      return;
+    }
+    clearTimeout(sync.deleteTimer);
+    sync.deleteArmed = false;
+    btn.textContent = "Delete account & synced data";
+    syncApi("auth/account", { method: "DELETE" })
+      .catch(function(){})
+      .then(function(){
+        sync.user = null; sync.version = 0; sync.dirty = false;
+        clearSyncConflict(); syncMetaSave(); updateSyncUI();
+        toast("Account deleted — guest mode, boxes stay on this device");
+      });
+  });
+  window.addEventListener("online", function(){
+    if (sync.user && sync.dirty) pushSync();
+    else if (sync.user) pullSync();
+  });
+  document.addEventListener("visibilitychange", function(){
+    if (!document.hidden && sync.user && !sync.pendingRemote) pullSync();
+  });
+  function initSync(){
+    if (document.documentElement.dataset.hatchView === "widget" ||
+        location.protocol === "file:"){
+      sync.available = false; updateSyncUI(); return;
+    }
+    var meta = load("scp_sync_meta", null);
+    if (meta && typeof meta.version === "number") sync.version = meta.version;
+    if (meta && meta.lastSync) sync.lastSync = meta.lastSync;
+    syncApi("auth/me").then(function(res){
+      sync.available = true;
+      if (res.user){
+        sync.user = { email: res.user.email };
+        updateSyncUI();
+        pullSync();
+      } else {
+        sync.user = null; sync.version = 0; syncMetaSave();
+        updateSyncUI();
+      }
+    }).catch(function(err){
+      if (err.unavailable){
+        sync.available = false; updateSyncUI();
+      } else if (meta && meta.email) {
+        /* Was logged in on this device but offline at open: keep the
+           account view; sync retries when back online. */
+        sync.available = true;
+        sync.user = { email: meta.email };
+        updateSyncUI();
+        setSyncStatus("Offline — changes will sync when you are back online",
+          "off");
+      } else {
+        /* Offline at open, no account here: plain guest mode. Nothing
+           syncs for a guest, so do not promise it. */
+        sync.available = true; updateSyncUI();
+      }
+    });
+  }
+  /* Deferred so reminder/backup helpers above are fully defined. */
+  setTimeout(initSync, 60);
 
   /* ---------- share progress image (canvas PNG) ---------- */
   function shareProgressImage(){
@@ -7425,7 +7950,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      once. Scoped strictly to this app's folder — a root-scope or
      foreign registration (e.g. an embedding host's) is untouched,
      and every step is guarded so previews keep working. */
-  var SW_BUILD = "2026-12-26-dotpay";
+  var SW_BUILD = "2026-12-27-loginsync";
   function registerSW(){
     try {
       var reg = navigator.serviceWorker.register(
@@ -7451,8 +7976,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               return Promise.all((regs || []).map(function(reg){
                 try {
                   var scope = new URL(reg.scope);
-                  if (scope.origin === location.origin &&
-                      scope.pathname !== "/" &&
+                  /* getRegistrations only returns this origin's
+                     workers, so the folder check is enough. */
+                  if (scope.pathname !== "/" &&
                       dir.indexOf(scope.pathname) === 0){
                     didPurge = true;
                     return reg.unregister();
