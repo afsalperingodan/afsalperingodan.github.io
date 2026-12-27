@@ -358,7 +358,7 @@ window.KUDUKA_IMAGES = {
 
   .toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:var(--ink);color:#fff;padding:13px 20px;border-radius:999px;font-size:14.5px;font-weight:550;
-    z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:88vw;text-align:center}
+    z-index:96;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:88vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}
   @media(min-width:900px){.toast{bottom:120px}}
 
@@ -2941,8 +2941,75 @@ window.KUDUKA_IMAGES = {
   #challengeApplyBtn{width:100%;margin-top:14px;min-height:50px}
   #challengeApplyBtn[disabled]{opacity:.45;pointer-events:none}
 
-  .confetti-canvas{position:fixed;inset:0;z-index:65;pointer-events:none}
-  @media print{.intro-scrim,.confetti-canvas{display:none !important}}
+  /* ===== Streak award (milestone days) =====
+     Reaching 3 / 7 / 10 / 14 / 21 / 30 / 50 / 75 / 100 streak days
+     (then every 25) opens a full-screen award: happy kuduka over an
+     orange badge with the day count, confetti, and a shareable
+     1080x1920 Instagram-story image. Dismissing it leaves a pill in
+     the red Streak card that reopens the award until the day ends. */
+  .streak-award-pill{display:flex;align-items:center;gap:8px;width:100%;
+    margin-top:12px;min-height:40px;padding:8px 14px;border-radius:999px;
+    background:#fff;color:#c62f0c;font-size:13.5px;font-weight:700;
+    text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.16);
+    -webkit-tap-highlight-color:transparent}
+  .streak-award-pill svg{flex:0 0 17px;width:17px;height:17px}
+  .streak-award-pill .pill-chev{margin-left:auto;font-weight:800}
+  .streak-award-pill:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  body.award-open{overflow:hidden}
+  .award-scrim{position:fixed;inset:0;z-index:72;background:var(--bg);
+    overflow:auto;display:flex;align-items:center;justify-content:center;
+    padding:28px 20px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .award-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .award-confetti i{position:absolute;display:block;border-radius:2px;opacity:.85;
+    animation:awardFall linear infinite}
+  @keyframes awardFall{from{transform:translateY(-6vh) rotate(0deg)}
+    to{transform:translateY(108vh) rotate(340deg)}}
+  .award-card{position:relative;width:100%;max-width:430px;text-align:center;
+    margin:auto;animation:introIn .3s ease}
+  .award-close{position:absolute;top:-6px;right:-2px;width:44px;height:44px;
+    border-radius:50%;background:var(--card);color:var(--ink);font-size:17px;
+    display:flex;align-items:center;justify-content:center;z-index:2}
+  .award-close:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .award-kuduka{width:172px;height:auto;display:block;margin:0 auto;
+    position:relative;z-index:1;animation:awardBob 2.6s ease-in-out infinite}
+  @keyframes awardBob{0%,100%{transform:translateY(0) rotate(-1deg)}
+    50%{transform:translateY(-8px) rotate(1deg)}}
+  .award-badge{width:208px;margin:-34px auto 0;padding:52px 16px 40px;
+    border-radius:46px 46px 104px 104px;color:#fff;
+    background:linear-gradient(160deg,#ffb020 0%,#f97316 55%,#f04a23 100%);
+    box-shadow:0 22px 44px rgba(240,74,35,.34),inset 0 2px 0 rgba(255,255,255,.45)}
+  .award-days{font-size:82px;font-weight:800;line-height:.95;letter-spacing:-.02em}
+  .award-days-lab{margin-top:6px;font-size:14px;font-weight:800;
+    letter-spacing:.34em;text-indent:.34em}
+  .award-card h2{font-size:36px;line-height:1.12;margin:30px 0 0;
+    font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .award-name{color:var(--red-dark);font-weight:700;font-size:17px;margin:8px 0 0}
+  html[data-theme="dark"] .award-name{color:#ff8a66}
+  .award-msg{color:var(--muted);font-size:15.5px;line-height:1.55;
+    margin:10px auto 0;max-width:340px}
+  .award-stats{margin:18px 0 0;font-size:14px;font-weight:650;color:var(--ink)}
+  .award-next{margin:6px 0 0;font-size:13px;color:var(--muted)}
+  .award-actions{margin-top:26px;display:flex;flex-direction:column;gap:10px}
+  .award-actions .btn{width:100%;min-height:54px;font-size:16px}
+  .award-actions .btn svg{width:19px;height:19px;flex:0 0 19px}
+  .award-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .award-note{margin:14px 0 0;font-size:12.5px;color:var(--muted)}
+  @media(max-width:899px){
+    .award-kuduka{width:150px}
+    .award-badge{width:188px;padding:46px 14px 36px}
+    .award-days{font-size:72px}
+    .award-card h2{font-size:32px;margin-top:26px}
+  }
+  html.is-phone .award-kuduka{width:150px}
+  html.is-phone .award-badge{width:188px;padding:46px 14px 36px}
+  html.is-phone .award-days{font-size:72px}
+  html.is-phone .award-card h2{font-size:32px;margin-top:26px}
+  @media(prefers-reduced-motion:reduce){
+    .award-card,.award-kuduka,.award-confetti i{animation:none}
+  }
+
+  .confetti-canvas{position:fixed;inset:0;z-index:95;pointer-events:none}
+  @media print{.intro-scrim,.confetti-canvas,.award-scrim{display:none !important}}
 
   /* ===== Navigation: simple white capsule, fixed equal slots =====
      One floating white capsule, exactly the same width, height and
@@ -3869,6 +3936,11 @@ window.KUDUKA_IMAGES = {
           <div class="streak-big"><span id="streakBig">0</span> <small>Days</small></div>
           <p class="streak-motivate" id="streakMotivate">Mark your first box today to start a streak.</p>
           <div class="streak-meta" id="streakMeta">0/5 save days this week · Freeze ready</div>
+          <button class="streak-award-pill" id="streakAwardPill" type="button" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.5-1.8 7 5-2.8 5 2.8-1.8-7"/></svg>
+            <span id="streakAwardPillText">Streak award</span>
+            <span class="pill-chev" aria-hidden="true">›</span>
+          </button>
           <div class="week" id="weekDots"></div>
         </div>
         <div class="sheet-col">
@@ -4486,6 +4558,11 @@ window.KUDUKA_IMAGES = {
               <div class="v">Save on <b>5 days in a week</b> (Monday to Sunday) and it is a
                 perfect week. The week dots on the dashboard show where you stand; a
                 dashed dot is a freeze day.</div></div>
+            <div class="guide-row"><div class="k">Streak awards</div>
+              <div class="v">Reach <b>3, 7, 10, 14, 21, 30, 50, 75 or 100 days</b>
+                (then every 25) and kuduka throws you an award — happy face,
+                day count and confetti. It stays on the dashboard until the
+                day ends, and you can share it as an Instagram story image.</div></div>
             <div class="guide-row"><div class="k">Day circles</div>
               <div class="v">The seven day circles sit inside the red
                 <b>Streak</b> card on the dashboard — however long the streak
@@ -5069,6 +5146,38 @@ window.KUDUKA_IMAGES = {
       <button class="btn btn-red" id="introStartBtn" type="button">Start saving</button>
       <button class="intro-skip" id="introSkipBtn" type="button">Skip for now</button>
     </div>
+  </div>
+</div>
+
+<!-- Streak award: milestone days (3/7/10/14/21/30/50/75/100, then
+     every 25). Opens when the milestone is reached, stays reopenable
+     from the Streak card pill until the day ends, and shares a
+     1080x1920 Instagram-story image. -->
+<div class="award-scrim" id="awardScrim" hidden>
+  <div class="award-confetti" id="awardConfetti" aria-hidden="true"></div>
+  <div class="award-card" role="dialog" aria-modal="true" aria-labelledby="awardTitle">
+    <button class="award-close" id="awardCloseBtn" type="button" aria-label="Close">✕</button>
+    <img class="award-kuduka" id="awardKuduka" data-kuduka="happy" alt="Happy kuduka celebrating your streak" width="382" height="452" />
+    <div class="award-badge" aria-hidden="true">
+      <div class="award-days" id="awardDays">10</div>
+      <div class="award-days-lab">DAY STREAK</div>
+    </div>
+    <h2 id="awardTitle">New Award</h2>
+    <p class="award-name" id="awardName">Double digits!</p>
+    <p class="award-msg" id="awardMsg">You saved 10 days in a row. Kuduka is proud — keep the habit going.</p>
+    <p class="award-stats" id="awardStats"></p>
+    <p class="award-next" id="awardNext"></p>
+    <div class="award-actions">
+      <button class="btn btn-red" id="awardShareBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M5 13v6a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6"/></svg>
+        <span>Share story image</span>
+      </button>
+      <div class="award-row">
+        <button class="btn btn-ghost" id="awardSaveBtn" type="button">Save image</button>
+        <button class="btn btn-black" id="awardDoneBtn" type="button">Keep saving</button>
+      </div>
+    </div>
+    <p class="award-note">Story size 1080 × 1920 — ready for Instagram.</p>
   </div>
 </div>
 
@@ -5760,6 +5869,321 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     return false;
   }
+  /* ---------- streak award: milestone days ----------
+     Award days: 3 (first spark), 7 (a week), 10 (double digits),
+     14 (two weeks), 21 (habit), 30 (a month), 50, 75, 100, then
+     every 25. Reaching one opens the full-screen award (happy
+     kuduka, day-count badge, confetti) once; after that a pill in
+     the red Streak card reopens it until the day ends — tomorrow
+     the pill is gone on its own. The share image is a 1080x1920
+     Instagram-story PNG, pre-rendered on open so the share sheet
+     still counts as the tap that asked for it. */
+  var STREAK_AWARDS = [
+    { days: 3,   name: "First spark!",
+      msg: "Three days in a row — the habit has started. Kuduka noticed." },
+    { days: 7,   name: "One full week!",
+      msg: "Seven days of saving, done. A whole week of showing up for yourself." },
+    { days: 10,  name: "Double digits!",
+      msg: "You saved 10 days in a row. Kuduka is proud — keep the habit going." },
+    { days: 14,  name: "Two full weeks!",
+      msg: "Fourteen days in a row. This is not luck any more — this is a habit." },
+    { days: 21,  name: "Habit territory!",
+      msg: "21 days in a row. Saving is simply what you do now." },
+    { days: 30,  name: "One month strong!",
+      msg: "A full month of saving, day after day. Kuduka is doing a party dance." },
+    { days: 50,  name: "Half-century!",
+      msg: "50 days in a row — half a hundred. Serious saver energy." },
+    { days: 75,  name: "75 and flying!",
+      msg: "75 days in a row. Kuduka can barely keep up with you." },
+    { days: 100, name: "Century streak!",
+      msg: "100 days in a row. One hundred. Kuduka bows to you." }
+  ];
+  function streakAwardFor(days){
+    for (var i = 0; i < STREAK_AWARDS.length; i++)
+      if (STREAK_AWARDS[i].days === days) return STREAK_AWARDS[i];
+    if (days > 100 && days % 25 === 0)
+      return { days: days, name: days + " days strong!",
+        msg: days + " days in a row. Kuduka has run out of party hats." };
+    return null;
+  }
+  function nextStreakAward(days){
+    for (var i = 0; i < STREAK_AWARDS.length; i++)
+      if (STREAK_AWARDS[i].days > days) return STREAK_AWARDS[i].days;
+    return (Math.floor(days / 25) + 1) * 25;
+  }
+  function awardMood(days){
+    return days >= 30 ? "party" : (days >= 14 ? "excited" : "happy");
+  }
+  /* The award earned today, or null. Requiring a save today is what
+     keeps the pill (and the award) alive only until the day ends. */
+  function awardToday(){
+    if (!savedDates()[todayStr()]) return null;
+    return streakAwardFor(streakDays());
+  }
+  var awardState = { days: 0, blob: null, lastFocus: null };
+  function updateStreakAwardPill(){
+    var pill = $("streakAwardPill");
+    if (!pill) return;
+    var award = awardToday();
+    pill.hidden = !award;
+    if (award)
+      $("streakAwardPillText").textContent =
+        award.days + "-day streak award · View & share";
+  }
+  function openStreakAward(award){
+    awardState.days = award.days;
+    awardState.blob = null;
+    awardState.lastFocus = document.activeElement;
+    $("awardDays").textContent = award.days;
+    $("awardName").textContent = award.name;
+    $("awardMsg").textContent = award.msg;
+    $("awardStats").textContent = "₹" + fmt(totalSaved()) + " saved · " +
+      doneCount() + "/" + challenge.count + " boxes";
+    $("awardNext").textContent =
+      "Next award at " + nextStreakAward(award.days) + " days";
+    var img = $("awardKuduka");
+    var src = window.KUDUKA_IMAGES &&
+      window.KUDUKA_IMAGES[awardMood(award.days)];
+    if (src) img.src = src;
+    img.alt = "Happy kuduka celebrating your " + award.days + "-day streak";
+    /* falling confetti behind the card (still under reduced motion) */
+    var box = $("awardConfetti"), html = "";
+    var colors = ["#f04a23", "#ffb020", "#2fbf8f", "#3b6ef6", "#c65a33"];
+    for (var i = 0; i < 30; i++){
+      var w = 6 + Math.random() * 7;
+      html += '<i style="left:' + (Math.random() * 100).toFixed(1) +
+        "%;top:-4vh;width:" + w.toFixed(0) + "px;height:" +
+        (w * (0.5 + Math.random())).toFixed(0) + "px;background:" +
+        colors[i % colors.length] + ";animation-duration:" +
+        (3.6 + Math.random() * 3).toFixed(2) + "s;animation-delay:-" +
+        (Math.random() * 6).toFixed(2) + 's"></i>';
+    }
+    box.innerHTML = html;
+    $("awardScrim").hidden = false;
+    document.body.classList.add("award-open");
+    save("scp_streak_award_seen", todayStr() + ":" + award.days);
+    confettiBurst(150);
+    if (typeof applyLang === "function") applyLang();
+    renderAwardStory(award, function(blob){
+      if (awardState.days === award.days) awardState.blob = blob;
+    });
+    var shareBtn = $("awardShareBtn");
+    if (shareBtn) shareBtn.focus({ preventScroll: true });
+  }
+  function closeStreakAward(){
+    $("awardScrim").hidden = true;
+    document.body.classList.remove("award-open");
+    updateStreakAwardPill();
+    if (typeof applyLang === "function") applyLang();
+    var pill = $("streakAwardPill");
+    if (pill && !pill.hidden) pill.focus({ preventScroll: true });
+  }
+  /* Pop the award once per milestone day — on the save that reaches
+     it, or on open if it was reached on another device. After that
+     the Streak-card pill is the way back in, until midnight. */
+  function maybeStreakAward(delay){
+    var award = awardToday();
+    if (!award) return;
+    if (load("scp_streak_award_seen", "") === todayStr() + ":" + award.days)
+      return;
+    if (document.documentElement.dataset.hatchView === "widget") return;
+    setTimeout(function(){
+      var now = awardToday();
+      if (!now || now.days !== award.days) return;
+      if (!$("awardScrim").hidden) return;
+      if (!$("introScrim").hidden) return; /* pill still shows */
+      openStreakAward(now);
+    }, delay || 800);
+  }
+  /* 1080x1920 story image: same award, drawn on canvas. */
+  function renderAwardStory(award, done){
+    var canvas = document.createElement("canvas");
+    canvas.width = 1080; canvas.height = 1920;
+    var ctx = canvas.getContext("2d");
+    function rr(x, y, w, h, r){
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    function shield(x, y, w, h){
+      var r = 92;
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.arcTo(x + w, y, x + w, y + r, r);
+      ctx.lineTo(x + w, y + h * 0.52);
+      ctx.bezierCurveTo(x + w, y + h * 0.84, x + w * 0.72, y + h,
+        x + w / 2, y + h);
+      ctx.bezierCurveTo(x + w * 0.28, y + h, x, y + h * 0.84,
+        x, y + h * 0.52);
+      ctx.lineTo(x, y + r);
+      ctx.arcTo(x, y, x + r, y, r);
+      ctx.closePath();
+    }
+    function wrap(text, cx, y, maxW, lineH){
+      var words = String(text).split(" "), line = "", lines = [];
+      words.forEach(function(word){
+        var test = line ? line + " " + word : word;
+        if (ctx.measureText(test).width > maxW && line){
+          lines.push(line); line = word;
+        } else line = test;
+      });
+      if (line) lines.push(line);
+      lines.forEach(function(l, i){ ctx.fillText(l, cx, y + i * lineH); });
+      return y + lines.length * lineH;
+    }
+    function draw(kuduka, logo){
+      ctx.fillStyle = "#e8e8e6"; ctx.fillRect(0, 0, 1080, 1920);
+      ctx.fillStyle = "#ffffff"; rr(56, 56, 968, 1808, 64); ctx.fill();
+      /* confetti, seeded so the image is the same every render */
+      var seed = 1234567;
+      function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648;
+        return seed / 2147483648; }
+      var colors = ["#f04a23", "#ffb020", "#2fbf8f", "#3b6ef6", "#c65a33"];
+      for (var i = 0; i < 70; i++){
+        ctx.save();
+        ctx.translate(110 + rnd() * 860, 110 + rnd() * 1700);
+        ctx.rotate(rnd() * Math.PI);
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.globalAlpha = 0.75;
+        if (rnd() < 0.3){
+          ctx.beginPath(); ctx.arc(0, 0, 7 + rnd() * 6, 0, Math.PI * 2);
+          ctx.fill();
+        } else ctx.fillRect(-14, -6, 20 + rnd() * 16, 9 + rnd() * 7);
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+      ctx.textAlign = "center";
+      if (kuduka) ctx.drawImage(kuduka, 540 - 205, 300, 410, 485);
+      /* orange badge with the day count */
+      var grad = ctx.createLinearGradient(270, 700, 810, 1180);
+      grad.addColorStop(0, "#ffb020");
+      grad.addColorStop(0.55, "#f97316");
+      grad.addColorStop(1, "#f04a23");
+      ctx.fillStyle = grad;
+      shield(270, 700, 540, 470); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 215px -apple-system, Helvetica, Arial, sans-serif";
+      ctx.fillText(String(award.days), 540, 975);
+      ctx.font = "800 40px -apple-system, Helvetica, Arial, sans-serif";
+      try { ctx.letterSpacing = "10px"; } catch(e){}
+      ctx.fillText("DAY STREAK", 545, 1052);
+      try { ctx.letterSpacing = "0px"; } catch(e){}
+      ctx.fillStyle = "#111110";
+      ctx.font = "800 88px -apple-system, Helvetica, Arial, sans-serif";
+      ctx.fillText("New Award", 540, 1300);
+      ctx.fillStyle = "#d63d1a";
+      ctx.font = "700 46px -apple-system, Helvetica, Arial, sans-serif";
+      ctx.fillText(award.name, 540, 1372);
+      ctx.fillStyle = "#7a7a76";
+      ctx.font = "400 40px -apple-system, Helvetica, Arial, sans-serif";
+      var afterMsg = wrap(award.msg, 540, 1448, 760, 54);
+      /* stats pill */
+      var stats = "₹" + fmt(totalSaved()) + " saved  ·  " + doneCount() +
+        "/" + challenge.count + " boxes";
+      ctx.font = "650 40px -apple-system, Helvetica, Arial, sans-serif";
+      var pillW = Math.min(860, ctx.measureText(stats).width + 90);
+      var pillY = Math.max(afterMsg + 26, 1560);
+      ctx.fillStyle = "#f1f1ef"; rr(540 - pillW / 2, pillY, pillW, 84, 42);
+      ctx.fill();
+      ctx.fillStyle = "#111110";
+      ctx.fillText(stats, 540, pillY + 56);
+      var goal = (state.goal || "").trim();
+      if (goal){
+        ctx.fillStyle = "#d63d1a";
+        ctx.font = "600 38px -apple-system, Helvetica, Arial, sans-serif";
+        var goalText = "Saving for " + goal;
+        while (ctx.measureText(goalText).width > 820 && goalText.length > 14)
+          goalText = goalText.slice(0, -2).trim() + "…";
+        ctx.fillText(goalText, 540, pillY + 150);
+      }
+      /* brand footer, logo + name centred as one group */
+      ctx.fillStyle = "#111110";
+      ctx.font = "700 42px -apple-system, Helvetica, Arial, sans-serif";
+      var brandW = ctx.measureText("Chillarakudukka").width;
+      var groupX = 540 - (76 + 16 + brandW) / 2;
+      if (logo) ctx.drawImage(logo, groupX, 1748, 76, 76);
+      ctx.textAlign = "left";
+      ctx.fillText("Chillarakudukka", groupX + 92, 1800);
+      ctx.textAlign = "center";
+      canvas.toBlob(function(blob){ done(blob || null); }, "image/png");
+    }
+    var moodSrc = window.KUDUKA_IMAGES &&
+      window.KUDUKA_IMAGES[awardMood(award.days)];
+    var logoSrc = window.KUDUKA_IMAGES && window.KUDUKA_IMAGES.logo;
+    var pending = 2, kudukaImg = null, logoImg = null;
+    function step(){
+      if (--pending > 0) return;
+      draw(kudukaImg, logoImg);
+    }
+    [[moodSrc, function(im){ kudukaImg = im; }],
+     [logoSrc, function(im){ logoImg = im; }]].forEach(function(pair){
+      if (!pair[0]){ step(); return; }
+      var im = new Image();
+      im.onload = function(){ pair[1](im); step(); };
+      im.onerror = function(){ step(); };
+      im.src = pair[0];
+    });
+  }
+  function awardFilename(){
+    return "chillarakudukka-" + awardState.days + "-day-streak.png";
+  }
+  function downloadAward(blob){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = awardFilename();
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    toast("Story image saved — add it to your Instagram story");
+  }
+  function withAwardBlob(fn){
+    if (awardState.blob){ fn(awardState.blob); return; }
+    var award = streakAwardFor(awardState.days);
+    if (!award){ toast("Story image is not ready yet"); return; }
+    renderAwardStory(award, function(blob){
+      if (!blob){ toast("Story image is not ready yet"); return; }
+      awardState.blob = blob;
+      fn(blob);
+    });
+  }
+  function shareAwardImage(){
+    withAwardBlob(function(blob){
+      var file = null;
+      try { file = new File([blob], awardFilename(),
+        { type: "image/png" }); } catch(e){}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })){
+        navigator.share({
+          files: [file], title: "Chillarakudukka",
+          text: awardState.days + "-day savings streak with " +
+            "Chillarakudukka — save a little, every day."
+        }).catch(function(err){
+          if (!err || err.name !== "AbortError") downloadAward(blob);
+        });
+        return;
+      }
+      downloadAward(blob);
+    });
+  }
+  $("streakAwardPill").addEventListener("click", function(){
+    var award = awardToday();
+    if (award) openStreakAward(award);
+  });
+  $("awardShareBtn").addEventListener("click", shareAwardImage);
+  $("awardSaveBtn").addEventListener("click", function(){
+    withAwardBlob(downloadAward);
+  });
+  $("awardDoneBtn").addEventListener("click", closeStreakAward);
+  $("awardCloseBtn").addEventListener("click", closeStreakAward);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !$("awardScrim").hidden) closeStreakAward();
+  });
+
   document.querySelectorAll("[data-guide-pdf]").forEach(function(a){
     a.addEventListener("click", function(){ toast("Guide PDF downloading"); });
   });
@@ -6161,6 +6585,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       (weekDays >= 5 ? "★ Perfect week · " + weekDays + " save days"
                      : weekDays + "/5 save days this week") +
       (sInfo.freezeReady ? " · Freeze ready" : " · Freeze used");
+    updateStreakAwardPill(); /* milestone award, reopenable till day ends */
 
     /* Kuduka mascot face follows activity (live-animated, see above) */
     var todayAmts = Object.keys(state.marked).filter(function(k){
@@ -6611,6 +7036,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (state.selected === amt) state.selected = null;
     persist(); renderAll();
     kudukaCelebrate();   /* kuduka jumps + waves for the saved box */
+    maybeStreakAward(1250); /* milestone day? award after the coin */
     var celebrated = celebrate(amt, before, doneCount(), true);
     if (!celebrated)
       toast("₹" + fmt(amt) + " saved ✓");
@@ -7273,6 +7699,41 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "QR is not ready yet":"QR ഇതുവരെ തയ്യാറായിട്ടില്ല",
     "QR image saved — scan it from your UPI app":"QR ചിത്രം സേവ് ചെയ്തു — UPI ആപ്പിൽ നിന്ന് സ്കാൻ ചെയ്യുക",
     "Guide PDF downloading":"ഗൈഡ് PDF ഡൗൺലോഡ് ചെയ്യുന്നു",
+    "New Award":"പുതിയ അവാർഡ്","DAY STREAK":"ദിവസ സ്ട്രീക്ക്",
+    "Share story image":"സ്റ്റോറി ചിത്രം പങ്കിടുക",
+    "Save image":"ചിത്രം സേവ് ചെയ്യുക","Keep saving":"സേവിംഗ് തുടരുക",
+    "Story size 1080 × 1920 — ready for Instagram.":
+      "സ്റ്റോറി വലുപ്പം 1080 × 1920 — Instagram-ന് റെഡി.",
+    "Story image saved — add it to your Instagram story":
+      "സ്റ്റോറി ചിത്രം സേവ് ചെയ്തു — Instagram സ്റ്റോറിയിൽ ചേർക്കൂ",
+    "Story image is not ready yet":"സ്റ്റോറി ചിത്രം ഇതുവരെ റെഡിയല്ല",
+    "First spark!":"ആദ്യ തിളക്കം!",
+    "Three days in a row — the habit has started. Kuduka noticed.":
+      "തുടർച്ചയായി മൂന്ന് ദിവസം — ശീലം തുടങ്ങി. കുടുക്ക ശ്രദ്ധിച്ചു.",
+    "One full week!":"ഒരു ആഴ്ച പൂർത്തിയായി!",
+    "Seven days of saving, done. A whole week of showing up for yourself.":
+      "ഏഴ് ദിവസത്തെ സേവിംഗ് പൂർത്തിയായി. സ്വയം വേണ്ടി ഒരു ആഴ്ച മുഴുവൻ.",
+    "Double digits!":"രണ്ടക്ക സംഖ്യ!",
+    "You saved 10 days in a row. Kuduka is proud — keep the habit going.":
+      "തുടർച്ചയായി 10 ദിവസം സേവ് ചെയ്തു. കുടുക്കയ്ക്ക് അഭിമാനം — ശീലം തുടരൂ.",
+    "Two full weeks!":"രണ്ട് ആഴ്ച പൂർത്തിയായി!",
+    "Fourteen days in a row. This is not luck any more — this is a habit.":
+      "തുടർച്ചയായി പതിനാല് ദിവസം. ഇത് ഭാഗ്യമല്ല — ഇത് ഒരു ശീലമാണ്.",
+    "Habit territory!":"ശീലമായി മാറി!",
+    "21 days in a row. Saving is simply what you do now.":
+      "തുടർച്ചയായി 21 ദിവസം. സേവിംഗ് ഇപ്പോൾ നിങ്ങളുടെ സ്വഭാവമാണ്.",
+    "One month strong!":"ഒരു മാസം ശക്തമായി!",
+    "A full month of saving, day after day. Kuduka is doing a party dance.":
+      "ഒരു മാസം മുഴുവൻ, ദിവസവും സേവിംഗ്. കുടുക്ക പാർട്ടി ഡാൻസ് ചെയ്യുന്നു.",
+    "Half-century!":"അർധശതകം!",
+    "50 days in a row — half a hundred. Serious saver energy.":
+      "തുടർച്ചയായി 50 ദിവസം — നൂറിന്റെ പകുതി. ഗൗരവമുള്ള സേവർ ഊർജ്ജം.",
+    "75 and flying!":"75 ദിവസം, കുതിപ്പിൽ!",
+    "75 days in a row. Kuduka can barely keep up with you.":
+      "തുടർച്ചയായി 75 ദിവസം. കുടുക്കയ്ക്ക് നിങ്ങളോടൊപ്പം എത്താൻ പ്രയാസം.",
+    "Century streak!":"നൂറ് ദിവസ സ്ട്രീക്ക്!",
+    "100 days in a row. One hundred. Kuduka bows to you.":
+      "തുടർച്ചയായി 100 ദിവസം. നൂറ്. കുടുക്ക നിങ്ങളെ വണങ്ങുന്നു.",
     "Dark mode on":"ഡാർക്ക് മോഡ് ഓൺ","Light mode on":"ലൈറ്റ് മോഡ് ഓൺ",
     "Auto — following your device":"ഓട്ടോ — ഉപകരണം അനുസരിക്കുന്നു",
     "App didn't open? Save the QR above and scan it from your gallery":
@@ -7328,6 +7789,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "ഇത് അടയാളപ്പെടുത്തിയ ബോക്സുകളും സ്ട്രീക്കും മായ്ക്കും. UPI ID-യും ലക്ഷ്യവും നിലനിൽക്കും."
   };
   var ML_PATTERNS = [
+    [/^(\d+)-day streak award · View & share$/,
+     "$1 ദിവസ സ്ട്രീക്ക് അവാർഡ് · കാണുക, പങ്കിടുക"],
+    [/^Next award at (\d+) days$/, "അടുത്ത അവാർഡ് $1 ദിവസത്തിൽ"],
+    [/^₹([\d,]+) saved · (\d+)\/(\d+) boxes$/,
+     "₹$1 സേവ് ചെയ്തു · $2/$3 ബോക്സുകൾ"],
+    [/^(\d+) days strong!$/, "$1 ദിവസം ശക്തമായി!"],
+    [/^(\d+) days in a row\. Kuduka has run out of party hats\.$/,
+     "തുടർച്ചയായി $1 ദിവസം. കുടുക്കയുടെ പാർട്ടി തൊപ്പികൾ തീർന്നു."],
     [/^(\d+) boxes from ₹([\d,]+) to ₹([\d,]+)\. Fill them all and you save ₹([\d,]+) — into your own savings account, at your own pace\.$/,
      "$1 ബോക്സുകൾ, ₹$2 മുതൽ ₹$3 വരെ. എല്ലാം നിറച്ചാൽ ₹$4 സേവ് ചെയ്യാം — നിങ്ങളുടെ സ്വന്തം സേവിംഗ്സ് അക്കൗണ്ടിൽ, നിങ്ങളുടെ വേഗതയിൽ."],
     [/^(\d+) boxes · ₹([\d,]+) to ₹([\d,]+) · total ₹([\d,]+)$/,
@@ -8428,6 +8897,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       openIntro();
     }
   }
+  /* Streak award reached today (maybe on another device, via sync):
+     show it once; the Streak-card pill keeps it till the day ends. */
+  maybeStreakAward(900);
 })();
 </script>
 
@@ -8453,7 +8925,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      once. Scoped strictly to this app's folder — a root-scope or
      foreign registration (e.g. an embedding host's) is untouched,
      and every step is guarded so previews keep working. */
-  var SW_BUILD = "2026-12-27-welcome-reset";
+  var SW_BUILD = "2026-12-27-streak-award";
   function registerSW(){
     try {
       var reg = navigator.serviceWorker.register(
