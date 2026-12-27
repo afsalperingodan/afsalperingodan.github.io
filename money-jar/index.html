@@ -1814,8 +1814,10 @@ window.KUDUKA_IMAGES = {
   .foot-legal{font-size:12.5px;line-height:1.55;color:var(--muted);margin:12px 0 0}
   .foot-legal + .foot-legal{margin-top:4px}
   /* Footer on every page except Settings: no email link, on PC or
-     mobile. On mobile the legal lines below it go too. Settings
-     keeps the full footer, email and legal lines included. */
+     mobile. On mobile the legal lines below it go too, and the
+     Terms & privacy link shows only on the Settings page — not on
+     Dashboard, Sheet or Pay. Settings keeps the full footer, email,
+     Terms & privacy and legal lines included. Desktop is unchanged. */
   body:not(:has(#page-settings.active)) #footEmail{display:none}
   @media(max-width:899px){
     #page-dashboard .site-foot{margin-top:18px;padding:14px 2px 4px}
@@ -1823,12 +1825,14 @@ window.KUDUKA_IMAGES = {
     .foot-link{font-size:13px;padding:6px 0}
     .foot-legal{font-size:12px}
     body:not(:has(#page-settings.active)) .foot-legal{display:none}
+    body:not(:has(#page-settings.active)) #footTerms{display:none}
   }
   html.is-phone #page-dashboard .site-foot{margin-top:18px;padding:14px 2px 4px}
   html.is-phone .foot-links{gap:6px 16px}
   html.is-phone .foot-link{font-size:13px;padding:6px 0}
   html.is-phone .foot-legal{font-size:12px}
   html.is-phone body:not(:has(#page-settings.active)) .foot-legal{display:none}
+  html.is-phone body:not(:has(#page-settings.active)) #footTerms{display:none}
   @media(min-width:900px){
     html:not(.is-phone) #page-dashboard .site-foot{
       margin-top:10px;padding:10px 2px 2px;flex:0 0 auto}
