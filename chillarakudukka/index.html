@@ -1811,21 +1811,22 @@ window.KUDUKA_IMAGES = {
   .foot-link:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
   .foot-legal{font-size:12.5px;line-height:1.55;color:var(--muted);margin:12px 0 0}
   .foot-legal + .foot-legal{margin-top:4px}
-  /* Dashboard footer: no email link, on PC or mobile. On mobile the
-     legal lines below it go too. Other pages keep the full footer. */
-  body:has(#page-dashboard.active) #footEmail{display:none}
+  /* Footer on every page except Settings: no email link, on PC or
+     mobile. On mobile the legal lines below it go too. Settings
+     keeps the full footer, email and legal lines included. */
+  body:not(:has(#page-settings.active)) #footEmail{display:none}
   @media(max-width:899px){
     #page-dashboard .site-foot{margin-top:18px;padding:14px 2px 4px}
     .foot-links{gap:6px 16px}
     .foot-link{font-size:13px;padding:6px 0}
     .foot-legal{font-size:12px}
-    body:has(#page-dashboard.active) .foot-legal{display:none}
+    body:not(:has(#page-settings.active)) .foot-legal{display:none}
   }
   html.is-phone #page-dashboard .site-foot{margin-top:18px;padding:14px 2px 4px}
   html.is-phone .foot-links{gap:6px 16px}
   html.is-phone .foot-link{font-size:13px;padding:6px 0}
   html.is-phone .foot-legal{font-size:12px}
-  html.is-phone body:has(#page-dashboard.active) .foot-legal{display:none}
+  html.is-phone body:not(:has(#page-settings.active)) .foot-legal{display:none}
   @media(min-width:900px){
     html:not(.is-phone) #page-dashboard .site-foot{
       margin-top:10px;padding:10px 2px 2px;flex:0 0 auto}
@@ -2955,6 +2956,13 @@ window.KUDUKA_IMAGES = {
   .streak-award-pill svg{flex:0 0 17px;width:17px;height:17px}
   .streak-award-pill .pill-chev{margin-left:auto;font-weight:800}
   .streak-award-pill:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  /* Same pill at the top of Sheet / Pay / Guide / Privacy (every page
+     except Settings) so the award can be reopened and shared from
+     anywhere until the day ends. */
+  .streak-award-pill.page-award-pill{margin:0 0 16px;background:var(--white);
+    border:1px solid rgba(240,74,35,.38);
+    box-shadow:0 6px 18px rgba(240,74,35,.14)}
+  .streak-award-pill.page-award-pill:focus-visible{outline-color:var(--red)}
   body.award-open{overflow:hidden}
   .award-scrim{position:fixed;inset:0;z-index:72;background:var(--bg);
     overflow:auto;display:flex;align-items:center;justify-content:center;
@@ -3936,9 +3944,9 @@ window.KUDUKA_IMAGES = {
           <div class="streak-big"><span id="streakBig">0</span> <small>Days</small></div>
           <p class="streak-motivate" id="streakMotivate">Mark your first box today to start a streak.</p>
           <div class="streak-meta" id="streakMeta">0/5 save days this week · Freeze ready</div>
-          <button class="streak-award-pill" id="streakAwardPill" type="button" hidden>
+          <button class="streak-award-pill" id="streakAwardPill" type="button" hidden data-streak-award-pill>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.5-1.8 7 5-2.8 5 2.8-1.8-7"/></svg>
-            <span id="streakAwardPillText">Streak award</span>
+            <span id="streakAwardPillText" data-streak-award-pill-text>Streak award</span>
             <span class="pill-chev" aria-hidden="true">›</span>
           </button>
           <div class="week" id="weekDots"></div>
@@ -3979,6 +3987,11 @@ window.KUDUKA_IMAGES = {
     <section class="page" id="page-sheet">
       <h1 class="page-title">Sheet</h1>
       <p class="page-sub">Tap a box to select that amount. Then tap <b>Pay</b>, save the QR, and scan it from your UPI app — the amount fills in.</p>
+      <button class="streak-award-pill page-award-pill" type="button" hidden data-streak-award-pill>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.5-1.8 7 5-2.8 5 2.8-1.8-7"/></svg>
+        <span data-streak-award-pill-text>Streak award</span>
+        <span class="pill-chev" aria-hidden="true">›</span>
+      </button>
       <div class="sheet-layout">
       <div class="sheet-side">
       <div class="chart-card sheet-chart">
@@ -4015,6 +4028,11 @@ window.KUDUKA_IMAGES = {
       <div class="label">Pay into savings</div>
       <h1 class="page-title">Pay</h1>
       <p class="page-sub">Save the QR, then scan it from PhonePe, Google Pay or Paytm — the amount fills in automatically.</p>
+      <button class="streak-award-pill page-award-pill" type="button" hidden data-streak-award-pill>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.5-1.8 7 5-2.8 5 2.8-1.8-7"/></svg>
+        <span data-streak-award-pill-text>Streak award</span>
+        <span class="pill-chev" aria-hidden="true">›</span>
+      </button>
       <div class="warn" id="payWarn" hidden></div>
       <div class="pay-layout">
         <div class="pay-card">
@@ -4357,6 +4375,11 @@ window.KUDUKA_IMAGES = {
           <button class="guide-back" id="guideBackBtn" type="button">← Back</button>
           <span class="label">Chillarakudukka · Guide</span>
         </div>
+      <button class="streak-award-pill page-award-pill" type="button" hidden data-streak-award-pill>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.5-1.8 7 5-2.8 5 2.8-1.8-7"/></svg>
+        <span data-streak-award-pill-text>Streak award</span>
+        <span class="pill-chev" aria-hidden="true">›</span>
+      </button>
 
         <div class="guide-cover">
           <div>
@@ -4945,6 +4968,11 @@ window.KUDUKA_IMAGES = {
           <button class="guide-back" id="privacyBackBtn" type="button">← Back</button>
           <span class="label">Chillarakudukka · Privacy &amp; terms</span>
         </div>
+      <button class="streak-award-pill page-award-pill" type="button" hidden data-streak-award-pill>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m8.8 13.5-1.8 7 5-2.8 5 2.8-1.8-7"/></svg>
+        <span data-streak-award-pill-text>Streak award</span>
+        <span class="pill-chev" aria-hidden="true">›</span>
+      </button>
         <div class="label guide-kicker">Privacy &amp; terms</div>
         <h1 class="guide-title">Your money.<br />Your account.</h1>
         <p class="guide-lede"><b>Chillarakudukka never holds your money.</b>
@@ -5922,13 +5950,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   var awardState = { days: 0, blob: null, lastFocus: null };
   function updateStreakAwardPill(){
-    var pill = $("streakAwardPill");
-    if (!pill) return;
     var award = awardToday();
-    pill.hidden = !award;
-    if (award)
-      $("streakAwardPillText").textContent =
-        award.days + "-day streak award · View & share";
+    document.querySelectorAll("[data-streak-award-pill]").forEach(function(pill){
+      pill.hidden = !award;
+      if (award){
+        var text = pill.querySelector("[data-streak-award-pill-text]");
+        if (text) text.textContent =
+          award.days + "-day streak award · View & share";
+      }
+    });
   }
   function openStreakAward(award){
     awardState.days = award.days;
@@ -5975,7 +6005,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     document.body.classList.remove("award-open");
     updateStreakAwardPill();
     if (typeof applyLang === "function") applyLang();
-    var pill = $("streakAwardPill");
+    var pill = document.querySelector(
+      ".page.active [data-streak-award-pill]") || $("streakAwardPill");
     if (pill && !pill.hidden) pill.focus({ preventScroll: true });
   }
   /* Pop the award once per milestone day — on the save that reaches
@@ -5992,6 +6023,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (!now || now.days !== award.days) return;
       if (!$("awardScrim").hidden) return;
       if (!$("introScrim").hidden) return; /* pill still shows */
+      if (page === "settings") return; /* no award pop-up on Settings */
       openStreakAward(now);
     }, delay || 800);
   }
@@ -6170,9 +6202,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       downloadAward(blob);
     });
   }
-  $("streakAwardPill").addEventListener("click", function(){
-    var award = awardToday();
-    if (award) openStreakAward(award);
+  document.querySelectorAll("[data-streak-award-pill]").forEach(function(pill){
+    pill.addEventListener("click", function(){
+      var award = awardToday();
+      if (award) openStreakAward(award);
+    });
   });
   $("awardShareBtn").addEventListener("click", shareAwardImage);
   $("awardSaveBtn").addEventListener("click", function(){
@@ -8925,7 +8959,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      once. Scoped strictly to this app's folder — a root-scope or
      foreign registration (e.g. an embedding host's) is untouched,
      and every step is guarded so previews keep working. */
-  var SW_BUILD = "2026-12-27-streak-award";
+  var SW_BUILD = "2026-12-27-all-pages-except-settings";
   function registerSW(){
     try {
       var reg = navigator.serviceWorker.register(
