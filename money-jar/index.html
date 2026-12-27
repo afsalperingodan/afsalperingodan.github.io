@@ -4080,6 +4080,30 @@ window.KUDUKA_IMAGES = {
   html.is-phone .toast{bottom:calc(136px + var(--bottom-padding,0px))}
   html.is-phone main{
     padding-bottom:calc(86px + var(--bottom-padding,0px))}
+
+  /* ===== Mobile swipe pages (2026-12-27) =====
+     Swipe left for the next page, right for the previous one, in
+     bottom-bar order. Vertical scrolling stays native (pan-y);
+     horizontal drags are handled in JS, the page follows the
+     finger and the incoming page peeks in from the side inside
+     .swipe-peek (a fixed copy of the main column, under the
+     bottom capsule). Desktop is untouched. */
+  @media(max-width:899px){
+    main{touch-action:pan-y}
+    body{overscroll-behavior-x:none}
+  }
+  html.is-phone main{touch-action:pan-y}
+  html.is-phone body{overscroll-behavior-x:none}
+  html.swipe-active,html.swipe-active body{overflow-x:hidden}
+  main.swipe-dragging{will-change:transform}
+  .swipe-peek{position:fixed;top:0;bottom:0;left:0;right:0;z-index:35;
+    background:var(--bg);overflow:hidden;pointer-events:none;
+    will-change:transform}
+  .swipe-peek.from-right{box-shadow:-20px 0 38px rgba(0,0,0,.16)}
+  .swipe-peek.from-left{box-shadow:20px 0 38px rgba(0,0,0,.16)}
+  html.swipe-animating #bottomBar,
+  html.swipe-animating .actionbar{pointer-events:none}
+  @media print{.swipe-peek{display:none !important}}
 </style>
 </head>
 <body>
@@ -5784,6 +5808,212 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.querySelectorAll("[data-home]").forEach(function(b){
     b.addEventListener("click", function(){ go("dashboard"); });
   });
+
+  /* ---------- mobile swipe: back / forward between pages ----------
+     Swipe left = next page, swipe right = previous page, in
+     bottom-bar order (Dashboard -> Sheet -> Pay -> Settings).
+     The page follows the finger and the incoming page peeks in
+     from the side; releasing past about a quarter of the width
+     (or a quick flick) completes the move, otherwise it springs
+     back. The two ends rubber-band instead of wrapping. On Guide
+     / Privacy, swipe right returns to the page they were opened
+     from. Vertical scrolling and taps are untouched, a swipe
+     never also taps the dot or button under the finger, and
+     pop-ups (outside <main>) keep their own gestures. Mobile
+     only — desktop keeps the sidebar. */
+  (function(){
+    var ORDER = ["dashboard","sheet","pay","settings"];
+    var mainEl = document.querySelector("main");
+    if (!mainEl) return;
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var drag = null;        // active touch being tracked
+    var peek = null;        // fixed holder for the incoming page
+    var peekFor = null;     // page name the peek is showing
+    var peekSection = null; // the real section, borrowed into the peek
+    var peekNext = null;    // its next sibling, to put it back exactly
+    var animating = false;
+    var suppressClickUntil = 0;
+
+    function isMobile(){
+      return document.documentElement.classList.contains("is-phone") ||
+        (window.matchMedia &&
+         window.matchMedia("(max-width:899px)").matches);
+    }
+    function targetFor(dir){ /* dir: 1 = forward, -1 = back */
+      if (page === "guide")
+        return dir < 0 ? (guideReturn || "dashboard") : null;
+      if (page === "privacy")
+        return dir < 0 ? (privacyReturn || "dashboard") : null;
+      var i = ORDER.indexOf(page);
+      if (i < 0) return null;
+      var j = i + dir;
+      return (j >= 0 && j < ORDER.length) ? ORDER[j] : null;
+    }
+    /* The incoming page is the real section, borrowed into a fixed
+       holder for the drag and put back before go() runs — so the
+       peek is pixel-exact (same ids, values, mascot) with no clone
+       to keep in sync. */
+    function buildPeek(name, dir){
+      removePeek();
+      var src = $("page-" + name);
+      if (!src) return;
+      peek = document.createElement("main");
+      peek.className = "swipe-peek " +
+        (dir > 0 ? "from-right" : "from-left");
+      peek.setAttribute("aria-hidden", "true");
+      var brand = mainEl.querySelector(".mobile-brand");
+      if (brand) peek.appendChild(brand.cloneNode(true));
+      peekSection = src;
+      peekNext = src.nextSibling;
+      src.classList.add("active");
+      peek.appendChild(src);
+      document.body.appendChild(peek);
+      peekFor = name;
+    }
+    function removePeek(){
+      if (peekSection){
+        peekSection.classList.remove("active");
+        if (peekNext && peekNext.parentNode === mainEl)
+          mainEl.insertBefore(peekSection, peekNext);
+        else
+          mainEl.appendChild(peekSection);
+        peekSection = null; peekNext = null;
+      }
+      if (peek && peek.parentNode) peek.parentNode.removeChild(peek);
+      peek = null; peekFor = null;
+    }
+    function render(dx){
+      var dir = dx < 0 ? 1 : -1;
+      var name = targetFor(dir);
+      var shown = dx;
+      if (!name){
+        /* End of the row: rubber-band, nothing peeks in */
+        shown = Math.max(-72, Math.min(72, dx * 0.35));
+        if (peek) removePeek();
+      } else if (!reduced){
+        if (peekFor !== name) buildPeek(name, dir);
+        if (peek) peek.style.transform = "translate3d(" +
+          (dir > 0 ? drag.width + dx : -drag.width + dx) + "px,0,0)";
+      }
+      if (!reduced)
+        mainEl.style.transform = "translate3d(" + shown + "px,0,0)";
+      drag.shown = shown; drag.target = name; drag.dir = dir;
+    }
+    function cleanup(){
+      mainEl.style.transform = "";
+      mainEl.style.transition = "";
+      mainEl.classList.remove("swipe-dragging");
+      document.documentElement.classList.remove("swipe-active");
+      document.documentElement.classList.remove("swipe-animating");
+      removePeek();
+      drag = null; animating = false;
+    }
+    function settle(commit){
+      var d = drag;
+      if (!d) return;
+      suppressClickUntil = Date.now() + 400;
+      if (reduced){
+        var targetNow = commit ? d.target : null;
+        cleanup();
+        if (targetNow) go(targetNow);
+        return;
+      }
+      animating = true;
+      document.documentElement.classList.add("swipe-animating");
+      var endX = commit ? (d.dir > 0 ? -d.width : d.width) : 0;
+      var dist = Math.abs(endX - (d.shown || 0));
+      var ms = Math.max(160, Math.min(320, 140 + dist * 0.45));
+      var ease = "transform " + ms + "ms cubic-bezier(.22,.9,.28,1)";
+      mainEl.style.transition = ease;
+      mainEl.style.transform = "translate3d(" + endX + "px,0,0)";
+      if (peek){
+        peek.style.transition = ease;
+        peek.style.transform = "translate3d(" +
+          (commit ? 0 : (d.dir > 0 ? d.width : -d.width)) + "px,0,0)";
+      }
+      var target = commit ? d.target : null;
+      window.setTimeout(function(){
+        cleanup();
+        if (target){
+          go(target);
+          if (navigator.vibrate){
+            try { navigator.vibrate(8); } catch(e){}
+          }
+        }
+      }, ms + 20);
+    }
+    mainEl.addEventListener("touchstart", function(e){
+      if (animating || drag || e.touches.length !== 1 || !isMobile())
+        return;
+      if (document.documentElement.dataset.hatchView === "widget")
+        return;
+      var t = e.target;
+      if (t.closest &&
+          t.closest("input,select,textarea,[contenteditable]")) return;
+      var touch = e.touches[0];
+      drag = { x0: touch.clientX, y0: touch.clientY, dx: 0, dy: 0,
+               locked: false, target: null, dir: 0, shown: 0,
+               width: mainEl.offsetWidth || window.innerWidth,
+               points: [{ x: touch.clientX, t: Date.now() }] };
+    }, { passive: true });
+    mainEl.addEventListener("touchmove", function(e){
+      if (!drag || animating) return;
+      if (e.touches.length !== 1){ /* second finger: give up */
+        if (drag.locked) settle(false); else drag = null;
+        return;
+      }
+      var touch = e.touches[0];
+      drag.dx = touch.clientX - drag.x0;
+      drag.dy = touch.clientY - drag.y0;
+      drag.points.push({ x: touch.clientX, t: Date.now() });
+      while (drag.points.length > 2 &&
+             Date.now() - drag.points[0].t > 90) drag.points.shift();
+      if (!drag.locked){
+        if (Math.abs(drag.dy) > 12 &&
+            Math.abs(drag.dy) >= Math.abs(drag.dx)){
+          drag = null; return; /* vertical scroll wins */
+        }
+        if (Math.abs(drag.dx) > 10 &&
+            Math.abs(drag.dx) > Math.abs(drag.dy) * 1.4){
+          drag.locked = true;
+          mainEl.classList.add("swipe-dragging");
+          document.documentElement.classList.add("swipe-active");
+        } else return;
+      }
+      if (e.cancelable) e.preventDefault();
+      render(drag.dx);
+    }, { passive: false });
+    function endTouch(cancelled){
+      if (!drag || animating) return;
+      if (!drag.locked){ drag = null; return; }
+      var d = drag;
+      var velocity = 0;
+      if (d.points.length > 1){
+        var first = d.points[0];
+        var last = d.points[d.points.length - 1];
+        /* A finger held still before lifting is not a flick */
+        if (last.t > first.t && Date.now() - last.t <= 90)
+          velocity = (last.x - first.x) / (last.t - first.t);
+      }
+      var threshold = Math.min(96, d.width * 0.28);
+      var flick = Math.abs(velocity) >= 0.5 && Math.abs(d.dx) >= 28 &&
+                  (velocity < 0) === (d.dx < 0);
+      settle(!cancelled && !!d.target &&
+             (Math.abs(d.dx) >= threshold || flick));
+    }
+    mainEl.addEventListener("touchend", function(){ endTouch(false); },
+      { passive: true });
+    mainEl.addEventListener("touchcancel", function(){ endTouch(true); },
+      { passive: true });
+    /* A swipe must not also tap what was under the finger */
+    mainEl.addEventListener("click", function(e){
+      if (Date.now() < suppressClickUntil){
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  })();
 
   /* ---------- guide ---------- */
   function openGuide(){
@@ -9423,7 +9653,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function(){
   "use strict";
 
-  /* Service worker + one-time cache purge (build 2026-12-27-streak-tap-calendar-award).
+  /* Service worker + one-time cache purge (build 2026-12-27-mobile-swipe-pages).
      Phones were stuck on an old cached index.html (old nav design)
      because the previous service worker kept serving its cache.
      On the first load of this build we unregister any service
@@ -9435,7 +9665,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      once. Scoped strictly to this app's folder — a root-scope or
      foreign registration (e.g. an embedding host's) is untouched,
      and every step is guarded so previews keep working. */
-  var SW_BUILD = "2026-12-27-streak-tap-calendar-award";
+  var SW_BUILD = "2026-12-27-mobile-swipe-pages";
   function registerSW(){
     try {
       var reg = navigator.serviceWorker.register(
