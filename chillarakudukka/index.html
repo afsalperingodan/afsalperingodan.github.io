@@ -4037,6 +4037,49 @@ window.KUDUKA_IMAGES = {
   }
   html[data-hatch-view="widget"] body::after{display:none !important}
   @media print{body::after{display:none !important}}
+
+  /* ===== Mobile nav: icons only, smaller capsule (2026-12-27) =====
+     Mobile shows icons only — no name pops up beside the selected
+     icon (desktop keeps its labels). The capsule is narrower and
+     lifted a little off the bottom edge, with side insets that sit
+     concentrically inside the phone's corner curve, so it reads as
+     a small floating pill instead of a full-width bar cut off by
+     the screen edge. Same four equal slots and same-size sliding
+     grey oval; the selected icon stays centred in its slot.
+     The fade, action bar, toast and page padding move up by the
+     same 6px the capsule lifted, keeping their spacing. */
+  #bottomBar,html.is-phone #bottomBar{
+    width:min(340px,calc(100% - 40px)) !important;
+    height:54px !important;padding:5px !important;gap:2px !important;
+    bottom:calc(14px + var(--bottom-padding,0px));
+    border-radius:999px}
+  #bottomBar::before{
+    left:5px !important;top:5px !important;
+    width:calc((100% - 16px)/4) !important;height:44px !important;
+    border-radius:999px}
+  /* Visually hidden, not display:none — the name stays available
+     to screen readers (and language translation) */
+  #bottomBar .nav-label{opacity:0 !important;width:1px;height:1px;
+    overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #bottomBar button,html.is-phone #bottomBar button{
+    height:44px !important;min-height:44px !important}
+  #bottomBar button svg,html.is-phone #bottomBar button svg{
+    width:21px !important;height:21px !important;flex:0 0 21px !important}
+  #bottomBar button.active svg{transform:none !important}
+  @media(max-width:899px){
+    body::after{height:calc(118px + var(--bottom-padding,0px))}
+    .actionbar,.install-banner{
+      bottom:calc(76px + var(--bottom-padding,0px))}
+    .toast{bottom:calc(136px + var(--bottom-padding,0px))}
+    main{padding-bottom:calc(86px + var(--bottom-padding,0px))}
+  }
+  html.is-phone body::after{
+    height:calc(118px + var(--bottom-padding,0px))}
+  html.is-phone .actionbar,html.is-phone .install-banner{
+    bottom:calc(76px + var(--bottom-padding,0px))}
+  html.is-phone .toast{bottom:calc(136px + var(--bottom-padding,0px))}
+  html.is-phone main{
+    padding-bottom:calc(86px + var(--bottom-padding,0px))}
 </style>
 </head>
 <body>
@@ -4931,8 +4974,9 @@ window.KUDUKA_IMAGES = {
             <div class="guide-row"><div class="k">White capsule nav</div>
               <div class="v">Dashboard, Sheet, Pay and Settings sit in one simple
                 <b>white capsule</b> bar — the same size on every page, no colour
-                blocks. The page you are on shows its name; the bar glides smoothly,
-                with an Apple-like feel, when you switch.</div></div>
+                blocks. On mobile it shows icons only; on desktop the page you
+                are on shows its name. The bar glides smoothly, with an
+                Apple-like feel, when you switch.</div></div>
             <div class="guide-row"><div class="k">Progress chart</div>
               <div class="v">A small <b>Saved</b> card on the Sheet page: Week and
                 Month bars, and <b>tap a bar</b> to see that day's or month's total.</div></div>
