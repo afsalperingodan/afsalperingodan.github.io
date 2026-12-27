@@ -2632,6 +2632,13 @@ window.KUDUKA_IMAGES = {
   .sync-conflict .btn{min-height:44px;font-size:14px;padding:0 16px}
   .sync-delete{margin-top:14px;background:none;border:0;padding:4px 0;
     font:inherit;font-size:13px;font-weight:600;color:var(--red);cursor:pointer}
+  .sync-link{margin-top:12px;background:none;border:0;padding:4px 0;
+    font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);
+    text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .sync-ok{color:#177a42;font-size:13.5px;font-weight:600;line-height:1.5;
+    margin-top:10px}
+  html[data-theme="dark"] .sync-ok{color:#5fd68b}
+  .sync-ok:empty{display:none}
   .sync-email{font-weight:700;color:var(--ink);word-break:break-all}
 
   /* Segmented control fix: the sliding pill is sized from the real
@@ -3748,12 +3755,39 @@ window.KUDUKA_IMAGES = {
                       <div class="sync-actions">
                         <button class="btn btn-black" id="syncSubmitBtn" type="submit">Log in &amp; sync</button>
                       </div>
-                      <p class="settings-note" id="syncGuestNote">Your current boxes on this device are kept and merged into your account — nothing is lost. There is no password reset yet, so keep your password safe.</p>
+                      <button class="sync-link" id="syncForgotBtn" type="button">Forgot password?</button>
+                      <p class="settings-note" id="syncGuestNote">Your current boxes on this device are kept and merged into your account — nothing is lost. New accounts get a welcome mail, and Forgot password emails you a reset link.</p>
+                    </form>
+                    <form class="sync-form" id="syncForgotForm" novalidate hidden>
+                      <span class="set-title">Reset your password</span>
+                      <p class="set-desc">Enter your account email and we will email you a link to choose a new password.</p>
+                      <input class="set-input" id="syncForgotEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" aria-label="Email" />
+                      <p class="sync-err" id="syncForgotErr" role="alert"></p>
+                      <p class="sync-ok" id="syncForgotMsg" role="status"></p>
+                      <div class="sync-actions">
+                        <button class="btn btn-black" id="syncForgotSubmitBtn" type="submit">Email me a reset link</button>
+                        <button class="btn btn-ghost" id="syncForgotBackBtn" type="button">Back to log in</button>
+                      </div>
+                    </form>
+                  </div>
+
+                  <div id="syncReset" hidden>
+                    <span class="set-title">Choose a new password</span>
+                    <p class="set-desc">This link works once. Set a new password and you will be logged in on this device.</p>
+                    <form class="sync-form" id="syncResetForm" novalidate>
+                      <input class="set-input" id="syncResetPassword" type="password" autocomplete="new-password" placeholder="New password" aria-label="New password" />
+                      <input class="set-input" id="syncResetConfirm" type="password" autocomplete="new-password" placeholder="New password again" aria-label="New password again" />
+                      <p class="sync-err" id="syncResetErr" role="alert"></p>
+                      <div class="sync-actions">
+                        <button class="btn btn-black" id="syncResetSubmitBtn" type="submit">Set new password &amp; log in</button>
+                      </div>
+                      <button class="sync-link" id="syncResetNewLinkBtn" type="button">Request a new reset link</button>
                     </form>
                   </div>
 
                   <div id="syncUser" hidden>
                     <p class="set-desc">Logged in as <span class="sync-email" id="syncUserEmail"></span></p>
+                    <p class="sync-ok" id="syncWelcomeNote" role="status" hidden>Welcome mail sent — check your inbox and spam folder.</p>
                     <div class="sync-conflict" id="syncConflict" hidden>
                       <p id="syncConflictText"></p>
                       <div class="sync-actions">
@@ -4468,6 +4502,8 @@ window.KUDUKA_IMAGES = {
             and UPI ID follow you across phone and computer. Your boxes on the device
             you log in from are merged into your account, so nothing is lost. Changes
             sync automatically; the status line in Settings shows when you last synced.
+            New accounts get a <b>welcome mail</b>, and <b>Forgot password</b> on the
+            login form emails you a reset link that works once, for one hour.
             You can also keep using <b>Settings → Data → Export backup</b> any time.</p>
           <p><b>Reset</b> in Settings clears all boxes and the streak after a confirming
             second tap. Your UPI ID, name and appearance stay as they are.</p>
@@ -4515,6 +4551,16 @@ window.KUDUKA_IMAGES = {
                 on the new phone tap <b>Restore backup</b> and choose it. No backup?
                 Set your UPI ID again and mark the boxes you already saved — your
                 savings account statement shows what you paid.</p></details>
+            <details><summary>I forgot my password.</summary>
+              <p>Go to <b>Settings → Login &amp; sync</b>, tap <b>Forgot password?</b>,
+                enter your account email, and we will email you a reset link. It works
+                once, for one hour — if you ask again, use the newest link. Check spam
+                if it does not arrive. Setting a new password signs out your other
+                devices; your boxes stay synced to your account.</p></details>
+            <details><summary>Will I get an email when I create an account?</summary>
+              <p>Yes — a short <b>welcome mail</b> confirming your account email. There
+                is nothing to tap or verify; you are logged in straight away. If it is
+                not in your inbox, check spam.</p></details>
             <details><summary>How do I see how much I saved this week or month?</summary>
               <p>Open the <b>Sheet</b> page and look at the <b>Saved</b> chart card.
                 Switch between <b>Week</b> and <b>Month</b>, then <b>tap a bar</b> —
@@ -4596,11 +4642,14 @@ window.KUDUKA_IMAGES = {
                 UPI ID, name and goal are synced to your account so they appear on
                 your other devices. Appearance, language and reminder stay on each
                 device. Your password is stored only as a secure hash, never in plain
-                text.</div></div>
+                text. Your email is used to log you in and to send your welcome mail
+                and password-reset links.</div></div>
             <div class="guide-row"><div class="k">Your account</div>
               <div class="v">Login is optional and free. Log out any time — your boxes
-                stay on that device as a guest. <b>Delete account &amp; synced data</b>
-                in Settings removes your account and its synced copy for good.</div></div>
+                stay on that device as a guest. <b>Forgot password</b> emails you a
+                single-use reset link that expires after one hour. <b>Delete account
+                &amp; synced data</b> in Settings removes your account and its synced
+                copy for good.</div></div>
             <div class="guide-row"><div class="k">Payments</div>
               <div class="v">The QR only carries your UPI ID, the box amount and a
                 short note. Payment happens inside your own UPI app
@@ -6827,6 +6876,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Create account & sync":"അക്കൗണ്ട് ഉണ്ടാക്കി സിങ്ക് ചെയ്യുക",
     "Your current boxes on this device are kept and merged into your account — nothing is lost. There is no password reset yet, so keep your password safe.":
       "ഈ ഉപകരണത്തിലെ നിങ്ങളുടെ ബോക്സുകൾ നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് ചേർക്കും — ഒന്നും നഷ്ടപ്പെടില്ല. പാസ്‌വേഡ് റീസെറ്റ് ഇതുവരെ ഇല്ല, അതിനാൽ പാസ്‌വേഡ് സുരക്ഷിതമായി സൂക്ഷിക്കുക.",
+    "Your current boxes on this device are kept and merged into your account — nothing is lost. New accounts get a welcome mail, and Forgot password emails you a reset link.":
+      "ഈ ഉപകരണത്തിലെ നിങ്ങളുടെ ബോക്സുകൾ നിങ്ങളുടെ അക്കൗണ്ടിലേക്ക് ചേർക്കും — ഒന്നും നഷ്ടപ്പെടില്ല. പുതിയ അക്കൗണ്ടുകൾക്ക് സ്വാഗത മെയിൽ ലഭിക്കും, പാസ്‌വേഡ് മറന്നാൽ റീസെറ്റ് ലിങ്ക് ഇമെയിൽ ചെയ്യും.",
+    "Forgot password?":"പാസ്‌വേഡ് മറന്നോ?",
+    "Reset your password":"പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യുക",
+    "Enter your account email and we will email you a link to choose a new password.":
+      "നിങ്ങളുടെ അക്കൗണ്ട് ഇമെയിൽ നൽകുക, പുതിയ പാസ്‌വേഡ് തിരഞ്ഞെടുക്കാനുള്ള ലിങ്ക് ഇമെയിൽ ചെയ്യാം.",
+    "Email me a reset link":"റീസെറ്റ് ലിങ്ക് ഇമെയിൽ ചെയ്യുക",
+    "Back to log in":"ലോഗിനിലേക്ക് തിരികെ",
+    "Enter your account email.":"നിങ്ങളുടെ അക്കൗണ്ട് ഇമെയിൽ നൽകുക.",
+    "If an account exists for that email, a reset link is on its way. Check your inbox and spam, and use the newest link — it works for 1 hour.":
+      "ആ ഇമെയിലിന് അക്കൗണ്ട് ഉണ്ടെങ്കിൽ, റീസെറ്റ് ലിങ്ക് അയച്ചിട്ടുണ്ട്. ഇൻബോക്സും സ്പാമും പരിശോധിക്കുക, ഏറ്റവും പുതിയ ലിങ്ക് ഉപയോഗിക്കുക — അത് 1 മണിക്കൂർ പ്രവർത്തിക്കും.",
+    "Password reset email is not switched on yet. Please try again later.":
+      "പാസ്‌വേഡ് റീസെറ്റ് ഇമെയിൽ ഇതുവരെ ഓണാക്കിയിട്ടില്ല. ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.",
+    "Choose a new password":"പുതിയ പാസ്‌വേഡ് തിരഞ്ഞെടുക്കുക",
+    "This link works once. Set a new password and you will be logged in on this device.":
+      "ഈ ലിങ്ക് ഒരിക്കൽ മാത്രം പ്രവർത്തിക്കും. പുതിയ പാസ്‌വേഡ് സജ്ജമാക്കിയാൽ ഈ ഉപകരണത്തിൽ ലോഗിൻ ആകും.",
+    "Set new password & log in":"പുതിയ പാസ്‌വേഡ് സജ്ജമാക്കി ലോഗിൻ ചെയ്യുക",
+    "Request a new reset link":"പുതിയ റീസെറ്റ് ലിങ്ക് ആവശ്യപ്പെടുക",
+    "Enter a new password of at least 8 characters, twice.":
+      "കുറഞ്ഞത് 8 അക്ഷരങ്ങളുള്ള പുതിയ പാസ്‌വേഡ് രണ്ടുതവണ നൽകുക.",
+    "Passwords do not match — enter the same password twice.":
+      "പാസ്‌വേഡുകൾ ഒത്തുപോകുന്നില്ല — ഒരേ പാസ്‌വേഡ് രണ്ടുതവണ നൽകുക.",
+    "This reset link is invalid or has expired. Request a new one below.":
+      "ഈ റീസെറ്റ് ലിങ്ക് അസാധുവാണ് അല്ലെങ്കിൽ കാലാവധി കഴിഞ്ഞു. താഴെ പുതിയത് ആവശ്യപ്പെടുക.",
+    "Password changed — syncing your boxes ✓":"പാസ്‌വേഡ് മാറ്റി — ബോക്സുകൾ സിങ്ക് ചെയ്യുന്നു ✓",
+    "Welcome mail sent — check your inbox and spam folder.":
+      "സ്വാഗത മെയിൽ അയച്ചു — ഇൻബോക്സും സ്പാം ഫോൾഡറും പരിശോധിക്കുക.",
+    "Account created — welcome mail sent, syncing your boxes ✓":
+      "അക്കൗണ്ട് ഉണ്ടാക്കി — സ്വാഗത മെയിൽ അയച്ചു, ബോക്സുകൾ സിങ്ക് ചെയ്യുന്നു ✓",
     "Logged in as":"ലോഗിൻ ചെയ്തിരിക്കുന്നത്",
     "Keep this device":"ഈ ഉപകരണം നിലനിർത്തുക",
     "Use account data":"അക്കൗണ്ട് ഡാറ്റ ഉപയോഗിക്കുക",
@@ -7286,7 +7364,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      phone and computer share boxes, streak and UPI ID. Where that
      API is not switched on (this preview, GitHub Pages copy), the
      card says so plainly and guest mode carries on untouched.
-     Appearance, language and reminder stay per-device. */
+     Appearance, language and reminder stay per-device.
+     New accounts get a welcome mail; Forgot password emails a
+     single-use reset link (/?reset=TOKEN#settings, 1 hour). The
+     token is captured below and stripped from the address bar at
+     once, so it never sits in history, screenshots or shares.
+     Until the hosted API reports mail is configured, the card
+     keeps the old "keep your password safe" note and hides the
+     Forgot password button instead of promising mail. */
   var sync = {
     available: null,      /* null = checking, true/false after */
     user: null,           /* { email } when logged in */
@@ -7295,11 +7380,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     busy: false,
     applying: false,      /* applying remote data: do not re-push */
     mode: "login",
+    view: "auth",         /* auth | forgot | reset */
+    mailConfigured: null, /* null = unknown yet */
+    resetToken: "",
     timer: null,
     pendingRemote: null,  /* { data, version } awaiting a choice */
     deleteArmed: false,
     deleteTimer: null
   };
+  (function captureResetToken(){
+    var token = "";
+    try {
+      token = new URLSearchParams(location.search).get("reset") || "";
+      if (!token && location.hash.indexOf("reset=") >= 0)
+        token = new URLSearchParams(location.hash.slice(1)).get("reset") || "";
+    } catch(e){}
+    if (/^[A-Za-z0-9_-]{20,128}$/.test(token)){
+      sync.resetToken = token;
+      sync.view = "reset";
+      try { history.replaceState(null, "", "#settings"); } catch(e){}
+    }
+  })();
   function syncMetaSave(){
     save("scp_sync_meta", {
       email: sync.user ? sync.user.email : "",
@@ -7321,22 +7422,47 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         { hour: "numeric", minute: "2-digit" }), "on");
     } else setSyncStatus("Synced ✓", "on");
   }
+  function applyMailUI(){
+    var btn = $("syncForgotBtn"), note = $("syncGuestNote");
+    if (btn) btn.hidden =
+      sync.mode !== "login" || sync.mailConfigured === false;
+    if (note) note.textContent = sync.mailConfigured === false
+      ? "Your current boxes on this device are kept and merged into " +
+        "your account — nothing is lost. There is no password reset " +
+        "yet, so keep your password safe."
+      : "Your current boxes on this device are kept and merged into " +
+        "your account — nothing is lost. New accounts get a welcome " +
+        "mail, and Forgot password emails you a reset link.";
+    if (typeof applyLang === "function") applyLang();
+  }
   function updateSyncUI(){
-    var guest = $("syncGuest"), user = $("syncUser");
+    var guest = $("syncGuest"), user = $("syncUser"),
+        reset = $("syncReset");
     if (!guest || !user) return;
     if (sync.available === false){
       guest.hidden = true; user.hidden = true;
+      if (reset) reset.hidden = sync.view !== "reset";
       setSyncStatus("Sync is not switched on for this copy yet — " +
         "guest mode keeps everything on this device.", "");
       return;
     }
+    if (sync.view === "reset"){
+      guest.hidden = true; user.hidden = true;
+      if (reset) reset.hidden = false;
+      return;
+    }
+    if (reset) reset.hidden = true;
     if (sync.user){
       guest.hidden = true; user.hidden = false;
       $("syncUserEmail").textContent = sync.user.email;
     } else if (sync.available === true){
       guest.hidden = false; user.hidden = true;
+      $("syncModeSeg").hidden = sync.view === "forgot";
+      $("syncForm").hidden = sync.view === "forgot";
+      $("syncForgotForm").hidden = sync.view !== "forgot";
       setSyncStatus("Guest mode — data stays on this device", "");
     }
+    applyMailUI();
   }
   function syncApi(path, opts){
     opts = opts || {};
@@ -7538,6 +7664,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
   document.querySelectorAll("#syncModeSeg button").forEach(function(b){
     b.addEventListener("click", function(){
+      sync.view = "auth";
       sync.mode = b.getAttribute("data-sync-mode") === "register"
         ? "register" : "login";
       document.querySelectorAll("#syncModeSeg button").forEach(function(x){
@@ -7550,6 +7677,124 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       $("syncPassword").autocomplete = sync.mode === "register"
         ? "new-password" : "current-password";
       $("syncErr").textContent = "";
+      updateSyncUI();
+    });
+  });
+  function showForgot(){
+    sync.view = "forgot";
+    sync.available = sync.available === null ? true : sync.available;
+    $("syncForgotEmail").value = $("syncEmail").value.trim();
+    $("syncForgotErr").textContent = "";
+    $("syncForgotMsg").textContent = "";
+    updateSyncUI();
+  }
+  $("syncForgotBtn").addEventListener("click", showForgot);
+  $("syncForgotBackBtn").addEventListener("click", function(){
+    sync.view = "auth";
+    $("syncEmail").value = $("syncForgotEmail").value.trim();
+    updateSyncUI();
+  });
+  $("syncResetNewLinkBtn").addEventListener("click", function(){
+    sync.resetToken = "";
+    sync.user = null;
+    showForgot();
+  });
+  $("syncForgotForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = $("syncForgotEmail").value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      $("syncForgotErr").textContent = "Enter your account email.";
+      $("syncForgotMsg").textContent = "";
+      if (typeof applyLang === "function") applyLang();
+      return;
+    }
+    var btn = $("syncForgotSubmitBtn");
+    btn.disabled = true;
+    $("syncForgotErr").textContent = "";
+    $("syncForgotMsg").textContent = "";
+    syncApi("auth/forgot", { method: "POST", body: { email: email } })
+    .then(function(){
+      btn.disabled = false;
+      sync.mailConfigured = true;
+      /* Same message whether or not the account exists. */
+      $("syncForgotMsg").textContent =
+        "If an account exists for that email, a reset link is on " +
+        "its way. Check your inbox and spam, and use the newest " +
+        "link — it works for 1 hour.";
+      if (typeof applyLang === "function") applyLang();
+    })
+    .catch(function(err){
+      btn.disabled = false;
+      if (err.data && err.data.code === "mail_not_configured"){
+        sync.mailConfigured = false;
+        $("syncForgotErr").textContent =
+          "Password reset email is not switched on yet. " +
+          "Please try again later.";
+        applyMailUI();
+      } else if (err.unavailable){
+        sync.available = false; updateSyncUI();
+      } else {
+        $("syncForgotErr").textContent = err.offline
+          ? "No connection — check your internet and try again."
+          : err.message;
+      }
+      if (typeof applyLang === "function") applyLang();
+    });
+  });
+  $("syncResetForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var password = $("syncResetPassword").value;
+    var confirm = $("syncResetConfirm").value;
+    if (password.length < 8){
+      $("syncResetErr").textContent =
+        "Enter a new password of at least 8 characters, twice.";
+      if (typeof applyLang === "function") applyLang();
+      return;
+    }
+    if (password !== confirm){
+      $("syncResetErr").textContent =
+        "Passwords do not match — enter the same password twice.";
+      if (typeof applyLang === "function") applyLang();
+      return;
+    }
+    var btn = $("syncResetSubmitBtn");
+    btn.disabled = true;
+    $("syncResetErr").textContent = "";
+    syncApi("auth/reset",
+      { method: "POST",
+        body: { token: sync.resetToken, password: password } })
+    .then(function(res){
+      btn.disabled = false;
+      $("syncResetPassword").value = "";
+      $("syncResetConfirm").value = "";
+      sync.resetToken = "";
+      sync.view = "auth";
+      sync.user = { email: res.user.email };
+      sync.available = true;
+      if (typeof res.mailConfigured === "boolean")
+        sync.mailConfigured = res.mailConfigured;
+      sync.version = 0;
+      $("syncWelcomeNote").hidden = true;
+      syncMetaSave(); updateSyncUI();
+      toast("Password changed — syncing your boxes ✓");
+      pullSync();
+    })
+    .catch(function(err){
+      btn.disabled = false;
+      if (err.data && err.data.code === "invalid_reset_link"){
+        $("syncResetErr").textContent =
+          "This reset link is invalid or has expired. " +
+          "Request a new one below.";
+      } else if (err.unavailable){
+        sync.available = false; updateSyncUI();
+        $("syncResetErr").textContent =
+          "Sync is not switched on for this copy yet — " +
+          "guest mode keeps everything on this device.";
+      } else {
+        $("syncResetErr").textContent = err.offline
+          ? "No connection — check your internet and try again."
+          : err.message;
+      }
       if (typeof applyLang === "function") applyLang();
     });
   });
@@ -7574,10 +7819,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       $("syncPassword").value = "";
       sync.user = { email: res.user.email };
       sync.available = true;
+      if (typeof res.mailConfigured === "boolean")
+        sync.mailConfigured = res.mailConfigured;
       sync.version = 0;
+      var welcomed = sync.mode === "register" &&
+        res.welcomeEmail === "sent";
+      $("syncWelcomeNote").hidden = !welcomed;
       syncMetaSave(); updateSyncUI();
       toast(sync.mode === "register"
-        ? "Account created — syncing your boxes ✓"
+        ? (welcomed
+            ? "Account created — welcome mail sent, syncing your boxes ✓"
+            : "Account created — syncing your boxes ✓")
         : "Logged in — syncing your boxes ✓");
       pullSync();
     })
@@ -7600,6 +7852,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       .catch(function(){})
       .then(function(){
         sync.user = null; sync.version = 0; sync.dirty = false;
+        $("syncWelcomeNote").hidden = true;
         clearSyncConflict(); syncMetaSave(); updateSyncUI();
         toast("Logged out — guest mode, boxes stay on this device");
       });
@@ -7625,6 +7878,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       .catch(function(){})
       .then(function(){
         sync.user = null; sync.version = 0; sync.dirty = false;
+        $("syncWelcomeNote").hidden = true;
         clearSyncConflict(); syncMetaSave(); updateSyncUI();
         toast("Account deleted — guest mode, boxes stay on this device");
       });
@@ -7637,6 +7891,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!document.hidden && sync.user && !sync.pendingRemote) pullSync();
   });
   function initSync(){
+    if (sync.view === "reset"){
+      updateSyncUI();
+      if (typeof go === "function") go("settings");
+    }
     if (document.documentElement.dataset.hatchView === "widget" ||
         location.protocol === "file:"){
       sync.available = false; updateSyncUI(); return;
@@ -7646,6 +7904,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (meta && meta.lastSync) sync.lastSync = meta.lastSync;
     syncApi("auth/me").then(function(res){
       sync.available = true;
+      if (typeof res.mailConfigured === "boolean")
+        sync.mailConfigured = res.mailConfigured;
       if (res.user){
         sync.user = { email: res.user.email };
         updateSyncUI();
@@ -7950,7 +8210,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      once. Scoped strictly to this app's folder — a root-scope or
      foreign registration (e.g. an embedding host's) is untouched,
      and every step is guarded so previews keep working. */
-  var SW_BUILD = "2026-12-27-loginsync";
+  var SW_BUILD = "2026-12-27-welcome-reset";
   function registerSW(){
     try {
       var reg = navigator.serviceWorker.register(
