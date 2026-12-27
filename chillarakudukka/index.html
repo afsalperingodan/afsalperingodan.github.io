@@ -4113,6 +4113,214 @@ window.KUDUKA_IMAGES = {
   html.swipe-animating #bottomBar,
   html.swipe-animating .actionbar{pointer-events:none}
   @media print{.swipe-peek{display:none !important}}
+
+  /* ===== Tablet / iPad layout (2026-12-27) =====
+     Tablets used to fall between the two layouts: portrait iPads
+     (744–834px) got the narrow 560px phone column with huge empty
+     sides, and landscape (1024–1180px) got the desktop layout
+     squeezed. Now there is a real tablet layout in both
+     orientations, same design, same buttons, every page:
+     portrait uses the full width — total + stats on one row,
+     Sheet card tall on the left with Streak and Save stacked
+     beside it, two-column Sheet / Pay / Settings, and a wider
+     bottom capsule with icon + label on every button. Landscape
+     keeps the desktop top capsule, tuned to the narrower width
+     so the dashboard still fits one screen. Phones (html.is-phone
+     or under 700px) and desktop (1200px+) are untouched. */
+  @media(min-width:700px) and (max-width:899px){
+    html:not(.is-phone) main{
+      max-width:920px;padding:28px 34px
+        calc(112px + var(--bottom-padding,0px))}
+    html:not(.is-phone) main>.mobile-brand{
+      height:50px;min-height:50px;margin:0 0 22px;gap:13px}
+    html:not(.is-phone) .mobile-brand .logo{
+      width:50px;height:50px;flex-basis:50px}
+    html:not(.is-phone) .mobile-brand .mobile-brand-name{font-size:18px}
+    html:not(.is-phone) .mobile-brand .brand-sub{font-size:11.5px}
+    html:not(.is-phone) h1.page-title{font-size:40px;margin:2px 0 6px}
+    html:not(.is-phone) .page-sub{font-size:15px;margin:0 0 20px}
+    html:not(.is-phone) .btn{min-height:52px;padding:0 24px;font-size:15.5px}
+
+    /* Bottom capsule: wider, icon + label on all four buttons */
+    html:not(.is-phone) #bottomBar{
+      width:min(580px,calc(100% - 64px)) !important;
+      height:60px !important;padding:6px !important;
+      bottom:calc(16px + var(--bottom-padding,0px))}
+    html:not(.is-phone) #bottomBar::before{
+      left:6px !important;top:6px !important;
+      width:calc((100% - 18px)/4) !important;height:46px !important}
+    html:not(.is-phone) #bottomBar button{
+      height:46px !important;min-height:46px !important;
+      gap:7px !important;font-size:13.5px !important}
+    html:not(.is-phone) #bottomBar button svg{
+      width:20px !important;height:20px !important;flex:0 0 20px !important}
+    html:not(.is-phone) #bottomBar .nav-label{
+      position:static;width:auto;height:auto;clip-path:none;
+      opacity:1 !important;transform:none;overflow:visible}
+    html[data-lang="ml"]:not(.is-phone) #bottomBar button{font-size:12px !important}
+    html:not(.is-phone) body::after{
+      height:calc(128px + var(--bottom-padding,0px))}
+    html:not(.is-phone) .actionbar,html:not(.is-phone) .install-banner{
+      left:34px;right:34px;
+      bottom:calc(88px + var(--bottom-padding,0px))}
+    html:not(.is-phone) .install-banner{left:auto;width:420px}
+    html:not(.is-phone) .toast{
+      bottom:calc(172px + var(--bottom-padding,0px))}
+
+    /* Dashboard: total + stats one row, cards in two columns */
+    html:not(.is-phone) .dash-top{
+      display:grid;grid-template-columns:1.2fr 1fr;
+      gap:28px;align-items:end}
+    html:not(.is-phone) .total-wrap{gap:18px;padding-top:2px}
+    html:not(.is-phone) #page-dashboard .total{font-size:52px}
+    html:not(.is-phone) .mascot{flex-basis:110px;width:110px}
+    html:not(.is-phone) .mascot-badge{width:110px;height:110px}
+    html:not(.is-phone) .mascot-cap{
+      width:110px;max-width:110px;font-size:12.5px}
+    html:not(.is-phone) .stats{
+      margin:0;padding:6px 0 14px;gap:0;
+      border-top:0;border-bottom:0;align-items:start}
+    html:not(.is-phone) .stat{padding:2px 20px;gap:5px}
+    html:not(.is-phone) .stat:first-child{padding-left:20px}
+    html:not(.is-phone) .stat:last-child{padding-right:2px}
+    html:not(.is-phone) .stat .num{font-size:48px}
+    html:not(.is-phone) .stat .cap{font-size:14px}
+    html:not(.is-phone) .cards{
+      grid-template-columns:1fr 1fr;
+      grid-template-areas:"sheet streak" "sheet save";
+      grid-template-rows:1fr 1fr;
+      gap:18px;margin-top:22px;align-items:stretch}
+    html:not(.is-phone) .sheet-col{grid-area:sheet}
+    html:not(.is-phone) .card-streak{grid-area:streak}
+    html:not(.is-phone) .card-save{grid-area:save}
+    html:not(.is-phone) .card{padding:26px;border-radius:30px;min-height:0}
+    html:not(.is-phone) .card-streak .flame{
+      top:24px;right:24px;width:30px;height:30px}
+    html:not(.is-phone) .streak-big{font-size:64px;margin-top:16px}
+    html:not(.is-phone) .streak-motivate{font-size:15.5px;margin-top:12px}
+    html:not(.is-phone) .card-streak .week{
+      margin-top:auto;padding-top:20px;gap:7px}
+    html:not(.is-phone) .card-streak .week .wdot{max-width:38px}
+    html:not(.is-phone) #page-dashboard .card-sheet .dots{
+      width:min(96%,330px);gap:8px;margin:auto}
+    html:not(.is-phone) .sheet-count{font-size:42px;padding-top:18px}
+    html:not(.is-phone) .save-sub{font-size:15.5px}
+    html:not(.is-phone) .save-form{
+      margin-top:auto;padding-top:20px;gap:10px}
+    html:not(.is-phone) .save-input{min-height:58px;padding:0 16px}
+    html:not(.is-phone) .find-btn{
+      min-height:58px;padding-left:16px;gap:9px;font-size:14.5px}
+    html:not(.is-phone) .find-arrow{width:40px;height:40px;flex-basis:40px}
+    html:not(.is-phone) .surprise-btn{min-height:56px;padding:15px}
+    html:not(.is-phone) .save-selected{margin-top:18px;padding:20px}
+
+    /* Sheet page: graph + recent beside the boxes */
+    html:not(.is-phone) #page-sheet .sheet-layout{
+      display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+      gap:18px;align-items:start}
+    html:not(.is-phone) #page-sheet .sheet-side{
+      position:sticky;top:24px;gap:18px}
+    html:not(.is-phone) #page-sheet .chart-card{
+      padding:18px 20px 16px;border-radius:24px}
+    html:not(.is-phone) #page-sheet .chart-summary{font-size:25px;margin-top:8px}
+    html:not(.is-phone) #page-sheet .chart-bars{min-height:148px;margin-top:10px}
+    html:not(.is-phone) #page-sheet .chart-bars::before{top:44px}
+    html:not(.is-phone) #page-sheet .chart-bar{
+      height:calc(var(--bh,5)*1.6px);max-width:30px}
+    html:not(.is-phone) #page-sheet .recent-card{
+      padding:18px 20px 14px;border-radius:24px}
+    html:not(.is-phone) #page-sheet .segmented{width:100%;margin-bottom:14px}
+    html:not(.is-phone) .grid{grid-template-columns:repeat(10,1fr);gap:6px}
+    html:not(.is-phone) .box{height:46px;min-height:46px;padding:2px 3px}
+    html:not(.is-phone) .box .bamt{font-size:13.5px}
+
+    /* Pay: amount and QR side by side */
+    html:not(.is-phone) .pay-layout{
+      grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+    html:not(.is-phone) .pay-card,html:not(.is-phone) .qr-card{
+      padding:28px;border-radius:30px}
+    html:not(.is-phone) .pay-amt{font-size:72px}
+    html:not(.is-phone) .qr-box canvas,html:not(.is-phone) .qr-box img{
+      width:240px;height:240px}
+
+    /* Settings: two columns of groups */
+    html:not(.is-phone) .set-grid{grid-template-columns:1fr 1fr;gap:0 24px}
+    html:not(.is-phone) #page-settings .set-section{margin-bottom:24px}
+    html:not(.is-phone) #page-settings .set-row{padding:15px 18px;gap:14px}
+    html:not(.is-phone) #page-settings .set-row + .set-row::before,
+    html:not(.is-phone) #page-settings .set-row + input + .set-row::before{
+      left:74px}
+    html:not(.is-phone) #page-settings .set-icon{
+      flex-basis:42px;width:42px;height:42px}
+    html:not(.is-phone) #page-settings .set-icon svg{width:21px;height:21px}
+    html:not(.is-phone) #page-settings .set-heading{margin:0 16px 8px}
+    html:not(.is-phone) #page-settings .set-foot{margin:8px 16px 0}
+    html:not(.is-phone) #page-settings .theme-seg button{min-height:44px}
+    html:not(.is-phone) .form-card,html:not(.is-phone) .appearance-card,
+    html:not(.is-phone) .install-card,html:not(.is-phone) .danger{
+      max-width:none}
+
+    /* Guide + popups sized for the bigger screen */
+    html:not(.is-phone) .guide-wrap{max-width:820px}
+    html:not(.is-phone) .guide-plans{grid-template-columns:repeat(3,1fr)}
+    html:not(.is-phone) .gd-cards{grid-template-columns:repeat(3,1fr)}
+    html:not(.is-phone) .gd-dots{width:85%}
+    html:not(.is-phone) .guide-moods{grid-template-columns:repeat(7,1fr)}
+    html:not(.is-phone) .sheet{
+      left:50%;right:auto;width:520px;margin-left:-260px;
+      bottom:36px;border-radius:28px;
+      padding:26px 24px calc(24px + var(--bottom-padding,0px))}
+    html:not(.is-phone) .intro-card{
+      max-width:500px;padding:30px 30px 24px;border-radius:30px}
+    html:not(.is-phone) .intro-logo{width:84px;height:84px}
+    html:not(.is-phone) .intro-card h2{font-size:26px}
+    html:not(.is-phone) .cal-card{max-width:480px;padding:24px 22px 20px}
+    html:not(.is-phone) .cal-nav h2{font-size:24px}
+    html:not(.is-phone) .cal-day{font-size:15px}
+    html:not(.is-phone) .award-card{max-width:460px}
+    html:not(.is-phone) .award-kuduka{width:172px}
+    html:not(.is-phone) .award-badge{width:208px;padding:52px 16px 40px}
+    html:not(.is-phone) .award-days{font-size:82px}
+    html:not(.is-phone) .award-card h2{font-size:36px;margin-top:30px}
+  }
+
+  /* Landscape tablet (iPad 1024–1180 wide): desktop shell, tuned */
+  @media(min-width:900px) and (max-width:1199px){
+    html:not(.is-phone) main,
+    html:not(.is-phone) main:has(>#page-dashboard.active),
+    html:not(.is-phone) main:has(>#page-dashboard.active .save-selected:not([hidden])){
+      padding-left:32px;padding-right:32px}
+    html:not(.is-phone) .brand,
+    html:not(.is-phone) body:has(#page-dashboard.active) .brand{left:32px}
+    html:not(.is-phone) .sidebar,
+    html:not(.is-phone) body:has(#page-dashboard.active) .sidebar{right:32px}
+    html:not(.is-phone) .actionbar{left:32px;right:32px}
+    html:not(.is-phone) .install-banner{right:32px}
+    html:not(.is-phone) .dash-top{gap:24px}
+    html:not(.is-phone) .stat{padding:2px 18px}
+    html:not(.is-phone) .stat:first-child{padding-left:18px}
+    html:not(.is-phone) .stat .num{font-size:44px}
+    html:not(.is-phone) .stat .cap{font-size:13.5px}
+    html:not(.is-phone) #page-dashboard .cards{gap:16px}
+    html:not(.is-phone) #page-dashboard .card{padding:24px}
+    html:not(.is-phone) #page-dashboard .card-sheet .dots{
+      width:min(92%,26dvh);gap:7.5px}
+    html:not(.is-phone) #page-sheet .sheet-layout{
+      grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:18px}
+    html:not(.is-phone) #page-sheet .box{height:46px;min-height:46px}
+    html:not(.is-phone) #page-sheet .box .bamt{font-size:13.5px}
+    html:not(.is-phone) .pay-layout{gap:18px}
+    html:not(.is-phone) .pay-card,html:not(.is-phone) .qr-card{padding:28px}
+    html:not(.is-phone) #page-settings .set-grid{gap:0 24px}
+    html:not(.is-phone) .guide-wrap{max-width:860px}
+  }
+
+  /* Big tablet landscape (iPad Pro 12.9", 1366 wide, touch):
+     desktop already fits — just a touch more air in the cards */
+  @media(min-width:1200px) and (max-width:1400px) and (pointer:coarse){
+    html:not(.is-phone) #page-dashboard .cards{gap:18px}
+    html:not(.is-phone) #page-sheet .box{height:48px;min-height:48px}
+  }
 </style>
 </head>
 <body>
@@ -7219,8 +7427,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var units = 0;
     /* dot-matrix glyphs: digit ~0.82em wide, comma ~0.53em, plus margin */
     text.split("").forEach(function(ch){ units += (ch === ",") ? 0.56 : 0.85; });
-    var phone = document.documentElement.classList.contains("is-phone") || window.innerWidth < 900;
-    var cap = phone ? 50 : Math.min(76, Math.max(56, Math.round(window.innerHeight * 0.09)));
+    var phone = document.documentElement.classList.contains("is-phone") || window.innerWidth < 700;
+    var cap = phone ? 50 : (window.innerWidth < 900 ? 64 :
+      Math.min(76, Math.max(56, Math.round(window.innerHeight * 0.09))));
     el.style.fontSize = Math.max(30, Math.min(cap, Math.floor(width / units))) + "px";
   }
   var fitTimer = null;
