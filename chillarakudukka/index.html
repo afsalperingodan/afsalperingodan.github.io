@@ -1085,7 +1085,9 @@ window.KUDUKA_IMAGES = {
   html[data-hatch-view="widget"] .scrim,
   html[data-hatch-view="widget"] .sheet,
   html[data-hatch-view="widget"] .toast,
-  html[data-hatch-view="widget"] .install-banner{display:none !important}
+  html[data-hatch-view="widget"] .install-banner,
+  html[data-hatch-view="widget"] .cal-scrim,
+  html[data-hatch-view="widget"] .award-scrim{display:none !important}
   html[data-hatch-view="widget"] .widget{
     --w-ink:#111110;--w-muted:#7c7c78;--w-dot:#d3d3cf;--w-done:#f04a23;
     display:flex;flex-direction:column;align-items:stretch;gap:8px;
@@ -3016,8 +3018,95 @@ window.KUDUKA_IMAGES = {
     .award-card,.award-kuduka,.award-confetti i{animation:none}
   }
 
+
+  /* ===== Streak calendar popup =====
+     Tapping the red Streak card opens a month calendar (no new
+     page): red = saved, grey ring = missed, dashed = freeze day,
+     ring = today. Prev/next month (and swipe) go back to the
+     first save; tapping a day shows its date, amount and status. */
+  body.cal-open{overflow:hidden}
+  .card-streak{cursor:pointer}
+  .card-streak:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+  .streak-cal-hint{position:absolute;right:18px;bottom:7px;display:inline-flex;
+    align-items:center;gap:5px;font-size:11px;font-weight:650;
+    color:rgba(255,255,255,.9);pointer-events:none}
+  .streak-cal-hint svg{width:13px;height:13px}
+  .cal-scrim{position:fixed;inset:0;z-index:71;background:rgba(10,10,10,.55);
+    display:flex;align-items:center;justify-content:center;
+    padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .cal-card{background:var(--white);color:var(--ink);border-radius:28px;
+    width:100%;max-width:440px;max-height:calc(100dvh - 44px);overflow:auto;
+    padding:24px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.28);
+    animation:introIn .26s ease}
+  .cal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .cal-kicker{color:var(--red-dark);font-weight:700;padding-top:12px}
+  html[data-theme="dark"] .cal-kicker{color:#ff8a66}
+  .cal-close{width:44px;height:44px;flex:0 0 44px;border-radius:50%;
+    background:var(--card);color:var(--ink);font-size:17px;
+    display:flex;align-items:center;justify-content:center}
+  .cal-nav{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .cal-nav h2{flex:1;min-width:0;text-align:center;font-size:24px;line-height:1.15;
+    margin:0;font-weight:750;letter-spacing:-.01em}
+  .cal-arrow{width:44px;height:44px;flex:0 0 44px;border-radius:50%;
+    background:var(--card);color:var(--ink);font-size:23px;line-height:1;
+    display:flex;align-items:center;justify-content:center}
+  .cal-arrow[disabled]{opacity:.32;pointer-events:none}
+  .cal-close:focus-visible,.cal-arrow:focus-visible,.cal-day:focus-visible,
+  .cal-today-btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+  .cal-sub{text-align:center;color:var(--muted);font-size:14px;
+    margin:8px 0 0;min-height:20px}
+  .cal-today-row{text-align:center;margin-top:8px}
+  .cal-today-btn{color:var(--red-dark);background:#fff3ef;font-weight:700;
+    font-size:13.5px;padding:7px 16px;border-radius:999px;min-height:36px}
+  html[data-theme="dark"] .cal-today-btn{color:#ff8a66;background:#33201a}
+  .cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;
+    margin-top:16px;text-align:center;font-size:11px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+  .cal-blank{aspect-ratio:1}
+  .cal-day{aspect-ratio:1;min-height:0;padding:0;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:2px;font-size:15px;font-weight:600;color:var(--ink);background:var(--card)}
+  .cal-day .cal-dot{width:5px;height:5px;border-radius:50%;background:transparent}
+  .cal-day.saved{background:var(--red);color:#fff;font-weight:750}
+  .cal-day.saved .cal-dot{background:#fff}
+  .cal-day.missed{background:transparent;color:var(--muted);
+    box-shadow:inset 0 0 0 1.5px var(--line)}
+  .cal-day.missed .cal-dot{background:var(--muted);opacity:.55}
+  .cal-day.freeze{background:rgba(240,74,35,.10);color:var(--red-dark);
+    border:2px dashed rgba(240,74,35,.65)}
+  html[data-theme="dark"] .cal-day.freeze{color:#ff8a66}
+  .cal-day.freeze .cal-dot{background:var(--red)}
+  .cal-day.future,.cal-day.before{background:transparent;color:var(--muted);opacity:.45}
+  .cal-day.is-today{outline:2px solid var(--ink);outline-offset:2px}
+  .cal-day.selected{outline:2.5px solid var(--red);outline-offset:2px}
+  .cal-detail{margin-top:16px;background:var(--card);border-radius:16px;
+    padding:13px 16px;font-size:14.5px;line-height:1.45;text-align:center;
+    min-height:48px;display:flex;align-items:center;justify-content:center}
+  .cal-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;
+    margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .cal-legend span{display:inline-flex;align-items:center;gap:6px}
+  .cal-swatch{width:14px;height:14px;border-radius:50%;display:inline-block;flex:0 0 14px}
+  .cal-swatch.sw-saved{background:var(--red)}
+  .cal-swatch.sw-missed{box-shadow:inset 0 0 0 1.5px var(--line)}
+  .cal-swatch.sw-freeze{background:rgba(240,74,35,.10);
+    border:2px dashed rgba(240,74,35,.65)}
+  .cal-swatch.sw-today{background:var(--card);outline:2px solid var(--ink);
+    outline-offset:1px}
+  .cal-stats{margin-top:12px;text-align:center;font-size:13.5px;
+    font-weight:650;color:var(--ink)}
+  @media(max-width:899px){
+    .cal-card{padding:20px 16px 16px;border-radius:26px}
+    .cal-nav h2{font-size:21px}
+    .cal-day{font-size:14px}
+  }
+  html.is-phone .cal-card{padding:20px 16px 16px;border-radius:26px}
+  html.is-phone .cal-nav h2{font-size:21px}
+  html.is-phone .cal-day{font-size:14px}
+  @media(prefers-reduced-motion:reduce){.cal-card{animation:none}}
+
   .confetti-canvas{position:fixed;inset:0;z-index:95;pointer-events:none}
-  @media print{.intro-scrim,.confetti-canvas,.award-scrim{display:none !important}}
+  @media print{.intro-scrim,.confetti-canvas,.award-scrim,.cal-scrim{display:none !important}}
 
   /* ===== Navigation: simple white capsule, fixed equal slots =====
      One floating white capsule, exactly the same width, height and
@@ -3937,7 +4026,7 @@ window.KUDUKA_IMAGES = {
         </div>
       </div>
       <div class="cards">
-        <div class="card card-streak">
+        <div class="card card-streak" id="streakCard" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Streak — tap to see your streak calendar" title="Tap to see your streak calendar">
           <div class="label">Streak</div>
           <svg class="flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.2-.6 4.9-1.9 6.4C8.9 9.8 8 11.1 8 12.7a4 4 0 0 0 8 0c0-1-.4-1.9-.9-2.7-.3 1-.9 1.7-1.8 2.1.3-2.9-.4-6.6-1.3-10.1zM12 22a7 7 0 0 1-7-7c0-2.4 1.2-4.3 2.5-6C9 7.3 10.4 5.6 10.6 3c2.9 1.6 4.4 4 4.9 6.6.5-.5.9-1.2 1.1-2 1.5 1.9 2.4 4.3 2.4 7.4a7 7 0 0 1-7 7z"/></svg>
           <div class="streak-msg" id="streakMsg">Not saved yet today</div>
@@ -3950,6 +4039,7 @@ window.KUDUKA_IMAGES = {
             <span class="pill-chev" aria-hidden="true">›</span>
           </button>
           <div class="week" id="weekDots"></div>
+          <span class="streak-cal-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar ›</span>
         </div>
         <div class="sheet-col">
           <div class="card card-sheet" id="sheetCard" title="Open the sheet">
@@ -4586,6 +4676,12 @@ window.KUDUKA_IMAGES = {
                 (then every 25) and kuduka throws you an award — happy face,
                 day count and confetti. It stays on the dashboard until the
                 day ends, and you can share it as an Instagram story image.</div></div>
+            <div class="guide-row"><div class="k">Streak calendar</div>
+              <div class="v">Tap the red <b>Streak</b> card and a calendar pops
+                up — no new page. Red days are saved, grey rings are missed,
+                dashed days are freeze days. Use the arrows (or swipe) to go
+                back month by month to your first save, and tap any date to
+                see what you saved that day.</div></div>
             <div class="guide-row"><div class="k">Day circles</div>
               <div class="v">The seven day circles sit inside the red
                 <b>Streak</b> card on the dashboard — however long the streak
@@ -5209,6 +5305,35 @@ window.KUDUKA_IMAGES = {
   </div>
 </div>
 
+
+<!-- Streak calendar: tap the red Streak card. Month view of saved /
+     missed / freeze days, back to the first save — no new page. -->
+<div class="cal-scrim" id="streakCalScrim" hidden>
+  <div class="cal-card" id="streakCalCard" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+    <div class="cal-top">
+      <div class="label cal-kicker">Streak calendar</div>
+      <button class="cal-close" id="calCloseBtn" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="cal-nav">
+      <button class="cal-arrow" id="calPrevBtn" type="button" aria-label="Previous month">‹</button>
+      <h2 id="calTitle">Streak calendar</h2>
+      <button class="cal-arrow" id="calNextBtn" type="button" aria-label="Next month">›</button>
+    </div>
+    <p class="cal-sub" id="calSub"></p>
+    <div class="cal-today-row"><button class="cal-today-btn" id="calTodayBtn" type="button" hidden>Back to today</button></div>
+    <div class="cal-week" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-detail" id="calDetail" aria-live="polite"></div>
+    <div class="cal-legend">
+      <span><i class="cal-swatch sw-saved"></i>Saved</span>
+      <span><i class="cal-swatch sw-missed"></i>Missed</span>
+      <span><i class="cal-swatch sw-freeze"></i>Freeze</span>
+      <span><i class="cal-swatch sw-today"></i>Today</span>
+    </div>
+    <p class="cal-stats" id="calStats"></p>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* QR Code Generator for JavaScript (qrcode-generator 1.4.4, MIT, Kazuhiko Arase) — inlined */
@@ -5359,12 +5484,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var earliest = dates[0];
     var d = new Date(); d.setHours(0, 0, 0, 0);
     if (!set[todayStr(d)]) d.setDate(d.getDate() - 1);
-    var lastFreeze = null;
+    var lastFreeze = null, segmentFirstSave = null;
     for (var guard = 0; guard < 500; guard++){
       var key = todayStr(d);
       if (key < earliest) break;
       if (set[key]){
         info.days++;
+        segmentFirstSave = key;
       } else {
         if (lastFreeze && Math.round((lastFreeze - d) / 86400000) < 7) break;
         lastFreeze = new Date(d);
@@ -5372,7 +5498,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       d.setDate(d.getDate() - 1);
     }
-    if (!info.days) info.freezes = []; /* a freeze only counts if it bridged to a save */
+    /* A freeze only counts if it bridged two saves in this streak:
+       a missed day just before a restart is a missed day, not a
+       freeze (the streak calendar shows it grey, like the week dots). */
+    if (!info.days || !segmentFirstSave) info.freezes = [];
+    else info.freezes = info.freezes.filter(function(k){
+      return k > segmentFirstSave;
+    });
     var y = new Date(); y.setDate(y.getDate() - 1);
     info.freezeYesterday = info.freezes.indexOf(todayStr(y)) >= 0;
     if (info.freezes.length){
@@ -6203,7 +6335,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   }
   document.querySelectorAll("[data-streak-award-pill]").forEach(function(pill){
-    pill.addEventListener("click", function(){
+    pill.addEventListener("click", function(e){
+      e.stopPropagation(); /* the pill opens the award, not the calendar */
       var award = awardToday();
       if (award) openStreakAward(award);
     });
@@ -6217,6 +6350,215 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && !$("awardScrim").hidden) closeStreakAward();
   });
+  /* ---------- streak calendar popup ----------
+     Tap the red Streak card: a month calendar pops up (no new
+     page) showing saved / missed / freeze days with dates, back
+     to the first save. Freeze days and the best streak are worked
+     out with the same rule as streakInfo(): one missed day bridges
+     a streak if freezes sit at least 7 days apart. */
+  var calState = { year: 0, month: 0, selected: null, lastFocus: null };
+  function calLocale(){
+    return (typeof lang !== "undefined" && lang === "ml") ? "ml-IN" : "en-IN";
+  }
+  function dayAmounts(){
+    var map = {};
+    Object.keys(state.marked).forEach(function(k){
+      var d = state.marked[k];
+      if (!map[d]) map[d] = { sum: 0, count: 0 };
+      map[d].sum += Number(k); map[d].count++;
+    });
+    return map;
+  }
+  function streakHistory(){
+    var set = savedDates();
+    var dates = Object.keys(set).filter(function(k){
+      return k <= todayStr();
+    }).sort();
+    var out = { first: dates.length ? dates[0] : null,
+                totalSaveDays: dates.length, best: 0, freezes: {} };
+    if (!dates.length) return out;
+    var d = parseDateStr(dates[0]);
+    var end = new Date(); end.setHours(0, 0, 0, 0);
+    if (!set[todayStr(end)]) end.setDate(end.getDate() - 1);
+    var run = 0, lastFreeze = null, pending = null;
+    while (d <= end){
+      var key = todayStr(d);
+      if (set[key]){
+        run++;
+        if (run > out.best) out.best = run;
+        if (pending){ out.freezes[pending] = true; pending = null; }
+      } else if (run > 0 && !pending &&
+                 (!lastFreeze ||
+                  Math.round((d - lastFreeze) / 86400000) >= 7)){
+        pending = key; lastFreeze = new Date(d);
+      } else {
+        run = 0; pending = null; lastFreeze = null;
+      }
+      d.setDate(d.getDate() + 1);
+    }
+    /* Missed yesterday, today still pending: that is the freeze day
+       the card is showing, so the calendar shows it too. */
+    if (pending && !set[todayStr()]) out.freezes[pending] = true;
+    streakInfo().freezes.forEach(function(k){ out.freezes[k] = true; });
+    if (streakDays() > out.best) out.best = streakDays();
+    return out;
+  }
+  function calDayStatus(key, hist, set){
+    if (set[key]) return "saved";
+    if (hist.freezes[key]) return "freeze";
+    if (key === todayStr()) return "today";
+    if (key > todayStr()) return "future";
+    if (hist.first && key >= hist.first) return "missed";
+    return "before";
+  }
+  function calDetailText(key, hist, amounts, set){
+    var date = parseDateStr(key);
+    var label = date.toLocaleDateString(calLocale(),
+      { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    var status = calDayStatus(key, hist, set);
+    if (status === "saved"){
+      var a = amounts[key];
+      return label + " — Saved ₹" + fmt(a.sum) + " · " + a.count +
+             (a.count === 1 ? " box" : " boxes");
+    }
+    if (status === "freeze") return label + " — Freeze day · streak kept";
+    if (status === "missed") return label + " — Missed · no box saved";
+    if (status === "today")
+      return label + " — Not saved yet today";
+    if (status === "future") return label + " — Coming up";
+    return label + " — Before your first save";
+  }
+  function renderStreakCal(){
+    var hist = streakHistory(), amounts = dayAmounts(), set = savedDates();
+    var now = new Date();
+    var view = new Date(calState.year, calState.month, 1);
+    var thisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    var firstMonth = hist.first
+      ? new Date(parseDateStr(hist.first).getFullYear(),
+                 parseDateStr(hist.first).getMonth(), 1)
+      : thisMonth;
+    $("calTitle").textContent = view.toLocaleDateString(calLocale(),
+      { month: "long", year: "numeric" });
+    $("calPrevBtn").disabled = view <= firstMonth;
+    $("calNextBtn").disabled = view >= thisMonth;
+    $("calTodayBtn").hidden = view >= thisMonth;
+    var daysInMonth = new Date(calState.year, calState.month + 1, 0).getDate();
+    var monthSave = 0, monthSum = 0;
+    for (var i = 1; i <= daysInMonth; i++){
+      var k = todayStr(new Date(calState.year, calState.month, i));
+      if (amounts[k]){ monthSave++; monthSum += amounts[k].sum; }
+    }
+    $("calSub").textContent = monthSave
+      ? monthSave + (monthSave === 1 ? " save day" : " save days") +
+        " · ₹" + fmt(monthSum) + " saved this month"
+      : "No saves this month yet";
+    var html = "";
+    var blanks = (view.getDay() + 6) % 7; /* Monday first */
+    for (var b = 0; b < blanks; b++) html += '<span class="cal-blank"></span>';
+    for (var day = 1; day <= daysInMonth; day++){
+      var date = new Date(calState.year, calState.month, day);
+      var key = todayStr(date);
+      var status = calDayStatus(key, hist, set);
+      var cls = "cal-day " + (status === "today" ? "today-pending" : status) +
+        (key === todayStr() ? " is-today" : "") +
+        (key === calState.selected ? " selected" : "");
+      var aria = calDetailText(key, hist, amounts, set);
+      html += '<button type="button" class="' + cls + '" data-cal-date="' +
+        key + '" aria-label="' + aria + '" title="' + aria + '">' +
+        '<span>' + day + '</span><span class="cal-dot"></span></button>';
+    }
+    $("calGrid").innerHTML = html;
+    $("calDetail").textContent = calState.selected
+      ? calDetailText(calState.selected, hist, amounts, set)
+      : "Tap a day to see its details.";
+    var cur = streakDays();
+    $("calStats").textContent = hist.totalSaveDays
+      ? "Current streak " + cur + (cur === 1 ? " day" : " days") +
+        " · Best " + hist.best + (hist.best === 1 ? " day" : " days") +
+        " · " + hist.totalSaveDays +
+        (hist.totalSaveDays === 1 ? " save day" : " save days")
+      : "Save your first box to start your streak.";
+    if (typeof applyLang === "function") applyLang();
+  }
+  function calMoveMonth(delta){
+    var view = new Date(calState.year, calState.month + delta, 1);
+    var now = new Date();
+    var thisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+    if (view > thisMonth) return;
+    var hist = streakHistory();
+    if (hist.first){
+      var fp = parseDateStr(hist.first);
+      if (view < new Date(fp.getFullYear(), fp.getMonth(), 1)) return;
+    } else if (view < thisMonth) return;
+    calState.year = view.getFullYear();
+    calState.month = view.getMonth();
+    calState.selected =
+      (view.getFullYear() === now.getFullYear() &&
+       view.getMonth() === now.getMonth()) ? todayStr() : null;
+    renderStreakCal();
+  }
+  function openStreakCal(){
+    var now = new Date();
+    calState.year = now.getFullYear();
+    calState.month = now.getMonth();
+    calState.selected = todayStr();
+    calState.lastFocus = document.activeElement;
+    renderStreakCal();
+    $("streakCalScrim").hidden = false;
+    document.body.classList.add("cal-open");
+    $("calCloseBtn").focus({ preventScroll: true });
+  }
+  function closeStreakCal(){
+    $("streakCalScrim").hidden = true;
+    document.body.classList.remove("cal-open");
+    var card = $("streakCard");
+    if (card) card.focus({ preventScroll: true });
+  }
+  $("streakCard").addEventListener("click", openStreakCal);
+  $("streakCard").addEventListener("keydown", function(e){
+    if (e.target !== $("streakCard")) return; /* award pill keeps its key */
+    if (e.key === "Enter" || e.key === " "){
+      e.preventDefault(); openStreakCal();
+    }
+  });
+  $("calCloseBtn").addEventListener("click", closeStreakCal);
+  $("calPrevBtn").addEventListener("click", function(){ calMoveMonth(-1); });
+  $("calNextBtn").addEventListener("click", function(){ calMoveMonth(1); });
+  $("calTodayBtn").addEventListener("click", function(){
+    var now = new Date();
+    calState.year = now.getFullYear();
+    calState.month = now.getMonth();
+    calState.selected = todayStr();
+    renderStreakCal();
+  });
+  $("calGrid").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-cal-date]") : null;
+    if (!btn) return;
+    calState.selected = btn.getAttribute("data-cal-date");
+    renderStreakCal();
+  });
+  $("streakCalScrim").addEventListener("click", function(e){
+    if (e.target === $("streakCalScrim")) closeStreakCal();
+  });
+  document.addEventListener("keydown", function(e){
+    if ($("streakCalScrim").hidden) return;
+    if (e.key === "Escape") closeStreakCal();
+    else if (e.key === "ArrowLeft") calMoveMonth(-1);
+    else if (e.key === "ArrowRight") calMoveMonth(1);
+  });
+  /* Swipe left/right on the calendar to change month */
+  var calTouchX = null;
+  $("streakCalCard").addEventListener("touchstart", function(e){
+    calTouchX = e.changedTouches[0].clientX;
+  }, { passive: true });
+  $("streakCalCard").addEventListener("touchend", function(e){
+    if (calTouchX === null) return;
+    var dx = e.changedTouches[0].clientX - calTouchX;
+    calTouchX = null;
+    if (dx <= -56) calMoveMonth(1);
+    else if (dx >= 56) calMoveMonth(-1);
+  }, { passive: true });
+
 
   document.querySelectorAll("[data-guide-pdf]").forEach(function(a){
     a.addEventListener("click", function(){ toast("Guide PDF downloading"); });
@@ -7478,6 +7820,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Savings Challenge":"സേവിംഗ്സ് ചലഞ്ച്","Total saved":"ആകെ സേവ് ചെയ്തത്",
     "Days streak":"ദിവസ സ്ട്രീക്ക്","Boxes":"ബോക്സുകൾ","% saved":"% സേവ് ചെയ്തു",
     "Streak":"സ്ട്രീക്ക്","Days":"ദിവസം","Save today":"ഇന്ന് സേവ് ചെയ്യുക",
+    "Streak calendar":"സ്ട്രീക്ക് കലണ്ടർ","Calendar ›":"കലണ്ടർ ›",
+    "Back to today":"ഇന്നിലേക്ക് മടങ്ങുക","Missed":"നഷ്ടപ്പെട്ടു",
+    "Freeze":"ഫ്രീസ്","Today":"ഇന്ന്",
+    "No saves this month yet":"ഈ മാസം ഇതുവരെ സേവ് ചെയ്തിട്ടില്ല",
+    "Tap a day to see its details.":"വിശദാംശങ്ങൾ കാണാൻ ഒരു ദിവസം തൊടുക.",
+    "Save your first box to start your streak.":
+      "സ്ട്രീക്ക് തുടങ്ങാൻ ആദ്യ ബോക്സ് സേവ് ചെയ്യുക.",
     "Find my box":"എന്റെ ബോക്സ് കണ്ടെത്തുക",
     "Surprise me — pick a random box":"സർപ്രൈസ് — ഒരു ബോക്സ് തിരഞ്ഞെടുക്കുക",
     "Your box":"നിങ്ങളുടെ ബോക്സ്","Change":"മാറ്റുക","Pick amount":"തുക തിരഞ്ഞെടുക്കുക",
@@ -7858,6 +8207,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     [/^This month total ₹([\d,]+)$/, "ഈ മാസം ആകെ ₹$1"],
     [/^(\d+) day streak$/, "$1 ദിവസ സ്ട്രീക്ക്"],
     [/^(\d+)\/5 save days this week · Freeze ready$/, "$1/5 സേവ് ദിവസങ്ങൾ ഈ ആഴ്ച · ഫ്രീസ് തയ്യാറാണ്"],
+    [/^(\d+) save days? · ₹([\d,]+) saved this month$/,
+     "$1 സേവ് ദിവസങ്ങൾ · ഈ മാസം ₹$2 സേവ് ചെയ്തു"],
+    [/^Current streak (\d+) days? · Best (\d+) days? · (\d+) save days?$/,
+     "ഇപ്പോഴത്തെ സ്ട്രീക്ക് $1 ദിവസം · മികച്ചത് $2 ദിവസം · $3 സേവ് ദിവസങ്ങൾ"],
+    [/^(.+) — Saved ₹([\d,]+) · (\d+) box(?:es)?$/,
+     "$1 — ₹$2 സേവ് ചെയ്തു · $3 ബോക്സ്"],
+    [/^(.+) — Freeze day · streak kept$/, "$1 — ഫ്രീസ് ദിവസം · സ്ട്രീക്ക് നിലനിന്നു"],
+    [/^(.+) — Missed · no box saved$/, "$1 — നഷ്ടപ്പെട്ടു · ബോക്സ് സേവ് ചെയ്തില്ല"],
+    [/^(.+) — Not saved yet today$/, "$1 — ഇന്ന് ഇതുവരെ സേവ് ചെയ്തിട്ടില്ല"],
+    [/^(.+) — Coming up$/, "$1 — വരാനിരിക്കുന്നത്"],
+    [/^(.+) — Before your first save$/, "$1 — ആദ്യ സേവിന് മുമ്പ്"],
     [/^(\d+)\/5 save days this week · Freeze used$/, "$1/5 സേവ് ദിവസങ്ങൾ ഈ ആഴ്ച · ഫ്രീസ് ഉപയോഗിച്ചു"],
     [/^★ Perfect week · (\d+) save days · Freeze ready$/, "★ പെർഫെക്റ്റ് ആഴ്ച · $1 സേവ് ദിവസങ്ങൾ · ഫ്രീസ് തയ്യാറാണ്"],
     [/^★ Perfect week · (\d+) save days · Freeze used$/, "★ പെർഫെക്റ്റ് ആഴ്ച · $1 സേവ് ദിവസങ്ങൾ · ഫ്രീസ് ഉപയോഗിച്ചു"],
@@ -8909,6 +9269,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderSheet();
     renderPay();
     renderActionBar();
+    if (!$("streakCalScrim").hidden) renderStreakCal();
     applyLang();
   }
   $("upiInput").value = state.upi;
