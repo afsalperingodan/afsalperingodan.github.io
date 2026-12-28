@@ -3006,6 +3006,36 @@ window.KUDUKA_IMAGES = {
     border:1px solid rgba(240,74,35,.38);
     box-shadow:0 6px 18px rgba(240,74,35,.14)}
   .streak-award-pill.page-award-pill:focus-visible{outline-color:var(--red)}
+
+  /* ===== No-spend day badge =====
+     One tap in the red Streak card claims today's badge for
+     spending ₹0 (saving into your own account does not count as
+     spending); tap again the same day to undo. Earned, the pill
+     turns white with a green medal and the running total. Past
+     badges show as a green 0 in the streak calendar and a green
+     ring on the week dots. */
+  .no-spend-pill{display:flex;align-items:center;gap:10px;width:100%;
+    margin-top:12px;min-height:44px;padding:7px 14px 7px 8px;border-radius:999px;
+    background:rgba(255,255,255,.16);color:#fff;font-size:13.5px;font-weight:700;
+    text-align:left;border:1.5px solid rgba(255,255,255,.45);
+    -webkit-tap-highlight-color:transparent}
+  .no-spend-pill .ns-medal{flex:0 0 30px;width:30px;height:30px;border-radius:50%;
+    background:#fff;color:#c62f0c;display:flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:800;letter-spacing:-.02em}
+  .no-spend-pill .ns-main{flex:1;min-width:0}
+  .no-spend-pill .ns-side{flex:0 0 auto;font-size:12.5px;font-weight:650;
+    color:rgba(255,255,255,.9)}
+  .no-spend-pill.earned{background:#fff;color:#146c4c;border-color:#fff;
+    box-shadow:0 4px 14px rgba(0,0,0,.16)}
+  .no-spend-pill.earned .ns-medal{background:#178a64;color:#fff;font-size:15px}
+  .no-spend-pill.earned .ns-side{color:#177a57}
+  .no-spend-pill:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @media(prefers-reduced-motion:no-preference){
+    .no-spend-pill.earned .ns-medal{animation:nsPop .35s ease}
+  }
+  @keyframes nsPop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+  .week .day.no-spend .wdot{box-shadow:0 0 0 2.5px #35c48d}
+  .week .day.today.no-spend .wdot{box-shadow:0 0 0 2px var(--red),0 0 0 4.5px #35c48d}
   body.award-open{overflow:hidden}
   .award-scrim{position:fixed;inset:0;z-index:72;background:var(--bg);
     overflow:auto;display:flex;align-items:center;justify-content:center;
@@ -3120,6 +3150,11 @@ window.KUDUKA_IMAGES = {
   .cal-day.future,.cal-day.before{background:transparent;color:var(--muted);opacity:.45}
   .cal-day.is-today{outline:2px solid var(--ink);outline-offset:2px}
   .cal-day.selected{outline:2.5px solid var(--red);outline-offset:2px}
+  .cal-day{position:relative}
+  .cal-day .cal-ns{position:absolute;top:0;right:0;width:16px;height:16px;
+    border-radius:50%;background:#147a57;color:#fff;font-size:9.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 2px var(--white)}
   .cal-detail{margin-top:16px;background:var(--card);border-radius:16px;
     padding:13px 16px;font-size:14.5px;line-height:1.45;text-align:center;
     min-height:48px;display:flex;align-items:center;justify-content:center}
@@ -3133,6 +3168,8 @@ window.KUDUKA_IMAGES = {
     border:2px dashed rgba(240,74,35,.65)}
   .cal-swatch.sw-today{background:var(--card);outline:2px solid var(--ink);
     outline-offset:1px}
+  .cal-swatch.sw-ns{background:#147a57;color:#fff;font-size:9.5px;font-weight:800;
+    display:inline-flex;align-items:center;justify-content:center}
   .cal-stats{margin-top:12px;text-align:center;font-size:13.5px;
     font-weight:650;color:var(--ink)}
   @media(max-width:899px){
@@ -4429,6 +4466,11 @@ window.KUDUKA_IMAGES = {
             <span id="streakAwardPillText" data-streak-award-pill-text>Streak award</span>
             <span class="pill-chev" aria-hidden="true">›</span>
           </button>
+          <button class="no-spend-pill" id="noSpendPill" type="button" aria-pressed="false">
+            <span class="ns-medal" id="noSpendMedal" aria-hidden="true">₹0</span>
+            <span class="ns-main" id="noSpendMain">Spent ₹0 today?</span>
+            <span class="ns-side" id="noSpendSide">Claim badge ›</span>
+          </button>
           <div class="week" id="weekDots"></div>
         </div>
         <div class="sheet-col">
@@ -4554,7 +4596,7 @@ window.KUDUKA_IMAGES = {
                 <span class="set-icon tint-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg></span>
                 <div class="set-main">
                   <span class="set-title">Optional login</span>
-                  <p class="set-desc" id="syncDesc">No login needed. As a guest, your boxes stay in this browser on this device. Log in to keep the same boxes, streak and UPI ID on your phone and computer.</p>
+                  <p class="set-desc" id="syncDesc">No login needed. As a guest, your boxes stay in this browser on this device. Log in to keep the same boxes, streak, no-spend badges and UPI ID on your phone and computer.</p>
                   <p class="sync-status" role="status"><span class="sync-dot" id="syncDot" aria-hidden="true"></span><span id="syncStatus">Checking sync…</span></p>
 
                   <div id="syncGuest" hidden>
@@ -4842,7 +4884,7 @@ window.KUDUKA_IMAGES = {
                 <span class="set-icon tint-red" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6V4h5v2M6.5 6.5l1 13.5h9l1-13.5"/><path d="M10 10.5v6M14 10.5v6"/></svg></span>
                 <span class="set-main">
                   <span class="set-title">Reset all boxes &amp; streak</span>
-                  <span class="set-desc">Clears every marked box and the streak on this device.</span>
+                  <span class="set-desc">Clears every marked box, the streak and no-spend badges on this device.</span>
                 </span>
                 <svg class="set-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
               </button>
@@ -5078,10 +5120,18 @@ window.KUDUKA_IMAGES = {
                 (then every 25) and kuduka throws you an award — happy face,
                 day count and confetti. It stays on the dashboard until the
                 day ends, and you can share it as an Instagram story image.</div></div>
+            <div class="guide-row"><div class="k">No-spend badge</div>
+              <div class="v">Spent <b>₹0 today</b>? Tap <b>Claim badge</b> in the red
+                <b>Streak</b> card and the day earns a no-spend badge — saving into
+                your own account never counts as spending. Spent something later?
+                Tap the badge again the same day to undo it, no shame. Badges add
+                up (1, 3, 7, 10, 14, 21, 30…), show as a green <b>0</b> in the streak
+                calendar, and sync and back up with your boxes.</div></div>
             <div class="guide-row"><div class="k">Streak calendar</div>
               <div class="v">Tap the red <b>Streak</b> card and a calendar pops
                 up — no new page. Red days are saved, grey rings are missed,
-                dashed days are freeze days. Use the arrows (or swipe) to go
+                dashed days are freeze days, and a green <b>0</b> is a no-spend
+                badge. Use the arrows (or swipe) to go
                 back month by month to your first save, and tap any date to
                 see what you saved that day.</div></div>
             <div class="guide-row"><div class="k">Day circles</div>
@@ -5447,10 +5497,10 @@ window.KUDUKA_IMAGES = {
           <h2>Privacy</h2>
           <div class="guide-rows">
             <div class="guide-row"><div class="k">Your data</div>
-              <div class="v">As a guest, boxes, streak, UPI ID, name, appearance,
+              <div class="v">As a guest, boxes, streak, no-spend badges, UPI ID, name, appearance,
                 language and reminder settings are saved <b>in this browser, on this
                 device</b>, and nothing is uploaded. If you log in, your boxes, streak,
-                UPI ID, name and goal are synced to your account so they appear on
+                no-spend badges, UPI ID, name and goal are synced to your account so they appear on
                 your other devices. Appearance, language and reminder stay on each
                 device. Your password is stored only as a secure hash, never in plain
                 text. Your email is used to log you in and to send your welcome mail
@@ -5698,6 +5748,7 @@ window.KUDUKA_IMAGES = {
       <span><i class="cal-swatch sw-missed"></i>Missed</span>
       <span><i class="cal-swatch sw-freeze"></i>Freeze</span>
       <span><i class="cal-swatch sw-today"></i>Today</span>
+      <span><i class="cal-swatch sw-ns">0</i>No-spend</span>
     </div>
     <p class="cal-stats" id="calStats"></p>
   </div>
@@ -5741,6 +5792,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function save(key, value){
     try { localStorage.setItem(key, JSON.stringify(value)); } catch(e){}
   }
+  /* No-spend badges: one date string per ₹0 day, kept sorted and
+     de-duplicated wherever they arrive from (storage, backup, sync). */
+  function cleanNoSpend(list){
+    var seen = {}, out = [];
+    if (!Array.isArray(list)) return out;
+    list.forEach(function(d){
+      d = String(d);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || seen[d]) return;
+      var p = d.split("-");
+      var dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      if (dt.getFullYear() !== Number(p[0]) ||
+          dt.getMonth() !== Number(p[1]) - 1 ||
+          dt.getDate() !== Number(p[2])) return;
+      seen[d] = true; out.push(d);
+    });
+    return out.sort();
+  }
   var savedChallenge = load("scp_challenge", null);
   if (savedChallenge && [50,100,200,365].indexOf(savedChallenge.count) >= 0 &&
       [1,5,10,20,50].indexOf(savedChallenge.step) >= 0){
@@ -5753,6 +5821,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     goal: (function(){ var g = load("scp_goal", "");
       return typeof g === "string" ? g.slice(0, 40) : ""; })(),
     marked: load("scp_marked", {}),      /* { "20": "2026-12-23", ... } */
+    noSpend: cleanNoSpend(load("scp_no_spend", [])), /* ["2026-12-28", ...] */
     selected: load("scp_selected", null) /* amount number or null */
   };
   /* Drop anything that no longer fits the current challenge */
@@ -5778,6 +5847,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     save("scp_goal", state.goal);
     save("scp_challenge", challenge);
     save("scp_marked", state.marked);
+    save("scp_no_spend", state.noSpend);
     save("scp_selected", state.selected);
     if (typeof queueSync === "function") queueSync();
   }
@@ -5849,6 +5919,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     Object.keys(state.marked).forEach(function(k){ set[state.marked[k]] = true; });
     return set;
   }
+  /* Badge days up to today (a future date from a clock change is
+     kept in storage but never counted or shown early). */
+  function noSpendSet(){
+    var set = {}, today = todayStr();
+    state.noSpend.forEach(function(d){ if (d <= today) set[d] = true; });
+    return set;
+  }
+  function noSpendCount(){ return Object.keys(noSpendSet()).length; }
   function parseDateStr(str){
     var p = String(str).split("-");
     return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
@@ -6928,6 +7006,68 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && !$("awardScrim").hidden) closeStreakAward();
   });
+
+  /* ---------- no-spend day badge ----------
+     Claim today's badge from the pill in the red Streak card when
+     nothing was spent today (saving into your own account is not
+     spending). Tap again the same day to undo — past days cannot
+     be claimed or removed, so the count stays honest. Milestone
+     totals get confetti and a proud kuduka. */
+  var NO_SPEND_MILESTONES = {
+    1: "First no-spend badge!", 3: "Three ₹0 days!",
+    7: "A week of no-spend days!", 10: "Ten ₹0 days!",
+    14: "Two weeks of no-spend days!", 21: "21 no-spend days!",
+    30: "A month of ₹0 days!", 50: "50 no-spend days!",
+    75: "75 no-spend days!", 100: "100 no-spend days!"
+  };
+  function noSpendMilestone(n){
+    if (NO_SPEND_MILESTONES[n]) return NO_SPEND_MILESTONES[n];
+    if (n > 100 && n % 25 === 0) return n + " no-spend days!";
+    return null;
+  }
+  function updateNoSpendPill(){
+    var pill = $("noSpendPill");
+    if (!pill) return;
+    var earned = !!noSpendSet()[todayStr()], n = noSpendCount();
+    pill.classList.toggle("earned", earned);
+    pill.setAttribute("aria-pressed", earned ? "true" : "false");
+    pill.setAttribute("aria-label", earned
+      ? "No-spend badge earned today, " + n + " total. Tap to undo."
+      : "Spent nothing today? Tap to claim today's no-spend badge. " +
+        n + " earned so far.");
+    $("noSpendMedal").textContent = earned ? "✓" : "₹0";
+    $("noSpendMain").textContent = earned
+      ? "No-spend badge earned ✓" : "Spent ₹0 today?";
+    $("noSpendSide").textContent = earned
+      ? n + " total · Undo"
+      : (n ? "Claim badge · " + n + " earned" : "Claim badge ›");
+  }
+  function toggleNoSpend(){
+    var today = todayStr(), i = state.noSpend.indexOf(today);
+    if (i >= 0){
+      state.noSpend.splice(i, 1);
+      persist(); renderAll();
+      toast("Badge removed — no shame, tomorrow is new");
+      return;
+    }
+    state.noSpend.push(today);
+    state.noSpend.sort();
+    persist(); renderAll();
+    var n = noSpendCount(), mile = noSpendMilestone(n);
+    if (mile){
+      confettiBurst(110);
+      kudukaFlash("proud", "₹0 spent — proud kuduka!", 3400);
+      toast(mile + " 🎉");
+    } else {
+      kudukaFlash("wink", "₹0 spent today ✓", 2600);
+      toast("No-spend badge earned ✓ · " + n + " total");
+    }
+  }
+  $("noSpendPill").addEventListener("click", function(e){
+    e.stopPropagation(); /* the pill claims the badge, not the calendar */
+    toggleNoSpend();
+  });
+
   /* ---------- streak calendar popup ----------
      Tap the red Streak card: a month calendar pops up (no new
      page) showing saved / missed / freeze days with dates, back
@@ -6952,7 +7092,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var dates = Object.keys(set).filter(function(k){
       return k <= todayStr();
     }).sort();
+    var nsDates = state.noSpend.filter(function(k){
+      return k <= todayStr();
+    }).sort();
     var out = { first: dates.length ? dates[0] : null,
+                firstAny: dates.length && nsDates.length
+                  ? (dates[0] < nsDates[0] ? dates[0] : nsDates[0])
+                  : (dates[0] || nsDates[0] || null),
                 totalSaveDays: dates.length, best: 0, freezes: {} };
     if (!dates.length) return out;
     var d = parseDateStr(dates[0]);
@@ -6994,26 +7140,32 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var label = date.toLocaleDateString(calLocale(),
       { weekday: "short", day: "numeric", month: "short", year: "numeric" });
     var status = calDayStatus(key, hist, set);
+    var nsBadge = noSpendSet()[key] ? " · No-spend badge ✓" : "";
     if (status === "saved"){
       var a = amounts[key];
       return label + " — Saved ₹" + fmt(a.sum) + " · " + a.count +
-             (a.count === 1 ? " box" : " boxes");
+             (a.count === 1 ? " box" : " boxes") + nsBadge;
     }
-    if (status === "freeze") return label + " — Freeze day · streak kept";
-    if (status === "missed") return label + " — Missed · no box saved";
+    if (status === "freeze")
+      return label + " — Freeze day · streak kept" + nsBadge;
+    if (status === "missed")
+      return label + " — Missed · no box saved" + nsBadge;
+    var badge = noSpendSet()[key] ? " · No-spend badge ✓" : "";
     if (status === "today")
-      return label + " — Not saved yet today";
+      return label + " — Not saved yet today" + badge;
     if (status === "future") return label + " — Coming up";
+    if (badge) return label + " — No-spend badge ✓";
     return label + " — Before your first save";
   }
   function renderStreakCal(){
     var hist = streakHistory(), amounts = dayAmounts(), set = savedDates();
+    var nsSet = noSpendSet();
     var now = new Date();
     var view = new Date(calState.year, calState.month, 1);
     var thisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-    var firstMonth = hist.first
-      ? new Date(parseDateStr(hist.first).getFullYear(),
-                 parseDateStr(hist.first).getMonth(), 1)
+    var firstMonth = hist.firstAny
+      ? new Date(parseDateStr(hist.firstAny).getFullYear(),
+                 parseDateStr(hist.firstAny).getMonth(), 1)
       : thisMonth;
     $("calTitle").textContent = view.toLocaleDateString(calLocale(),
       { month: "long", year: "numeric" });
@@ -7039,23 +7191,33 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var status = calDayStatus(key, hist, set);
       var cls = "cal-day " + (status === "today" ? "today-pending" : status) +
         (key === todayStr() ? " is-today" : "") +
+        (nsSet[key] ? " no-spend" : "") +
         (key === calState.selected ? " selected" : "");
       var aria = calDetailText(key, hist, amounts, set);
       html += '<button type="button" class="' + cls + '" data-cal-date="' +
         key + '" aria-label="' + aria + '" title="' + aria + '">' +
-        '<span>' + day + '</span><span class="cal-dot"></span></button>';
+        '<span>' + day + '</span><span class="cal-dot"></span>' +
+        (nsSet[key]
+          ? '<span class="cal-ns" aria-hidden="true">0</span>' : "") +
+        '</button>';
     }
     $("calGrid").innerHTML = html;
     $("calDetail").textContent = calState.selected
       ? calDetailText(calState.selected, hist, amounts, set)
       : "Tap a day to see its details.";
-    var cur = streakDays();
+    var cur = streakDays(), nsTotal = noSpendCount();
+    var nsText = nsTotal
+      ? " · " + nsTotal + (nsTotal === 1 ? " no-spend badge" : " no-spend badges")
+      : "";
     $("calStats").textContent = hist.totalSaveDays
       ? "Current streak " + cur + (cur === 1 ? " day" : " days") +
         " · Best " + hist.best + (hist.best === 1 ? " day" : " days") +
         " · " + hist.totalSaveDays +
-        (hist.totalSaveDays === 1 ? " save day" : " save days")
-      : "Save your first box to start your streak.";
+        (hist.totalSaveDays === 1 ? " save day" : " save days") + nsText
+      : nsTotal
+        ? nsTotal + (nsTotal === 1 ? " no-spend badge" : " no-spend badges") +
+          " · Save your first box to start your streak."
+        : "Save your first box to start your streak.";
     if (typeof applyLang === "function") applyLang();
   }
   function calMoveMonth(delta){
@@ -7064,8 +7226,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var thisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
     if (view > thisMonth) return;
     var hist = streakHistory();
-    if (hist.first){
-      var fp = parseDateStr(hist.first);
+    if (hist.firstAny){
+      var fp = parseDateStr(hist.firstAny);
       if (view < new Date(fp.getFullYear(), fp.getMonth(), 1)) return;
     } else if (view < thisMonth) return;
     calState.year = view.getFullYear();
@@ -7375,6 +7537,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                      : weekDays + "/5 save days this week") +
       (sInfo.freezeReady ? " · Freeze ready" : " · Freeze used");
     updateStreakAwardPill(); /* milestone award, reopenable till day ends */
+    updateNoSpendPill(); /* today's ₹0 badge, claim / undo */
 
     /* Kuduka mascot face follows activity (melting expressions, see above) */
     var todayAmts = Object.keys(state.marked).filter(function(k){
@@ -7449,14 +7612,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
     var labs = ["M","T","W","T","F","S","S"];
     var html = "";
+    var nsWeek = noSpendSet();
     for (var d = 0; d < 7; d++){
       var dt = new Date(monday); dt.setDate(monday.getDate() + d);
       var isFreeze = sInfo.freezes.indexOf(todayStr(dt)) >= 0;
+      var isNoSpend = !!nsWeek[todayStr(dt)];
       var cls = "day" + (set[todayStr(dt)] ? " done" : "") +
                 (isFreeze ? " freeze" : "") +
+                (isNoSpend ? " no-spend" : "") +
                 (todayStr(dt) === todayStr() ? " today" : "");
+      var dayTitle = (isFreeze ? "Freeze day — streak kept" : "") +
+        (isFreeze && isNoSpend ? " · " : "") +
+        (isNoSpend ? "No-spend badge ✓" : "");
       html += '<div class="' + cls + '"' +
-              (isFreeze ? ' title="Freeze day — streak kept"' : "") +
+              (dayTitle ? ' title="' + dayTitle + '"' : "") +
               '><div class="wdot">' + labs[d] + "</div></div>";
     }
     $("weekDots").innerHTML = html;
@@ -8201,6 +8370,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     resetArmed = false;
     $("resetBtn").querySelector(".set-title").textContent = "Reset all boxes & streak";
     state.marked = {};
+    state.noSpend = [];
     state.selected = null;
     pendingPaid = null;
     persist(); renderAll();
@@ -8232,6 +8402,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Days streak":"ദിവസ സ്ട്രീക്ക്","Boxes":"ബോക്സുകൾ","% saved":"% സേവ് ചെയ്തു",
     "Streak":"സ്ട്രീക്ക്","Days":"ദിവസം","Save today":"ഇന്ന് സേവ് ചെയ്യുക",
     "Streak calendar":"സ്ട്രീക്ക് കലണ്ടർ","Calendar ›":"കലണ്ടർ ›",
+    "No-spend":"ചെലവില്ലാത്ത ദിവസം","Spent ₹0 today?":"ഇന്ന് ₹0 ചെലവായോ?",
+    "Claim badge ›":"ബാഡ്ജ് നേടുക ›",
+    "No-spend badge earned ✓":"ചെലവില്ലാത്ത ദിവസ ബാഡ്ജ് നേടി ✓",
+    "Badge removed — no shame, tomorrow is new":"ബാഡ്ജ് നീക്കി — കുഴപ്പമില്ല, നാളെ പുതിയ ദിവസം",
+    "₹0 spent — proud kuduka!":"₹0 ചെലവ് — അഭിമാനമുള്ള കുടുക്ക!",
+    "₹0 spent today ✓":"ഇന്ന് ₹0 ചെലവ് ✓",
+    "First no-spend badge! 🎉":"ആദ്യ ചെലവില്ലാത്ത ദിവസ ബാഡ്ജ്! 🎉",
+    "Three ₹0 days! 🎉":"മൂന്ന് ₹0 ദിവസങ്ങൾ! 🎉",
+    "A week of no-spend days! 🎉":"ഒരാഴ്ച ചെലവില്ലാത്ത ദിവസങ്ങൾ! 🎉",
+    "Ten ₹0 days! 🎉":"പത്ത് ₹0 ദിവസങ്ങൾ! 🎉",
+    "Two weeks of no-spend days! 🎉":"രണ്ടാഴ്ച ചെലവില്ലാത്ത ദിവസങ്ങൾ! 🎉",
+    "21 no-spend days! 🎉":"21 ചെലവില്ലാത്ത ദിവസങ്ങൾ! 🎉",
+    "A month of ₹0 days! 🎉":"ഒരു മാസം ₹0 ദിവസങ്ങൾ! 🎉",
+    "50 no-spend days! 🎉":"50 ചെലവില്ലാത്ത ദിവസങ്ങൾ! 🎉",
+    "75 no-spend days! 🎉":"75 ചെലവില്ലാത്ത ദിവസങ്ങൾ! 🎉",
+    "100 no-spend days! 🎉":"100 ചെലവില്ലാത്ത ദിവസങ്ങൾ! 🎉",
     "Back to today":"ഇന്നിലേക്ക് മടങ്ങുക","Missed":"നഷ്ടപ്പെട്ടു",
     "Freeze":"ഫ്രീസ്","Today":"ഇന്ന്",
     "No saves this month yet":"ഈ മാസം ഇതുവരെ സേവ് ചെയ്തിട്ടില്ല",
@@ -8330,8 +8516,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Progress":"പുരോഗതി",
     "Account":"അക്കൗണ്ട്","General":"പൊതുവായത്","Data":"ഡാറ്റ","About":"വിവരങ്ങൾ",
     "Login & sync":"ലോഗിൻ & സിങ്ക്","Optional login":"ഓപ്ഷണൽ ലോഗിൻ",
-    "No login needed. As a guest, your boxes stay in this browser on this device. Log in to keep the same boxes, streak and UPI ID on your phone and computer.":
-      "ലോഗിൻ ആവശ്യമില്ല. ഗസ്റ്റായി, നിങ്ങളുടെ ബോക്സുകൾ ഈ ഉപകരണത്തിലെ ഈ ബ്രൗസറിൽ തന്നെ നിൽക്കും. ഫോണിലും കമ്പ്യൂട്ടറിലും ഒരേ ബോക്സുകളും സ്ട്രീക്കും UPI ID-യും വേണമെങ്കിൽ ലോഗിൻ ചെയ്യുക.",
+    "No login needed. As a guest, your boxes stay in this browser on this device. Log in to keep the same boxes, streak, no-spend badges and UPI ID on your phone and computer.":
+      "ലോഗിൻ ആവശ്യമില്ല. ഗസ്റ്റായി, നിങ്ങളുടെ ബോക്സുകൾ ഈ ഉപകരണത്തിലെ ഈ ബ്രൗസറിൽ തന്നെ നിൽക്കും. ഫോണിലും കമ്പ്യൂട്ടറിലും ഒരേ ബോക്സുകളും സ്ട്രീക്കും ചെലവില്ലാത്ത ദിവസ ബാഡ്ജുകളും UPI ID-യും വേണമെങ്കിൽ ലോഗിൻ ചെയ്യുക.",
     "Checking sync…":"സിങ്ക് പരിശോധിക്കുന്നു…",
     "Guest mode — data stays on this device":"ഗസ്റ്റ് മോഡ് — ഡാറ്റ ഈ ഉപകരണത്തിൽ തന്നെ",
     "Log in":"ലോഗിൻ ചെയ്യുക","Create account":"അക്കൗണ്ട് ഉണ്ടാക്കുക",
@@ -8398,8 +8584,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "ബാക്കപ്പ് ഫയലിൽ നിന്ന് നിങ്ങളുടെ ബോക്സുകൾ, UPI ID, ക്രമീകരണങ്ങൾ എന്നിവ തിരികെ കൊണ്ടുവരിക.",
     "Save Guide v5 as a PDF to read offline.":"ഓഫ്‌ലൈനിൽ വായിക്കാൻ ഗൈഡ് v5 PDF ആയി സേവ് ചെയ്യുക.",
     "How your data and money stay yours.":"നിങ്ങളുടെ ഡാറ്റയും പണവും നിങ്ങളുടേതായി തന്നെ നിൽക്കുന്നത് എങ്ങനെ.",
-    "Clears every marked box and the streak on this device.":
-      "ഈ ഉപകരണത്തിലെ അടയാളപ്പെടുത്തിയ എല്ലാ ബോക്സുകളും സ്ട്രീക്കും മായ്ക്കുന്നു.","Reset all boxes & streak":"എല്ലാ ബോക്സുകളും സ്ട്രീക്കും റീസെറ്റ് ചെയ്യുക",
+    "Clears every marked box, the streak and no-spend badges on this device.":
+      "ഈ ഉപകരണത്തിലെ അടയാളപ്പെടുത്തിയ എല്ലാ ബോക്സുകളും സ്ട്രീക്കും ചെലവില്ലാത്ത ദിവസ ബാഡ്ജുകളും മായ്ക്കുന്നു.","Reset all boxes & streak":"എല്ലാ ബോക്സുകളും സ്ട്രീക്കും റീസെറ്റ് ചെയ്യുക",
     "Tap again to reset everything":"എല്ലാം റീസെറ്റ് ചെയ്യാൻ വീണ്ടും തൊടുക",
     "Selected":"തിരഞ്ഞെടുത്തു","Mark saved":"സേവ് ചെയ്തതായി അടയാളപ്പെടുത്തുക","Undo":"പഴയപടിയാക്കുക",
     "Selected — tap Pay to get your QR":"തിരഞ്ഞെടുത്തു — QR ലഭിക്കാൻ അടയ്ക്കുക തൊടുക",
@@ -8669,6 +8855,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        return "ഈ ഉപകരണത്തിൽ " + a + " ബോക്സുകളും (" + ap + ") നിങ്ങളുടെ അക്കൗണ്ടിൽ " +
          b + " ബോക്സുകളും (" + bp + ") ഉണ്ട്. വ്യത്യസ്ത പ്ലാനുകളോ UPI ID-കളോ ആയതിനാൽ ഏത് നിലനിർത്തണമെന്ന് തിരഞ്ഞെടുക്കുക — മറ്റേത് മാറ്റിസ്ഥാപിക്കും.";
      }],
+    [/^Claim badge · (\d+) earned$/, "ബാഡ്ജ് നേടുക · $1 നേടി"],
+    [/^(\d+) total · Undo$/, "ആകെ $1 · പഴയപടിയാക്കുക"],
+    [/^No-spend badge earned ✓ · (\d+) total$/,
+     "ചെലവില്ലാത്ത ദിവസ ബാഡ്ജ് നേടി ✓ · ആകെ $1"],
+    [/^(\d+) no-spend days! 🎉$/, "$1 ചെലവില്ലാത്ത ദിവസങ്ങൾ! 🎉"],
+    [/^Current streak (\d+) days? · Best (\d+) days? · (\d+) save days? · (\d+) no-spend badges?$/,
+     "ഇപ്പോഴത്തെ സ്ട്രീക്ക് $1 ദിവസം · മികച്ചത് $2 ദിവസം · $3 സേവ് ദിവസങ്ങൾ · $4 ചെലവില്ലാത്ത ദിവസ ബാഡ്ജ്"],
+    [/^(\d+) no-spend badges? · Save your first box to start your streak\.$/,
+     "$1 ചെലവില്ലാത്ത ദിവസ ബാഡ്ജ് · സ്ട്രീക്ക് തുടങ്ങാൻ ആദ്യ ബോക്സ് സേവ് ചെയ്യുക."],
+    [/^(.+) · No-spend badge ✓$/,
+     function(m, prefix){ return translateText(prefix) + " · ചെലവില്ലാത്ത ദിവസ ബാഡ്ജ് ✓"; }],
+    [/^(.+) — No-spend badge ✓$/, "$1 — ചെലവില്ലാത്ത ദിവസ ബാഡ്ജ് ✓"],
     [/^Backup found: (\d+) boxes, ₹([\d,]+)(?:, exported (.+))?\. Tap Restore again to replace your current data\.$/,
      function(m, b, amt, when){
        return "ബാക്കപ്പ് കണ്ടെത്തി: " + b + " ബോക്സുകൾ, ₹" + amt +
@@ -8737,6 +8935,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       upi: state.upi, name: state.name, goal: state.goal,
       challenge: { count: challenge.count, step: challenge.step },
       marked: state.marked,
+      noSpend: state.noSpend,
       selected: state.selected,
       theme: load("scp_theme", "light"), lang: lang,
       reminder: { enabled: reminder.enabled, time: reminder.time }
@@ -8788,7 +8987,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       name: typeof data.name === "string" ? data.name.slice(0, 80) : "",
       goal: typeof data.goal === "string" ? data.goal.slice(0, 40) : "",
       challenge: ch,
-      marked: marked, selected: selected,
+      marked: marked, noSpend: cleanNoSpend(data.noSpend),
+      selected: selected,
       theme: ["light","dark","auto"].indexOf(data.theme) >= 0 ? data.theme : null,
       lang: data.lang === "ml" ? "ml" : (data.lang === "en" ? "en" : null),
       reminder: data.reminder && typeof data.reminder === "object" ? {
@@ -8805,6 +9005,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     challenge = data.challenge || { count: 100, step: 20 };
     buildAmounts();
     state.marked = data.marked;
+    state.noSpend = cleanNoSpend(data.noSpend);
     state.selected = data.selected;
     pendingPaid = null;
     persist();
@@ -9051,7 +9252,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       name: local.name || remote.name,
       goal: local.goal || remote.goal,
       challenge: local.challenge,
-      marked: marked, selected: selected,
+      marked: marked,
+      noSpend: cleanNoSpend([].concat(local.noSpend || [], remote.noSpend || [])),
+      selected: selected,
       theme: null, lang: null, reminder: null, exportedAt: ""
     };
   }
@@ -9059,7 +9262,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var clean = {
       upi: data.upi, name: data.name, goal: data.goal,
       challenge: data.challenge, marked: data.marked,
-      selected: data.selected,
+      noSpend: data.noSpend, selected: data.selected,
       theme: null, lang: null, reminder: null, exportedAt: ""
     };
     sync.applying = true;
@@ -9132,10 +9335,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       sync.dirty = true; pushSync(); return;
     }
     var localBoxes = boxCount(local), remoteBoxes = boxCount(remote);
-    if (remoteBoxes === 0 && !remote.upi){
+    if (remoteBoxes === 0 && !remote.upi && !remote.noSpend.length){
       sync.version = remoteVersion; sync.dirty = true; pushSync(); return;
     }
-    if (localBoxes === 0 && !local.upi){
+    if (localBoxes === 0 && !local.upi && !local.noSpend.length){
       applySyncedData(remote);
       sync.version = remoteVersion;
       sync.lastSync = new Date().toISOString();
