@@ -66,13 +66,13 @@
 <link rel="canonical" href="https://chillarakkudukka.online/" />
 <meta property="og:url" content="https://chillarakkudukka.online/" />
 <meta property="og:site_name" content="Chillarakudukka" />
-<meta property="og:image" content="https://chillarakkudukka.online/og-image.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image" content="https://chillarakkudukka.online/og-image.png?v=20261228" />
+<meta property="og:image:width" content="2400" />
+<meta property="og:image:height" content="1260" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Chillarakudukka" />
 <meta name="twitter:description" content="Your piggy bank, now digital. Free 100-box savings tracker." />
-<meta name="twitter:image" content="https://chillarakkudukka.online/og-image.png" />
+<meta name="twitter:image" content="https://chillarakkudukka.online/og-image.png?v=20261228" />
 <meta name="application-name" content="Chillarakudukka" />
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=4" />
 <link rel="icon" href="assets/favicon.ico?v=4" sizes="48x48" />
@@ -3143,8 +3143,10 @@ window.KUDUKA_IMAGES = {
      ring = today. Prev/next month (and swipe) go back to the
      first save; tapping a day shows its date, amount and status. */
   body.cal-open{overflow:hidden}
-  .card-streak{cursor:pointer}
+  .card-streak{cursor:pointer;position:relative;z-index:2}
   .card-streak:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+  .stat-streak{cursor:pointer;border-radius:14px}
+  .stat-streak:focus-visible{outline:2px solid var(--red);outline-offset:3px}
   /* No calendar icon or button on the card — tapping anywhere on
      the Streak card itself pops the calendar up; only the flame
      sits up top, as before. */
@@ -4540,7 +4542,7 @@ window.KUDUKA_IMAGES = {
           </figure>
         </div>
         <div class="stats">
-          <div class="stat"><span class="num" id="statStreak">0</span><span class="cap">Days streak</span></div>
+          <div class="stat stat-streak" id="streakStat" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Days streak — tap to see your streak calendar" title="Tap to see your streak calendar"><span class="num" id="statStreak">0</span><span class="cap">Days streak</span></div>
           <div class="stat"><span class="num" id="statBoxes">0</span><span class="cap">Boxes</span></div>
           <div class="stat"><span class="num" id="statPct">0</span><span class="cap">% saved</span></div>
         </div>
@@ -4964,7 +4966,7 @@ window.KUDUKA_IMAGES = {
                   <button class="btn btn-black" id="challengeApplyBtn" type="button" disabled>Start new challenge</button>
                 </div>
               </div>
-              <div class="set-row" id="streakCard">
+              <div class="set-row" id="streakSettingsRow">
                 <span class="set-icon tint-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c.8 3-2.5 4.6-2.5 7a2.5 2.5 0 0 0 5 0c0-1-.5-1.8-1-2.5 2 1.2 3.5 3.2 3.5 5.5a5 5 0 0 1-10 0c0-4 4-6 5-10z"/></svg></span>
                 <div class="set-main">
                   <span class="set-title">Streak days</span>
@@ -7692,10 +7694,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var card = $("streakCard");
     if (card) card.focus({ preventScroll: true });
   }
-  $("streakCard").addEventListener("click", openStreakCal);
-  $("streakCard").addEventListener("keydown", function(e){
-    if (e.target !== $("streakCard")) return; /* award pill keeps its key */
-    if (e.key === "Enter" || e.key === " "){
+  /* Press anywhere on the red Streak card — or the Days streak
+     column above it — to open the calendar. Delegated on document
+     so a mouse click on PC works exactly like a tap on mobile,
+     wherever the card sits in the desktop grid; the award and
+     no-spend pills inside the card keep their own action. */
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest("#noSpendPill,[data-streak-award-pill]")) return;
+    if (t.closest("#streakCard,#streakStat")) openStreakCal();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var t = e.target;
+    if (t && (t.id === "streakCard" || t.id === "streakStat")){
       e.preventDefault(); openStreakCal();
     }
   });
