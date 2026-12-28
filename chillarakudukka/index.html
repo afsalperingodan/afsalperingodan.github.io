@@ -7526,11 +7526,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function streakHistory(){
     var set = savedDates();
+    var dateKey = /^\d{4}-\d{2}-\d{2}$/;
     var dates = Object.keys(set).filter(function(k){
-      return k <= todayStr();
+      return dateKey.test(k) && k <= todayStr();
     }).sort();
     var nsDates = state.noSpend.filter(function(k){
-      return k <= todayStr();
+      return dateKey.test(k) && k <= todayStr();
     }).sort();
     var out = { first: dates.length ? dates[0] : null,
                 firstAny: dates.length && nsDates.length
@@ -7541,8 +7542,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var d = parseDateStr(dates[0]);
     var end = new Date(); end.setHours(0, 0, 0, 0);
     if (!set[todayStr(end)]) end.setDate(end.getDate() - 1);
-    var run = 0, freezeDates = [], pending = [];
-    while (d <= end){
+    var run = 0, freezeDates = [], pending = [], guard = 0;
+    while (d <= end && guard++ < 5000){
       var key = todayStr(d);
       if (set[key]){
         run++;
@@ -7683,10 +7684,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     calState.month = now.getMonth();
     calState.selected = todayStr();
     calState.lastFocus = document.activeElement;
-    renderStreakCal();
+    /* Show the calendar first, then fill it: a hiccup while
+       rendering (odd saved dates, language pass) must never
+       leave the press looking like nothing happened. */
     $("streakCalScrim").hidden = false;
     document.body.classList.add("cal-open");
-    $("calCloseBtn").focus({ preventScroll: true });
+    try { renderStreakCal(); } catch(e){}
+    try { $("calCloseBtn").focus({ preventScroll: true }); } catch(e){}
   }
   function closeStreakCal(){
     $("streakCalScrim").hidden = true;
@@ -7695,10 +7699,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (card) card.focus({ preventScroll: true });
   }
   /* Press anywhere on the red Streak card — or the Days streak
-     column above it — to open the calendar. Delegated on document
-     so a mouse click on PC works exactly like a tap on mobile,
-     wherever the card sits in the desktop grid; the award and
-     no-spend pills inside the card keep their own action. */
+     column above it — to open the calendar. Bound directly on
+     both elements (mouse click on PC, tap on mobile) and also
+     delegated on document as a backstop, wherever the card sits
+     in the desktop grid; the award and no-spend pills inside the
+     card keep their own action. */
+  function streakCalPress(e){
+    var t = e.target;
+    if (t && t.closest &&
+        t.closest("#noSpendPill,[data-streak-award-pill]")) return;
+    e.stopPropagation();
+    openStreakCal();
+  }
+  $("streakCard").addEventListener("click", streakCalPress);
+  $("streakStat").addEventListener("click", streakCalPress);
   document.addEventListener("click", function(e){
     var t = e.target;
     if (!t || !t.closest) return;
@@ -10799,7 +10813,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function(){
   "use strict";
 
-  /* Service worker + one-time cache purge (build 2026-12-27-mobile-swipe-pages).
+  /* Service worker + one-time cache purge (build 2026-12-28-streak-calendar).
      Phones were stuck on an old cached index.html (old nav design)
      because the previous service worker kept serving its cache.
      On the first load of this build we unregister any service
@@ -10811,7 +10825,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      once. Scoped strictly to this app's folder — a root-scope or
      foreign registration (e.g. an embedding host's) is untouched,
      and every step is guarded so previews keep working. */
-  var SW_BUILD = "2026-12-27-mobile-swipe-pages";
+  var SW_BUILD = "2026-12-28-streak-calendar";
   function registerSW(){
     try {
       var reg = navigator.serviceWorker.register(
