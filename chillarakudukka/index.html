@@ -66,13 +66,16 @@
 <link rel="canonical" href="https://chillarakkudukka.online/" />
 <meta property="og:url" content="https://chillarakkudukka.online/" />
 <meta property="og:site_name" content="Chillarakudukka" />
-<meta property="og:image" content="https://chillarakkudukka.online/og-image.png?v=20261228" />
+<meta property="og:image" content="https://chillarakkudukka.online/og-share-20261228.png" />
+<meta property="og:image:secure_url" content="https://chillarakkudukka.online/og-share-20261228.png" />
+<meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="2400" />
 <meta property="og:image:height" content="1260" />
+<meta property="og:image:alt" content="Chillarakudukka — Save a little. Fill the kuduka. Your piggy bank, now digital." />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Chillarakudukka" />
 <meta name="twitter:description" content="Your piggy bank, now digital. Free 100-box savings tracker." />
-<meta name="twitter:image" content="https://chillarakkudukka.online/og-image.png?v=20261228" />
+<meta name="twitter:image" content="https://chillarakkudukka.online/og-share-20261228.png" />
 <meta name="application-name" content="Chillarakudukka" />
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg?v=4" />
 <link rel="icon" href="assets/favicon.ico?v=4" sizes="48x48" />
@@ -7646,12 +7649,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("calDetail").textContent = calState.selected
       ? calDetailText(calState.selected, hist, amounts, set)
       : "Tap a day to see its details.";
-    var cur = streakDays(), nsTotal = noSpendCount();
+    /* Named curStreak, not cur: a local `var cur` would shadow the
+       cur() currency helper above (hoisting) and crash this render
+       whenever the month has a save — leaving the grid blank. */
+    var curStreak = streakDays(), nsTotal = noSpendCount();
     var nsText = nsTotal
       ? " · " + nsTotal + (nsTotal === 1 ? " no-spend badge" : " no-spend badges")
       : "";
     $("calStats").textContent = hist.totalSaveDays
-      ? "Current streak " + cur + (cur === 1 ? " day" : " days") +
+      ? "Current streak " + curStreak + (curStreak === 1 ? " day" : " days") +
         " · Best " + hist.best + (hist.best === 1 ? " day" : " days") +
         " · " + hist.totalSaveDays +
         (hist.totalSaveDays === 1 ? " save day" : " save days") + nsText
@@ -10813,7 +10819,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function(){
   "use strict";
 
-  /* Service worker + one-time cache purge (build 2026-12-28-streak-calendar).
+  /* Service worker + one-time cache purge (build 2026-12-28-streak-calendar-fix).
      Phones were stuck on an old cached index.html (old nav design)
      because the previous service worker kept serving its cache.
      On the first load of this build we unregister any service
@@ -10825,7 +10831,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      once. Scoped strictly to this app's folder — a root-scope or
      foreign registration (e.g. an embedding host's) is untouched,
      and every step is guarded so previews keep working. */
-  var SW_BUILD = "2026-12-28-streak-calendar";
+  var SW_BUILD = "2026-12-28-streak-calendar-fix";
   function registerSW(){
     try {
       var reg = navigator.serviceWorker.register(
