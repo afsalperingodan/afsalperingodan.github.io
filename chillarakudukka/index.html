@@ -3970,6 +3970,53 @@ window.KUDUKA_IMAGES = {
   #page-settings .sync-conflict{background:var(--card);
     border:0;border-radius:16px;box-shadow:none}
 
+  /* Advanced: a single row until pressed — the options (currency,
+     plan, streak days, special-day kuduka, reset) open as a
+     dropdown inside the same group, chevron pointing down. */
+  #page-settings .advanced-toggle .set-chev{transform:rotate(90deg)}
+  #page-settings .advanced-toggle[aria-expanded="true"] .set-chev{
+    transform:rotate(-90deg)}
+  @media(hover:hover) and (pointer:fine){
+    #page-settings .advanced-toggle:hover .set-chev{
+      transform:rotate(90deg)}
+    #page-settings .advanced-toggle[aria-expanded="true"]:hover .set-chev{
+      transform:rotate(-90deg)}
+  }
+  #page-settings #advancedOptions[hidden]{display:none}
+  #page-settings #advancedOptions:not([hidden]){
+    animation:advanced-open .22s ease}
+  @keyframes advanced-open{
+    from{opacity:0;transform:translateY(-4px)}
+    to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){
+    #page-settings #advancedOptions:not([hidden]){animation:none}
+    #page-settings .advanced-toggle .set-chev{transition:none}}
+  #page-settings #advancedOptions > .set-row:first-child::before{
+    content:"";position:absolute;top:0;left:74px;right:0;height:1px;
+    background:rgba(17,17,16,.07)}
+  html[data-theme="dark"]
+  #page-settings #advancedOptions > .set-row:first-child::before{
+    background:rgba(255,255,255,.09)}
+  @media(max-width:899px){
+    #page-settings #advancedOptions > .set-row:first-child::before{
+      left:66px}}
+  html.is-phone
+  #page-settings #advancedOptions > .set-row:first-child::before{
+    left:66px}
+
+  /* Reset confirmation, opened under the reset row inside Advanced:
+     password when logged in, type RESET as a guest. The confirm
+     button stays red — it is the one destructive action here. */
+  #page-settings .reset-confirm[hidden]{display:none}
+  #page-settings .reset-confirm:not([hidden]){
+    animation:advanced-open .22s ease}
+  @media(prefers-reduced-motion:reduce){
+    #page-settings .reset-confirm:not([hidden]){animation:none}}
+  #page-settings .reset-confirm .btn-red{
+    background:var(--red);color:#ffffff}
+  html[data-theme="dark"] #page-settings .reset-confirm .btn-red{
+    background:var(--red);color:#ffffff}
+
   @media(min-width:900px){
     html:not(.is-phone) #page-settings .set-grid{gap:0 28px}
   }
@@ -4833,9 +4880,17 @@ window.KUDUKA_IMAGES = {
           </section>
         </div>
         <div class="set-col">
-          <section class="set-section">
-            <h2 class="set-heading">Advanced</h2>
+          <section class="set-section" id="advancedSection">
             <div class="set-group">
+              <button class="set-row set-action advanced-toggle" id="advancedToggle" type="button" aria-expanded="false" aria-controls="advancedOptions">
+                <span class="set-icon tint-grey" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+                <span class="set-main">
+                  <span class="set-title">Advanced</span>
+                  <span class="set-desc">Currency, challenge plan, streak days, special-day kuduka and reset. Tap to open.</span>
+                </span>
+                <svg class="set-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+              </button>
+              <div id="advancedOptions" hidden>
               <div class="set-row" id="currencyCard">
                 <span class="set-icon tint-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></svg></span>
                 <div class="set-main">
@@ -4946,6 +5001,28 @@ window.KUDUKA_IMAGES = {
                   </div>
                 </div>
               </div>
+              <button class="set-row set-action set-danger" id="resetBtn" type="button">
+                <span class="set-icon tint-red" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6V4h5v2M6.5 6.5l1 13.5h9l1-13.5"/><path d="M10 10.5v6M14 10.5v6"/></svg></span>
+                <span class="set-main">
+                  <span class="set-title">Reset all boxes &amp; streak</span>
+                  <span class="set-desc">Clears every marked box, the streak and no-spend badges on this device. Logged in, confirm with your password; as a guest, type RESET.</span>
+                </span>
+                <svg class="set-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+              </button>
+              <div class="set-row reset-confirm" id="resetConfirm" hidden>
+                <span class="set-icon tint-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+                <form class="set-main" id="resetConfirmForm" novalidate>
+                  <span class="set-title" id="resetConfirmTitle">Type RESET to confirm</span>
+                  <p class="set-desc" id="resetConfirmDesc">This clears every marked box, the streak and no-spend badges on this device. Type RESET to confirm.</p>
+                  <input class="set-input" id="resetConfirmInput" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="RESET" aria-label="Type RESET to confirm" />
+                  <p class="sync-err" id="resetConfirmErr" role="alert"></p>
+                  <div class="sync-actions">
+                    <button class="btn btn-red" id="resetConfirmBtn" type="submit" disabled>Reset everything</button>
+                    <button class="btn btn-ghost" id="resetCancelBtn" type="button">Cancel</button>
+                  </div>
+                </form>
+              </div>
+              </div>
             </div>
           </section>
           <section class="set-section">
@@ -5045,20 +5122,7 @@ window.KUDUKA_IMAGES = {
               </button>
             </div>
           </section>
-          <section class="set-section">
-            <h2 class="set-heading">Progress</h2>
-            <div class="set-group">
-              <button class="set-row set-action set-danger" id="resetBtn" type="button">
-                <span class="set-icon tint-red" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6V4h5v2M6.5 6.5l1 13.5h9l1-13.5"/><path d="M10 10.5v6M14 10.5v6"/></svg></span>
-                <span class="set-main">
-                  <span class="set-title">Reset all boxes &amp; streak</span>
-                  <span class="set-desc">Clears every marked box, the streak and no-spend badges on this device.</span>
-                </span>
-                <svg class="set-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-              </button>
-            </div>
-            <p class="set-foot set-foot-center">Chillarakudukka · Savings Challenge · Guide v5<br /><a href="https://chillarakkudukka.online/" target="_blank" rel="noopener noreferrer">chillarakkudukka.online</a></p>
-          </section>
+          <p class="set-foot set-foot-center">Chillarakudukka · Savings Challenge · Guide v5<br /><a href="https://chillarakkudukka.online/" target="_blank" rel="noopener noreferrer">chillarakkudukka.online</a></p>
         </div>
       </div>
     </section>
@@ -5474,10 +5538,11 @@ window.KUDUKA_IMAGES = {
                 <b>Account</b> (UPI ID, name, goal name), <b>Zero-balance account</b>
             (slice savings invite, Kotak 811, AU Digital Savings, BSBDA),
             <b>General</b> (appearance,
-                language, daily reminder), <b>Advanced</b> (currency and currency plan, Classic, 365 Kuduka, Student and Pocket money plans or a complete custom plan, streak days, special-day kuduka),
-                <b>Data</b> (backup &amp; restore, share progress), <b>About</b>
+                language, daily reminder), <b>Advanced</b> — tap it to open
+                currency and currency plan, Classic, 365 Kuduka, Student and Pocket money plans or a complete custom plan, streak days, special-day kuduka and reset —
+                <b>Data</b> (backup &amp; restore, share progress) and <b>About</b>
                 (Add to Home Screen, this guide, share app, feedback, privacy &amp;
-                terms) and <b>Progress</b> (reset).</div></div>
+                terms).</div></div>
           </div>
         </article>
 
@@ -5584,8 +5649,9 @@ window.KUDUKA_IMAGES = {
             New accounts get a <b>welcome mail</b>, and <b>Forgot password</b> on the
             login form emails you a reset link that works once, for one hour.
             You can also keep using <b>Settings → Data → Export backup</b> any time.</p>
-          <p><b>Reset</b> in Settings clears all boxes and the streak after a confirming
-            second tap. Your UPI ID, name and appearance stay as they are.</p>
+          <p><b>Reset</b>, inside <b>Settings → Advanced</b>, clears all boxes and the streak.
+            Logged in, you confirm with your <b>account password</b>; as a guest, you
+            <b>type RESET</b> to confirm. Your UPI ID, name and appearance stay as they are.</p>
           <p>Keep the <b>backup file private</b> — it contains your UPI ID, name and
             progress, like a bank document. Only restore backup files you exported
             yourself. The <b>share-progress image</b> is the safe one to post: it
@@ -5663,7 +5729,7 @@ window.KUDUKA_IMAGES = {
               <p>You have saved the full plan — ₹1,01,000 on Classic, ₹66,795 on
                 365 Kuduka, ₹25,250 on Student, ₹6,375 on Pocket money — and
                 kuduka is full. Start again
-                anytime with <b>Reset</b> in Settings, or pick a bigger plan in
+                anytime with <b>Reset</b> in <b>Settings → Advanced</b>, or pick a bigger plan in
                 <b>Settings → Advanced</b>.</p></details>
           </div>
           <div class="guide-actions">
@@ -8769,22 +8835,60 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      Guide, Terms & privacy, LinkedIn, Instagram and email are
      fixed in the footer markup. */
 
-  var resetArmed = false, resetTimer = null;
-  $("resetBtn").addEventListener("click", function(){
-    if (!resetArmed){
-      resetArmed = true;
-      $("resetBtn").querySelector(".set-title").textContent = "Tap again to reset everything";
-      resetTimer = setTimeout(function(){
-        resetArmed = false;
-        $("resetBtn").querySelector(".set-title").textContent = "Reset all boxes & streak";
-        if (typeof applyLang === "function") applyLang();
-      }, 4000);
-      if (typeof applyLang === "function") applyLang();
-      return;
-    }
-    clearTimeout(resetTimer);
-    resetArmed = false;
-    $("resetBtn").querySelector(".set-title").textContent = "Reset all boxes & streak";
+  /* Advanced settings: one row in Settings until pressed, then the
+     options open as a dropdown under it (reset lives in there too).
+     Closed again on every fresh load. Closing it also closes the
+     reset confirmation and clears whatever was typed there. */
+  $("advancedToggle").addEventListener("click", function(){
+    var open = $("advancedToggle").getAttribute("aria-expanded") === "true";
+    $("advancedToggle").setAttribute("aria-expanded", open ? "false" : "true");
+    $("advancedOptions").hidden = open;
+    if (open) closeResetConfirm();
+  });
+
+  /* Reset confirmation: logged in, confirm with the account password
+     (checked with the same login call, so a wrong password resets
+     nothing); as a guest, type RESET. The password is only sent to
+     the same-origin sync API, exactly like logging in, and is never
+     stored. */
+  function resetLoggedIn(){
+    return typeof sync !== "undefined" && sync && sync.user &&
+      sync.user.email ? sync.user.email : "";
+  }
+  function closeResetConfirm(){
+    var box = $("resetConfirm");
+    if (box) box.hidden = true;
+    $("resetConfirmInput").value = "";
+    setStaticText($("resetConfirmErr"), "");
+    $("resetConfirmBtn").disabled = true;
+    setStaticText($("resetConfirmBtn"), "Reset everything");
+    if (typeof applyLang === "function") applyLang();
+  }
+  function openResetConfirm(){
+    var email = resetLoggedIn(), input = $("resetConfirmInput");
+    setStaticText($("resetConfirmTitle"),
+      email ? "Enter your password" : "Type RESET to confirm");
+    setStaticText($("resetConfirmDesc"), email
+      ? "Enter your account password to reset all boxes, the streak " +
+        "and no-spend badges."
+      : "This clears every marked box, the streak and no-spend " +
+        "badges on this device. Type RESET to confirm.");
+    input.type = email ? "password" : "text";
+    input.placeholder = email ? "Account password" : "RESET";
+    input.setAttribute("aria-label",
+      email ? "Account password" : "Type RESET to confirm");
+    input.setAttribute("autocomplete",
+      email ? "current-password" : "off");
+    input.value = "";
+    setStaticText($("resetConfirmErr"), "");
+    $("resetConfirmBtn").disabled = true;
+    setStaticText($("resetConfirmBtn"), "Reset everything");
+    $("resetConfirm").hidden = false;
+    if (typeof applyLang === "function") applyLang();
+    input.focus();
+  }
+  function doReset(){
+    closeResetConfirm();
     state.marked = {};
     state.noSpend = [];
     state.selected = null;
@@ -8792,6 +8896,53 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     persist(); renderAll();
     toast("Progress reset");
     go("dashboard");
+  }
+  $("resetBtn").addEventListener("click", function(){
+    if ($("resetConfirm").hidden) openResetConfirm();
+    else closeResetConfirm();
+  });
+  $("resetCancelBtn").addEventListener("click", closeResetConfirm);
+  $("resetConfirmInput").addEventListener("input", function(){
+    var v = $("resetConfirmInput").value;
+    $("resetConfirmBtn").disabled = resetLoggedIn()
+      ? v.length === 0
+      : v.trim().toUpperCase() !== "RESET";
+  });
+  $("resetConfirmForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = resetLoggedIn(), v = $("resetConfirmInput").value;
+    if (!email){
+      if (v.trim().toUpperCase() === "RESET") doReset();
+      return;
+    }
+    if (!v) return;
+    var btn = $("resetConfirmBtn");
+    btn.disabled = true;
+    setStaticText(btn, "Checking\u2026");
+    setStaticText($("resetConfirmErr"), "");
+    if (typeof applyLang === "function") applyLang();
+    syncApi("auth/login",
+      { method: "POST", body: { email: email, password: v } })
+    .then(function(res){
+      if (res.user && res.user.email &&
+          res.user.email.toLowerCase() !== email.toLowerCase())
+        throw new Error("Wrong password");
+      doReset();
+    })
+    .catch(function(err){
+      setStaticText(btn, "Reset everything");
+      $("resetConfirmInput").value = "";
+      btn.disabled = true;
+      setStaticText($("resetConfirmErr"), err.offline
+        ? "No connection \u2014 check your internet and try again. " +
+          "Nothing was reset."
+        : err.unavailable
+        ? "Sync is not switched on for this copy yet \u2014 " +
+          "nothing was reset."
+        : "Wrong password \u2014 nothing was reset.");
+      if (typeof applyLang === "function") applyLang();
+      $("resetConfirmInput").focus();
+    });
   });
 
   /* ---------- privacy & terms page ---------- */
@@ -8899,6 +9050,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Light mode is on, day and night.":"ലൈറ്റ് മോഡ് ഓണാണ്, പകലും രാത്രിയും.",
     "Dark mode is on, day and night.":"ഡാർക്ക് മോഡ് ഓണാണ്, പകലും രാത്രിയും.",
     "Currency":"കറൻസി","Advanced":"അഡ്വാൻസ്ഡ്","On":"ഓൺ","Off":"ഓഫ്",
+    "Currency, challenge plan, streak days, special-day kuduka and reset. Tap to open.":
+      "കറൻസി, ചലഞ്ച് പ്ലാൻ, സ്ട്രീക്ക് ദിവസങ്ങൾ, പ്രത്യേക ദിവസത്തെ കുടുക്ക, റീസെറ്റ്. തുറക്കാൻ തൊടുക.",
     "Saving outside India? Pick your country currency — AED, SAR, EUR and more. Your current plan amounts change to fit that currency.":
       "ഇന്ത്യക്ക് പുറത്താണോ സേവ് ചെയ്യുന്നത്? നിങ്ങളുടെ രാജ്യത്തെ കറൻസി തിരഞ്ഞെടുക്കൂ — AED, SAR, EUR തുടങ്ങിയവ. നിങ്ങളുടെ നിലവിലെ പ്ലാൻ തുകകൾ ആ കറൻസിക്ക് അനുസരിച്ച് മാറും.",
     "Currency plan":"കറൻസി പ്ലാൻ",
@@ -9019,9 +9172,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "ബാക്കപ്പ് ഫയലിൽ നിന്ന് നിങ്ങളുടെ ബോക്സുകൾ, UPI ID, ക്രമീകരണങ്ങൾ എന്നിവ തിരികെ കൊണ്ടുവരിക.",
     "Save Guide v5 as a PDF to read offline.":"ഓഫ്‌ലൈനിൽ വായിക്കാൻ ഗൈഡ് v5 PDF ആയി സേവ് ചെയ്യുക.",
     "How your data and money stay yours.":"നിങ്ങളുടെ ഡാറ്റയും പണവും നിങ്ങളുടേതായി തന്നെ നിൽക്കുന്നത് എങ്ങനെ.",
-    "Clears every marked box, the streak and no-spend badges on this device.":
-      "ഈ ഉപകരണത്തിലെ അടയാളപ്പെടുത്തിയ എല്ലാ ബോക്സുകളും സ്ട്രീക്കും ചെലവില്ലാത്ത ദിവസ ബാഡ്ജുകളും മായ്ക്കുന്നു.","Reset all boxes & streak":"എല്ലാ ബോക്സുകളും സ്ട്രീക്കും റീസെറ്റ് ചെയ്യുക",
-    "Tap again to reset everything":"എല്ലാം റീസെറ്റ് ചെയ്യാൻ വീണ്ടും തൊടുക",
+    "Clears every marked box, the streak and no-spend badges on this device. Logged in, confirm with your password; as a guest, type RESET.":
+      "ഈ ഉപകരണത്തിലെ അടയാളപ്പെടുത്തിയ എല്ലാ ബോക്സുകളും സ്ട്രീക്കും ചെലവില്ലാത്ത ദിവസ ബാഡ്ജുകളും മായ്ക്കുന്നു. ലോഗിൻ ചെയ്തിട്ടുണ്ടെങ്കിൽ പാസ്‌വേഡ് നൽകി സ്ഥിരീകരിക്കുക; ഗസ്റ്റ് ആണെങ്കിൽ RESET എന്ന് ടൈപ്പ് ചെയ്യുക.","Reset all boxes & streak":"എല്ലാ ബോക്സുകളും സ്ട്രീക്കും റീസെറ്റ് ചെയ്യുക",
+    "Type RESET to confirm":"സ്ഥിരീകരിക്കാൻ RESET എന്ന് ടൈപ്പ് ചെയ്യുക",
+    "Enter your password":"നിങ്ങളുടെ പാസ്‌വേഡ് നൽകുക",
+    "Enter your account password to reset all boxes, the streak and no-spend badges.":
+      "എല്ലാ ബോക്സുകളും സ്ട്രീക്കും ചെലവില്ലാത്ത ദിവസ ബാഡ്ജുകളും റീസെറ്റ് ചെയ്യാൻ നിങ്ങളുടെ അക്കൗണ്ട് പാസ്‌വേഡ് നൽകുക.",
+    "This clears every marked box, the streak and no-spend badges on this device. Type RESET to confirm.":
+      "ഈ ഉപകരണത്തിലെ അടയാളപ്പെടുത്തിയ എല്ലാ ബോക്സുകളും സ്ട്രീക്കും ചെലവില്ലാത്ത ദിവസ ബാഡ്ജുകളും ഇത് മായ്ക്കും. സ്ഥിരീകരിക്കാൻ RESET എന്ന് ടൈപ്പ് ചെയ്യുക.",
+    "Reset everything":"എല്ലാം റീസെറ്റ് ചെയ്യുക","Checking…":"പരിശോധിക്കുന്നു…",
+    "Cancel":"റദ്ദാക്കുക",
+    "Wrong password — nothing was reset.":
+      "തെറ്റായ പാസ്‌വേഡ് — ഒന്നും റീസെറ്റ് ചെയ്തിട്ടില്ല.",
+    "No connection — check your internet and try again. Nothing was reset.":
+      "കണക്ഷൻ ഇല്ല — ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക. ഒന്നും റീസെറ്റ് ചെയ്തിട്ടില്ല.",
+    "Sync is not switched on for this copy yet — nothing was reset.":
+      "ഈ കോപ്പിക്ക് സിങ്ക് ഇതുവരെ ഓണാക്കിയിട്ടില്ല — ഒന്നും റീസെറ്റ് ചെയ്തിട്ടില്ല.",
     "Selected":"തിരഞ്ഞെടുത്തു","Mark saved":"സേവ് ചെയ്തതായി അടയാളപ്പെടുത്തുക","Undo":"പഴയപടിയാക്കുക",
     "Selected — tap Pay to get your QR":"തിരഞ്ഞെടുത്തു — QR ലഭിക്കാൻ അടയ്ക്കുക തൊടുക",
     "Pay via UPI":"UPI വഴി അടയ്ക്കുക","Scan to pay":"സ്കാൻ ചെയ്ത് അടയ്ക്കുക",
