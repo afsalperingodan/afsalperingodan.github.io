@@ -3057,7 +3057,8 @@ window.KUDUKA_IMAGES = {
     -webkit-tap-highlight-color:transparent}
   .no-spend-pill .ns-medal{flex:0 0 30px;width:30px;height:30px;border-radius:50%;
     background:#fff;color:#c62f0c;display:flex;align-items:center;justify-content:center;
-    font-size:11.5px;font-weight:800;letter-spacing:-.02em}
+    font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1;
+    white-space:nowrap;overflow:hidden}
   .no-spend-pill .ns-main{flex:1;min-width:0}
   .no-spend-pill .ns-side{flex:0 0 auto;font-size:12.5px;font-weight:650;
     color:rgba(255,255,255,.9)}
@@ -6044,6 +6045,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var currency = load("scp_currency", "INR");
   if (!CURRENCIES[currency]) currency = "INR";
   function cur(){ return CURRENCIES[currency] || "₹"; }
+  /* Symbol currencies (₹ $ € £ ¥) fit the small no-spend medal
+     circle as "₹0"; code currencies (BHD, AED, SAR …) have no
+     symbol, so the circle shows just "0" — the code stays in the
+     pill text beside it ("Spent BHD 0 today?") and never spills
+     out of the circle. */
+  function curMedal(){ return /[A-Za-z]/.test(cur()) ? "0" : cur() + "0"; }
   function fmt(n){
     return n.toLocaleString(currency === "INR" ? "en-IN" : "en-US");
   }
@@ -7228,7 +7235,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ? "No-spend badge earned today, " + n + " total. Tap to undo."
       : "Spent nothing today? Tap to claim today's no-spend badge. " +
         n + " earned so far.");
-    $("noSpendMedal").textContent = earned ? "✓" : cur() + "0";
+    $("noSpendMedal").textContent = earned ? "✓" : curMedal();
     $("noSpendMain").textContent = earned
       ? "No-spend badge earned ✓" : "Spent " + cur() + "0 today?";
     $("noSpendSide").textContent = earned
