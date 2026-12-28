@@ -2823,15 +2823,17 @@ window.KUDUKA_IMAGES = {
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .side-goal b{color:#fff;font-weight:650}
 
-  /* Saved chart: week / month bars, on the Sheet page only.
-     A small white card (capped width on desktop, full width on
-     mobile) matching the site: pale pill toggle with a white
-     raised segment, metric with a neutral grey % badge, narrow
-     rounded bars in pale grey diagonal hatching over a faint
-     grid. Every bar is a button — tapping one highlights it,
-     shows a black tooltip above it and puts that day's / month's
-     total in the headline; tapping it again returns to the
-     week / month total. Dark mode is the same card inverted. */
+  /* Saved chart: dotted day columns, on the Sheet page only.
+     One column of dots for each day — the previous week / month
+     in light grey, this week / month in dark — like a dot-matrix
+     overview. Column height is in direct proportion to that
+     day's saved total (12 dots = the biggest day shown); a day
+     with no save keeps one faint baseline dot, and today is
+     marked with a small red tick under its column. No % badge
+     and no up/down arrow: the exact totals sit under each
+     period, and tapping a day puts its exact total in the
+     headline (tap again for the week / month total). Dark mode
+     is the same card inverted. */
   .chart-card{background:var(--white);border:1px solid var(--line);
     border-radius:22px;padding:14px 16px 12px;width:min(100%,640px);
     margin:12px 0 14px;display:flex;flex-direction:column;justify-content:center;
@@ -2846,73 +2848,47 @@ window.KUDUKA_IMAGES = {
     box-shadow:0 1px 4px rgba(17,17,16,.14)}
   html[data-theme="dark"] .chart-seg button.active{background:#3d3d3a;color:#f5f5f2;
     box-shadow:0 1px 4px rgba(0,0,0,.45)}
-  .chart-summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px;
-    font-size:23px;font-weight:750;letter-spacing:-.02em;margin-top:6px;line-height:1.15}
+  .chart-summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;
+    font-size:28px;font-weight:350;letter-spacing:-.02em;margin-top:6px;line-height:1.15}
   .chart-summary .per{color:var(--muted);font-size:13.5px;font-weight:500;
     letter-spacing:0}
-  .chart-badge{font-size:12px;font-weight:700;letter-spacing:0;line-height:1;
-    padding:5px 8px;border-radius:999px;background:#ececea;color:#111110}
-  .chart-badge.down{background:#fde3da;color:#b23a17}
-  html[data-theme="dark"] .chart-badge{background:#333331;color:#f5f5f2}
-  html[data-theme="dark"] .chart-badge.down{background:rgba(240,74,35,.18);color:#ff9a7a}
   .chart-detail{color:var(--muted);font-size:12.5px;line-height:16px;
     min-height:16px;margin-top:2px}
-  .chart-bars{position:relative;display:flex;align-items:stretch;gap:4px;
-    margin-top:6px;min-height:108px}
-  .chart-bars::before{content:"";position:absolute;left:0;right:0;top:42px;bottom:18px;
-    background:repeating-linear-gradient(to top,transparent 0 17px,
-      var(--line) 17px 18px);opacity:.5;pointer-events:none}
+  .chart-bars{--dot:5px;--dot-gap:3px;position:relative;display:flex;
+    align-items:stretch;gap:2px;margin-top:8px;min-height:104px;
+    padding-top:12px;border-top:1px solid var(--line)}
+  .chart-bars.mode-month{--dot:4px;--dot-gap:3px;gap:1px}
   .chart-col{position:relative;z-index:1;flex:1 1 0;min-width:0;display:flex;
-    flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;
-    padding:0;border-radius:12px;cursor:pointer;
+    flex-direction:column-reverse;align-items:center;justify-content:flex-start;
+    gap:var(--dot-gap);padding:0 0 4px;border-radius:8px;cursor:pointer;
     -webkit-tap-highlight-color:transparent;
     transition:background-color .18s ease}
+  .chart-col.group-end{margin-right:14px}
+  .chart-bars.mode-month .chart-col.group-end{margin-right:10px}
   @media(hover:hover) and (pointer:fine){
     .chart-col:hover{background:rgba(17,17,16,.04)}
     html[data-theme="dark"] .chart-col:hover{background:rgba(255,255,255,.05)}
   }
   .chart-col:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
-  .chart-col.sel .chart-lab{color:var(--ink);font-weight:700}
-  .chart-tip{display:block;position:relative;pointer-events:none;background:#111110;color:#fff;font-size:11.5px;
-    font-weight:650;line-height:1.25;padding:5px 9px;border-radius:8px;
-    white-space:nowrap;box-shadow:0 6px 16px rgba(17,17,16,.18)}
-  .chart-tip::after{content:"";position:absolute;left:50%;bottom:-3px;width:8px;
-    height:8px;background:inherit;border-radius:2px;
-    transform:translateX(-50%) rotate(45deg)}
-  .chart-col.tip-first .chart-tip{transform:translateX(24%)}
-  .chart-col.tip-first .chart-tip::after{left:27%}
-  .chart-col.tip-last .chart-tip{transform:translateX(-24%)}
-  .chart-col.tip-last .chart-tip::after{left:73%}
-  html[data-theme="dark"] .chart-tip{background:#f5f5f2;color:#111110;
-    box-shadow:0 6px 16px rgba(0,0,0,.45)}
-  .chart-dot{display:block;pointer-events:none;width:7px;height:7px;border-radius:50%;background:#111110;flex:0 0 auto}
-  html[data-theme="dark"] .chart-dot{background:#f5f5f2}
-  .chart-bar{display:block;position:relative;width:100%;max-width:24px;min-height:5px;
-    height:calc(var(--bh,5)*1px);border-radius:7px 7px 5px 5px;overflow:hidden;
-    background-color:#f1f1ee;transition:height .35s ease;
-    background-image:repeating-linear-gradient(45deg,
-      rgba(17,17,16,.13) 0 2px,transparent 2px 7px)}
-  .chart-bar.has{background-image:repeating-linear-gradient(45deg,
-      rgba(17,17,16,.22) 0 2px,transparent 2px 7px)}
-  .chart-bar.hi{background-color:#e4e4e0;
-    background-image:repeating-linear-gradient(45deg,
-      rgba(17,17,16,.42) 0 2px,transparent 2px 6px)}
-  .chart-bar.hi::before{content:"";position:absolute;top:0;left:0;right:0;height:9px;
-    background:#111110;border-radius:7px 7px 3px 3px}
-  html[data-theme="dark"] .chart-bar{background-color:#262624;
-    background-image:repeating-linear-gradient(45deg,
-      rgba(245,245,242,.13) 0 2px,transparent 2px 7px)}
-  html[data-theme="dark"] .chart-bar.has{
-    background-image:repeating-linear-gradient(45deg,
-      rgba(245,245,242,.22) 0 2px,transparent 2px 7px)}
-  html[data-theme="dark"] .chart-bar.hi{background-color:#2e2e2b;
-    background-image:repeating-linear-gradient(45deg,
-      rgba(245,245,242,.45) 0 2px,transparent 2px 6px)}
-  html[data-theme="dark"] .chart-bar.hi::before{background:#f5f5f2}
-  .chart-lab{display:block;font-size:10.5px;color:var(--muted);line-height:14px;white-space:nowrap}
-  .chart-col.now .chart-lab{color:var(--ink);font-weight:700}
+  .chart-col.now{box-shadow:inset 0 -2px 0 var(--red)}
+  .chart-pdot{display:block;pointer-events:none;width:var(--dot);height:var(--dot);
+    border-radius:50%;background:#2e2e2b;flex:0 0 auto}
+  .chart-col.prev .chart-pdot{background:#c7c7c1}
+  .chart-col.zero .chart-pdot{background:#e0e0da}
+  .chart-col.prev.zero .chart-pdot{background:#e8e8e3}
+  .chart-col.sel .chart-pdot{background:var(--red)}
+  html[data-theme="dark"] .chart-pdot{background:#f2f2ee}
+  html[data-theme="dark"] .chart-col.prev .chart-pdot{background:rgba(242,242,238,.38)}
+  html[data-theme="dark"] .chart-col.zero .chart-pdot{background:rgba(242,242,238,.18)}
+  html[data-theme="dark"] .chart-col.prev.zero .chart-pdot{background:rgba(242,242,238,.12)}
+  html[data-theme="dark"] .chart-col.sel .chart-pdot{background:var(--red)}
+  .chart-foot{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+  .chart-foot span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chart-foot b{color:var(--ink);font-weight:650;letter-spacing:0;margin-left:6px}
+  .chart-foot .prev b{color:var(--muted)}
   .chart-empty{color:var(--muted);font-size:13px;margin-top:6px}
-  @media(prefers-reduced-motion:reduce){.chart-bar,.chart-col{transition:none}}
+  @media(prefers-reduced-motion:reduce){.chart-col{transition:none}}
 
   /* Challenge plan presets: Classic / 365 Kuduka / Student / Pocket money.
      Same simple look everywhere — grey row, black outline +
@@ -3496,11 +3472,10 @@ window.KUDUKA_IMAGES = {
       gap:20px;align-items:start}
     html:not(.is-phone) #page-sheet .chart-card{
       position:sticky;top:78px;padding:18px 20px 16px;border-radius:24px}
-    html:not(.is-phone) #page-sheet .chart-summary{font-size:26px;margin-top:8px}
-    html:not(.is-phone) #page-sheet .chart-bars{min-height:152px;margin-top:10px}
-    html:not(.is-phone) #page-sheet .chart-bars::before{top:46px}
-    html:not(.is-phone) #page-sheet .chart-bar{
-      height:calc(var(--bh,5)*1.65px);max-width:30px}
+    html:not(.is-phone) #page-sheet .chart-summary{font-size:30px;margin-top:8px}
+    html:not(.is-phone) #page-sheet .chart-bars{--dot:7px;--dot-gap:4px;
+      min-height:140px;margin-top:10px}
+    html:not(.is-phone) #page-sheet .chart-bars.mode-month{--dot:5.5px;--dot-gap:4px}
     html:not(.is-phone) #page-sheet .segmented{margin-bottom:14px}
     html:not(.is-phone) #page-sheet .grid{gap:6px}
   }
@@ -3512,8 +3487,8 @@ window.KUDUKA_IMAGES = {
   }
   @media(max-width:899px){
     #page-sheet .chart-card{padding:12px 14px 10px;border-radius:20px}
-    #page-sheet .chart-summary{font-size:21px;margin-top:5px}
-    #page-sheet .chart-bars{min-height:96px;margin-top:4px}
+    #page-sheet .chart-summary{font-size:25px;margin-top:5px}
+    #page-sheet .chart-bars{min-height:100px;margin-top:6px}
     #page-sheet .segmented{margin-bottom:12px}
   }
   html.is-phone #page-sheet .sheet-layout{
@@ -3521,10 +3496,8 @@ window.KUDUKA_IMAGES = {
   html.is-phone #page-sheet .chart-card{
     position:static;width:100%;margin:0;padding:12px 14px 10px;
     border-radius:20px}
-  html.is-phone #page-sheet .chart-summary{font-size:21px;margin-top:5px}
-  html.is-phone #page-sheet .chart-bars{min-height:96px;margin-top:4px}
-  html.is-phone #page-sheet .chart-bar{
-    height:calc(var(--bh,5)*1px);max-width:24px}
+  html.is-phone #page-sheet .chart-summary{font-size:25px;margin-top:5px}
+  html.is-phone #page-sheet .chart-bars{min-height:100px;margin-top:6px}
   html.is-phone #page-sheet .segmented{margin-bottom:12px}
 
   /* ===== Dashboard without "How it works" (2026-12-26) =====
@@ -4273,11 +4246,10 @@ window.KUDUKA_IMAGES = {
       position:sticky;top:24px;gap:18px}
     html:not(.is-phone) #page-sheet .chart-card{
       padding:18px 20px 16px;border-radius:24px}
-    html:not(.is-phone) #page-sheet .chart-summary{font-size:25px;margin-top:8px}
-    html:not(.is-phone) #page-sheet .chart-bars{min-height:148px;margin-top:10px}
-    html:not(.is-phone) #page-sheet .chart-bars::before{top:44px}
-    html:not(.is-phone) #page-sheet .chart-bar{
-      height:calc(var(--bh,5)*1.6px);max-width:30px}
+    html:not(.is-phone) #page-sheet .chart-summary{font-size:30px;margin-top:8px}
+    html:not(.is-phone) #page-sheet .chart-bars{--dot:7px;--dot-gap:4px;
+      min-height:140px;margin-top:10px}
+    html:not(.is-phone) #page-sheet .chart-bars.mode-month{--dot:5.5px;--dot-gap:4px}
     html:not(.is-phone) #page-sheet .recent-card{
       padding:18px 20px 14px;border-radius:24px}
     html:not(.is-phone) #page-sheet .segmented{width:100%;margin-bottom:14px}
@@ -4511,8 +4483,9 @@ window.KUDUKA_IMAGES = {
           </div>
         </div>
         <div class="chart-summary" id="chartSummary"></div>
-        <div class="chart-detail" id="chartDetail" aria-live="polite">Tap a bar to see its total</div>
-        <div class="chart-bars" id="chartBars" role="group" aria-label="Saved amounts chart — tap a bar to see its total"></div>
+        <div class="chart-detail" id="chartDetail" aria-live="polite">Tap a day to see its total</div>
+        <div class="chart-bars" id="chartBars" role="group" aria-label="Saved amounts chart — tap a day to see its total"></div>
+        <div class="chart-foot" id="chartFoot"></div>
         <div class="chart-empty" id="chartEmpty" hidden>Save a box and it will show here.</div>
       </div>
       <div class="recent-card">
@@ -5046,14 +5019,16 @@ window.KUDUKA_IMAGES = {
             boxes. Switch between <b>Week</b> and <b>Month</b>:</p>
           <div class="guide-rows">
             <div class="guide-row"><div class="k">Week</div>
-              <div class="v">One bar for each day, Monday to Sunday. The summary shows
-                this week's total and how it compares with last week.</div></div>
+              <div class="v">One dotted column for each day, Monday to Sunday —
+                last week in light grey, this week in dark. The exact totals
+                sit under the chart.</div></div>
             <div class="guide-row"><div class="k">Month</div>
-              <div class="v">One bar for each of the last six months. The summary shows
-                this month's total and how it compares with last month.</div></div>
-            <div class="guide-row"><div class="k">Tap a bar</div>
-              <div class="v"><b>Tap any bar</b> to see that day's — or that month's —
-                exact saved total above the chart.</div></div>
+              <div class="v">One dotted column for each day of last month
+                (light grey) and this month (dark). A taller column means
+                more saved that day.</div></div>
+            <div class="guide-row"><div class="k">Tap a day</div>
+              <div class="v"><b>Tap any day</b> to see its exact saved total
+                above the chart. Tap it again to go back.</div></div>
           </div>
           <p style="margin-top:18px">The <b>Dashboard</b> keeps the headline numbers:
             <b>Total saved</b> in dotted numbers, your goal name, days streak, boxes
@@ -5223,7 +5198,7 @@ window.KUDUKA_IMAGES = {
                 <b>Sheet</b> card fills as boxes complete, and <b>Save today</b> suggests
                 the right box for the date.</div></div>
             <div class="guide-row"><div class="k">Sheet</div>
-              <div class="v">The <b>Saved chart card</b> (Week / Month — tap a bar for
+              <div class="v">The <b>Saved chart card</b> (Week / Month — tap a day for
                 its total), with <b>Recent activity</b> under it, above all your boxes.
                 Tap a box to select it, filter by
                 <b>All / Remaining / Done</b>, then Pay, Mark saved, or Undo from the bar
@@ -5389,7 +5364,7 @@ window.KUDUKA_IMAGES = {
                 not in your inbox, check spam.</p></details>
             <details><summary>How do I see how much I saved this week or month?</summary>
               <p>Open the <b>Sheet</b> page and look at the <b>Saved</b> chart card.
-                Switch between <b>Week</b> and <b>Month</b>, then <b>tap a bar</b> —
+                Switch between <b>Week</b> and <b>Month</b>, then <b>tap a day</b> —
                 its exact total appears above the chart.</p></details>
             <details><summary>Can I change the box amounts?</summary>
               <p>Yes — <b>Settings → Challenge</b> has four plans (Classic
@@ -6424,11 +6399,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("shareAppBtn").addEventListener("click", shareApp);
   $("footShare").addEventListener("click", shareApp);
 
-  /* ---------- saved chart: this week / last 6 months ----------
-     Tapping a bar selects it: the headline shows that day's /
-     month's total and the detail line keeps the week / month
-     total. Tapping it again (or switching Week/Month) returns
-     the headline to the week / month total. */
+  /* ---------- saved chart: dotted day columns ----------
+     Week: last week (light) + this week (dark), one dotted
+     column per day. Month: last month (light) + this month
+     (dark), one dotted column per day. Column height is in
+     direct proportion to that day's total; the exact period
+     totals sit under the graph — no % and no up/down arrow.
+     Tapping a day puts its exact total in the headline;
+     tapping it again (or switching Week/Month) returns the
+     headline to the week / month total. */
   var chartMode = "week";
   var chartSel = null;
   function chartData(){
@@ -6439,73 +6418,48 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return match(state.marked[k]) ? s + Number(k) : s;
       }, 0);
     }
+    function dayCol(dt, period){
+      var key = todayStr(dt);
+      cols.push({ period: period, now: key === todayStr(),
+        value: sumWhere(function(d){ return d === key; }),
+        title: dt.toLocaleDateString("en-IN",
+          { weekday: "short", day: "numeric", month: "short" }) });
+    }
     if (chartMode === "week"){
       var monday = new Date(now);
       monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
-      var labs = ["M","T","W","T","F","S","S"];
-      for (var i = 0; i < 7; i++){
-        var dt = new Date(monday); dt.setDate(monday.getDate() + i);
-        var key = todayStr(dt);
-        cols.push({ label: labs[i], now: key === todayStr(),
-          value: sumWhere(function(d){ return d === key; }),
-          title: dt.toLocaleDateString("en-IN",
-            { weekday: "short", day: "numeric", month: "short" }) });
+      for (var w = -7; w < 7; w++){
+        var dt = new Date(monday); dt.setDate(monday.getDate() + w);
+        dayCol(dt, w < 0 ? "prev" : "cur");
       }
-    } else {
-      for (var k = 5; k >= 0; k--){
-        var first = new Date(now.getFullYear(), now.getMonth() - k, 1);
-        (function(first, k){
-          cols.push({
-            label: first.toLocaleDateString(
-              (typeof lang !== "undefined" && lang === "ml") ? "ml-IN" : "en-IN",
-              { month: "short" }),
-            now: k === 0,
-            value: sumWhere(function(d){
-              var p = parseDateStr(d);
-              return p.getFullYear() === first.getFullYear() &&
-                     p.getMonth() === first.getMonth();
-            }),
-            title: first.toLocaleDateString("en-IN",
-              { month: "long", year: "numeric" })
-          });
-        })(first, k);
-      }
+      return { cols: cols, prevLabel: "Last week", curLabel: "This week" };
     }
-    return cols;
+    var monthLab = function(first){
+      return first.toLocaleDateString(
+        (typeof lang !== "undefined" && lang === "ml") ? "ml-IN" : "en-IN",
+        { month: "short" });
+    };
+    var labels = [];
+    for (var k = 1; k >= 0; k--){
+      var first = new Date(now.getFullYear(), now.getMonth() - k, 1);
+      labels.push(monthLab(first));
+      var days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+      for (var d = 1; d <= days; d++)
+        dayCol(new Date(first.getFullYear(), first.getMonth(), d),
+          k === 1 ? "prev" : "cur");
+    }
+    return { cols: cols, prevLabel: labels[0], curLabel: labels[1] };
   }
   function renderChart(){
-    var cols = chartData();
+    var data = chartData(), cols = data.cols;
     var max = cols.reduce(function(m, c){ return Math.max(m, c.value); }, 0);
-    var periodTotal = chartMode === "week"
-      ? cols.reduce(function(s, c){ return s + c.value; }, 0)
-      : cols[cols.length - 1].value;
-    /* Previous period, for the % badge: last week (Mon–Sun
-       before this one) or last month. */
-    var prevTotal;
-    if (chartMode === "week"){
-      var nowD = new Date(); nowD.setHours(0, 0, 0, 0);
-      var mon = new Date(nowD);
-      mon.setDate(nowD.getDate() - ((nowD.getDay() + 6) % 7));
-      var prevMon = new Date(mon); prevMon.setDate(mon.getDate() - 7);
-      var prevSun = new Date(mon); prevSun.setDate(mon.getDate() - 1);
-      var lo = todayStr(prevMon), hiD = todayStr(prevSun);
-      prevTotal = Object.keys(state.marked).reduce(function(s, k){
-        var d = state.marked[k];
-        return (d >= lo && d <= hiD) ? s + Number(k) : s;
-      }, 0);
-    } else {
-      prevTotal = cols[cols.length - 2].value;
-    }
+    var prevTotal = 0, periodTotal = 0, prevCount = 0;
+    cols.forEach(function(c){
+      if (c.period === "prev"){ prevTotal += c.value; prevCount++; }
+      else periodTotal += c.value;
+    });
     if (chartSel !== null && !cols[chartSel]) chartSel = null;
     var selCol = chartSel !== null ? cols[chartSel] : null;
-    var badge = "";
-    if (!selCol && prevTotal > 0){
-      var pct = Math.round((periodTotal - prevTotal) / prevTotal * 100);
-      badge = '<span class="chart-badge' + (pct < 0 ? " down" : "") + '">' +
-        (pct < 0 ? "▼ " : "▲ ") + Math.abs(pct) + "%</span>";
-    } else if (!selCol && periodTotal > 0){
-      badge = '<span class="chart-badge">▲ New</span>';
-    }
     if (selCol){
       $("chartSummary").innerHTML = "₹" + fmt(selCol.value) +
         '<span class="per">' + selCol.title + "</span>";
@@ -6513,41 +6467,42 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (chartMode === "week" ? "This week total ₹" : "This month total ₹") +
         fmt(periodTotal);
     } else {
-      $("chartSummary").innerHTML = "₹" + fmt(periodTotal) + badge +
+      $("chartSummary").innerHTML = "₹" + fmt(periodTotal) +
         '<span class="per">' +
         (chartMode === "week" ? "this week" : "this month") + "</span>";
-      $("chartDetail").textContent = "Tap a bar to see its total";
+      $("chartDetail").textContent = "Tap a day to see its total";
     }
     $("chartBars").setAttribute("aria-label",
       "Saved ₹" + fmt(periodTotal) +
       (chartMode === "week" ? " this week" : " this month") +
-      " — tap a bar to see its total");
-    /* Highlight the highest bar; today / this month wins ties,
-       and is highlighted when nothing is saved yet. */
-    var nowIdx = cols.reduce(function(a, c, i){ return c.now ? i : a; }, 0);
-    var hiIdx = (max > 0 && cols[nowIdx].value < max)
-      ? cols.reduce(function(a, c, i){ return c.value > cols[a].value ? i : a; }, 0)
-      : nowIdx;
-    var selIdx = chartSel !== null ? chartSel : hiIdx;
+      " — tap a day to see its total");
+    $("chartBars").className = "chart-bars mode-" + chartMode;
     $("chartBars").innerHTML = cols.map(function(c, i){
-      var h = c.value > 0 ? Math.max(10, Math.round(c.value / max * 56)) : 5;
-      var tip = i === selIdx
-        ? '<span class="chart-tip">' + c.title + " · ₹" + fmt(c.value) +
-          '</span><span class="chart-dot"></span>'
-        : "";
-      return '<button type="button" class="chart-col' + (c.now ? " now" : "") +
+      /* 12 dots = the biggest day shown; any save keeps at
+         least one dark dot, a no-save day one faint dot. */
+      var rows = c.value > 0 && max > 0
+        ? Math.max(1, Math.round(c.value / max * 12)) : 1;
+      var dots = "";
+      for (var r = 0; r < rows; r++) dots += '<span class="chart-pdot"></span>';
+      return '<button type="button" class="chart-col ' + c.period +
+        (c.now ? " now" : "") +
+        (c.value === 0 ? " zero" : "") +
         (i === chartSel ? " sel" : "") +
-        (i === selIdx && i === 0 ? " tip-first" : "") +
-        (i === selIdx && i === cols.length - 1 ? " tip-last" : "") +
+        (i === prevCount - 1 ? " group-end" : "") +
         '" data-chart-idx="' + i + '" aria-pressed="' +
         (i === chartSel ? "true" : "false") +
-        '" aria-label="' + c.title + ": ₹" + fmt(c.value) + ' saved">' + tip +
-        '<span class="chart-bar' + (c.value > 0 ? " has" : "") +
-        (i === selIdx ? " hi" : "") + '" style="--bh:' + h + '"></span>' +
-        '<span class="chart-lab">' + c.label + "</span></button>";
+        '" aria-label="' + c.title + ": ₹" + fmt(c.value) + ' saved">' +
+        dots + "</button>";
     }).join("");
-    $("chartEmpty").hidden =
-      cols.reduce(function(s, c){ return s + c.value; }, 0) > 0;
+    var foot = $("chartFoot");
+    foot.style.gridTemplateColumns =
+      prevCount + "fr " + (cols.length - prevCount) + "fr";
+    foot.innerHTML =
+      '<span class="prev">' + data.prevLabel +
+        "<b>₹" + fmt(prevTotal) + "</b></span>" +
+      '<span class="cur">' + data.curLabel +
+        "<b>₹" + fmt(periodTotal) + "</b></span>";
+    $("chartEmpty").hidden = prevTotal + periodTotal > 0;
   }
   $("chartBars").addEventListener("click", function(e){
     var b = e.target.closest ? e.target.closest("[data-chart-idx]") : null;
@@ -8606,9 +8561,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Saving for":"ലക്ഷ്യം","Settings saved":"ക്രമീകരണങ്ങൾ സേവ് ചെയ്തു",
     "Link copied — paste it anywhere to share":"ലിങ്ക് പകർത്തി — പങ്കിടാൻ എവിടെയും പേസ്റ്റ് ചെയ്യുക",
     "Saved":"സേവ് ചെയ്തത്","Week":"ആഴ്ച","Month":"മാസം",
-    "this week":"ഈ ആഴ്ച","this month":"ഈ മാസം","▲ New":"▲ പുതിയത്",
+    "this week":"ഈ ആഴ്ച","this month":"ഈ മാസം",
     "Save a box and it will show here.":"ഒരു ബോക്സ് സേവ് ചെയ്യൂ, അത് ഇവിടെ കാണിക്കും.",
-    "Tap a bar to see its total":"ആകെ തുക കാണാൻ ഒരു ബാറിൽ തൊടുക",
+    "Tap a day to see its total":"ആകെ തുക കാണാൻ ഒരു ദിവസത്തിൽ തൊടുക",
+    "Last week":"കഴിഞ്ഞ ആഴ്ച","This week":"ഈ ആഴ്ച",
     "Challenge":"ചലഞ്ച്","Custom challenge":"ഇഷ്ടാനുസൃത ചലഞ്ച്",
     "Pick a plan, or build your own below. Switching resets your boxes and streak — nothing changes until you confirm.":
       "ഒരു പ്ലാൻ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ താഴെ സ്വന്തമായി ഉണ്ടാക്കുക. മാറ്റിയാൽ ബോക്സുകളും സ്ട്രീക്കും റീസെറ്റ് ആകും — ഉറപ്പാക്കുന്നതുവരെ ഒന്നും മാറില്ല.",
