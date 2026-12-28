@@ -148,10 +148,10 @@ window.KUDUKA_IMAGES = {
    logo (every img[data-kuduka="logo"] — header, mobile brand,
    footer, widget, guide, install/intro) wears a costume; the
    mascot faces never change. Every other day the normal logo
-   shows. Each costume is a transparent PNG in assets/
-   (kuduka-logo-<key>.png), drawn over the exact original kuduka
-   artwork — same face and body, no shadow, no background — and
-   only that one file loads, only on its day. The browser-tab
+   shows. Each costume is the exact approved artwork (Eid = white
+   cap, Independence Day = flag in hand) as a transparent PNG in
+   assets/ (kuduka-logo-<key>.png) — no shadow, no background —
+   and only that one file loads, only on its day. The browser-tab
    icon follows the same costume.
    Fixed days repeat every year. Moving festivals are listed for
    2027–2030 (Eid al-Fitr + Eid al-Adha, Thiruvonam, Vishu,
@@ -192,7 +192,7 @@ window.KUDUKA_IMAGES = {
   } catch(e){}
   window.KUDUKA_SPECIAL = key ? {
     key: key, label: LABELS[key],
-    src: "assets/kuduka-logo-" + key + ".png"
+    src: "assets/kuduka-logo-" + key + ".png?v=2"
   } : null;
   if (window.KUDUKA_SPECIAL) {
     document.documentElement.dataset.specialDay = key;
@@ -6876,7 +6876,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ctx.font = "700 42px -apple-system, Helvetica, Arial, sans-serif";
       var brandW = ctx.measureText("Chillarakudukka").width;
       var groupX = 540 - (76 + 16 + brandW) / 2;
-      if (logo) ctx.drawImage(logo, groupX, 1748, 76, 76);
+      if (logo) {
+        /* Contain-fit: special-day logos are not all square. */
+        var ls = Math.min(76 / logo.width, 76 / logo.height);
+        var lw = logo.width * ls, lh = logo.height * ls;
+        ctx.drawImage(logo, groupX + (76 - lw) / 2,
+          1748 + (76 - lh) / 2, lw, lh);
+      }
       ctx.textAlign = "left";
       ctx.fillText("Chillarakudukka", groupX + 92, 1800);
       ctx.textAlign = "center";
