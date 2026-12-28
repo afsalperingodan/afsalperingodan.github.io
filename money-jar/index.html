@@ -3956,7 +3956,8 @@ window.KUDUKA_IMAGES = {
     border:1px solid rgba(17,17,16,.05);
     box-shadow:inset 0 2px 5px rgba(28,28,26,.13),
       inset 0 -1px 0 rgba(255,255,255,.85)}
-  #page-settings .theme-seg::before,.segmented::before{
+  #page-settings .theme-seg::before,.segmented::before,
+  html.is-phone .segmented::before{
     box-sizing:border-box;
     background:linear-gradient(180deg,#ffffff,#f2f2ef);
     border:1px solid rgba(17,17,16,.06);
@@ -3983,6 +3984,11 @@ window.KUDUKA_IMAGES = {
   .segmented button.active{background:transparent !important;color:#111110}
   @media(max-width:899px){.segmented{width:100%}}
   html.is-phone .segmented{width:100%}
+  /* Phone thumb geometry matches the 4px track padding above
+     (the older is-phone rule used 3px and a black thumb, which
+     left the black active label invisible on black) */
+  html.is-phone .segmented::before{left:4px;top:4px;bottom:4px;
+    width:calc((100% - 8px - 4px)/3)}
 
   /* Week / Month: the raised thumb is the active button itself */
   .chart-seg{padding:3px}
@@ -4001,7 +4007,8 @@ window.KUDUKA_IMAGES = {
     box-shadow:inset 0 2px 5px rgba(0,0,0,.55),
       inset 0 -1px 0 rgba(255,255,255,.05)}
   html[data-theme="dark"] #page-settings .theme-seg::before,
-  html[data-theme="dark"] .segmented::before{
+  html[data-theme="dark"] .segmented::before,
+  html[data-theme="dark"].is-phone .segmented::before{
     background:linear-gradient(180deg,#3e3e3b,#333331);
     border-color:rgba(255,255,255,.08);
     box-shadow:0 3px 8px rgba(0,0,0,.5),
