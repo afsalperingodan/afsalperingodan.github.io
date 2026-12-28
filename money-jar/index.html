@@ -189,6 +189,9 @@ window.KUDUKA_IMAGES = {
     var preview = new URLSearchParams(location.search).get("special");
     if (preview === "normal") key = null;
     else if (preview && LABELS[preview]) key = preview;
+    /* Settings > Advanced > Special-day kuduka: off = normal logo.
+       A ?special= preview still wins, so costumes can be checked. */
+    else if (localStorage.getItem("scp_special_day") === "false") key = null;
   } catch(e){}
   window.KUDUKA_SPECIAL = key ? {
     key: key, label: LABELS[key],
@@ -198,6 +201,9 @@ window.KUDUKA_IMAGES = {
     document.documentElement.dataset.specialDay = key;
     document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')
       .forEach(function(l){
+        l.dataset.normalHref = l.getAttribute("href") || "";
+        l.dataset.normalType = l.getAttribute("type") || "";
+        l.dataset.normalSizes = l.getAttribute("sizes") || "";
         l.setAttribute("href", window.KUDUKA_SPECIAL.src);
         l.setAttribute("type", "image/png");
         l.removeAttribute("sizes");
@@ -2953,12 +2959,13 @@ window.KUDUKA_IMAGES = {
     .plan-btn:hover{border-color:var(--muted)}
     .plan-btn[aria-pressed="true"]:hover{border-color:var(--ink)}
   }
-  .intro-plans{margin-top:20px;text-align:left}
+  .intro-plans{margin-top:14px;text-align:left}
   .intro-plan-label{font-size:13px;font-weight:700;color:var(--muted);
     margin:0 2px}
-  .intro-plans .plan-list{margin-top:8px}
-  /* four plans now (incl. 365 Kuduka): keep intro rows compact */
-  .intro-plans .plan-btn{padding:9px 14px}
+  /* Plans are one dropdown, not a big list — the first popup stays
+     a small card. */
+  .intro-plan-select{margin-top:6px;min-height:48px;font-size:15px;
+    font-weight:600}
   .intro-note{color:var(--red-dark);font-size:13.5px;line-height:1.5;
     margin:14px 0 0;text-align:left}
   html[data-theme="dark"] .intro-note{color:#ff8a66}
@@ -2966,10 +2973,19 @@ window.KUDUKA_IMAGES = {
   /* Keep the intro (now with plan choices) on one phone screen:
      compact spacing, and Start / Skip stick to the card's bottom
      edge so they are always reachable even if the card scrolls. */
-  .intro-logo{width:64px;height:64px}
-  .intro-steps{margin-top:20px;gap:13px}
-  .intro-actions{margin-top:18px;position:sticky;bottom:-22px;
-    background:var(--white);padding:12px 0 22px}
+  .intro-card{max-width:400px;padding:22px 22px 18px;border-radius:24px}
+  .intro-logo{width:56px;height:56px;margin-bottom:8px}
+  .intro-card h2{font-size:23px}
+  .intro-tag{margin-top:5px;font-size:14px}
+  .intro-lede{font-size:14px;margin-top:8px}
+  .intro-steps{margin-top:14px;gap:10px}
+  .intro-num{flex-basis:28px;width:28px;height:28px;font-size:13.5px}
+  .intro-step-title{font-size:14.5px}
+  .intro-step-text{font-size:13px}
+  .intro-actions{margin-top:14px;position:sticky;bottom:-18px;
+    background:var(--white);padding:10px 0 18px}
+  .intro-actions .btn{min-height:50px}
+  .intro-skip{min-height:40px}
   @media(max-width:899px){
     .intro-card{padding:20px 18px 0}
     .intro-logo{width:50px;height:50px;margin-bottom:8px}
@@ -2977,9 +2993,6 @@ window.KUDUKA_IMAGES = {
     .intro-tag{margin-top:5px;font-size:14px}
     .intro-lede{font-size:14px;margin-top:8px}
     .intro-plans{margin-top:14px}
-    .intro-plans .plan-btn{padding:8px 12px;border-radius:14px}
-    .intro-plans .plan-name{font-size:14px}
-    .intro-plans .plan-detail{font-size:12.5px}
     .intro-steps{margin-top:16px;gap:10px}
     .intro-num{flex-basis:28px;width:28px;height:28px;font-size:13.5px}
     .intro-step-title{font-size:14.5px}
@@ -2994,9 +3007,6 @@ window.KUDUKA_IMAGES = {
   html.is-phone .intro-tag{margin-top:5px;font-size:14px}
   html.is-phone .intro-lede{font-size:14px;margin-top:8px}
   html.is-phone .intro-plans{margin-top:14px}
-  html.is-phone .intro-plans .plan-btn{padding:8px 12px;border-radius:14px}
-  html.is-phone .intro-plans .plan-name{font-size:14px}
-  html.is-phone .intro-plans .plan-detail{font-size:12.5px}
   html.is-phone .intro-steps{margin-top:16px;gap:10px}
   html.is-phone .intro-num{flex-basis:28px;width:28px;height:28px;font-size:13.5px}
   html.is-phone .intro-step-title{font-size:14.5px}
@@ -4807,11 +4817,30 @@ window.KUDUKA_IMAGES = {
                   </div>
                 </div>
               </div>
+              <div class="set-row" id="reminderCard">
+                <span class="set-icon tint-purple" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>
+                <div class="set-main">
+                  <span class="set-title">Daily reminder</span>
+                  <p class="set-desc">One gentle reminder a day to save a box — any amount counts. It stays quiet once you have saved that day.</p>
+                  <div class="reminder-controls">
+                    <input id="reminderTime" type="time" value="19:00" aria-label="Reminder time" />
+                    <button class="btn btn-black" id="reminderBtn" type="button">Turn on reminder</button>
+                  </div>
+                  <p class="settings-note" id="reminderNote" role="status"></p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <div class="set-col">
+          <section class="set-section">
+            <h2 class="set-heading">Advanced</h2>
+            <div class="set-group">
               <div class="set-row" id="currencyCard">
                 <span class="set-icon tint-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></svg></span>
                 <div class="set-main">
                   <span class="set-title">Currency</span>
-                  <p class="set-desc">Saving outside India? Pick your country currency — AED, SAR, EUR and more. Box amounts stay the same numbers, shown in your currency.</p>
+                  <p class="set-desc">Saving outside India? Pick your country currency — AED, SAR, EUR and more. Your current plan amounts change to fit that currency.</p>
                   <select class="set-select" id="currencySelect" aria-label="Currency">
                     <optgroup label="India">
                       <option value="INR" selected>₹ INR — India (Rupee)</option>
@@ -4845,28 +4874,22 @@ window.KUDUKA_IMAGES = {
                   <p class="settings-note" id="currencyNote" role="status"></p>
                 </div>
               </div>
-              <div class="set-row" id="reminderCard">
-                <span class="set-icon tint-purple" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>
+              <div class="set-row" id="currencyPlanCard">
+                <span class="set-icon tint-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></svg></span>
                 <div class="set-main">
-                  <span class="set-title">Daily reminder</span>
-                  <p class="set-desc">One gentle reminder a day to save a box — any amount counts. It stays quiet once you have saved that day.</p>
-                  <div class="reminder-controls">
-                    <input id="reminderTime" type="time" value="19:00" aria-label="Reminder time" />
-                    <button class="btn btn-black" id="reminderBtn" type="button">Turn on reminder</button>
+                  <span class="set-title">Currency plan</span>
+                  <p class="set-desc">When you change currency, your current plan amounts change to fit it — Classic is ₹20–₹2,000 in India and AED 1–100 in the UAE. Your marked boxes and streak stay. Turn off to keep the same numbers in every currency.</p>
+                  <div class="theme-seg set-seg" id="currencyPlanSeg" role="group" aria-label="Currency plan" style="--seg-n:2">
+                    <button type="button" data-currency-plan="on" aria-pressed="true">On</button>
+                    <button type="button" data-currency-plan="off" aria-pressed="false">Off</button>
                   </div>
-                  <p class="settings-note" id="reminderNote" role="status"></p>
                 </div>
               </div>
-            </div>
-          </section>
-          <section class="set-section">
-            <h2 class="set-heading">Challenge</h2>
-            <div class="set-group">
               <div class="set-row" id="challengeCard">
                 <span class="set-icon tint-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/></svg></span>
                 <div class="set-main">
                   <span class="set-title">Challenge plan</span>
-                  <p class="set-desc">Pick a plan, or build your own below. Switching resets your boxes and streak — nothing changes until you confirm.</p>
+                  <p class="set-desc">Pick a plan, or build your own below — any number of boxes, any amount step. Switching resets your boxes and streak — nothing changes until you confirm.</p>
                   <div class="plan-list" id="settingsPlans">
                     <button class="plan-btn" type="button" data-plan-count="100" data-plan-step="20" aria-pressed="true"><span><span class="plan-name">Classic</span><span class="plan-detail">100 boxes · ₹20–₹2,000 · total ₹1,01,000</span></span><span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
                     <button class="plan-btn" type="button" data-plan-count="365" data-plan-step="1" aria-pressed="false"><span><span class="plan-name">365 Kuduka</span><span class="plan-detail">365 boxes · ₹1–₹365 · total ₹66,795</span></span><span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
@@ -4875,21 +4898,10 @@ window.KUDUKA_IMAGES = {
                   </div>
                   <div class="challenge-controls">
                     <label>Boxes
-                      <select class="set-select" id="challengeCount">
-                        <option value="50">50 boxes</option>
-                        <option value="100" selected>100 boxes</option>
-                        <option value="200">200 boxes</option>
-                        <option value="365">365 boxes</option>
-                      </select>
+<input class="set-select" id="challengeCount" type="number" inputmode="numeric" min="10" max="500" step="1" value="100" aria-label="Number of boxes" />
                     </label>
-                    <label>Amount step
-                      <select class="set-select" id="challengeStep">
-                        <option value="1">₹1 steps</option>
-                        <option value="5">₹5 steps</option>
-                        <option value="10">₹10 steps</option>
-                        <option value="20" selected>₹20 steps</option>
-                        <option value="50">₹50 steps</option>
-                      </select>
+                    <label>Amount step (per box)
+<input class="set-select" id="challengeStep" type="number" inputmode="decimal" min="0" step="any" value="20" aria-label="Amount step" />
                     </label>
                   </div>
                   <p class="challenge-preview" id="challengePreview" role="status"></p>
@@ -4897,10 +4909,45 @@ window.KUDUKA_IMAGES = {
                   <button class="btn btn-black" id="challengeApplyBtn" type="button" disabled>Start new challenge</button>
                 </div>
               </div>
+              <div class="set-row" id="streakCard">
+                <span class="set-icon tint-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c.8 3-2.5 4.6-2.5 7a2.5 2.5 0 0 0 5 0c0-1-.5-1.8-1-2.5 2 1.2 3.5 3.2 3.5 5.5a5 5 0 0 1-10 0c0-4 4-6 5-10z"/></svg></span>
+                <div class="set-main">
+                  <span class="set-title">Streak days</span>
+                  <p class="set-desc">Choose your save-days target each week, and how many freeze days can cover a missed day without breaking the streak.</p>
+                  <div class="challenge-controls">
+                    <label>Save days a week
+                      <select class="set-select" id="streakTarget" aria-label="Save days a week">
+                        <option value="3">3 days</option>
+                        <option value="4">4 days</option>
+                        <option value="5" selected>5 days</option>
+                        <option value="6">6 days</option>
+                        <option value="7">7 days</option>
+                      </select>
+                    </label>
+                    <label>Freeze days
+                      <select class="set-select" id="streakFreeze" aria-label="Freeze days">
+                        <option value="0">None</option>
+                        <option value="1" selected>1 a week</option>
+                        <option value="2">2 a week</option>
+                      </select>
+                    </label>
+                  </div>
+                  <p class="settings-note" id="streakNote" role="status"></p>
+                </div>
+              </div>
+              <div class="set-row" id="specialDayCard">
+                <span class="set-icon tint-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 13.8 9 19.5 10.5 13.8 12 12 17.5 10.2 12 4.5 10.5 10.2 9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>
+                <div class="set-main">
+                  <span class="set-title">Special-day kuduka</span>
+                  <p class="set-desc">On Eid, Onam, Vishu, Christmas, Diwali and other special days, the main kuduka logo wears its costume. Turn off to always keep the normal logo.</p>
+                  <div class="theme-seg set-seg" id="specialDaySeg" role="group" aria-label="Special-day kuduka" style="--seg-n:2">
+                    <button type="button" data-special-day="on" aria-pressed="true">On</button>
+                    <button type="button" data-special-day="off" aria-pressed="false">Off</button>
+                  </div>
+                </div>
+              </div>
             </div>
           </section>
-        </div>
-        <div class="set-col">
           <section class="set-section">
             <h2 class="set-heading">Data</h2>
             <div class="set-group" id="backupCard">
@@ -5099,7 +5146,7 @@ window.KUDUKA_IMAGES = {
           <p class="muted">One box a day finishes in about three months, but there is no
             deadline. Miss days, double up on good days, finish when you finish — the
             total is the same.</p>
-          <p><b>Pick your plan</b> in the intro or in <b>Settings → Challenge</b>.
+          <p><b>Pick your plan</b> in the first popup's dropdown or in <b>Settings → Advanced → Challenge plan</b>.
             Same kuduka, same streak, same chart — just amounts that fit your pocket:</p>
           <div class="guide-plans">
             <div class="guide-plan"><div class="pn">Classic</div>
@@ -5264,12 +5311,22 @@ window.KUDUKA_IMAGES = {
           <div class="guide-rows">
             <div class="guide-row"><div class="k">Freeze day</div>
               <div class="v">Miss one day and the streak survives — <b>one freeze day a
-                week</b>. Two missed days close together still end it, so save any small
-                box the day after a freeze.</div></div>
+                week</b> by default. Make it none or two a week in
+                <b>Settings → Advanced → Streak days</b>. Misses beyond
+                your freeze days still end it, so save any small box
+                after a freeze.</div></div>
             <div class="guide-row"><div class="k">Perfect week</div>
               <div class="v">Save on <b>5 days in a week</b> (Monday to Sunday) and it is a
-                perfect week. The week dots on the dashboard show where you stand; a
+                perfect week — or set your own target, 3 to 7 save days
+                a week, in <b>Settings → Advanced → Streak days</b>. The
+                week dots on the dashboard show where you stand; a
                 dashed dot is a freeze day.</div></div>
+            <div class="guide-row"><div class="k">Special-day kuduka</div>
+              <div class="v">On Eid, Onam, Vishu, Christmas, Diwali and
+                other special days the main kuduka logo wears its
+                costume. Prefer the normal logo always? Turn
+                <b>Special-day kuduka</b> off in
+                <b>Settings → Advanced</b>.</div></div>
             <div class="guide-row"><div class="k">Streak awards</div>
               <div class="v">Reach <b>3, 7, 10, 14, 21, 30, 50, 75 or 100 days</b>
                 (then every 25) and kuduka throws you an award — happy face,
@@ -5417,7 +5474,7 @@ window.KUDUKA_IMAGES = {
                 <b>Account</b> (UPI ID, name, goal name), <b>Zero-balance account</b>
             (slice savings invite, Kotak 811, AU Digital Savings, BSBDA),
             <b>General</b> (appearance,
-                language, daily reminder), <b>Challenge</b> (Classic, 365 Kuduka, Student and Pocket money plans, or a custom challenge),
+                language, daily reminder), <b>Advanced</b> (currency and currency plan, Classic, 365 Kuduka, Student and Pocket money plans or a complete custom plan, streak days, special-day kuduka),
                 <b>Data</b> (backup &amp; restore, share progress), <b>About</b>
                 (Add to Home Screen, this guide, share app, feedback, privacy &amp;
                 terms) and <b>Progress</b> (reset).</div></div>
@@ -5465,14 +5522,17 @@ window.KUDUKA_IMAGES = {
             stays in English for now.</p>
           <h3>Currency — saving outside India</h3>
         <p>Saving from the Gulf, Europe or anywhere outside India? In
-        <b>Settings → Currency</b>, pick your country currency —
-        <b>AED</b> (UAE), <b>SAR</b> (Saudi Arabia), QAR, KWD, OMR,
-        BHD, <b>EUR</b> and GBP for Europe, USD and more. Every box
-        amount then shows in your currency (the numbers stay the same,
-        so pick a plan that fits — Student or Pocket money suits
-        smaller currencies). Pay into your own savings account there
-        and tap <b>Mark saved</b>; the UPI QR is for Indian ₹
-        accounts.</p>
+        <b>Settings → Advanced → Currency</b>, pick your country
+        currency — <b>AED</b> (UAE), <b>SAR</b> (Saudi Arabia), QAR,
+        KWD, OMR, BHD, <b>EUR</b> and GBP for Europe, USD and more.
+        Your <b>current plan changes with the currency</b>: Classic is
+        ₹20–₹2,000 in India and AED 1–100 in the UAE (total AED
+        5,050), and every plan fits its currency the same way. Your
+        marked boxes and streak stay exactly where they were. Prefer
+        the same numbers in every currency? Turn off <b>Currency
+        plan</b> in Advanced settings. Pay into your own savings
+        account there and tap <b>Mark saved</b>; the UPI QR is for
+        Indian ₹ accounts.</p>
         <h3>Daily reminder</h3>
           <p>In <b>Settings → Daily reminder</b>, turn on one gentle reminder a day
             and pick the time. It stays quiet once you have saved that day — any
@@ -5480,18 +5540,19 @@ window.KUDUKA_IMAGES = {
             browser, so keep Chillarakudukka on your Home Screen for the best chance
             they arrive.</p>
           <h3>Challenge plans</h3>
-          <p>Four ready plans, in the intro and in <b>Settings → Challenge</b>:
+          <p>Four ready plans, in the first popup's dropdown and in
+            <b>Settings → Advanced → Challenge plan</b>:
             <b>Classic</b> — 100 boxes, ₹20 to ₹2,000 (₹1,01,000 in all);
             <b>365 Kuduka</b> — 365 boxes, ₹1 on day 1, ₹2 on day 2 …
             ₹365 on day 365 (₹66,795 in all);
             <b>Student</b> — 100 boxes, ₹5 to ₹500 (₹25,250 in all);
             <b>Pocket money</b> — 50 boxes, ₹5 to ₹250 (₹6,375 in all).
-            Or build your own below the plans: <b>50, 100, 200 or 365 boxes</b> in
-            <b>₹1, ₹5, ₹10, ₹20 or ₹50 steps</b> — the preview shows the biggest box
-            and the total before you start. Picking a plan only previews it;
-            starting it <b>resets your boxes and streak</b> (it asks you to tap
-            twice to confirm), so your current sheet stays safe until you
-            confirm — and export a backup first if you want to keep it.</p>
+            Or build a <b>complete custom plan</b> below the plans in
+            Advanced settings: <b>any 10–500 boxes</b> in <b>any amount
+            step</b> you like — the preview shows the biggest box and
+            the total before you confirm. Starting a new plan resets
+            your boxes and streak after a confirming second tap; your
+            UPI ID and goal stay.</p>
           <h3>Share progress &amp; share app</h3>
           <p><b>Share progress</b> (Settings → Data) makes a simple square image of
             your total, boxes and streak for Instagram or WhatsApp — your UPI ID is
@@ -5584,10 +5645,12 @@ window.KUDUKA_IMAGES = {
                 Switch between <b>Week</b> and <b>Month</b>, then <b>tap a day</b> —
                 its exact total appears above the chart.</p></details>
             <details><summary>Can I change the box amounts?</summary>
-              <p>Yes — <b>Settings → Challenge</b> has four plans (Classic
+              <p>Yes — <b>Settings → Advanced → Challenge plan</b> has four plans (Classic
                 ₹20–₹2,000, 365 Kuduka ₹1–₹365, Student ₹5–₹500, Pocket
-                money ₹5–₹250), or choose
-                50, 100, 200 or 365 boxes in ₹1, ₹5, ₹10, ₹20 or ₹50 steps. Starting a
+                money ₹5–₹250), or build a complete custom plan — any
+                10–500 boxes in any amount step. In another currency the
+                plan amounts fit that currency (Classic is AED 1–100 in
+                the UAE). Starting a
                 new challenge resets your boxes and streak after a confirming
                 second tap, so export a backup first if you want to keep them.</p></details>
             <details><summary>My reminder did not come. Why?</summary>
@@ -5601,7 +5664,7 @@ window.KUDUKA_IMAGES = {
                 365 Kuduka, ₹25,250 on Student, ₹6,375 on Pocket money — and
                 kuduka is full. Start again
                 anytime with <b>Reset</b> in Settings, or pick a bigger plan in
-                <b>Settings → Challenge</b>.</p></details>
+                <b>Settings → Advanced</b>.</p></details>
           </div>
           <div class="guide-actions">
             <a class="btn btn-red" href="assets/chillarakudukka-guide.pdf?v=5.6"
@@ -5826,12 +5889,12 @@ window.KUDUKA_IMAGES = {
     <p class="intro-lede" id="introLede">100 boxes from ₹20 to ₹2,000. Fill them all and you save ₹1,01,000 — into your own savings account, at your own pace.</p>
     <div class="intro-plans">
       <p class="intro-plan-label">Choose your plan</p>
-      <div class="plan-list" id="introPlans">
-        <button class="plan-btn" type="button" data-plan-count="100" data-plan-step="20" aria-pressed="true"><span><span class="plan-name">Classic</span><span class="plan-detail">100 boxes · ₹20–₹2,000 · total ₹1,01,000</span></span><span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
-        <button class="plan-btn" type="button" data-plan-count="365" data-plan-step="1" aria-pressed="false"><span><span class="plan-name">365 Kuduka</span><span class="plan-detail">365 boxes · ₹1–₹365 · total ₹66,795</span></span><span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
-        <button class="plan-btn" type="button" data-plan-count="100" data-plan-step="5" aria-pressed="false"><span><span class="plan-name">Student</span><span class="plan-detail">100 boxes · ₹5–₹500 · total ₹25,250</span></span><span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
-        <button class="plan-btn" type="button" data-plan-count="50" data-plan-step="5" aria-pressed="false"><span><span class="plan-name">Pocket money</span><span class="plan-detail">50 boxes · ₹5–₹250 · total ₹6,375</span></span><span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button>
-      </div>
+      <select class="set-select intro-plan-select" id="introPlanSelect" aria-label="Choose your plan">
+        <option value="100:20" data-plan-name="Classic" data-plan-count="100" data-plan-step="20" selected>Classic — ₹20–₹2,000 · total ₹1,01,000</option>
+        <option value="365:1" data-plan-name="365 Kuduka" data-plan-count="365" data-plan-step="1">365 Kuduka — ₹1–₹365 · total ₹66,795</option>
+        <option value="100:5" data-plan-name="Student" data-plan-count="100" data-plan-step="5">Student — ₹5–₹500 · total ₹25,250</option>
+        <option value="50:5" data-plan-name="Pocket money" data-plan-count="50" data-plan-step="5">Pocket money — ₹5–₹250 · total ₹6,375</option>
+      </select>
       <p class="intro-note" id="introNote" role="status"></p>
     </div>
     <ol class="intro-steps">
@@ -5937,14 +6000,33 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      reads AMOUNTS / TOTAL_GOAL / challenge, never hard-coded 100. */
   var AMOUNTS = [], TOTAL_GOAL = 101000;
   var challenge = { count: 100, step: 20 };
+  /* Steps can be decimals in other currencies (AED 0.25, KWD 0.025)
+     or a fully custom plan, so every amount is rounded to 3 places
+     and box keys always match exactly. */
+  function roundAmt(n){ return Math.round(Number(n) * 1000) / 1000; }
   function buildAmounts(){
     AMOUNTS = []; TOTAL_GOAL = 0;
     for (var i = 1; i <= challenge.count; i++){
-      AMOUNTS.push(i * challenge.step);
-      TOTAL_GOAL += i * challenge.step;
+      AMOUNTS.push(roundAmt(i * challenge.step));
+      TOTAL_GOAL = roundAmt(TOTAL_GOAL + i * challenge.step);
     }
   }
-  function maxBox(){ return challenge.count * challenge.step; }
+  function maxBox(){ return roundAmt(challenge.count * challenge.step); }
+  /* Currency plan scales: the INR plan amounts multiplied by this
+     give sensible amounts in that currency — Classic (₹20 steps,
+     ₹1,01,000 total) becomes AED 1 steps (5,050 total), €0.20
+     steps (1,010 total), KWD 0.10 steps (505 total), ¥40 steps
+     (202,000 total) and so on. Student / Pocket money / 365 Kuduka
+     and custom steps scale by the same factor. */
+  var CURRENCY_SCALE = { INR:1, AED:0.05, SAR:0.05, QAR:0.05,
+    KWD:0.005, OMR:0.005, BHD:0.005, EUR:0.01, GBP:0.01, CHF:0.01,
+    SEK:0.1, NOK:0.1, DKK:0.1, USD:0.01, CAD:0.02, AUD:0.02,
+    NZD:0.02, SGD:0.02, MYR:0.05, JPY:2 };
+  function validChallenge(ch){
+    return !!ch && Number.isInteger(ch.count) &&
+      ch.count >= 10 && ch.count <= 500 &&
+      isFinite(ch.step) && ch.step > 0 && ch.step <= 10000;
+  }
   buildAmounts();
 
   /* ---------- state (localStorage: this browser only) ---------- */
@@ -5973,11 +6055,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return out.sort();
   }
   var savedChallenge = load("scp_challenge", null);
-  if (savedChallenge && [50,100,200,365].indexOf(savedChallenge.count) >= 0 &&
-      [1,5,10,20,50].indexOf(savedChallenge.step) >= 0){
-    challenge = { count: savedChallenge.count, step: savedChallenge.step };
+  if (validChallenge(savedChallenge)){
+    challenge = { count: savedChallenge.count,
+                  step: roundAmt(savedChallenge.step) };
     buildAmounts();
   }
+  /* Advanced settings (Settings > Advanced): currency plan on/off,
+     streak days (weekly save-day target + freeze days a week) and
+     the special-day kuduka costume. */
+  var currencyPlanSaved = load("scp_currency_plan", null);
+  var currencyPlanOn = currencyPlanSaved !== false;
+  var streakCfgSaved = load("scp_streak", null);
+  var streakCfg = {
+    target: streakCfgSaved && [3,4,5,6,7].indexOf(streakCfgSaved.target) >= 0
+      ? streakCfgSaved.target : 5,
+    freeze: streakCfgSaved && [0,1,2].indexOf(streakCfgSaved.freeze) >= 0
+      ? streakCfgSaved.freeze : 1
+  };
+  var specialDayOn = load("scp_special_day", true) !== false;
   var state = {
     upi: load("scp_upi", ""),
     name: load("scp_name", ""),
@@ -6035,9 +6130,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (uri) img.src = uri;
   });
   function $(id){ return document.getElementById(id); }
-  /* Currency (Settings › General): Pravasi / outside-India savers pick
-     their country currency. Box amounts stay the same numbers — only
-     the symbol/code in front changes (₹, AED, SAR, €, £ …). */
+  /* Currency (Settings › Advanced): Pravasi / outside-India savers
+     pick their country currency. With Currency plan on (the
+     default), the current plan amounts change to fit that currency
+     (CURRENCY_SCALE above); marked boxes keep their place and date,
+     so the streak never breaks. Off keeps the same numbers. */
   var CURRENCIES = { INR:"₹", AED:"AED ", SAR:"SAR ", QAR:"QAR ",
     KWD:"KWD ", OMR:"OMR ", BHD:"BHD ", EUR:"€", GBP:"£", CHF:"CHF ",
     SEK:"SEK ", NOK:"NOK ", DKK:"DKK ", USD:"$", CAD:"CAD ",
@@ -6045,6 +6142,48 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var currency = load("scp_currency", "INR");
   if (!CURRENCIES[currency]) currency = "INR";
   function cur(){ return CURRENCIES[currency] || "₹"; }
+  function curScale(code){ return CURRENCY_SCALE[code || currency] || 1; }
+  /* Effective step for a preset whose INR step is `base`. */
+  function planStepFor(base){
+    return roundAmt(base * (currencyPlanOn ? curScale() : 1));
+  }
+  /* Multiply the whole current plan by `ratio`, keeping every
+     marked box in the same position with the same date. */
+  function rescalePlan(ratio){
+    if (!ratio || ratio === 1) return;
+    var oldStep = challenge.step;
+    var newStep = roundAmt(oldStep * ratio);
+    if (!(newStep > 0)) return;
+    var marked = {};
+    Object.keys(state.marked).forEach(function(k){
+      var idx = Math.round(Number(k) / oldStep);
+      if (idx >= 1 && idx <= challenge.count)
+        marked[String(roundAmt(idx * newStep))] = state.marked[k];
+    });
+    state.marked = marked;
+    if (state.selected !== null)
+      state.selected = roundAmt(Math.round(state.selected / oldStep) * newStep);
+    if (pendingPaid !== null)
+      pendingPaid = roundAmt(Math.round(pendingPaid / oldStep) * newStep);
+    challenge = { count: challenge.count, step: newStep };
+    buildAmounts();
+    var stepInput = $("challengeStep");
+    if (stepInput && isFinite(Number(stepInput.value)) && stepInput.value !== "")
+      stepInput.value = String(roundAmt(Number(stepInput.value) * ratio));
+    if (typeof introPlan !== "undefined" && introPlan)
+      introPlan = { count: introPlan.count,
+                    step: roundAmt(introPlan.step * ratio) };
+  }
+  /* First run with Currency plan: a plan already showing in another
+     currency with the old same-numbers amounts is fitted to that
+     currency once. */
+  if (currencyPlanSaved === null){
+    save("scp_currency_plan", true);
+    if (currency !== "INR" && currencyPlanOn){
+      rescalePlan(curScale());
+      persist();
+    }
+  }
   /* Symbol currencies (₹ $ € £ ¥) fit the small no-spend medal
      circle as "₹0"; code currencies (BHD, AED, SAR …) have no
      symbol, so the circle shows just "0" — the code stays in the
@@ -6052,7 +6191,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      out of the circle. */
   function curMedal(){ return /[A-Za-z]/.test(cur()) ? "0" : cur() + "0"; }
   function fmt(n){
-    return n.toLocaleString(currency === "INR" ? "en-IN" : "en-US");
+    return roundAmt(n).toLocaleString(
+      currency === "INR" ? "en-IN" : "en-US",
+      { maximumFractionDigits: 3 });
   }
   /* Round dot-matrix digits, drawn as dots so they match the reference
      style at any size (the embedded pixel font merged into blocks). */
@@ -6067,13 +6208,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "7":["11111","00001","00010","00100","01000","01000","01000"],
     "8":["01110","10001","10001","01110","10001","10001","01110"],
     "9":["01110","10001","10001","01111","00001","00010","01100"],
-    ",":["000","000","000","000","000","010","100"]
+    ",":["000","000","000","000","000","010","100"],
+    ".":["000","000","000","000","000","000","010"]
   };
   function setDot(el, text){
     el.setAttribute("aria-label", text);
     var html = "";
     String(text).split("").forEach(function(ch){
-      if (!/[0-9,]/.test(ch)){ html += '<span class="dot-rupee" aria-hidden="true">' + ch + "</span>"; return; }
+      if (!/[0-9,.]/.test(ch)){ html += '<span class="dot-rupee" aria-hidden="true">' + ch + "</span>"; return; }
       var pat = DOT_PATTERNS[ch];
       if (!pat){ html += '<span class="dot-space" aria-hidden="true"></span>'; return; }
       html += '<span class="dot-char" aria-hidden="true" style="grid-template-columns:repeat(' + pat[0].length + ',.105em)">';
@@ -6093,7 +6235,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function isDone(amt){ return Object.prototype.hasOwnProperty.call(state.marked, String(amt)); }
   function doneCount(){ return Object.keys(state.marked).length; }
   function totalSaved(){
-    return Object.keys(state.marked).reduce(function(s, k){ return s + Number(k); }, 0);
+    return roundAmt(Object.keys(state.marked).reduce(
+      function(s, k){ return s + Number(k); }, 0));
   }
   function savedDates(){
     var set = {};
@@ -6113,10 +6256,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
   }
   /* Streak = days you saved ANY amount (even ₹20) \u2014 never the
-     next, bigger box. One missed day a week is a freeze day and does
-     not break the streak; freezes must sit at least 7 days apart, so
-     two misses in a row (or two in one week) still end it. Today not
-     saved yet is pending, never a miss. */
+     next, bigger box. Freeze days (Settings > Advanced > Streak
+     days, default 1 a week) cover missed days without breaking it:
+     a miss is covered while fewer than that many freezes sit in the
+     surrounding week. Today not saved yet is pending, never a miss. */
   function streakInfo(){
     var set = savedDates();
     var dates = Object.keys(set).filter(function(k){ return k <= todayStr(); }).sort();
@@ -6133,7 +6276,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         info.days++;
         segmentFirstSave = key;
       } else {
-        if (lastFreeze && Math.round((lastFreeze - d) / 86400000) < 7) break;
+        var recent = info.freezes.filter(function(k){
+          var gap = Math.round((parseDateStr(k) - d) / 86400000);
+          return gap > 0 && gap < 7;
+        }).length;
+        if (recent >= streakCfg.freeze) break;
         lastFreeze = new Date(d);
         info.freezes.push(key);
       }
@@ -6148,16 +6295,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     var y = new Date(); y.setDate(y.getDate() - 1);
     info.freezeYesterday = info.freezes.indexOf(todayStr(y)) >= 0;
-    if (info.freezes.length){
-      var sinceFreeze = Math.round((new Date().setHours(0,0,0,0) -
-        parseDateStr(info.freezes[0])) / 86400000);
-      info.freezeReady = sinceFreeze >= 7;
-    }
+    var freezeWindow = info.freezes.filter(function(k){
+      var gap = Math.round((new Date().setHours(0,0,0,0) -
+        parseDateStr(k)) / 86400000);
+      return gap >= 0 && gap < 7;
+    }).length;
+    info.freezeReady = streakCfg.freeze > 0 &&
+      freezeWindow < streakCfg.freeze;
     return info;
   }
   function streakDays(){ return streakInfo().days; }
   /* Distinct save days this week (Monday first, up to today).
-     5 save days = a perfect week. */
+     Reaching the weekly target (default 5) = a perfect week. */
   function weekSaveDays(){
     var set = savedDates(), now = new Date(), n = 0;
     var monday = new Date(now);
@@ -6546,15 +6695,33 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      the current plan and every box untouched. */
   var introPlan = null, introArmed = false, introArmTimer = null;
   function syncIntroPlans(){
-    document.querySelectorAll("#introPlans .plan-btn").forEach(function(b){
-      var on = !!introPlan &&
-        Number(b.getAttribute("data-plan-count")) === introPlan.count &&
-        Number(b.getAttribute("data-plan-step")) === introPlan.step;
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
+    var sel = $("introPlanSelect");
     var plan = introPlan || challenge;
-    $("introLede").textContent = plan.count + " boxes from " + cur() + fmt(plan.step) + " to " + cur() + fmt(plan.count * plan.step) +
-      ". Fill them all and you save " + cur() + fmt(plan.step * plan.count * (plan.count + 1) / 2) +
+    if (sel){
+      var matched = false;
+      Array.prototype.forEach.call(sel.options, function(o){
+        if (o.value === "custom") return;
+        if (Number(o.getAttribute("data-plan-count")) === plan.count &&
+            planStepFor(Number(o.getAttribute("data-plan-step"))) === plan.step){
+          sel.value = o.value; matched = true;
+        }
+      });
+      var custom = sel.querySelector('option[value="custom"]');
+      if (!matched){
+        if (!custom){
+          custom = document.createElement("option");
+          custom.value = "custom";
+          sel.appendChild(custom);
+        }
+        custom.textContent = "Your plan — " +
+          cur() + fmt(plan.step) + "–" + cur() + fmt(plan.count * plan.step) +
+          " · total " + cur() +
+          fmt(roundAmt(plan.step * plan.count * (plan.count + 1) / 2));
+        sel.value = "custom";
+      } else if (custom) custom.remove();
+    }
+    $("introLede").textContent = plan.count + " boxes from " + cur() + fmt(plan.step) + " to " + cur() + fmt(roundAmt(plan.count * plan.step)) +
+      ". Fill them all and you save " + cur() + fmt(roundAmt(plan.step * plan.count * (plan.count + 1) / 2)) +
       " — into your own savings account, at your own pace.";
     if (!introArmed){
       $("introNote").textContent = "";
@@ -6567,12 +6734,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     clearTimeout(introArmTimer);
     syncIntroPlans();
   }
-  document.querySelectorAll("#introPlans .plan-btn").forEach(function(b){
-    b.addEventListener("click", function(){
-      introPlan = { count: Number(b.getAttribute("data-plan-count")),
-                    step: Number(b.getAttribute("data-plan-step")) };
-      disarmIntro();
-    });
+  var introPlanSelect = $("introPlanSelect");
+  if (introPlanSelect) introPlanSelect.addEventListener("change", function(){
+    var o = introPlanSelect.options[introPlanSelect.selectedIndex];
+    if (!o || o.value === "custom") return;
+    introPlan = { count: Number(o.getAttribute("data-plan-count")),
+                  step: planStepFor(Number(o.getAttribute("data-plan-step"))) };
+    disarmIntro();
   });
   function openIntro(){
     var scrim = $("introScrim");
@@ -7133,7 +7301,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var moodSrc = window.KUDUKA_IMAGES &&
       window.KUDUKA_IMAGES[awardMood(award.days)];
-    var logoSrc = (window.KUDUKA_SPECIAL && window.KUDUKA_SPECIAL.src) ||
+    var logoSrc = (specialDayOn && window.KUDUKA_SPECIAL &&
+                   window.KUDUKA_SPECIAL.src) ||
       (window.KUDUKA_IMAGES && window.KUDUKA_IMAGES.logo);
     var pending = 2, kudukaImg = null, logoImg = null;
     function step(){
@@ -7272,8 +7441,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      Tap the red Streak card: a month calendar pops up (no new
      page) showing saved / missed / freeze days with dates, back
      to the first save. Freeze days and the best streak are worked
-     out with the same rule as streakInfo(): one missed day bridges
-     a streak if freezes sit at least 7 days apart. */
+     out with the same rule as streakInfo(): missed days bridge a
+     streak while the weekly freeze allowance covers them. */
   var calState = { year: 0, month: 0, selected: null, lastFocus: null };
   function calLocale(){
     return (typeof lang !== "undefined" && lang === "ml") ? "ml-IN" : "en-IN";
@@ -7304,25 +7473,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var d = parseDateStr(dates[0]);
     var end = new Date(); end.setHours(0, 0, 0, 0);
     if (!set[todayStr(end)]) end.setDate(end.getDate() - 1);
-    var run = 0, lastFreeze = null, pending = null;
+    var run = 0, freezeDates = [], pending = [];
     while (d <= end){
       var key = todayStr(d);
       if (set[key]){
         run++;
         if (run > out.best) out.best = run;
-        if (pending){ out.freezes[pending] = true; pending = null; }
-      } else if (run > 0 && !pending &&
-                 (!lastFreeze ||
-                  Math.round((d - lastFreeze) / 86400000) >= 7)){
-        pending = key; lastFreeze = new Date(d);
+        pending.forEach(function(k){ out.freezes[k] = true; });
+        pending = [];
+      } else if (run > 0 && freezeDates.filter(function(fd){
+                   var gap = Math.round((d - fd) / 86400000);
+                   return gap > 0 && gap < 7;
+                 }).length < streakCfg.freeze){
+        pending.push(key); freezeDates.push(new Date(d));
       } else {
-        run = 0; pending = null; lastFreeze = null;
+        run = 0; pending = []; freezeDates = [];
       }
       d.setDate(d.getDate() + 1);
     }
     /* Missed yesterday, today still pending: that is the freeze day
        the card is showing, so the calendar shows it too. */
-    if (pending && !set[todayStr()]) out.freezes[pending] = true;
+    if (pending.length && !set[todayStr()])
+      pending.forEach(function(k){ out.freezes[k] = true; });
     streakInfo().freezes.forEach(function(k){ out.freezes[k] = true; });
     if (streakDays() > out.best) out.best = streakDays();
     return out;
@@ -7673,7 +7845,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var text = el.dataset.value || "0";
     var units = 0;
     /* dot-matrix glyphs: digit ~0.82em wide, comma ~0.53em, plus margin */
-    text.split("").forEach(function(ch){ units += (ch === ",") ? 0.56 : 0.85; });
+    text.split("").forEach(function(ch){
+      units += (ch === "," || ch === ".") ? 0.45 : 0.85;
+    });
     var phone = document.documentElement.classList.contains("is-phone") || window.innerWidth < 700;
     var cap = phone ? 50 : (window.innerWidth < 900 ? 64 :
       Math.min(76, Math.max(56, Math.round(window.innerHeight * 0.09))));
@@ -7732,9 +7906,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ? "Any box today keeps the streak — even " + cur() + fmt(challenge.step) + "."
         : "Mark your first box today to start a streak. Any amount counts.";
     $("streakMeta").textContent =
-      (weekDays >= 5 ? "★ Perfect week · " + weekDays + " save days"
-                     : weekDays + "/5 save days this week") +
-      (sInfo.freezeReady ? " · Freeze ready" : " · Freeze used");
+      (weekDays >= streakCfg.target
+        ? "★ Perfect week · " + weekDays + " save days"
+        : weekDays + "/" + streakCfg.target + " save days this week") +
+      (streakCfg.freeze === 0 ? " · No freeze"
+        : sInfo.freezeReady ? " · Freeze ready" : " · Freeze used");
     updateStreakAwardPill(); /* milestone award, reopenable till day ends */
     updateNoSpendPill(); /* today's ₹0 badge, claim / undo */
 
@@ -7760,7 +7936,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     else if (todayAmts.length && streak >= 2){ mood = "happy"; moodCap = "Saved today. Happy kuduka!"; }
     else if (todayAmts.length){ mood = "smile"; moodCap = "Saved today ✓"; }
     else if (sal.goodEarly){ mood = "smile"; moodCap = "Saved well this month — relax"; }
-    else if (weekDays >= 5){ mood = "smile"; moodCap = "Perfect week — relax today"; }
+    else if (weekDays >= streakCfg.target){ mood = "smile"; moodCap = "Perfect week — relax today"; }
     else if (boxes === 0){
       if (sal.phase === "tough"){ mood = "sad"; moodCap = "Month-end is tough — start small"; }
       else if (sal.phase === "early"){ mood = "angry"; moodCap = "Salary week — feed me a box!"; }
@@ -8356,8 +8532,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     e.preventDefault();
     var remaining = AMOUNTS.filter(function(a){ return !isDone(a); });
     if (!remaining.length){ toast("Every box is done 🎉"); return; }
-    var want = parseInt($("saveAmtInput").value, 10);
-    if (!want || want < 1){ toast("Type an amount first"); $("saveAmtInput").focus(); return; }
+    var want = parseFloat($("saveAmtInput").value);
+    if (!want || want <= 0){ toast("Type an amount first"); $("saveAmtInput").focus(); return; }
+    want = roundAmt(want);
     var best = remaining[0];
     remaining.forEach(function(a){
       if (Math.abs(a - want) < Math.abs(best - want) ||
@@ -8488,10 +8665,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     setTimeout(function(){ $("savedNote").style.display = "none"; }, 3000);
   });
 
-  /* ---------- challenge plans + custom challenge (Settings) ----------
+  /* ---------- challenge plans + custom challenge (Advanced) ----------
      Presets: Classic 100×₹20, 365 Kuduka 365×₹1 (₹1 on day 1 …
-     ₹365 on day 365, total ₹66,795), Student 100×₹5, Pocket money 50×₹5.
-     Picking a preset (here or in the intro) only previews it.
+     ₹365 on day 365, total ₹66,795), Student 100×₹5, Pocket money
+     50×₹5 — scaled to the chosen currency when Currency plan is on.
+     Or build a complete custom plan: any 10–500 boxes, any amount
+     step. Picking a preset (here or in the intro) only previews it.
      Changing count/step starts fresh: boxes + streak reset after a
      two-tap warning. UPI ID, name and goal are kept. */
   function applyChallenge(count, step){
@@ -8507,22 +8686,37 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   var challengeArmed = false, challengeArmTimer = null;
   function challengePreviewText(count, step){
-    return count + " boxes · " + cur() + fmt(step) + " to " + cur() + fmt(count * step) +
-      " · total " + cur() + fmt(step * count * (count + 1) / 2);
+    return count + " boxes · " + cur() + fmt(step) + " to " +
+      cur() + fmt(roundAmt(count * step)) +
+      " · total " + cur() + fmt(roundAmt(step * count * (count + 1) / 2));
+  }
+  function customChallenge(){
+    var count = Number($("challengeCount").value);
+    var step = roundAmt(Number($("challengeStep").value));
+    return validChallenge({ count: count, step: step })
+      ? { count: count, step: step } : null;
   }
   function updateChallengeUI(){
-    var count = Number($("challengeCount").value);
-    var step = Number($("challengeStep").value);
-    $("challengePreview").textContent = challengePreviewText(count, step);
-    var same = count === challenge.count && step === challenge.step;
+    var custom = customChallenge();
+    var count = custom ? custom.count : Number($("challengeCount").value);
+    var step = custom ? custom.step : Number($("challengeStep").value);
+    $("challengePreview").textContent = custom
+      ? challengePreviewText(count, step)
+      : "Boxes 10–500 and an amount step above 0 — for example " +
+        "100 boxes in " + cur() + fmt(planStepFor(20)) + " steps.";
+    var same = !!custom && count === challenge.count && step === challenge.step;
     var btn = $("challengeApplyBtn");
-    btn.disabled = same;
+    btn.disabled = same || !custom;
     document.querySelectorAll("#settingsPlans .plan-btn").forEach(function(b){
       var on = Number(b.getAttribute("data-plan-count")) === count &&
-               Number(b.getAttribute("data-plan-step")) === step;
+               planStepFor(Number(b.getAttribute("data-plan-step"))) === step;
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     if (same){
+      challengeArmed = false;
+      btn.textContent = "Start new challenge";
+      $("challengeNote").textContent = "";
+    } else if (!custom){
       challengeArmed = false;
       btn.textContent = "Start new challenge";
       $("challengeNote").textContent = "";
@@ -8541,17 +8735,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   ["challengeCount", "challengeStep"].forEach(function(id){
     $(id).addEventListener("change", disarmChallenge);
+    $(id).addEventListener("input", disarmChallenge);
   });
   document.querySelectorAll("#settingsPlans .plan-btn").forEach(function(b){
     b.addEventListener("click", function(){
       $("challengeCount").value = b.getAttribute("data-plan-count");
-      $("challengeStep").value = b.getAttribute("data-plan-step");
+      $("challengeStep").value =
+        String(planStepFor(Number(b.getAttribute("data-plan-step"))));
       disarmChallenge();
     });
   });
   $("challengeApplyBtn").addEventListener("click", function(){
-    var count = Number($("challengeCount").value);
-    var step = Number($("challengeStep").value);
+    var custom = customChallenge();
+    if (!custom) return;
+    var count = custom.count;
+    var step = custom.step;
     if (count === challenge.count && step === challenge.step) return;
     if (!challengeArmed){
       challengeArmed = true;
@@ -8700,9 +8898,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Light":"വെളിച്ചം","Dark":"ഇരുണ്ടത്","Auto":"ഓട്ടോ",
     "Light mode is on, day and night.":"ലൈറ്റ് മോഡ് ഓണാണ്, പകലും രാത്രിയും.",
     "Dark mode is on, day and night.":"ഡാർക്ക് മോഡ് ഓണാണ്, പകലും രാത്രിയും.",
-    "Currency":"കറൻസി",
-    "Saving outside India? Pick your country currency — AED, SAR, EUR and more. Box amounts stay the same numbers, shown in your currency.":
-      "ഇന്ത്യക്ക് പുറത്താണോ സേവ് ചെയ്യുന്നത്? നിങ്ങളുടെ രാജ്യത്തെ കറൻസി തിരഞ്ഞെടുക്കൂ — AED, SAR, EUR തുടങ്ങിയവ. ബോക്സ് തുകകൾ അതേ അക്കങ്ങൾ തന്നെ, നിങ്ങളുടെ കറൻസിയിൽ കാണിക്കും.",
+    "Currency":"കറൻസി","Advanced":"അഡ്വാൻസ്ഡ്","On":"ഓൺ","Off":"ഓഫ്",
+    "Saving outside India? Pick your country currency — AED, SAR, EUR and more. Your current plan amounts change to fit that currency.":
+      "ഇന്ത്യക്ക് പുറത്താണോ സേവ് ചെയ്യുന്നത്? നിങ്ങളുടെ രാജ്യത്തെ കറൻസി തിരഞ്ഞെടുക്കൂ — AED, SAR, EUR തുടങ്ങിയവ. നിങ്ങളുടെ നിലവിലെ പ്ലാൻ തുകകൾ ആ കറൻസിക്ക് അനുസരിച്ച് മാറും.",
+    "Currency plan":"കറൻസി പ്ലാൻ",
+    "When you change currency, your current plan amounts change to fit it — Classic is ₹20–₹2,000 in India and AED 1–100 in the UAE. Your marked boxes and streak stay. Turn off to keep the same numbers in every currency.":
+      "കറൻസി മാറ്റുമ്പോൾ നിങ്ങളുടെ നിലവിലെ പ്ലാൻ തുകകൾ അതിന് അനുസരിച്ച് മാറും — Classic ഇന്ത്യയിൽ ₹20–₹2,000, UAE-യിൽ AED 1–100. മാർക്ക് ചെയ്ത ബോക്സുകളും സ്ട്രീക്കും അതുപോലെ നിൽക്കും. എല്ലാ കറൻസിയിലും അതേ അക്കങ്ങൾ വേണമെങ്കിൽ ഓഫാക്കുക.",
+    "Streak days":"സ്ട്രീക്ക് ദിവസങ്ങൾ",
+    "Choose your save-days target each week, and how many freeze days can cover a missed day without breaking the streak.":
+      "ഓരോ ആഴ്ചയും സേവ് ചെയ്യേണ്ട ദിവസങ്ങളുടെ ലക്ഷ്യവും, സ്ട്രീക്ക് തകരാതെ എത്ര ഫ്രീസ് ദിവസങ്ങൾ മിസ് ചെയ്ത ദിവസം മറയ്ക്കാമെന്നും തിരഞ്ഞെടുക്കുക.",
+    "Save days a week":"ആഴ്ചയിൽ സേവ് ദിവസങ്ങൾ","Freeze days":"ഫ്രീസ് ദിവസങ്ങൾ",
+    "None":"ഇല്ല","1 a week":"ആഴ്ചയിൽ 1","2 a week":"ആഴ്ചയിൽ 2",
+    "3 days":"3 ദിവസം","4 days":"4 ദിവസം","5 days":"5 ദിവസം",
+    "6 days":"6 ദിവസം","7 days":"7 ദിവസം",
+    "Special-day kuduka":"പ്രത്യേക ദിവസത്തെ കുടുക്ക",
+    "On Eid, Onam, Vishu, Christmas, Diwali and other special days, the main kuduka logo wears its costume. Turn off to always keep the normal logo.":
+      "പെരുന്നാൾ, ഓണം, വിഷു, ക്രിസ്മസ്, ദീപാവലി തുടങ്ങിയ പ്രത്യേക ദിവസങ്ങളിൽ പ്രധാന കുടുക്ക ലോഗോ അതിന്റെ വേഷം ധരിക്കും. സാധാരണ ലോഗോ എപ്പോഴും വേണമെങ്കിൽ ഓഫാക്കുക.",
+    "Pick a plan, or build your own below — any number of boxes, any amount step. Switching resets your boxes and streak — nothing changes until you confirm.":
+      "ഒരു പ്ലാൻ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ താഴെ സ്വന്തമായി ഉണ്ടാക്കുക — എത്ര ബോക്സുകളും, ഏത് തുക സ്റ്റെപ്പും. മാറുന്നത് നിങ്ങളുടെ ബോക്സുകളും സ്ട്രീക്കും റീസെറ്റ് ചെയ്യും — സ്ഥിരീകരിക്കുന്നതുവരെ ഒന്നും മാറില്ല.",
+    "Amount step (per box)":"തുക സ്റ്റെപ്പ് (ഒരു ബോക്സിന്)",
     "Language":"ഭാഷ",
     "Use Chillarakudukka in English or Malayalam. The guide stays in English for now.":
       "Chillarakudukka ഇംഗ്ലീഷിലോ മലയാളത്തിലോ ഉപയോഗിക്കുക. ഗൈഡ് ഇപ്പോൾ ഇംഗ്ലീഷിൽ തന്നെയാണ്.",
@@ -9048,7 +9262,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     [/^This week total ₹([\d,]+)$/, "ഈ ആഴ്ച ആകെ ₹$1"],
     [/^This month total ₹([\d,]+)$/, "ഈ മാസം ആകെ ₹$1"],
     [/^(\d+) day streak$/, "$1 ദിവസ സ്ട്രീക്ക്"],
-    [/^(\d+)\/5 save days this week · Freeze ready$/, "$1/5 സേവ് ദിവസങ്ങൾ ഈ ആഴ്ച · ഫ്രീസ് തയ്യാറാണ്"],
+    [/^(\d+)\/(\d+) save days this week · Freeze ready$/, "$1/$2 സേവ് ദിവസങ്ങൾ ഈ ആഴ്ച · ഫ്രീസ് തയ്യാറാണ്"],
+    [/^(\d+)\/(\d+) save days this week · No freeze$/, "$1/$2 സേവ് ദിവസങ്ങൾ ഈ ആഴ്ച · ഫ്രീസ് ഇല്ല"],
+    [/^★ Perfect week · (\d+) save days · No freeze$/, "★ പെർഫെക്റ്റ് ആഴ്ച · $1 സേവ് ദിവസങ്ങൾ · ഫ്രീസ് ഇല്ല"],
     [/^(\d+) save days? · ₹([\d,]+) saved this month$/,
      "$1 സേവ് ദിവസങ്ങൾ · ഈ മാസം ₹$2 സേവ് ചെയ്തു"],
     [/^Current streak (\d+) days? · Best (\d+) days? · (\d+) save days?$/,
@@ -9060,7 +9276,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     [/^(.+) — Not saved yet today$/, "$1 — ഇന്ന് ഇതുവരെ സേവ് ചെയ്തിട്ടില്ല"],
     [/^(.+) — Coming up$/, "$1 — വരാനിരിക്കുന്നത്"],
     [/^(.+) — Before your first save$/, "$1 — ആദ്യ സേവിന് മുമ്പ്"],
-    [/^(\d+)\/5 save days this week · Freeze used$/, "$1/5 സേവ് ദിവസങ്ങൾ ഈ ആഴ്ച · ഫ്രീസ് ഉപയോഗിച്ചു"],
+    [/^(\d+)\/(\d+) save days this week · Freeze used$/, "$1/$2 സേവ് ദിവസങ്ങൾ ഈ ആഴ്ച · ഫ്രീസ് ഉപയോഗിച്ചു"],
     [/^★ Perfect week · (\d+) save days · Freeze ready$/, "★ പെർഫെക്റ്റ് ആഴ്ച · $1 സേവ് ദിവസങ്ങൾ · ഫ്രീസ് തയ്യാറാണ്"],
     [/^★ Perfect week · (\d+) save days · Freeze used$/, "★ പെർഫെക്റ്റ് ആഴ്ച · $1 സേവ് ദിവസങ്ങൾ · ഫ്രീസ് ഉപയോഗിച്ചു"],
     [/^Kuduka suggests ₹([\d,]+) today →$/, "കുടുക്ക ഇന്ന് ₹$1 നിർദ്ദേശിക്കുന്നു →"],
@@ -9169,9 +9385,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (node.nodeValue !== next) node.nodeValue = next;
     }
   }
-    /* Currency UI: select value, plan details, step options, save-box
-     symbol and the outside-India note. Plan/step text nodes keep
-     their __en cache in step so applyLang never restores old ₹ text. */
+    /* Currency + Advanced UI: select value, plan details (settings
+     presets and the intro dropdown), save-box symbol, the
+     outside-India note and the Advanced on/off segments. Plan text
+     nodes keep their __en cache in step so applyLang never restores
+     old ₹ text. */
   function setStaticText(el, text){
     el.textContent = text;
     if (el.firstChild) el.firstChild.__en = text;
@@ -9183,31 +9401,163 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var detail = b.querySelector(".plan-detail");
       if (!detail) return;
       var count = Number(b.getAttribute("data-plan-count"));
-      var step = Number(b.getAttribute("data-plan-step"));
+      var step = planStepFor(Number(b.getAttribute("data-plan-step")));
       setStaticText(detail, count + " boxes · " + cur() + fmt(step) +
-        "–" + cur() + fmt(count * step) + " · total " +
-        cur() + fmt(step * count * (count + 1) / 2));
+        "–" + cur() + fmt(roundAmt(count * step)) + " · total " +
+        cur() + fmt(roundAmt(step * count * (count + 1) / 2)));
     });
-    document.querySelectorAll("#challengeStep option").forEach(function(o){
-      setStaticText(o, cur() + o.value + " steps");
-    });
+    document.querySelectorAll("#introPlanSelect option[data-plan-count]")
+      .forEach(function(o){
+        var count = Number(o.getAttribute("data-plan-count"));
+        var step = planStepFor(Number(o.getAttribute("data-plan-step")));
+        setStaticText(o, o.getAttribute("data-plan-name") + " — " +
+          cur() + fmt(step) + "–" +
+          cur() + fmt(roundAmt(count * step)) + " · total " +
+          cur() + fmt(roundAmt(step * count * (count + 1) / 2)));
+      });
     var sym = document.querySelector(".save-input span");
     if (sym) sym.textContent = cur().trim();
     var note = $("currencyNote");
     if (note) note.textContent = currency === "INR" ? "" :
-      "Amounts now show in " + currency + ". Pay into your own " +
-      currency + " savings account, then tap Mark saved — the UPI QR " +
+      (currencyPlanOn
+        ? "Your plan now fits " + currency + ": " + challenge.count +
+          " boxes · " + cur() + fmt(challenge.step) + "–" +
+          cur() + fmt(maxBox()) + " · total " + cur() + fmt(TOTAL_GOAL) +
+          ". "
+        : "Amounts show in " + currency + " with the same numbers. " +
+          "Turn on Currency plan below to fit them to " + currency + ". ") +
+      "Pay into your own " + currency +
+      " savings account, then tap Mark saved — the UPI QR " +
       "is for Indian ₹ accounts.";
+    document.querySelectorAll("#currencyPlanSeg button").forEach(function(b){
+      var on = (b.getAttribute("data-currency-plan") === "on") === currencyPlanOn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll("#specialDaySeg button").forEach(function(b){
+      var on = (b.getAttribute("data-special-day") === "on") === specialDayOn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var targetSel = $("streakTarget"), freezeSel = $("streakFreeze");
+    if (targetSel) targetSel.value = String(streakCfg.target);
+    if (freezeSel) freezeSel.value = String(streakCfg.freeze);
+    var streakNote = $("streakNote");
+    if (streakNote) streakNote.textContent =
+      streakCfg.target + " save days a week is a perfect week · " +
+      (streakCfg.freeze === 0
+        ? "no freeze day — a missed day ends the streak."
+        : streakCfg.freeze + (streakCfg.freeze === 1
+            ? " freeze day" : " freeze days") +
+          " a week cover a missed day.");
   }
-  var currencySelect = $("currencySelect");
-  if (currencySelect) currencySelect.addEventListener("change", function(){
-    currency = CURRENCIES[currencySelect.value] ? currencySelect.value : "INR";
-    save("scp_currency", currency);
+  function refreshAdvanced(){
     applyCurrencyUI();
     renderAll();
     updateChallengeUI();
+    if (typeof syncIntroPlans === "function" &&
+        !$("introScrim").hidden) syncIntroPlans();
+  }
+  var currencySelect = $("currencySelect");
+  if (currencySelect) currencySelect.addEventListener("change", function(){
+    var oldCurrency = currency;
+    currency = CURRENCIES[currencySelect.value] ? currencySelect.value : "INR";
+    save("scp_currency", currency);
+    /* The current plan changes with the currency — same boxes,
+       same marked places and dates, amounts fitted to the new
+       currency. */
+    if (currencyPlanOn && currency !== oldCurrency){
+      rescalePlan(curScale(currency) / curScale(oldCurrency));
+      persist();
+    }
+    refreshAdvanced();
     if (typeof queueSync === "function") queueSync();
-    toast("Currency: " + currency + " " + cur().trim());
+    toast(currencyPlanOn
+      ? "Currency: " + currency + " · plan " + cur() + fmt(challenge.step) +
+        "–" + cur() + fmt(maxBox()) + " · total " + cur() + fmt(TOTAL_GOAL)
+      : "Currency: " + currency + " " + cur().trim());
+  });
+  document.querySelectorAll("#currencyPlanSeg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var on = b.getAttribute("data-currency-plan") === "on";
+      if (on === currencyPlanOn) return;
+      currencyPlanOn = on;
+      save("scp_currency_plan", on);
+      /* On fits the current plan to the currency; off puts the
+         plain numbers back. Marked boxes keep their places. */
+      rescalePlan(on ? curScale() : 1 / curScale());
+      persist();
+      refreshAdvanced();
+      if (typeof queueSync === "function") queueSync();
+      toast(on ? "Currency plan on — amounts fit " + currency
+               : "Currency plan off — same numbers in every currency");
+    });
+  });
+  ["streakTarget", "streakFreeze"].forEach(function(id){
+    var el = $(id);
+    if (!el) return;
+    el.addEventListener("change", function(){
+      streakCfg = {
+        target: [3,4,5,6,7].indexOf(Number($("streakTarget").value)) >= 0
+          ? Number($("streakTarget").value) : 5,
+        freeze: [0,1,2].indexOf(Number($("streakFreeze").value)) >= 0
+          ? Number($("streakFreeze").value) : 1
+      };
+      save("scp_streak", streakCfg);
+      refreshAdvanced();
+      if (typeof queueSync === "function") queueSync();
+      toast("Streak: " + streakCfg.target + " save days a week · " +
+        (streakCfg.freeze === 0 ? "no freeze"
+          : streakCfg.freeze + " freeze " +
+            (streakCfg.freeze === 1 ? "day" : "days") + " a week"));
+    });
+  });
+  /* Special-day kuduka on/off: swap the main logo (and tab icon)
+     live, without reloading. */
+  function applySpecialDay(){
+    var special = specialDayOn && window.KUDUKA_SPECIAL;
+    document.querySelectorAll('img[data-kuduka="logo"]').forEach(function(img){
+      img.onerror = special ? function(){
+        img.onerror = null;
+        img.src = window.KUDUKA_IMAGES.logo;
+      } : null;
+      img.src = special ? window.KUDUKA_SPECIAL.src
+                        : window.KUDUKA_IMAGES.logo;
+    });
+    document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]')
+      .forEach(function(l){
+        if (special){
+          if (!l.dataset.normalHref){
+            l.dataset.normalHref = l.getAttribute("href") || "";
+            l.dataset.normalType = l.getAttribute("type") || "";
+            l.dataset.normalSizes = l.getAttribute("sizes") || "";
+          }
+          l.setAttribute("href", window.KUDUKA_SPECIAL.src);
+          l.setAttribute("type", "image/png");
+          l.removeAttribute("sizes");
+        } else if (l.dataset.normalHref){
+          l.setAttribute("href", l.dataset.normalHref);
+          if (l.dataset.normalType) l.setAttribute("type", l.dataset.normalType);
+          else l.removeAttribute("type");
+          if (l.dataset.normalSizes) l.setAttribute("sizes", l.dataset.normalSizes);
+          else l.removeAttribute("sizes");
+        }
+      });
+    if (special) document.documentElement.dataset.specialDay =
+      window.KUDUKA_SPECIAL.key;
+    else delete document.documentElement.dataset.specialDay;
+  }
+  document.querySelectorAll("#specialDaySeg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var on = b.getAttribute("data-special-day") === "on";
+      if (on === specialDayOn) return;
+      specialDayOn = on;
+      save("scp_special_day", on);
+      applySpecialDay();
+      applyCurrencyUI();
+      if (typeof queueSync === "function") queueSync();
+      toast(on ? "Special-day kuduka on" : "Special-day kuduka off — normal logo always");
+    });
   });
   document.querySelectorAll("#langSeg button").forEach(function(b){
     b.addEventListener("click", function(){
@@ -9229,6 +9579,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       noSpend: state.noSpend,
       selected: state.selected,
       theme: load("scp_theme", "light"), lang: lang, currency: currency,
+      currencyPlan: currencyPlanOn,
+      streak: { target: streakCfg.target, freeze: streakCfg.freeze },
+      specialDay: specialDayOn,
       reminder: { enabled: reminder.enabled, time: reminder.time }
     };
   }
@@ -9254,25 +9607,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!data || typeof data !== "object") return null;
     if (data.app !== "Chillarakudukka" || !data.marked ||
         typeof data.marked !== "object" || Array.isArray(data.marked)) return null;
-    var ch = (data.challenge &&
-        [50,100,200,365].indexOf(data.challenge.count) >= 0 &&
-        [1,5,10,20,50].indexOf(data.challenge.step) >= 0)
-      ? { count: data.challenge.count, step: data.challenge.step }
+    var ch = validChallenge(data.challenge)
+      ? { count: data.challenge.count, step: roundAmt(data.challenge.step) }
       : { count: 100, step: 20 }; /* older backups: the default challenge */
     var amounts = [];
-    for (var ai = 1; ai <= ch.count; ai++) amounts.push(ai * ch.step);
+    for (var ai = 1; ai <= ch.count; ai++)
+      amounts.push(roundAmt(ai * ch.step));
     var marked = {};
     for (var k in data.marked){
-      var amt = Number(k);
+      var amt = roundAmt(Number(k));
       if (amounts.indexOf(amt) < 0) return null;
       if (!/^\d{4}-\d{2}-\d{2}$/.test(String(data.marked[k]))) return null;
       marked[String(amt)] = String(data.marked[k]);
     }
     var upi = typeof data.upi === "string" ? data.upi.trim() : "";
     if (upi && !/^[a-zA-Z0-9.\-_]{2,}@[a-zA-Z][a-zA-Z0-9.\-]*$/.test(upi)) return null;
-    var selected = amounts.indexOf(data.selected) >= 0 &&
-      !Object.prototype.hasOwnProperty.call(marked, String(data.selected))
-      ? data.selected : null;
+    var selected = amounts.indexOf(roundAmt(data.selected)) >= 0 &&
+      !Object.prototype.hasOwnProperty.call(marked, String(roundAmt(data.selected)))
+      ? roundAmt(data.selected) : null;
+    /* Older backups/sync copies predate Currency plan: their amounts
+       are the plain INR numbers shown in another currency. Fit them
+       to that currency once, keeping every marked box in place. */
+    if (typeof data.currencyPlan !== "boolean" && currencyPlanOn &&
+        CURRENCIES[data.currency] && data.currency !== "INR"){
+      var ratio = curScale(data.currency);
+      var scaledMarked = {};
+      Object.keys(marked).forEach(function(k){
+        scaledMarked[String(roundAmt(Number(k) * ratio))] = marked[k];
+      });
+      marked = scaledMarked;
+      if (selected !== null) selected = roundAmt(selected * ratio);
+      ch = { count: ch.count, step: roundAmt(ch.step * ratio) };
+    }
     return {
       upi: upi,
       name: typeof data.name === "string" ? data.name.slice(0, 80) : "",
@@ -9283,6 +9649,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       theme: ["light","dark","auto"].indexOf(data.theme) >= 0 ? data.theme : null,
       lang: data.lang === "ml" ? "ml" : (data.lang === "en" ? "en" : null),
       currency: CURRENCIES[data.currency] ? data.currency : null,
+      currencyPlan: typeof data.currencyPlan === "boolean"
+        ? data.currencyPlan : null,
+      streak: data.streak && typeof data.streak === "object" &&
+        [3,4,5,6,7].indexOf(data.streak.target) >= 0 &&
+        [0,1,2].indexOf(data.streak.freeze) >= 0
+        ? { target: data.streak.target, freeze: data.streak.freeze } : null,
+      specialDay: typeof data.specialDay === "boolean"
+        ? data.specialDay : null,
       reminder: data.reminder && typeof data.reminder === "object" ? {
         enabled: !!data.reminder.enabled,
         time: /^\d{2}:\d{2}$/.test(String(data.reminder.time)) ? data.reminder.time : "19:00"
@@ -9308,10 +9682,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("challengeStep").value = String(challenge.step);
     if (data.theme) applyTheme(data.theme, true);
     if (data.lang){ lang = data.lang; save("scp_lang", lang); }
+    if (typeof data.currencyPlan === "boolean"){
+      currencyPlanOn = data.currencyPlan;
+      save("scp_currency_plan", currencyPlanOn);
+    }
+    if (data.streak){
+      streakCfg = data.streak;
+      save("scp_streak", streakCfg);
+    }
+    if (typeof data.specialDay === "boolean"){
+      specialDayOn = data.specialDay;
+      save("scp_special_day", specialDayOn);
+      applySpecialDay();
+    }
     if (data.currency){
       currency = data.currency; save("scp_currency", currency);
-      applyCurrencyUI();
     }
+    applyCurrencyUI();
     if (data.reminder){
       reminder.enabled = data.reminder.enabled;
       reminder.time = data.reminder.time;
@@ -9552,7 +9939,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       noSpend: cleanNoSpend([].concat(local.noSpend || [], remote.noSpend || [])),
       selected: selected,
       theme: null, lang: null, reminder: null, exportedAt: "",
-      currency: local.currency || remote.currency || null
+      currency: local.currency || remote.currency || null,
+      currencyPlan: local.currencyPlan, streak: local.streak,
+      specialDay: local.specialDay
     };
   }
   function applySyncedData(data){
@@ -9561,7 +9950,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       challenge: data.challenge, marked: data.marked,
       noSpend: data.noSpend, selected: data.selected,
       theme: null, lang: null, reminder: null, exportedAt: "",
-      currency: data.currency || null
+      currency: data.currency || null,
+      currencyPlan: typeof data.currencyPlan === "boolean"
+        ? data.currencyPlan : null,
+      streak: data.streak || null,
+      specialDay: typeof data.specialDay === "boolean"
+        ? data.specialDay : null
     };
     sync.applying = true;
     applyRestore(clean, true);
