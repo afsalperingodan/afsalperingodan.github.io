@@ -4806,6 +4806,44 @@ window.KUDUKA_IMAGES = {
                   </div>
                 </div>
               </div>
+              <div class="set-row" id="currencyCard">
+                <span class="set-icon tint-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5z"/></svg></span>
+                <div class="set-main">
+                  <span class="set-title">Currency</span>
+                  <p class="set-desc">Saving outside India? Pick your country currency — AED, SAR, EUR and more. Box amounts stay the same numbers, shown in your currency.</p>
+                  <select class="set-select" id="currencySelect" aria-label="Currency">
+                    <optgroup label="India">
+                      <option value="INR" selected>₹ INR — India (Rupee)</option>
+                    </optgroup>
+                    <optgroup label="Gulf">
+                      <option value="AED">AED — UAE (Dirham)</option>
+                      <option value="SAR">SAR — Saudi Arabia (Riyal)</option>
+                      <option value="QAR">QAR — Qatar (Riyal)</option>
+                      <option value="KWD">KWD — Kuwait (Dinar)</option>
+                      <option value="OMR">OMR — Oman (Rial)</option>
+                      <option value="BHD">BHD — Bahrain (Dinar)</option>
+                    </optgroup>
+                    <optgroup label="Europe">
+                      <option value="EUR">€ EUR — Europe (Euro)</option>
+                      <option value="GBP">£ GBP — UK (Pound)</option>
+                      <option value="CHF">CHF — Switzerland (Franc)</option>
+                      <option value="SEK">SEK — Sweden (Krona)</option>
+                      <option value="NOK">NOK — Norway (Krone)</option>
+                      <option value="DKK">DKK — Denmark (Krone)</option>
+                    </optgroup>
+                    <optgroup label="Rest of the world">
+                      <option value="USD">$ USD — USA (Dollar)</option>
+                      <option value="CAD">CAD — Canada (Dollar)</option>
+                      <option value="AUD">AUD — Australia (Dollar)</option>
+                      <option value="NZD">NZD — New Zealand (Dollar)</option>
+                      <option value="SGD">SGD — Singapore (Dollar)</option>
+                      <option value="MYR">MYR — Malaysia (Ringgit)</option>
+                      <option value="JPY">¥ JPY — Japan (Yen)</option>
+                    </optgroup>
+                  </select>
+                  <p class="settings-note" id="currencyNote" role="status"></p>
+                </div>
+              </div>
               <div class="set-row" id="reminderCard">
                 <span class="set-icon tint-purple" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg></span>
                 <div class="set-main">
@@ -4911,7 +4949,7 @@ window.KUDUKA_IMAGES = {
                 <span class="set-icon tint-blue" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-1.8-1.4-4-2-7-2v14c3 0 5.2.6 7 2 1.8-1.4 4-2 7-2V4c-3 0-5.2.6-7 2z"/><path d="M12 6v14"/></svg></span>
                 <span class="set-main">
                   <span class="set-title">Guide</span>
-                  <span class="set-desc">Guide v5 — plans, boxes, zero-balance account, progress chart, salary cycle, streak and no-spend badge, paying by QR, kuduka's 14 moods, moving around on your phone, Malayalam, reminders and safety. Read it here or download the PDF. chillarakkudukka.online</span>
+                  <span class="set-desc">Guide v5 — plans, boxes, zero-balance account, progress chart, salary cycle, streak and no-spend badge, paying by QR, kuduka's 14 moods, special days, currency for saving outside India, moving around on your phone, Malayalam, reminders and safety. Read it here or download the PDF. chillarakkudukka.online</span>
                 </span>
                 <svg class="set-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
               </button>
@@ -4931,7 +4969,7 @@ window.KUDUKA_IMAGES = {
                 </span>
                 <svg class="set-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
               </button>
-              <a class="set-row set-action" href="assets/chillarakudukka-guide.pdf?v=5.4"
+              <a class="set-row set-action" href="assets/chillarakudukka-guide.pdf?v=5.6"
                  download="Chillarakudukka-Guide.pdf" data-guide-pdf>
                 <span class="set-icon tint-grey" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg></span>
                 <span class="set-main">
@@ -5003,7 +5041,7 @@ window.KUDUKA_IMAGES = {
               <b>365 Kuduka</b>: ₹1 on day 1, ₹2 on day 2 … ₹365 on
               day 365 (₹66,795 in all).</p>
             <div class="guide-actions">
-              <a class="btn btn-red" href="assets/chillarakudukka-guide.pdf?v=5.4"
+              <a class="btn btn-red" href="assets/chillarakudukka-guide.pdf?v=5.6"
                  download="Chillarakudukka-Guide.pdf" data-guide-pdf>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -5424,7 +5462,17 @@ window.KUDUKA_IMAGES = {
           <p>In <b>Settings → Language</b>, use Chillarakudukka in <b>English</b> or
             <b>മലയാളം (Malayalam)</b>. The whole app changes language; this guide
             stays in English for now.</p>
-          <h3>Daily reminder</h3>
+          <h3>Currency — saving outside India</h3>
+        <p>Saving from the Gulf, Europe or anywhere outside India? In
+        <b>Settings → Currency</b>, pick your country currency —
+        <b>AED</b> (UAE), <b>SAR</b> (Saudi Arabia), QAR, KWD, OMR,
+        BHD, <b>EUR</b> and GBP for Europe, USD and more. Every box
+        amount then shows in your currency (the numbers stay the same,
+        so pick a plan that fits — Student or Pocket money suits
+        smaller currencies). Pay into your own savings account there
+        and tap <b>Mark saved</b>; the UPI QR is for Indian ₹
+        accounts.</p>
+        <h3>Daily reminder</h3>
           <p>In <b>Settings → Daily reminder</b>, turn on one gentle reminder a day
             and pick the time. It stays quiet once you have saved that day — any
             amount counts. Reminders are set on this device only and depend on your
@@ -5555,7 +5603,7 @@ window.KUDUKA_IMAGES = {
                 <b>Settings → Challenge</b>.</p></details>
           </div>
           <div class="guide-actions">
-            <a class="btn btn-red" href="assets/chillarakudukka-guide.pdf?v=5.4"
+            <a class="btn btn-red" href="assets/chillarakudukka-guide.pdf?v=5.6"
                download="Chillarakudukka-Guide.pdf" data-guide-pdf>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -5986,7 +6034,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (uri) img.src = uri;
   });
   function $(id){ return document.getElementById(id); }
-  function fmt(n){ return n.toLocaleString("en-IN"); }
+  /* Currency (Settings › General): Pravasi / outside-India savers pick
+     their country currency. Box amounts stay the same numbers — only
+     the symbol/code in front changes (₹, AED, SAR, €, £ …). */
+  var CURRENCIES = { INR:"₹", AED:"AED ", SAR:"SAR ", QAR:"QAR ",
+    KWD:"KWD ", OMR:"OMR ", BHD:"BHD ", EUR:"€", GBP:"£", CHF:"CHF ",
+    SEK:"SEK ", NOK:"NOK ", DKK:"DKK ", USD:"$", CAD:"CAD ",
+    AUD:"AUD ", NZD:"NZD ", SGD:"SGD ", MYR:"MYR ", JPY:"¥" };
+  var currency = load("scp_currency", "INR");
+  if (!CURRENCIES[currency]) currency = "INR";
+  function cur(){ return CURRENCIES[currency] || "₹"; }
+  function fmt(n){
+    return n.toLocaleString(currency === "INR" ? "en-IN" : "en-US");
+  }
   /* Round dot-matrix digits, drawn as dots so they match the reference
      style at any size (the embedded pixel font merged into blocks). */
   var DOT_PATTERNS = {
@@ -6006,7 +6066,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     el.setAttribute("aria-label", text);
     var html = "";
     String(text).split("").forEach(function(ch){
-      if (ch === "₹" || ch === "—"){ html += '<span class="dot-rupee" aria-hidden="true">' + ch + "</span>"; return; }
+      if (!/[0-9,]/.test(ch)){ html += '<span class="dot-rupee" aria-hidden="true">' + ch + "</span>"; return; }
       var pat = DOT_PATTERNS[ch];
       if (!pat){ html += '<span class="dot-space" aria-hidden="true"></span>'; return; }
       html += '<span class="dot-char" aria-hidden="true" style="grid-template-columns:repeat(' + pat[0].length + ',.105em)">';
@@ -6486,10 +6546,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     var plan = introPlan || challenge;
-    $("introLede").textContent = plan.count + " boxes from ₹" +
-      fmt(plan.step) + " to ₹" + fmt(plan.count * plan.step) +
-      ". Fill them all and you save ₹" +
-      fmt(plan.step * plan.count * (plan.count + 1) / 2) +
+    $("introLede").textContent = plan.count + " boxes from " + cur() + fmt(plan.step) + " to " + cur() + fmt(plan.count * plan.step) +
+      ". Fill them all and you save " + cur() + fmt(plan.step * plan.count * (plan.count + 1) / 2) +
       " — into your own savings account, at your own pace.";
     if (!introArmed){
       $("introNote").textContent = "";
@@ -6567,8 +6625,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var APP_URL = "https://chillarakkudukka.online/";
   function shareApp(){
     var text = "Chillarakudukka — Your piggy bank, now digital. " +
-      challenge.count + " boxes, ₹" + fmt(challenge.step) + " to ₹" +
-      fmt(maxBox()) + ". Save a little, every day:";
+      challenge.count + " boxes, " + cur() + fmt(challenge.step) + " to " + cur() + fmt(maxBox()) + ". Save a little, every day:";
     if (navigator.share){
       navigator.share({ title: "Chillarakudukka", text: text, url: APP_URL })
         .catch(function(err){
@@ -6662,19 +6719,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (chartSel !== null && !cols[chartSel]) chartSel = null;
     var selCol = chartSel !== null ? cols[chartSel] : null;
     if (selCol){
-      $("chartSummary").innerHTML = "₹" + fmt(selCol.value) +
+      $("chartSummary").innerHTML = cur() + fmt(selCol.value) +
         '<span class="per">' + selCol.title + "</span>";
       $("chartDetail").textContent =
-        (week ? "This week total ₹" : "This month total ₹") +
+        (week ? "This week total " : "This month total ") + cur() +
         fmt(periodTotal);
     } else {
-      $("chartSummary").innerHTML = "₹" + fmt(periodTotal) +
+      $("chartSummary").innerHTML = cur() + fmt(periodTotal) +
         '<span class="per">' +
         (week ? "this week" : "this month") + "</span>";
       $("chartDetail").textContent = "Tap a day to see its total";
     }
     $("chartBars").setAttribute("aria-label",
-      "Saved ₹" + fmt(periodTotal) +
+      "Saved " + cur() + fmt(periodTotal) +
       (week ? " this week" : " this month") +
       " — tap a day to see its total");
     $("chartBars").className = "chart-bars mode-" + chartMode +
@@ -6689,7 +6746,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ? "max(" + (week ? 16 : 11) + "px," + pct + "%)" : "0";
       var val = week
         ? '<span class="chart-val">' +
-          (c.value > 0 ? "₹" + fmt(c.value) : "") + "</span>"
+          (c.value > 0 ? cur() + fmt(c.value) : "") + "</span>"
         : "";
       var day = week
         ? '<span class="chart-day"><b>' + c.dow + "</b><i>" +
@@ -6704,7 +6761,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (i === chartSel ? " sel" : "") +
         '" data-chart-idx="' + i + '" aria-pressed="' +
         (i === chartSel ? "true" : "false") +
-        '" aria-label="' + c.title + ": ₹" + fmt(c.value) + ' saved">' +
+        '" aria-label="' + c.title + ": " + cur() + fmt(c.value) + ' saved">' +
         val +
         '<span class="chart-track"><span class="chart-fill" style="height:' +
         fillH + ";--d:" + (i * (week ? 45 : 14)) + 'ms"></span></span>' +
@@ -6712,9 +6769,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).join("");
     $("chartFoot").innerHTML =
       '<span class="prev">' + data.prevLabel +
-        "<b>₹" + fmt(data.prevTotal) + "</b></span>" +
+        "<b>" + cur() + fmt(data.prevTotal) + "</b></span>" +
       '<span class="cur">' + data.curLabel +
-        "<b>₹" + fmt(periodTotal) + "</b></span>";
+        "<b>" + cur() + fmt(periodTotal) + "</b></span>";
     $("chartEmpty").hidden = data.prevTotal + periodTotal > 0;
   }
   $("chartBars").addEventListener("click", function(e){
@@ -6881,7 +6938,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("awardDays").textContent = award.days;
     $("awardName").textContent = award.name;
     $("awardMsg").textContent = award.msg;
-    $("awardStats").textContent = "₹" + fmt(totalSaved()) + " saved · " +
+    $("awardStats").textContent = cur() + fmt(totalSaved()) + " saved · " +
       doneCount() + "/" + challenge.count + " boxes";
     $("awardNext").textContent =
       "Next award at " + nextStreakAward(award.days) + " days";
@@ -7029,7 +7086,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ctx.font = "400 40px -apple-system, Helvetica, Arial, sans-serif";
       var afterMsg = wrap(award.msg, 540, 1448, 760, 54);
       /* stats pill */
-      var stats = "₹" + fmt(totalSaved()) + " saved  ·  " + doneCount() +
+      var stats = cur() + fmt(totalSaved()) + " saved  ·  " + doneCount() +
         "/" + challenge.count + " boxes";
       ctx.font = "650 40px -apple-system, Helvetica, Arial, sans-serif";
       var pillW = Math.min(860, ctx.measureText(stats).width + 90);
@@ -7149,15 +7206,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      spending). Tap again the same day to undo — past days cannot
      be claimed or removed, so the count stays honest. Milestone
      totals get confetti and a proud kuduka. */
-  var NO_SPEND_MILESTONES = {
-    1: "First no-spend badge!", 3: "Three ₹0 days!",
-    7: "A week of no-spend days!", 10: "Ten ₹0 days!",
-    14: "Two weeks of no-spend days!", 21: "21 no-spend days!",
-    30: "A month of ₹0 days!", 50: "50 no-spend days!",
-    75: "75 no-spend days!", 100: "100 no-spend days!"
-  };
   function noSpendMilestone(n){
-    if (NO_SPEND_MILESTONES[n]) return NO_SPEND_MILESTONES[n];
+    var milestones = {
+      1: "First no-spend badge!", 3: "Three " + cur() + "0 days!",
+      7: "A week of no-spend days!", 10: "Ten " + cur() + "0 days!",
+      14: "Two weeks of no-spend days!", 21: "21 no-spend days!",
+      30: "A month of " + cur() + "0 days!", 50: "50 no-spend days!",
+      75: "75 no-spend days!", 100: "100 no-spend days!"
+    };
+    if (milestones[n]) return milestones[n];
     if (n > 100 && n % 25 === 0) return n + " no-spend days!";
     return null;
   }
@@ -7171,9 +7228,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ? "No-spend badge earned today, " + n + " total. Tap to undo."
       : "Spent nothing today? Tap to claim today's no-spend badge. " +
         n + " earned so far.");
-    $("noSpendMedal").textContent = earned ? "✓" : "₹0";
+    $("noSpendMedal").textContent = earned ? "✓" : cur() + "0";
     $("noSpendMain").textContent = earned
-      ? "No-spend badge earned ✓" : "Spent ₹0 today?";
+      ? "No-spend badge earned ✓" : "Spent " + cur() + "0 today?";
     $("noSpendSide").textContent = earned
       ? n + " total · Undo"
       : (n ? "Claim badge · " + n + " earned" : "Claim badge ›");
@@ -7192,10 +7249,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var n = noSpendCount(), mile = noSpendMilestone(n);
     if (mile){
       confettiBurst(110);
-      kudukaFlash("proud", "₹0 spent — proud kuduka!", 3400);
+      kudukaFlash("proud", cur() + "0 spent — proud kuduka!", 3400);
       toast(mile + " 🎉");
     } else {
-      kudukaFlash("wink", "₹0 spent today ✓", 2600);
+      kudukaFlash("wink", cur() + "0 spent today ✓", 2600);
       toast("No-spend badge earned ✓ · " + n + " total");
     }
   }
@@ -7279,7 +7336,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var nsBadge = noSpendSet()[key] ? " · No-spend badge ✓" : "";
     if (status === "saved"){
       var a = amounts[key];
-      return label + " — Saved ₹" + fmt(a.sum) + " · " + a.count +
+      return label + " — Saved " + cur() + fmt(a.sum) + " · " + a.count +
              (a.count === 1 ? " box" : " boxes") + nsBadge;
     }
     if (status === "freeze")
@@ -7316,7 +7373,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     $("calSub").textContent = monthSave
       ? monthSave + (monthSave === 1 ? " save day" : " save days") +
-        " · ₹" + fmt(monthSum) + " saved this month"
+        " · " + cur() + fmt(monthSum) + " saved this month"
       : "No saves this month yet";
     var html = "";
     var blanks = (view.getDay() + 6) % 7; /* Monday first */
@@ -7625,10 +7682,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var totalText = fmt(total);
     $("dashTotal").dataset.value = totalText;
     setDot($("dashTotal"), totalText);
-    $("dashTotal").setAttribute("aria-label", "total saved " + totalText + " rupees");
+    $("dashTotal").setAttribute("aria-label", "total saved " + cur() + totalText);
     fitDashTotal();
     setDot($("sideTotal"), totalText);
-    $("sideTotal").setAttribute("aria-label", "total saved " + totalText + " rupees");
+    $("sideTotal").setAttribute("aria-label", "total saved " + cur() + totalText);
     $("sideStreak").textContent = streak + (streak === 1 ? " day streak" : " day streak");
     var goal = (state.goal || "").trim();
     $("goalLine").hidden = !goal;
@@ -7637,9 +7694,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (goal) $("sideGoalText").textContent = goal;
     $("sheetCountTotal").textContent = "/ " + challenge.count + " boxes";
     $("widgetBoxesTotal").textContent = "/ " + challenge.count + " boxes";
-    $("introLede").textContent = challenge.count + " boxes from ₹" +
-      fmt(challenge.step) + " to ₹" + fmt(maxBox()) +
-      ". Fill them all and you save ₹" + fmt(TOTAL_GOAL) +
+    $("introLede").textContent = challenge.count + " boxes from " + cur() + fmt(challenge.step) + " to " + cur() + fmt(maxBox()) +
+      ". Fill them all and you save " + cur() + fmt(TOTAL_GOAL) +
       " — into your own savings account, at your own pace.";
     var saveInput = $("saveAmtInput");
     saveInput.min = challenge.step;
@@ -7658,7 +7714,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("streakMotivate").textContent = savedToday
       ? "Nice — saved today. Any amount counts, streak safe."
       : sInfo.freezeYesterday
-        ? "Yesterday was your freeze day. Any box today — even ₹" + fmt(challenge.step) + " — keeps the streak."
+        ? "Yesterday was your freeze day. Any box today — even " + cur() + fmt(challenge.step) + " — keeps the streak."
       : sal.goodEarly
         ? "You already saved well this month. No pressure today — a small box is plenty."
       : sal.phase === "tough"
@@ -7666,7 +7722,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       : sal.phase === "early"
         ? "Salary week (days 1–10) — good time for a bigger box."
       : streak > 0
-        ? "Any box today keeps the streak — even ₹" + fmt(challenge.step) + "."
+        ? "Any box today keeps the streak — even " + cur() + fmt(challenge.step) + "."
         : "Mark your first box today to start a streak. Any amount counts.";
     $("streakMeta").textContent =
       (weekDays >= 5 ? "★ Perfect week · " + weekDays + " save days"
@@ -7773,16 +7829,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var dots = "";
     AMOUNTS.forEach(function(amt){
       if (isDone(amt)){
-        dots += '<i class="done" data-amt="' + amt + '" title="₹' + fmt(amt) +
+        dots += '<i class="done" data-amt="' + amt + '" title="' + cur() + fmt(amt) +
                 ' saved" aria-hidden="true"></i>';
       } else {
         var sel = state.selected === amt;
         dots += '<button type="button" class="dot' + (sel ? " sel" : "") +
                 '" data-amt="' + amt + '" aria-pressed="' + (sel ? "true" : "false") +
                 '" aria-label="' + (sel
-                  ? "₹" + fmt(amt) + " box selected — tap to deselect"
-                  : "Select the ₹" + fmt(amt) + " box") +
-                '" title="₹' + fmt(amt) + '"></button>';
+                  ? cur() + fmt(amt) + " box selected — tap to deselect"
+                  : "Select the " + cur() + fmt(amt) + " box") +
+                '" title="' + cur() + fmt(amt) + '"></button>';
       }
     });
     $("sheetDots").innerHTML = dots;
@@ -7795,7 +7851,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     document.querySelectorAll("#sheetDots i.done").forEach(function(d){
       d.addEventListener("click", function(e){
         e.stopPropagation();   /* saved dots never select */
-        toast("₹" + fmt(Number(d.getAttribute("data-amt"))) + " is already saved ✓");
+        toast(cur() + fmt(Number(d.getAttribute("data-amt"))) + " is already saved ✓");
       });
     });
     $("sheetCount").textContent = boxes;
@@ -7827,7 +7883,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var when = isNaN(d) ? r.date : d.toLocaleDateString("en-IN",
         { day: "numeric", month: "short" }) +
         (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "");
-      return '<div class="recent-row"><span class="recent-amt"><b>✓</b>₹' + fmt(r.amt) +
+      return '<div class="recent-row"><span class="recent-amt"><b>✓</b>' + cur() + fmt(r.amt) +
         '</span><span class="recent-date">' + when + "</span></div>";
     }).join("") : '<div class="recent-empty">No boxes saved yet. <br>Your first save will show here.</div>';
 
@@ -7838,11 +7894,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("dashSelected").hidden = !hasSel;
     $("dashPick").hidden = hasSel;
     if (hasSel){
-      setDot($("dashSelAmt"), "₹" + fmt(state.selected));
+      setDot($("dashSelAmt"), cur() + fmt(state.selected));
       $("dashSelSub").textContent = state.upi
         ? "Ready to pay into " + (state.name || state.upi)
         : "Add your UPI ID in Settings to pay";
-      $("dashPayBtn").textContent = "Pay ₹" + fmt(state.selected);
+      $("dashPayBtn").textContent = "Pay " + cur() + fmt(state.selected);
     }
 
     /* Save today follows the salary cycle (see salaryInfo). Once saved
@@ -7856,12 +7912,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       : sal.phase === "tough"
         ? (sal.day <= 29 ? "Salary-end days (22–29) — the smallest box is enough. No pressure."
                          : "Month-end — the smallest box is enough. No pressure.")
-      : "Any box, any order — even ₹" + fmt(challenge.step) + " keeps your streak.";
+      : "Any box, any order — even " + cur() + fmt(challenge.step) + " keeps your streak.";
     $("saveAmtInput").placeholder = sal.suggested ? fmt(sal.suggested) : "500";
     var suggestBtn = $("suggestBtn");
     suggestBtn.hidden = savedToday || hasSel || !sal.suggested;
     if (sal.suggested)
-      suggestBtn.textContent = "Kuduka suggests ₹" + fmt(sal.suggested) + " today →";
+      suggestBtn.textContent = "Kuduka suggests " + cur() + fmt(sal.suggested) + " today →";
   }
 
   /* ---------- sheet grid ---------- */
@@ -7873,7 +7929,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (filter === "done" && !done) return;
       shown++;
       var cls = "box" + (done ? " done" : "") + (state.selected === amt ? " sel" : "");
-      html += '<button class="' + cls + '" data-amt="' + amt + '" aria-label="₹' + fmt(amt) +
+      html += '<button class="' + cls + '" data-amt="' + amt + '" aria-label="' + cur() + fmt(amt) +
               (done ? ", saved" : "") + '"><span class="bamt">' +
               fmt(amt) + "</span></button>";
     });
@@ -7908,12 +7964,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     bar.classList.toggle("show", show);
     if (!show) return;
     var amt = state.selected, done = isDone(amt);
-    $("actionAmt").textContent = "₹" + fmt(amt);
+    $("actionAmt").textContent = cur() + fmt(amt);
     $("actionSub").textContent = done
       ? "Saved on " + state.marked[String(amt)]
       : "Selected — tap Pay to get your QR";
     $("actionPayBtn").style.display = done ? "none" : "";
-    $("actionPayBtn").textContent = "Pay ₹" + fmt(amt);
+    $("actionPayBtn").textContent = "Pay " + cur() + fmt(amt);
     $("actionMarkBtn").textContent = done ? "Undo" : "Mark saved";
   }
 
@@ -7950,7 +8006,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!canvas) return null;
     var img = document.createElement("img");
     img.src = canvas.toDataURL("image/png");
-    img.alt = "QR code to pay ₹" + fmt(amt) + " to " + state.upi;
+    img.alt = "QR code to pay " + cur() + fmt(amt) + " to " + state.upi;
     return img;
   }
   function dataUrlToBlob(dataUrl){
@@ -7972,7 +8028,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ctx.drawImage(qr, 70, 50);
     ctx.fillStyle = "#111110"; ctx.textAlign = "center";
     ctx.font = "700 66px -apple-system, Helvetica, Arial, sans-serif";
-    ctx.fillText("₹" + fmt(amt), 450, 905);
+    ctx.fillText(cur() + fmt(amt), 450, 905);
     ctx.font = "600 38px -apple-system, Helvetica, Arial, sans-serif";
     ctx.fillText("to " + payeeName(), 450, 965);
     ctx.fillStyle = "#7a7a76";
@@ -8001,7 +8057,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var file = null;
     try { file = new File([png.blob], png.filename, { type: "image/png" }); } catch(e){}
     if (file && navigator.canShare && navigator.canShare({ files: [file] })){
-      navigator.share({ files: [file], title: "Savings QR ₹" + fmt(png.amt) })
+      navigator.share({ files: [file], title: "Savings QR " + cur() + fmt(png.amt) })
         .catch(function(err){
           if (!err || err.name !== "AbortError") downloadQr(png);
         });
@@ -8048,15 +8104,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     } else {
       warn.hidden = true;
     }
-    setDot($("payAmt"), amt === null ? "₹—" : "₹" + fmt(amt));
+    setDot($("payAmt"), amt === null ? cur() + "—" : cur() + fmt(amt));
     $("payTo").innerHTML = state.upi
       ? "to <b>" + escapeHtml(payeeName()) + '</b> · <span class="upi">' + escapeHtml(state.upi) + "</span>"
       : "No UPI ID saved yet";
     var done = amt !== null && isDone(amt);
-    $("payMainBtn").textContent = amt === null ? "Pay" : (done ? "Already saved ✓" : "Pay ₹" + fmt(amt));
+    $("payMainBtn").textContent = amt === null ? "Pay" : (done ? "Already saved ✓" : "Pay " + cur() + fmt(amt));
     $("payMainBtn").disabled = done;
     $("payMarkRow").hidden = !(amt !== null && !done);
-    if (amt !== null) $("payMarkBtn").textContent = "I've paid — mark ₹" + fmt(amt) + " as saved";
+    if (amt !== null) $("payMarkBtn").textContent = "I've paid — mark " + cur() + fmt(amt) + " as saved";
     $("copyUpiBtn").disabled = !state.upi;
     renderQR();
   }
@@ -8069,10 +8125,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ---------- the ONE picker ---------- */
   function openPicker(){
     if (state.selected === null){ go("sheet"); toast("Pick an amount first"); return; }
-    if (isDone(state.selected)){ toast("₹" + fmt(state.selected) + " is already saved"); return; }
+    if (isDone(state.selected)){ toast(cur() + fmt(state.selected) + " is already saved"); return; }
     if (!state.upi){ go("settings"); toast("Add your UPI ID first"); return; }
     var amt = state.selected;
-    setDot($("pickerAmt"), "₹" + fmt(amt));
+    setDot($("pickerAmt"), cur() + fmt(amt));
     $("pickerTo").innerHTML = "to <b>" + escapeHtml(payeeName()) +
       '</b> · <span class="upi">' + escapeHtml(state.upi) + "</span>";
     var params = upiParams(amt);
@@ -8080,7 +8136,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var pickerImg = qrImg(qrText, 720, amt);
     $("pickerQrBox").innerHTML = "";
     if (pickerImg) $("pickerQrBox").appendChild(pickerImg);
-    $("pickerQrAmt").textContent = "₹" + fmt(amt) + " to " + payeeName();
+    $("pickerQrAmt").textContent = cur() + fmt(amt) + " to " + payeeName();
     pickerQrPng = qrPng(amt, qrText);
     $("saveQrBtn").disabled = !pickerQrPng;
     $("appList").innerHTML = APPS.map(function(app){
@@ -8108,7 +8164,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     });
     pendingPaid = amt;
-    $("paidConfirmText").textContent = "After paying ₹" + fmt(amt) + " in your app, come back and mark it saved:";
+    $("paidConfirmText").textContent = "After paying " + cur() + fmt(amt) + " in your app, come back and mark it saved:";
     $("paidConfirm").classList.add("show");
     $("picker").scrollTop = 0;
     $("scrim").classList.add("show");
@@ -8134,7 +8190,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     maybeStreakAward(1250); /* milestone day? award after the coin */
     var celebrated = celebrate(amt, before, doneCount(), true);
     if (!celebrated)
-      toast("₹" + fmt(amt) + " saved ✓");
+      toast(cur() + fmt(amt) + " saved ✓");
     /* eat the coin first, then react: party at a milestone, proud
        for a big box, a wink for a small one */
     kudukaFlash("eating", "Yum, coins!", 2800, function(){
@@ -8150,7 +8206,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     delete state.marked[String(amt)];
     persist(); renderAll();
     kudukaShake();
-    toast("₹" + fmt(amt) + " unmarked");
+    toast(cur() + fmt(amt) + " unmarked");
   }
   $("actionPayBtn").addEventListener("click", openPicker);
   $("dashPayBtn").addEventListener("click", openPicker);
@@ -8194,8 +8250,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     persist();
     kuduka.dotSurpriseAmt = amt;   /* surprise holds while selected */
     kudukaFlash("excited",
-      amt >= maxBox() / 2 ? "Wow! ₹" + fmt(amt) + "?!"
-                          : "Oh! A ₹" + fmt(amt) + " box!", 600000);
+      amt >= maxBox() / 2 ? "Wow! " + cur() + fmt(amt) + "?!"
+                          : "Oh! A " + cur() + fmt(amt) + " box!", 600000);
     renderAll();
   }
   /* Mouse-over the sheet dots: kuduka turns happy — excited for a
@@ -8223,9 +8279,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (Date.now() < celebrateUntil) return;  /* party/proud wins */
     var done = isDone(amt), big = amt >= maxBox() / 2;
     var mood = done ? "proud" : big ? "excited" : "happy";
-    var cap = done ? "₹" + fmt(amt) + " already saved ✓"
-            : big ? "Wow, ₹" + fmt(amt) + "!"
-                  : "Ooh, ₹" + fmt(amt) + "!";
+    var cap = done ? cur() + fmt(amt) + " already saved ✓"
+            : big ? "Wow, " + cur() + fmt(amt) + "!"
+                  : "Ooh, " + cur() + fmt(amt) + "!";
     clearTimeout(kuduka.tempTimer); kuduka.tempUntil = 0;
     var realMood = kuduka.mood, realCap = kuduka.cap;
     setMascotMood(mood, cap);
@@ -8241,8 +8297,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         state.selected === kuduka.dotSurpriseAmt){
       var amt = kuduka.dotSurpriseAmt;
       kudukaFlash("excited",
-        amt >= maxBox() / 2 ? "Wow! ₹" + fmt(amt) + "?!"
-                            : "Oh! A ₹" + fmt(amt) + " box!", 600000);
+        amt >= maxBox() / 2 ? "Wow! " + cur() + fmt(amt) + "?!"
+                            : "Oh! A " + cur() + fmt(amt) + " box!", 600000);
       return;
     }
     renderAll();   /* melt back to the activity mood */
@@ -8287,7 +8343,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     state.selected = amt;
     $("saveAmtInput").value = amt;
     persist(); renderAll();
-    toast(note || ("Your box: ₹" + fmt(amt)));
+    toast(note || ("Your box: " + cur() + fmt(amt)));
   }
   $("saveTodayForm").addEventListener("submit", function(e){
     e.preventDefault();
@@ -8300,13 +8356,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (Math.abs(a - want) < Math.abs(best - want) ||
           (Math.abs(a - want) === Math.abs(best - want) && a > best)) best = a;
     });
-    selectBox(best, best === want ? ("Your box: ₹" + fmt(best))
-                                  : ("Closest box to ₹" + fmt(want) + ": ₹" + fmt(best)));
+    selectBox(best, best === want ? ("Your box: " + cur() + fmt(best))
+                                  : ("Closest box to " + cur() + fmt(want) + ": " + cur() + fmt(best)));
   });
   $("suggestBtn").addEventListener("click", function(){
     var amt = salaryInfo().suggested;
     if (!amt){ toast("Every box is done 🎉"); return; }
-    selectBox(amt, "Suggested box: ₹" + fmt(amt));
+    selectBox(amt, "Suggested box: " + cur() + fmt(amt));
   });
   $("surpriseBtn").addEventListener("click", function(){
     /* Surprise stays inside today's salary-cycle range: never a big
@@ -8314,7 +8370,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var pool = salaryInfo().pool;
     if (!pool.length){ toast("Every box is done 🎉"); return; }
     var amt = pool[Math.floor(Math.random() * pool.length)];
-    selectBox(amt, "Surprise box: ₹" + fmt(amt));
+    selectBox(amt, "Surprise box: " + cur() + fmt(amt));
   });
 
   /* ---------- copy UPI ID ---------- */
@@ -8444,8 +8500,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   var challengeArmed = false, challengeArmTimer = null;
   function challengePreviewText(count, step){
-    return count + " boxes · ₹" + fmt(step) + " to ₹" + fmt(count * step) +
-      " · total ₹" + fmt(step * count * (count + 1) / 2);
+    return count + " boxes · " + cur() + fmt(step) + " to " + cur() + fmt(count * step) +
+      " · total " + cur() + fmt(step * count * (count + 1) / 2);
   }
   function updateChallengeUI(){
     var count = Number($("challengeCount").value);
@@ -8637,6 +8693,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Light":"വെളിച്ചം","Dark":"ഇരുണ്ടത്","Auto":"ഓട്ടോ",
     "Light mode is on, day and night.":"ലൈറ്റ് മോഡ് ഓണാണ്, പകലും രാത്രിയും.",
     "Dark mode is on, day and night.":"ഡാർക്ക് മോഡ് ഓണാണ്, പകലും രാത്രിയും.",
+    "Currency":"കറൻസി",
+    "Saving outside India? Pick your country currency — AED, SAR, EUR and more. Box amounts stay the same numbers, shown in your currency.":
+      "ഇന്ത്യക്ക് പുറത്താണോ സേവ് ചെയ്യുന്നത്? നിങ്ങളുടെ രാജ്യത്തെ കറൻസി തിരഞ്ഞെടുക്കൂ — AED, SAR, EUR തുടങ്ങിയവ. ബോക്സ് തുകകൾ അതേ അക്കങ്ങൾ തന്നെ, നിങ്ങളുടെ കറൻസിയിൽ കാണിക്കും.",
     "Language":"ഭാഷ",
     "Use Chillarakudukka in English or Malayalam. The guide stays in English for now.":
       "Chillarakudukka ഇംഗ്ലീഷിലോ മലയാളത്തിലോ ഉപയോഗിക്കുക. ഗൈഡ് ഇപ്പോൾ ഇംഗ്ലീഷിൽ തന്നെയാണ്.",
@@ -9053,6 +9112,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   ];
   function translateText(text){
     if (lang !== "ml" || typeof text !== "string") return text;
+    /* Amount strings carry the chosen currency (AED, € …); the
+       Malayalam patterns are written with ₹, so swap the prefix to
+       ₹ to match, then swap it back in the translated text. */
+    var prefix = cur();
+    if (prefix !== "₹" && text.indexOf(prefix) >= 0){
+      var swapped = translateText(text.split(prefix).join("₹"));
+      return swapped.split("₹").join(prefix);
+    }
     var trimmed = text.trim();
     if (Object.prototype.hasOwnProperty.call(ML, trimmed))
       return text.replace(trimmed, ML[trimmed]);
@@ -9066,7 +9133,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var root = document.documentElement;
     root.dataset.lang = lang;
     root.lang = lang === "ml" ? "ml" : "en";
-    document.querySelectorAll("#langSeg button").forEach(function(b){
+  document.querySelectorAll("#langSeg button").forEach(function(b){
       var on = b.getAttribute("data-lang-pref") === lang;
       b.classList.toggle("active", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
@@ -9095,6 +9162,46 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (node.nodeValue !== next) node.nodeValue = next;
     }
   }
+    /* Currency UI: select value, plan details, step options, save-box
+     symbol and the outside-India note. Plan/step text nodes keep
+     their __en cache in step so applyLang never restores old ₹ text. */
+  function setStaticText(el, text){
+    el.textContent = text;
+    if (el.firstChild) el.firstChild.__en = text;
+  }
+  function applyCurrencyUI(){
+    var sel = $("currencySelect");
+    if (sel) sel.value = currency;
+    document.querySelectorAll(".plan-btn").forEach(function(b){
+      var detail = b.querySelector(".plan-detail");
+      if (!detail) return;
+      var count = Number(b.getAttribute("data-plan-count"));
+      var step = Number(b.getAttribute("data-plan-step"));
+      setStaticText(detail, count + " boxes · " + cur() + fmt(step) +
+        "–" + cur() + fmt(count * step) + " · total " +
+        cur() + fmt(step * count * (count + 1) / 2));
+    });
+    document.querySelectorAll("#challengeStep option").forEach(function(o){
+      setStaticText(o, cur() + o.value + " steps");
+    });
+    var sym = document.querySelector(".save-input span");
+    if (sym) sym.textContent = cur().trim();
+    var note = $("currencyNote");
+    if (note) note.textContent = currency === "INR" ? "" :
+      "Amounts now show in " + currency + ". Pay into your own " +
+      currency + " savings account, then tap Mark saved — the UPI QR " +
+      "is for Indian ₹ accounts.";
+  }
+  var currencySelect = $("currencySelect");
+  if (currencySelect) currencySelect.addEventListener("change", function(){
+    currency = CURRENCIES[currencySelect.value] ? currencySelect.value : "INR";
+    save("scp_currency", currency);
+    applyCurrencyUI();
+    renderAll();
+    updateChallengeUI();
+    if (typeof queueSync === "function") queueSync();
+    toast("Currency: " + currency + " " + cur().trim());
+  });
   document.querySelectorAll("#langSeg button").forEach(function(b){
     b.addEventListener("click", function(){
       lang = b.getAttribute("data-lang-pref") === "ml" ? "ml" : "en";
@@ -9114,7 +9221,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       marked: state.marked,
       noSpend: state.noSpend,
       selected: state.selected,
-      theme: load("scp_theme", "light"), lang: lang,
+      theme: load("scp_theme", "light"), lang: lang, currency: currency,
       reminder: { enabled: reminder.enabled, time: reminder.time }
     };
   }
@@ -9168,6 +9275,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       selected: selected,
       theme: ["light","dark","auto"].indexOf(data.theme) >= 0 ? data.theme : null,
       lang: data.lang === "ml" ? "ml" : (data.lang === "en" ? "en" : null),
+      currency: CURRENCIES[data.currency] ? data.currency : null,
       reminder: data.reminder && typeof data.reminder === "object" ? {
         enabled: !!data.reminder.enabled,
         time: /^\d{2}:\d{2}$/.test(String(data.reminder.time)) ? data.reminder.time : "19:00"
@@ -9193,6 +9301,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("challengeStep").value = String(challenge.step);
     if (data.theme) applyTheme(data.theme, true);
     if (data.lang){ lang = data.lang; save("scp_lang", lang); }
+    if (data.currency){
+      currency = data.currency; save("scp_currency", currency);
+      applyCurrencyUI();
+    }
     if (data.reminder){
       reminder.enabled = data.reminder.enabled;
       reminder.time = data.reminder.time;
@@ -9234,7 +9346,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           { day: "numeric", month: "short", year: "numeric" });
       }
       $("backupNote").textContent = "Backup found: " + Object.keys(data.marked).length +
-        " boxes, ₹" + fmt(total) + (when ? ", exported " + when : "") +
+        " boxes, " + cur() + fmt(total) + (when ? ", exported " + when : "") +
         ". Tap Restore again to replace your current data.";
       $("restoreBtn").querySelector(".set-title").textContent = "Tap Restore again to replace";
       applyLang();
@@ -9404,7 +9516,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function localSyncData(){ return validBackup(backupData()); }
   function boxCount(data){ return data ? Object.keys(data.marked).length : 0; }
   function planLabel(data){
-    return data.challenge.count + " boxes · ₹" + fmt(data.challenge.step) +
+    return data.challenge.count + " boxes · " + cur() + fmt(data.challenge.step) +
       " steps";
   }
   /* Merge two copies of the same plan: union of boxes (earliest date
@@ -9432,7 +9544,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       marked: marked,
       noSpend: cleanNoSpend([].concat(local.noSpend || [], remote.noSpend || [])),
       selected: selected,
-      theme: null, lang: null, reminder: null, exportedAt: ""
+      theme: null, lang: null, reminder: null, exportedAt: "",
+      currency: local.currency || remote.currency || null
     };
   }
   function applySyncedData(data){
@@ -9440,7 +9553,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       upi: data.upi, name: data.name, goal: data.goal,
       challenge: data.challenge, marked: data.marked,
       noSpend: data.noSpend, selected: data.selected,
-      theme: null, lang: null, reminder: null, exportedAt: ""
+      theme: null, lang: null, reminder: null, exportedAt: "",
+      currency: data.currency || null
     };
     sync.applying = true;
     applyRestore(clean, true);
@@ -9872,7 +9986,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       ctx.fillStyle = "#111110";
       ctx.font = "300 118px -apple-system, Helvetica, Arial, sans-serif";
-      ctx.fillText("₹" + fmt(total), 540, 522);
+      ctx.fillText(cur() + fmt(total), 540, 522);
       ctx.fillStyle = "#7a7a76";
       ctx.font = "600 32px -apple-system, Helvetica, Arial, sans-serif";
       ctx.fillText("TOTAL SAVED", 540, 570);
@@ -9993,8 +10107,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     saveReminder();
     var title = "Chillarakudukka";
     var body = lang === "ml"
-      ? "ഒരു ബോക്സ് സേവ് ചെയ്യാൻ സമയമായി — ₹20 പോലും സ്ട്രീക്ക് നിലനിർത്തും."
-      : "Time to save a box — even ₹" + fmt(challenge.step) + " keeps your streak.";
+      ? "ഒരു ബോക്സ് സേവ് ചെയ്യാൻ സമയമായി — " + cur() + fmt(challenge.step) + " പോലും സ്ട്രീക്ക് നിലനിർത്തും."
+      : "Time to save a box — even " + cur() + fmt(challenge.step) + " keeps your streak.";
     if ("Notification" in window && Notification.permission === "granted"){
       var shown = false;
       try {
@@ -10073,6 +10187,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("goalInput").value = state.goal || "";
   $("challengeCount").value = String(challenge.count);
   $("challengeStep").value = String(challenge.step);
+  applyCurrencyUI();
   renderAll();
   updateChallengeUI();
   var start = (location.hash || "").replace("#", "");
