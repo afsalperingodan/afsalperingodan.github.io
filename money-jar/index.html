@@ -4546,8 +4546,10 @@ window.KUDUKA_IMAGES = {
      a coin flies up to the sheet, the dots ripple, a highlight
      hops between the boxes the date allows and lands on one,
      and Pay shows below. The Save today coin is the same coin,
-     bigger. The date still decides the range: days 1-10 bigger
-     boxes, 11-21 normal, 22-month-end smallest. */
+     bigger. The salary date (Settings > General, 1st by
+     default) still decides the range: first 10 days after
+     salary bigger boxes, next 11 normal, then smallest
+     until the next salary. */
   .coin-stage{position:relative;display:flex;align-items:center;gap:18px;margin-top:22px}
   .coin-btn{position:relative;flex:0 0 auto;width:92px;height:92px;border-radius:50%;padding:0;
     perspective:700px;-webkit-tap-highlight-color:transparent}
@@ -5412,6 +5414,47 @@ window.KUDUKA_IMAGES = {
                   </div>
                 </div>
               </div>
+              <div class="set-row" id="salaryDayCard">
+                <span class="set-icon tint-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><circle cx="12" cy="14.8" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+                <div class="set-main">
+                  <label class="set-title" for="salaryDaySelect">Salary date</label>
+                  <p class="set-desc">Pick the date your salary usually comes. Flip picks and the Kuduka suggestion aim higher in the first 10 days after salary, stay normal in the middle, and keep to the smallest boxes in the days before your next salary. In shorter months, the 29th–31st uses that month's last day.</p>
+                  <select class="set-select" id="salaryDaySelect" aria-label="Salary date">
+                    <option value="1" selected>1st</option>
+                    <option value="2">2nd</option>
+                    <option value="3">3rd</option>
+                    <option value="4">4th</option>
+                    <option value="5">5th</option>
+                    <option value="6">6th</option>
+                    <option value="7">7th</option>
+                    <option value="8">8th</option>
+                    <option value="9">9th</option>
+                    <option value="10">10th</option>
+                    <option value="11">11th</option>
+                    <option value="12">12th</option>
+                    <option value="13">13th</option>
+                    <option value="14">14th</option>
+                    <option value="15">15th</option>
+                    <option value="16">16th</option>
+                    <option value="17">17th</option>
+                    <option value="18">18th</option>
+                    <option value="19">19th</option>
+                    <option value="20">20th</option>
+                    <option value="21">21st</option>
+                    <option value="22">22nd</option>
+                    <option value="23">23rd</option>
+                    <option value="24">24th</option>
+                    <option value="25">25th</option>
+                    <option value="26">26th</option>
+                    <option value="27">27th</option>
+                    <option value="28">28th</option>
+                    <option value="29">29th</option>
+                    <option value="30">30th</option>
+                    <option value="31">31st</option>
+                  </select>
+                  <p class="settings-note" id="salaryDayNote" role="status"></p>
+                </div>
+              </div>
             </div>
           </section>
         </div>
@@ -5610,7 +5653,7 @@ window.KUDUKA_IMAGES = {
                 <span class="set-icon tint-blue" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-1.8-1.4-4-2-7-2v14c3 0 5.2.6 7 2 1.8-1.4 4-2 7-2V4c-3 0-5.2.6-7 2z"/><path d="M12 6v14"/></svg></span>
                 <span class="set-main">
                   <span class="set-title">Guide</span>
-                  <span class="set-desc">Guide v6 — plans, boxes, flipping the coin (and its sound), zero-balance account, the accurate 0–10 progress chart, salary cycle, streak and no-spend badge, paying by QR, kuduka's 14 moods, special days, currency for saving outside India, moving around on your phone, Malayalam, reminders, PIN protection and safety. Read it here or download the PDF. chillarakkudukka.online</span>
+                  <span class="set-desc">Guide v6 — plans, boxes, flipping the coin (and its sound), zero-balance account, the accurate 0–10 progress chart, salary date & cycle, streak and no-spend badge, paying by QR, kuduka's 14 moods, special days, currency for saving outside India, moving around on your phone, Malayalam, reminders, PIN protection and safety. Read it here or download the PDF. chillarakkudukka.online</span>
                 </span>
                 <svg class="set-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
               </button>
@@ -5839,8 +5882,10 @@ window.KUDUKA_IMAGES = {
           <p>On the <b>Dashboard</b>, <b>Save today</b> also helps you choose:</p>
           <div class="guide-rows">
             <div class="guide-row"><div class="k">Kuduka suggests</div>
-              <div class="v">One tap picks a box that fits the day of the month — bigger in
-                salary week, smallest at month-end.</div></div>
+              <div class="v">One tap picks a box that fits your salary date — bigger in
+                the first 10 days after salary, smallest before your next salary.
+                Set your salary date in <b>Settings → General → Salary date</b>
+                (the 1st by default).</div></div>
             <div class="guide-row"><div class="k">Flip the coin</div>
               <div class="v">Tap the gold coin in the middle of the bottom
                 buttons (or the coin in <b>Save today</b>) and it plays for
@@ -5854,9 +5899,10 @@ window.KUDUKA_IMAGES = {
                 silent mode.</div></div>
             <div class="guide-row"><div class="k">Flip again, walk up and down</div>
               <div class="v">No Small / Medium / Big to choose. The first flip
-                of the day is low and date-safe — <b>day 22 to month-end</b>
-                only the smallest boxes, so a huge box never lands on a tough
-                day, and if you already saved well in the first 10 days it
+                of the day is low and date-safe — <b>in the days before your
+                next salary</b> only the smallest boxes, so a huge box never
+                lands on a tough day, and if you already saved well in the
+                first 10 days after salary it
                 keeps small. Flip again and the coin walks to a neighbouring
                 higher area, a step at a time. Once it reaches the top it
                 turns around and walks back down the same way: after a
@@ -5907,24 +5953,28 @@ window.KUDUKA_IMAGES = {
 
         <article class="guide-sec" id="guide-salary">
           <div class="label guide-kicker">Salary cycle</div>
-          <h2>Built around the month, not against it</h2>
-          <p>Saving the same amount every day breaks down at month-end, when money is
-            tightest. Chillarakudukka follows the salary cycle instead, and its
-            suggestions change with the date:</p>
-          <div class="salary-bar" aria-label="Salary cycle: days 1 to 10 bigger boxes, days 11 to 21 normal, days 22 to month-end smallest">
-            <div class="salary-seg early"><div class="d">Days 1–10</div>
+          <h2>Built around your salary, not against it</h2>
+          <p>Saving the same amount every day breaks down before the next salary,
+            when money is tightest. Chillarakudukka follows your salary cycle
+            instead. Set your salary date in
+            <b>Settings → General → Salary date</b> — the 1st by default — and its
+            suggestions change with where you are in that cycle:</p>
+          <div class="salary-bar" aria-label="Salary cycle: first 10 days after salary bigger boxes, next 11 days normal, days before the next salary smallest">
+            <div class="salary-seg early"><div class="d">First 10 days</div>
               <div class="t">Salary week</div>
               <div class="s">Best time for bigger boxes, while the salary is fresh.</div></div>
-            <div class="salary-seg mid"><div class="d">Days 11–21</div>
-              <div class="t">Mid-month</div>
+            <div class="salary-seg mid"><div class="d">Next 11 days</div>
+              <div class="t">Mid-cycle</div>
               <div class="s">Moderate boxes. Keep the habit ticking over.</div></div>
-            <div class="salary-seg tough"><div class="d">Days 22–end</div>
+            <div class="salary-seg tough"><div class="d">Until next salary</div>
               <div class="t">Salary-end</div>
               <div class="s">Smallest box only. No pressure for more.</div></div>
           </div>
-          <p style="margin-top:22px">Saved well early in the month — <b>₹2,000 or more, or
-            3 boxes, within days 1–10</b> — and the app relaxes for the rest of the month:
-            small suggestions, no nagging. You already did the heavy lifting.</p>
+          <p style="margin-top:22px">Saved well early in the cycle — <b>₹2,000 or more, or
+            3 boxes, within the first 10 days after salary</b> — and the app relaxes
+            for the rest of the cycle: small suggestions, no nagging. You already
+            did the heavy lifting. If your salary date is the 29th, 30th or 31st,
+            shorter months use that month's last day.</p>
         </article>
 
         <article class="guide-sec" id="guide-streak">
@@ -6025,7 +6075,7 @@ window.KUDUKA_IMAGES = {
             <div class="guide-mood"><img data-kuduka="sad" alt="Kuduka looking sad" width="379" height="452" />
               <div class="m">Sad</div><div class="w">Month-end, or still waiting — a small box cheers him up</div></div>
             <div class="guide-mood"><img data-kuduka="smile" alt="Kuduka smiling" width="382" height="452" />
-              <div class="m">Smile</div><div class="w">Saved today, or saved well this month — relax</div></div>
+              <div class="m">Smile</div><div class="w">Saved today, or saved well this cycle — relax</div></div>
             <div class="guide-mood"><img data-kuduka="happy" alt="Kuduka happy" width="379" height="452" />
               <div class="m">Happy</div><div class="w">Streak building — or all 100 boxes done</div></div>
             <div class="guide-mood"><img data-kuduka="excited" alt="Kuduka excited" width="384" height="452" />
@@ -6101,7 +6151,7 @@ window.KUDUKA_IMAGES = {
                 <b>Account</b> (UPI ID, name, goal name), <b>Zero-balance account</b>
             (slice savings invite, Kotak 811, AU Digital Savings, BSBDA),
             <b>General</b> (appearance,
-                language, daily reminder, coin sound), <b>Advanced</b> — tap it to open
+                language, daily reminder, coin sound, salary date), <b>Advanced</b> — tap it to open
                 currency and currency plan, Classic, 365 Kuduka, Student and Pocket money plans or a complete custom plan, streak days, special-day kuduka and reset —
                 <b>Data</b> (backup &amp; restore, share progress) and <b>About</b>
                 (Add to Home Screen, this guide, share app, feedback, privacy &amp;
@@ -6173,6 +6223,12 @@ window.KUDUKA_IMAGES = {
             and lands. Prefer quiet? Turn it off in
             <b>Settings → General → Coin sound</b> — your phone's silent mode
             mutes it too. The choice is remembered on this device.</p>
+          <h3>Salary date</h3>
+          <p>Salary on the 25th, the last day, or any other date? In
+            <b>Settings → General → Salary date</b>, pick that date and the coin
+            flip picks and the Kuduka suggestion follow your cycle: higher amounts in the
+            first 10 days after salary, normal amounts in the middle, and the
+            smallest boxes in the days before your next salary.</p>
           <h3>Challenge plans</h3>
           <p>Four ready plans, in the first popup's dropdown and in
             <b>Settings → Advanced → Challenge plan</b>:
@@ -6307,7 +6363,8 @@ window.KUDUKA_IMAGES = {
                 already saved.</p></details>
             <details><summary>How does flipping the coin choose my box?</summary>
               <p>The first flip of the day is low and date-safe — smallest boxes
-                from day 22 to month-end, so a huge box never lands on a tough
+                in the days before your next salary (set your salary date in
+                Settings → General), so a huge box never lands on a tough
                 day. Flip again and it walks a step higher each time; at the top
                 it turns and walks back down a step at a time (near
                 ₹1,500–1,800, then ₹900-something, then ₹500-something…), never
@@ -6391,10 +6448,10 @@ window.KUDUKA_IMAGES = {
           <h2>Privacy</h2>
           <div class="guide-rows">
             <div class="guide-row"><div class="k">Your data</div>
-              <div class="v">As a guest, boxes, streak, no-spend badges, UPI ID, name, appearance,
-                language and reminder settings are saved <b>in this browser, on this
+              <div class="v">As a guest, boxes, streak, no-spend badges, UPI ID, name, salary date,
+                appearance, language and reminder settings are saved <b>in this browser, on this
                 device</b>, and nothing is uploaded. If you log in, your boxes, streak,
-                no-spend badges, UPI ID, name and goal are synced to your account so they appear on
+                no-spend badges, UPI ID, name, goal and salary date are synced to your account so they appear on
                 your other devices. Appearance, language and reminder stay on each
                 device. Your password is stored only as a secure hash, never in plain
                 text. Your email is used to log you in and to send your welcome mail
@@ -6765,6 +6822,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ? streakCfgSaved.freeze : 1
   };
   var specialDayOn = load("scp_special_day", true) !== false;
+  /* Salary date (Settings > General): the day of the month the
+     salary usually lands, 1-31. Default 1 — the original cycle.
+     The coin flip and Kuduka suggests follow this date: higher
+     in the first 10 days after salary, smallest before the next. */
+  function cleanSalaryDay(v){
+    var n = Number(v);
+    return Number.isInteger(n) && n >= 1 && n <= 31 ? n : null;
+  }
+  var salaryDay = cleanSalaryDay(load("scp_salary_day", 1)) || 1;
+  function salaryDayLabel(d){
+    d = d || salaryDay;
+    var suffix = (d % 10 === 1 && d !== 11) ? "st"
+      : (d % 10 === 2 && d !== 12) ? "nd"
+      : (d % 10 === 3 && d !== 13) ? "rd" : "th";
+    return d + suffix;
+  }
   var state = {
     upi: load("scp_upi", ""),
     name: load("scp_name", ""),
@@ -7018,17 +7091,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     return n;
   }
-  /* Salary cycle: days 1\u201310 suggest a bigger box, days 22\u2013month-end
-     (the tough salary-end stretch) suggest only the smallest box with
-     no pressure, mid-month a moderate one. If a good amount already
-     went in during days 1\u201310 this month (\u2265₹2,000 or \u22653 boxes),
-     stop suggesting big \u2014 smallest box, relaxed, all month. */
+  /* Salary cycle, from the user's own salary date (Settings >
+     General > Salary date, default the 1st): the first 10 days
+     after salary suggest a bigger box, the days before the next
+     salary (the tough salary-end stretch) suggest only the
+     smallest box with no pressure, mid-cycle a moderate one.
+     With the default 1st this is exactly the old calendar cycle
+     (1-10 / 11-21 / 22-end); a 25th salary moves the whole
+     cycle with it. The 29th-31st clamp to a shorter month's
+     last day. If a good amount already went in during the first
+     10 days of this cycle (\u2265₹2,000 or \u22653 boxes), stop
+     suggesting big \u2014 smallest box, relaxed, all cycle. */
   /* Coin walk: we don't know why someone flips again — the
      amount may feel too high or too low — so the coin walks
      to a neighbouring area each flip, never jumping straight
      to the smallest or staying stuck at the top. The first
-     flip of the day is low and date-safe (month-end / saved-
-     well-early: five smallest; mid-month: low boxes; salary
+     flip of the day is low and date-safe (before salary / saved-
+     well-early: five smallest; mid-cycle: low boxes; salary
      week: low-to-normal). Flipping again steps up a band at
      a time; once it reaches the top band it turns around and
      steps back down a band at a time, then up again.
@@ -7181,16 +7260,40 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function phaseLabel(phase){
     return phase === "early" ? "salary week"
-      : phase === "tough" ? "month-end" : "mid-month";
+      : phase === "tough" ? "before salary" : "mid-cycle";
+  }
+  /* The salary date inside one month, clamped to its last day
+     (salary on the 31st lands on 28/29 Feb, 30 Apr, ...). */
+  function salaryDateInMonth(year, month){
+    var last = new Date(year, month + 1, 0).getDate();
+    return new Date(year, month, Math.min(salaryDay, last));
+  }
+  /* Where today sits in the salary cycle: the most recent salary
+     date starts it; cycleDay counts from 1 on salary day itself.
+     Days 1-10 early, 11-21 mid, 22 until the next salary tough. */
+  function salaryCycle(now){
+    now = now || new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var start = salaryDateInMonth(today.getFullYear(), today.getMonth());
+    if (start > today)
+      start = salaryDateInMonth(today.getFullYear(), today.getMonth() - 1);
+    var next = salaryDateInMonth(start.getFullYear(), start.getMonth() + 1);
+    var cycleDay = Math.round((today - start) / 86400000) + 1;
+    return { start: start, next: next, cycleDay: cycleDay,
+             cycleLength: Math.round((next - start) / 86400000),
+             phase: cycleDay <= 10 ? "early"
+                  : cycleDay <= 21 ? "mid" : "tough" };
   }
   function salaryInfo(){
-    var now = new Date(), day = now.getDate();
-    var phase = day <= 10 ? "early" : (day >= 22 ? "tough" : "mid");
+    var now = new Date(), cycle = salaryCycle(now), phase = cycle.phase;
+    var earlyStart = todayStr(cycle.start);
+    var earlyEndDate = new Date(cycle.start);
+    earlyEndDate.setDate(earlyEndDate.getDate() + 9);
+    var earlyEnd = todayStr(earlyEndDate), today = todayStr(now);
     var earlySum = 0, earlyCount = 0;
     Object.keys(state.marked).forEach(function(k){
-      var d = parseDateStr(state.marked[k]);
-      if (d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() &&
-          d.getDate() <= 10 && state.marked[k] <= todayStr()){
+      var d = state.marked[k];
+      if (d >= earlyStart && d <= earlyEnd && d <= today){
         earlySum += Number(k); earlyCount++;
       }
     });
@@ -7205,7 +7308,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       : phase === "early" ? capped(Math.min(50 * challenge.step, maxBox() / 2))
       : capped(Math.min(25 * challenge.step, maxBox() / 4));
     var coin = coinNext(phase, goodEarly, remaining);
-    return { day: day, phase: phase, goodEarly: goodEarly,
+    return { day: now.getDate(), salaryDay: salaryDay,
+             cycleDay: cycle.cycleDay, cycleLength: cycle.cycleLength,
+             cycleStart: cycle.start, nextSalary: cycle.next,
+             phase: phase, goodEarly: goodEarly,
              earlySum: earlySum, earlyCount: earlyCount,
              suggested: suggested, pool: coin.pool,
              coinLevel: coinFlipCount(),
@@ -8794,11 +8900,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       : sInfo.freezeYesterday
         ? "Yesterday was your freeze day. Any box today — even " + cur() + fmt(smallest) + " — keeps the streak."
       : sal.goodEarly
-        ? "You already saved well this month. No pressure today — a small box is plenty."
+        ? "You already saved well this salary cycle. No pressure today — a small box is plenty."
       : sal.phase === "tough"
         ? "Salary-end days are tough. The smallest box keeps your streak — no pressure for more."
       : sal.phase === "early"
-        ? "Salary week (days 1–10) — good time for a bigger box."
+        ? "Salary week — first 10 days after salary, good time for a bigger box."
       : streak > 0
         ? "Any box today keeps the streak — even " + cur() + fmt(smallest) + "."
         : "Mark your first box today to start a streak. Any amount counts.";
@@ -8832,15 +8938,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     else if (todayAmts.length && streak >= 3){ mood = "excited"; moodCap = streak + "-day streak!"; }
     else if (todayAmts.length && streak >= 2){ mood = "happy"; moodCap = "Saved today. Happy kuduka!"; }
     else if (todayAmts.length){ mood = "smile"; moodCap = "Saved today ✓"; }
-    else if (sal.goodEarly){ mood = "smile"; moodCap = "Saved well this month — relax"; }
+    else if (sal.goodEarly){ mood = "smile"; moodCap = "Saved well this cycle — relax"; }
     else if (weekDays >= streakCfg.target){ mood = "smile"; moodCap = "Perfect week — relax today"; }
     else if (boxes === 0){
-      if (sal.phase === "tough"){ mood = "sad"; moodCap = "Month-end is tough — start small"; }
+      if (sal.phase === "tough"){ mood = "sad"; moodCap = "Before salary is tough — start small"; }
       else if (sal.phase === "early"){ mood = "angry"; moodCap = "Salary week — feed me a box!"; }
       else { mood = "angry"; moodCap = "Feed me a box!"; }
     }
     else if (daysSince >= 7){
-      if (sal.phase === "tough"){ mood = "sad"; moodCap = "Month-end is tough — small box when you can"; }
+      if (sal.phase === "tough"){ mood = "sad"; moodCap = "Before salary is tough — small box when you can"; }
       else { mood = "cry"; moodCap = "Kuduka misses you…"; }
     }
     else if (daysSince >= 3){
@@ -8984,15 +9090,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     /* Save today follows the salary cycle (see salaryInfo). Once saved
        today, or a box is already picked, the suggestion steps aside. */
     $("saveSub").textContent = savedToday
-      ? (sal.goodEarly ? "Saved today ✓ You already saved well this month — relax."
-        : sal.phase === "tough" ? "Saved today ✓ Month-end handled — no pressure for more."
+      ? (sal.goodEarly ? "Saved today ✓ You already saved well this salary cycle — relax."
+        : sal.phase === "tough" ? "Saved today ✓ Salary-end handled — no pressure for more."
         : "Saved today ✓ Streak safe — any amount counts.")
       : smallest === null ? "Every box is done. Challenge complete 🎉"
-      : sal.goodEarly ? "You saved well early this month — a small box is plenty."
-      : sal.phase === "early" ? "Salary week — days 1–10 are best for bigger boxes."
+      : sal.goodEarly ? "You saved well early in this salary cycle — a small box is plenty."
+      : sal.phase === "early" ? "Salary week — first 10 days after salary are best for bigger boxes."
       : sal.phase === "tough"
-        ? (sal.day <= 29 ? "Salary-end days (22–29) — the smallest box is enough. No pressure."
-                         : "Month-end — the smallest box is enough. No pressure.")
+        ? "Before your next salary — the smallest box is enough. No pressure."
       : "Any box, any order — even " + cur() + fmt(smallest) + " keeps your streak.";
     /* Coin face mirrors the selected dot; Pay sits below it. */
     if (!coinFlipping){
@@ -10570,6 +10675,43 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
   updateCoinSoundUI();
 
+  /* Settings > General > Salary date: the day salary usually
+     lands. Changing it re-aims the coin flip and Kuduka suggests
+     at the new cycle at once (the next flip starts date-safe
+     again), and syncs like the other challenge settings. The
+     note says where today sits in the cycle. renderAll refreshes
+     it, so saving well early updates it too; applyLang (called
+     right after in renderAll) translates it. */
+  function updateSalaryDayUI(){
+    var sel = $("salaryDaySelect");
+    if (sel) sel.value = String(salaryDay);
+    var note = $("salaryDayNote");
+    if (!note) return;
+    var sal = salaryInfo();
+    var where = sal.goodEarly
+      ? "you saved well early this cycle, so the coin and suggestion keep small"
+      : sal.phase === "early"
+        ? "salary week, so the coin and suggestion aim higher"
+        : sal.phase === "tough"
+          ? "before your next salary, so the coin and suggestion keep to the smallest boxes"
+          : "mid-cycle, so the coin and suggestion stay normal";
+    setStaticText(note, "Salary on the " + salaryDayLabel() +
+      " · today is day " + sal.cycleDay + " of this cycle — " + where + ".");
+  }
+  var salaryDaySelect = $("salaryDaySelect");
+  if (salaryDaySelect) salaryDaySelect.addEventListener("change", function(){
+    var next = cleanSalaryDay(salaryDaySelect.value);
+    if (!next || next === salaryDay){ updateSalaryDayUI(); return; }
+    salaryDay = next;
+    save("scp_salary_day", salaryDay);
+    resetCoinFlips(); /* next flip starts date-safe in the new cycle */
+    renderAll();
+    if (typeof queueSync === "function") queueSync();
+    toast("Salary date: " + salaryDayLabel() +
+          " — flip picks now follow your salary cycle");
+  });
+  updateSalaryDayUI();
+
   /* ---------- privacy & terms page ---------- */
   var privacyReturn = "dashboard";
   function openPrivacy(){
@@ -10629,8 +10771,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Every box is done. Challenge complete.":"എല്ലാ ബോക്സും കഴിഞ്ഞു. ചലഞ്ച് പൂർത്തിയായി.",
     "Your box":"നിങ്ങളുടെ ബോക്സ്","Change":"മാറ്റുക","Pick amount":"തുക തിരഞ്ഞെടുക്കുക",
     "How it works":"എങ്ങനെ പ്രവർത്തിക്കുന്നു","Pick a box":"ഒരു ബോക്സ് തിരഞ്ഞെടുക്കുക",
-    "Bigger boxes in salary week (days 1–10), small ones at month-end.":
-      "ശമ്പള ആഴ്ചയിൽ (ദിവസം 1–10) വലിയ ബോക്സുകൾ, മാസാവസാനം ചെറിയവ.",
+    "Bigger boxes in the first 10 days after salary, small ones before the next salary.":
+      "ശമ്പളത്തിന് ശേഷമുള്ള ആദ്യ 10 ദിവസം വലിയ ബോക്സുകൾ, അടുത്ത ശമ്പളത്തിന് മുമ്പ് ചെറിയവ.",
     "Pay by QR":"QR വഴി അടയ്ക്കുക",
     "Save the QR and scan it in PhonePe, Google Pay or Paytm.":
       "QR സേവ് ചെയ്ത് PhonePe, Google Pay അല്ലെങ്കിൽ Paytm-ൽ സ്കാൻ ചെയ്യുക.",
@@ -10900,6 +11042,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "കോയിൻ ഫ്ലിപ്പ് ചെയ്യുമ്പോൾ ചെറിയ ലോഹശബ്ദം. ഇവിടെ ഓഫാക്കുക, അല്ലെങ്കിൽ ഫോണിന്റെ സൈലന്റ് മോഡ് ഉപയോഗിക്കുക.",
     "Coin sound on":"കോയിൻ ശബ്ദം ഓണാണ്",
     "Coin sound off":"കോയിൻ ശബ്ദം ഓഫാണ്",
+    "Salary date":"ശമ്പള തീയതി",
+    "Pick the date your salary usually comes. Flip picks and the Kuduka suggestion aim higher in the first 10 days after salary, stay normal in the middle, and keep to the smallest boxes in the days before your next salary. In shorter months, the 29th–31st uses that month's last day.":
+      "നിങ്ങളുടെ ശമ്പളം സാധാരണ വരുന്ന തീയതി തിരഞ്ഞെടുക്കുക. ശമ്പളത്തിന് ശേഷമുള്ള ആദ്യ 10 ദിവസം കോയിൻ ഫ്ലിപ്പും കുടുക്കയുടെ നിർദ്ദേശവും കൂടുതൽ തുകയിലേക്ക്, നടുവിൽ സാധാരണ തുകയിലേക്ക്, അടുത്ത ശമ്പളത്തിന് മുമ്പുള്ള ദിവസങ്ങളിൽ ഏറ്റവും ചെറിയ തുകയിലേക്ക് ആയിരിക്കും. ചെറിയ മാസങ്ങളിൽ 29–31 ആ മാസത്തിലെ അവസാന ദിവസം ഉപയോഗിക്കും.",
     "Selected":"തിരഞ്ഞെടുത്തു","Mark saved":"സേവ് ചെയ്തതായി അടയാളപ്പെടുത്തുക","Undo":"പഴയപടിയാക്കുക",
     "Selected — tap Pay to get your QR":"തിരഞ്ഞെടുത്തു — QR ലഭിക്കാൻ അടയ്ക്കുക തൊടുക",
     "Pay via UPI":"UPI വഴി അടയ്ക്കുക","Scan to pay":"സ്കാൻ ചെയ്ത് അടയ്ക്കുക",
@@ -10929,29 +11074,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "നന്നായി — ഇന്ന് സേവ് ചെയ്തു. ഏത് തുകയും മതി, സ്ട്രീക്ക് സുരക്ഷിതം.",
     "Yesterday was your freeze day. Any box today — even ₹20 — keeps the streak.":
       "ഇന്നലെ നിങ്ങളുടെ ഫ്രീസ് ദിവസമായിരുന്നു. ഇന്ന് ഏത് ബോക്സും — ₹20 പോലും — സ്ട്രീക്ക് നിലനിർത്തും.",
-    "You already saved well this month. No pressure today — a small box is plenty.":
-      "ഈ മാസം നിങ്ങൾ നന്നായി സേവ് ചെയ്തു. ഇന്ന് സമ്മർദ്ദമില്ല — ചെറിയ ബോക്സ് മതി.",
+    "You already saved well this salary cycle. No pressure today — a small box is plenty.":
+      "ഈ ശമ്പള ചക്രത്തിൽ നിങ്ങൾ നന്നായി സേവ് ചെയ്തു. ഇന്ന് സമ്മർദ്ദമില്ല — ചെറിയ ബോക്സ് മതി.",
     "Salary-end days are tough. The smallest box keeps your streak — no pressure for more.":
       "ശമ്പളാവസാന ദിവസങ്ങൾ ബുദ്ധിമുട്ടാണ്. ഏറ്റവും ചെറിയ ബോക്സ് സ്ട്രീക്ക് നിലനിർത്തും — കൂടുതൽ വേണ്ട.",
-    "Salary week (days 1–10) — good time for a bigger box.":
-      "ശമ്പള ആഴ്ച (ദിവസം 1–10) — വലിയ ബോക്സിന് നല്ല സമയം.",
+    "Salary week — first 10 days after salary, good time for a bigger box.":
+      "ശമ്പള ആഴ്ച — ശമ്പളത്തിന് ശേഷമുള്ള ആദ്യ 10 ദിവസം, വലിയ ബോക്സിന് നല്ല സമയം.",
     "Any box today keeps the streak — even ₹20.":"ഇന്ന് ഏത് ബോക്സും സ്ട്രീക്ക് നിലനിർത്തും — ₹20 പോലും.",
     "Mark your first box today to start a streak. Any amount counts.":
       "സ്ട്രീക്ക് തുടങ്ങാൻ ഇന്ന് ആദ്യ ബോക്സ് അടയാളപ്പെടുത്തുക. ഏത് തുകയും മതി.",
-    "Saved today ✓ You already saved well this month — relax.":
-      "ഇന്ന് സേവ് ചെയ്തു ✓ ഈ മാസം നന്നായി സേവ് ചെയ്തു — വിശ്രമിക്കുക.",
-    "Saved today ✓ Month-end handled — no pressure for more.":
-      "ഇന്ന് സേവ് ചെയ്തു ✓ മാസാവസാനം കൈകാര്യം ചെയ്തു — കൂടുതൽ സമ്മർദ്ദമില്ല.",
+    "Saved today ✓ You already saved well this salary cycle — relax.":
+      "ഇന്ന് സേവ് ചെയ്തു ✓ ഈ ശമ്പള ചക്രത്തിൽ നന്നായി സേവ് ചെയ്തു — വിശ്രമിക്കുക.",
+    "Saved today ✓ Salary-end handled — no pressure for more.":
+      "ഇന്ന് സേവ് ചെയ്തു ✓ ശമ്പളാവസാനം കൈകാര്യം ചെയ്തു — കൂടുതൽ സമ്മർദ്ദമില്ല.",
     "Saved today ✓ Streak safe — any amount counts.":
       "ഇന്ന് സേവ് ചെയ്തു ✓ സ്ട്രീക്ക് സുരക്ഷിതം — ഏത് തുകയും മതി.",
-    "You saved well early this month — a small box is plenty.":
-      "ഈ മാസം ആദ്യം നന്നായി സേവ് ചെയ്തു — ചെറിയ ബോക്സ് മതി.",
-    "Salary week — days 1–10 are best for bigger boxes.":
-      "ശമ്പള ആഴ്ച — വലിയ ബോക്സുകൾക്ക് ദിവസം 1–10 ആണ് നല്ലത്.",
-    "Salary-end days (22–29) — the smallest box is enough. No pressure.":
-      "ശമ്പളാവസാന ദിവസങ്ങൾ (22–29) — ഏറ്റവും ചെറിയ ബോക്സ് മതി. സമ്മർദ്ദമില്ല.",
-    "Month-end — the smallest box is enough. No pressure.":
-      "മാസാവസാനം — ഏറ്റവും ചെറിയ ബോക്സ് മതി. സമ്മർദ്ദമില്ല.",
+    "You saved well early in this salary cycle — a small box is plenty.":
+      "ഈ ശമ്പള ചക്രത്തിന്റെ തുടക്കത്തിൽ നന്നായി സേവ് ചെയ്തു — ചെറിയ ബോക്സ് മതി.",
+    "Salary week — first 10 days after salary are best for bigger boxes.":
+      "ശമ്പള ആഴ്ച — ശമ്പളത്തിന് ശേഷമുള്ള ആദ്യ 10 ദിവസമാണ് വലിയ ബോക്സുകൾക്ക് നല്ലത്.",
+    "Before your next salary — the smallest box is enough. No pressure.":
+      "അടുത്ത ശമ്പളത്തിന് മുമ്പ് — ഏറ്റവും ചെറിയ ബോക്സ് മതി. സമ്മർദ്ദമില്ല.",
     "Any box, any order — even ₹20 keeps your streak.":
       "ഏത് ബോക്സും, ഏത് ക്രമത്തിലും — ₹20 പോലും സ്ട്രീക്ക് നിലനിർത്തും.",
     "Any box, any order — small on tight days, big on good days.":
@@ -10961,12 +11104,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "All boxes done — kuduka is full!":"എല്ലാ ബോക്സുകളും പൂർത്തിയായി — കുടുക്ക നിറഞ്ഞു!",
     "Wow, a big box today!":"വാവ്, ഇന്ന് വലിയ ബോക്സ്!",
     "Saved today. Happy kuduka!":"ഇന്ന് സേവ് ചെയ്തു. സന്തോഷമുള്ള കുടുക്ക!",
-    "Saved well this month — relax":"ഈ മാസം നന്നായി സേവ് ചെയ്തു — വിശ്രമിക്കുക",
+    "Saved well this cycle — relax":"ഈ ചക്രത്തിൽ നന്നായി സേവ് ചെയ്തു — വിശ്രമിക്കുക",
     "Perfect week — relax today":"പെർഫെക്റ്റ് ആഴ്ച — ഇന്ന് വിശ്രമിക്കുക",
-    "Month-end is tough — start small":"മാസാവസാനം ബുദ്ധിമുട്ടാണ് — ചെറുതായി തുടങ്ങുക",
+    "Before salary is tough — start small":"ശമ്പളത്തിന് മുമ്പ് ബുദ്ധിമുട്ടാണ് — ചെറുതായി തുടങ്ങുക",
     "Salary week — feed me a box!":"ശമ്പള ആഴ്ച — എനിക്ക് ഒരു ബോക്സ് തരൂ!",
     "Feed me a box!":"എനിക്ക് ഒരു ബോക്സ് തരൂ!",
-    "Month-end is tough — small box when you can":"മാസാവസാനം ബുദ്ധിമുട്ടാണ് — കഴിയുമ്പോൾ ചെറിയ ബോക്സ്",
+    "Before salary is tough — small box when you can":"ശമ്പളത്തിന് മുമ്പ് ബുദ്ധിമുട്ടാണ് — കഴിയുമ്പോൾ ചെറിയ ബോക്സ്",
     "Kuduka misses you…":"കുടുക്ക നിങ്ങളെ മിസ് ചെയ്യുന്നു…",
     "Small box is enough today":"ഇന്ന് ചെറിയ ബോക്സ് മതി",
     "Hey! Save a box today.":"ഹേ! ഇന്ന് ഒരു ബോക്സ് സേവ് ചെയ്യുക.",
@@ -11184,13 +11327,37 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     [/^Medium box: ₹([\d,]+)$/, "ഇടത്തരം ബോക്സ്: ₹$1"],
     [/^Big box: ₹([\d,]+)$/, "വലിയ ബോക്സ്: ₹$1"],
     [/^Your box is ₹([\d,]+)$/, "നിങ്ങളുടെ ബോക്സ് ₹$1 ആണ്"],
-    [/^(\d+) (\w+) · (salary week|mid-month|month-end) — coin picks between ₹([\d,]+) and ₹([\d,]+)\. Pay shows below\.$/,
+    [/^(\d+) (\w+) · (salary week|mid-cycle|before salary|mid-month|month-end) — coin picks between ₹([\d,]+) and ₹([\d,]+)\. Pay shows below\.$/,
      function(m, d, mon, phase, lo, hi){
        var p = phase === "salary week" ? "ശമ്പള ആഴ്ച"
-         : phase === "month-end" ? "മാസാവസാനം" : "മാസമധ്യം";
+         : phase === "before salary" ? "ശമ്പളത്തിന് മുമ്പ്"
+         : phase === "month-end" ? "മാസാവസാനം"
+         : phase === "mid-cycle" ? "ചക്രത്തിന്റെ നടുവിൽ" : "മാസമധ്യം";
        return d + " " + mon + " · " + p + " — കോയിൻ ₹" + lo + " നും ₹" + hi +
          " നും ഇടയിൽ തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും.";
      }],
+    [/^(\d+) (\w+) · (salary week|mid-cycle|before salary) — coin picks ₹([\d,]+)\. Pay shows below\.$/,
+     function(m, d, mon, phase, amt){
+       var p = phase === "salary week" ? "ശമ്പള ആഴ്ച"
+         : phase === "before salary" ? "ശമ്പളത്തിന് മുമ്പ്" : "ചക്രത്തിന്റെ നടുവിൽ";
+       return d + " " + mon + " · " + p + " — കോയിൻ ₹" + amt +
+         " തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും.";
+     }],
+    [/^Salary on the (\d+)(?:st|nd|rd|th) · today is day (\d+) of this cycle — (salary week, so the coin and suggestion aim higher|mid-cycle, so the coin and suggestion stay normal|before your next salary, so the coin and suggestion keep to the smallest boxes|you saved well early this cycle, so the coin and suggestion keep small)\.$/,
+     function(m, d, day, where){
+       var w = where.indexOf("salary week") === 0
+           ? "ശമ്പള ആഴ്ചയാണ്, അതിനാൽ കോയിനും നിർദ്ദേശവും കൂടുതൽ തുകയിലേക്ക്"
+         : where.indexOf("mid-cycle") === 0
+           ? "ചക്രത്തിന്റെ നടുവിലാണ്, അതിനാൽ കോയിനും നിർദ്ദേശവും സാധാരണ തുകയിൽ"
+         : where.indexOf("before") === 0
+           ? "അടുത്ത ശമ്പളത്തിന് മുമ്പാണ്, അതിനാൽ കോയിനും നിർദ്ദേശവും ഏറ്റവും ചെറിയ ബോക്സുകളിൽ"
+           : "ഈ ചക്രത്തിന്റെ തുടക്കത്തിൽ നന്നായി സേവ് ചെയ്തു, അതിനാൽ കോയിനും നിർദ്ദേശവും ചെറുതായി";
+       return "ശമ്പളം " + d + "-ാം തീയതി · ഇന്ന് ഈ ചക്രത്തിലെ " + day +
+         "-ാം ദിവസം — " + w + ".";
+     }],
+    [/^Salary date: (\d+)(?:st|nd|rd|th) — flip picks now follow your salary cycle$/,
+     "ശമ്പള തീയതി: $1-ാം തീയതി — ഫ്ലിപ്പ് തിരഞ്ഞെടുപ്പുകൾ ഇനി നിങ്ങളുടെ ശമ്പള ചക്രം അനുസരിക്കും"],
+    [/^(\d+)(?:st|nd|rd|th)$/, "$1-ാം തീയതി"],
     [/^(\d+) (\w+) · saved well early — coin keeps it small, picks between ₹([\d,]+) and ₹([\d,]+)\. Pay shows below\.$/,
      "$1 $2 · നേരത്തെ നന്നായി സേവ് ചെയ്തു — കോയിൻ ചെറുത് തന്നെ, ₹$3 നും ₹$4 നും ഇടയിൽ തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും."],
     [/^(\d+) (\w+) · picking between ₹([\d,]+) and ₹([\d,]+)…$/,
@@ -11508,7 +11675,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       theme: load("scp_theme", "light"), lang: lang, currency: currency,
       currencyPlan: currencyPlanOn,
       streak: { target: streakCfg.target, freeze: streakCfg.freeze },
-      specialDay: specialDayOn,
+      specialDay: specialDayOn, salaryDay: salaryDay,
       reminder: { enabled: reminder.enabled, time: reminder.time }
     };
   }
@@ -11584,6 +11751,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ? { target: data.streak.target, freeze: data.streak.freeze } : null,
       specialDay: typeof data.specialDay === "boolean"
         ? data.specialDay : null,
+      salaryDay: cleanSalaryDay(data.salaryDay),
       reminder: data.reminder && typeof data.reminder === "object" ? {
         enabled: !!data.reminder.enabled,
         time: /^\d{2}:\d{2}$/.test(String(data.reminder.time)) ? data.reminder.time : "19:00"
@@ -11622,6 +11790,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       specialDayOn = data.specialDay;
       save("scp_special_day", specialDayOn);
       applySpecialDay();
+    }
+    if (data.salaryDay){
+      salaryDay = data.salaryDay;
+      save("scp_salary_day", salaryDay);
     }
     if (data.currency){
       currency = data.currency; save("scp_currency", currency);
@@ -11947,7 +12119,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       theme: null, lang: null, reminder: null, exportedAt: "",
       currency: local.currency || remote.currency || null,
       currencyPlan: local.currencyPlan, streak: local.streak,
-      specialDay: local.specialDay
+      specialDay: local.specialDay,
+      salaryDay: local.salaryDay || remote.salaryDay || null
     };
   }
   function applySyncedData(data){
@@ -11961,7 +12134,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ? data.currencyPlan : null,
       streak: data.streak || null,
       specialDay: typeof data.specialDay === "boolean"
-        ? data.specialDay : null
+        ? data.specialDay : null,
+      salaryDay: cleanSalaryDay(data.salaryDay)
     };
     sync.applying = true;
     applyRestore(clean, true);
@@ -12618,6 +12792,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderPay();
     renderActionBar();
     if (!$("streakCalScrim").hidden) renderStreakCal();
+    updateSalaryDayUI();
     applyLang();
   }
   $("upiInput").value = state.upi;
