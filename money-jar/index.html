@@ -2727,6 +2727,19 @@ window.KUDUKA_IMAGES = {
   .sync-ok:empty{display:none}
   .sync-email{font-weight:700;color:var(--ink);word-break:break-all}
 
+  /* Admin analytics (owner only): the section stays hidden unless
+     the server marks this login as admin (only
+     afsalperingodan@gmail.com, checked on the hosted API).
+     Count + names only, same grouped Settings row. */
+  .admin-count{font-size:34px;font-weight:700;line-height:1.15;
+    color:var(--ink);margin-top:10px}
+  .admin-count span{font-size:15px;font-weight:600;color:var(--muted)}
+  .admin-list{list-style:none;margin:12px 0 0;padding:0}
+  .admin-list li{font-size:15px;font-weight:600;color:var(--ink);
+    line-height:1.45;padding:9px 0;border-top:1px solid var(--line);
+    overflow-wrap:anywhere}
+  .admin-list li.admin-noname{font-weight:400;color:var(--muted)}
+
   /* Protection PIN (Settings): optional device PIN guarding delete,
      reset, restore, logout and UPI/sync-detail changes. Same grouped
      row + inline form as Login & sync; the prompt itself is one
@@ -5216,6 +5229,24 @@ window.KUDUKA_IMAGES = {
               </div>
             </div>
           </section>
+          <section class="set-section" id="adminSection" hidden>
+            <h2 class="set-heading">Admin</h2>
+            <div class="set-group">
+              <div class="set-row">
+                <span class="set-icon tint-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+                <div class="set-main">
+                  <span class="set-title">Users</span>
+                  <p class="set-desc">Only you can see this. Names only — no email addresses.</p>
+                  <p class="admin-count" id="adminCount" role="status">…</p>
+                  <p class="sync-err" id="adminErr" role="alert"></p>
+                  <ul class="admin-list" id="adminList"></ul>
+                  <div class="sync-actions">
+                    <button class="btn btn-ghost" id="adminRefreshBtn" type="button">Refresh</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
           <section class="set-section" id="protectionSection">
             <h2 class="set-heading">Protection</h2>
             <div class="set-group">
@@ -6367,7 +6398,9 @@ window.KUDUKA_IMAGES = {
                 your other devices. Appearance, language and reminder stay on each
                 device. Your password is stored only as a secure hash, never in plain
                 text. Your email is used to log you in and to send your welcome mail
-                and password-reset links.</div></div>
+                and password-reset links. The app owner, when logged in with the
+                admin account, can see only how many accounts exist and the name
+                saved on each account — never email addresses, UPI IDs or boxes.</div></div>
             <div class="guide-row"><div class="k">Your account</div>
               <div class="v">Login is optional and free. Log out any time — your boxes
                 stay on that device as a guest. <b>Forgot password</b> emails you a
@@ -10705,6 +10738,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Progress":"പുരോഗതി",
     "Account":"അക്കൗണ്ട്","General":"പൊതുവായത്","Data":"ഡാറ്റ","About":"വിവരങ്ങൾ",
     "Login & sync":"ലോഗിൻ & സിങ്ക്","Optional login":"ഓപ്ഷണൽ ലോഗിൻ",
+    "Admin":"അഡ്മിൻ","Users":"ഉപയോക്താക്കൾ",
+    "Only you can see this. Names only — no email addresses.":
+      "ഇത് നിങ്ങൾക്ക് മാത്രമേ കാണാൻ കഴിയൂ. പേരുകൾ മാത്രം — ഇമെയിൽ വിലാസങ്ങളില്ല.",
+    "Refresh":"പുതുക്കുക","user":"ഉപയോക്താവ്","users":"ഉപയോക്താക്കൾ","No name saved":"പേര് സേവ് ചെയ്തിട്ടില്ല",
+    "Could not load users — check your connection and tap Refresh.":
+      "ഉപയോക്താക്കളെ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല — കണക്ഷൻ പരിശോധിച്ച് പുതുക്കുക തൊടുക.",
     "No login needed. As a guest, your boxes stay in this browser on this device. Log in to keep the same boxes, streak, no-spend badges and UPI ID on your phone and computer.":
       "ലോഗിൻ ആവശ്യമില്ല. ഗസ്റ്റായി, നിങ്ങളുടെ ബോക്സുകൾ ഈ ഉപകരണത്തിലെ ഈ ബ്രൗസറിൽ തന്നെ നിൽക്കും. ഫോണിലും കമ്പ്യൂട്ടറിലും ഒരേ ബോക്സുകളും സ്ട്രീക്കും ചെലവില്ലാത്ത ദിവസ ബാഡ്ജുകളും UPI ID-യും വേണമെങ്കിൽ ലോഗിൻ ചെയ്യുക.",
     "Checking sync…":"സിങ്ക് പരിശോധിക്കുന്നു…",
@@ -11676,7 +11715,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      Forgot password button instead of promising mail. */
   var sync = {
     available: null,      /* null = checking, true/false after */
-    user: null,           /* { email } when logged in */
+    user: null,           /* { email, isAdmin } when logged in */
     version: 0,           /* last server version we know */
     dirty: false,         /* local changes not yet pushed */
     busy: false,
@@ -11686,7 +11725,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     mailConfigured: null, /* null = unknown yet */
     resetToken: "",
     timer: null,
-    pendingRemote: null   /* { data, version } awaiting a choice */
+    pendingRemote: null,  /* { data, version } awaiting a choice */
+    adminLoadedFor: "",   /* admin email whose user list is loaded */
+    adminBusy: false
   };
   (function captureResetToken(){
     var token = "";
@@ -11741,6 +11782,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!guest || !user) return;
     if (sync.available === false){
       guest.hidden = true; user.hidden = true;
+      updateAdminUI();
       if (reset) reset.hidden = sync.view !== "reset";
       setSyncStatus("Sync is not switched on for this copy yet — " +
         "guest mode keeps everything on this device.", "");
@@ -11748,6 +11790,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     if (sync.view === "reset"){
       guest.hidden = true; user.hidden = true;
+      updateAdminUI();
       if (reset) reset.hidden = false;
       return;
     }
@@ -11763,8 +11806,73 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       setSyncStatus("Guest mode — data stays on this device", "");
     }
     applyMailUI();
+    updateAdminUI();
     if (typeof updateProtectUI === "function") updateProtectUI();
   }
+  /* Admin analytics: shown only when the server says this login
+     is admin (isAdmin from auth/me, login, register or reset).
+     Guests and normal users never see the section, and the
+     endpoint itself refuses them server-side. Names are rendered
+     as text, never HTML. */
+  function updateAdminUI(){
+    var section = $("adminSection");
+    if (!section) return;
+    var isAdmin = !!(sync.user && sync.user.isAdmin &&
+      sync.available !== false && sync.view !== "reset");
+    section.hidden = !isAdmin;
+    if (!isAdmin){
+      sync.adminLoadedFor = "";
+      $("adminList").textContent = "";
+      $("adminCount").textContent = "…";
+      $("adminErr").textContent = "";
+      return;
+    }
+    if (sync.adminLoadedFor !== sync.user.email && !sync.adminBusy)
+      loadAdminUsers();
+  }
+  function loadAdminUsers(){
+    if (!sync.user || !sync.user.isAdmin || sync.adminBusy) return;
+    sync.adminBusy = true;
+    var email = sync.user.email;
+    $("adminErr").textContent = "";
+    syncApi("admin/users").then(function(res){
+      sync.adminBusy = false;
+      if (!sync.user || sync.user.email !== email) return;
+      sync.adminLoadedFor = email;
+      var users = Array.isArray(res.users) ? res.users : [];
+      var count = typeof res.count === "number" ? res.count : users.length;
+      var countEl = $("adminCount");
+      countEl.textContent = "";
+      countEl.appendChild(document.createTextNode(String(count) + " "));
+      var unit = document.createElement("span");
+      unit.textContent = count === 1 ? "user" : "users";
+      countEl.appendChild(unit);
+      var list = $("adminList");
+      list.textContent = "";
+      users.forEach(function(u){
+        var li = document.createElement("li");
+        if (u && typeof u.name === "string" && u.name.trim()){
+          li.textContent = u.name.trim();
+        } else {
+          li.className = "admin-noname";
+          li.textContent = "No name saved";
+        }
+        list.appendChild(li);
+      });
+      if (typeof applyLang === "function") applyLang();
+    }).catch(function(){
+      sync.adminBusy = false;
+      if (!sync.user || sync.user.email !== email) return;
+      $("adminCount").textContent = "…";
+      $("adminErr").textContent =
+        "Could not load users — check your connection and tap Refresh.";
+      if (typeof applyLang === "function") applyLang();
+    });
+  }
+  $("adminRefreshBtn").addEventListener("click", function(){
+    sync.adminLoadedFor = "";
+    loadAdminUsers();
+  });
   function syncApi(path, opts){
     opts = opts || {};
     var init = {
@@ -12108,7 +12216,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       $("syncResetConfirm").value = "";
       sync.resetToken = "";
       sync.view = "auth";
-      sync.user = { email: res.user.email };
+      sync.user = { email: res.user.email, isAdmin: !!res.user.isAdmin };
       sync.available = true;
       if (typeof res.mailConfigured === "boolean")
         sync.mailConfigured = res.mailConfigured;
@@ -12156,7 +12264,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     .then(function(res){
       btn.disabled = false;
       $("syncPassword").value = "";
-      sync.user = { email: res.user.email };
+      sync.user = { email: res.user.email, isAdmin: !!res.user.isAdmin };
       sync.available = true;
       if (typeof res.mailConfigured === "boolean")
         sync.mailConfigured = res.mailConfigured;
@@ -12248,7 +12356,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (typeof res.mailConfigured === "boolean")
         sync.mailConfigured = res.mailConfigured;
       if (res.user){
-        sync.user = { email: res.user.email };
+        sync.user = { email: res.user.email, isAdmin: !!res.user.isAdmin };
         updateSyncUI();
         pullSync();
       } else {
@@ -12549,7 +12657,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 (function(){
   "use strict";
 
-  /* Service worker + one-time cache purge (build 2026-12-28-streak-calendar-fix).
+  /* Service worker + one-time cache purge (build 2026-12-29-admin-users).
      Phones were stuck on an old cached index.html (old nav design)
      because the previous service worker kept serving its cache.
      On the first load of this build we unregister any service
@@ -12561,7 +12669,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      once. Scoped strictly to this app's folder — a root-scope or
      foreign registration (e.g. an embedding host's) is untouched,
      and every step is guarded so previews keep working. */
-  var SW_BUILD = "2026-12-28-streak-calendar-fix";
+  var SW_BUILD = "2026-12-29-admin-users";
   function registerSW(){
     try {
       var reg = navigator.serviceWorker.register(
