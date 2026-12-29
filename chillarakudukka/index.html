@@ -1168,7 +1168,8 @@ window.KUDUKA_IMAGES = {
   html[data-hatch-view="widget"] .toast,
   html[data-hatch-view="widget"] .install-banner,
   html[data-hatch-view="widget"] .cal-scrim,
-  html[data-hatch-view="widget"] .award-scrim{display:none !important}
+  html[data-hatch-view="widget"] .award-scrim,
+  html[data-hatch-view="widget"] .protect-scrim{display:none !important}
   html[data-hatch-view="widget"] .widget{
     --w-ink:#111110;--w-muted:#7c7c78;--w-dot:#d3d3cf;--w-done:#f04a23;
     display:flex;flex-direction:column;align-items:stretch;gap:8px;
@@ -2726,6 +2727,38 @@ window.KUDUKA_IMAGES = {
   .sync-ok:empty{display:none}
   .sync-email{font-weight:700;color:var(--ink);word-break:break-all}
 
+  /* Protection PIN (Settings): optional device PIN guarding delete,
+     reset, restore, logout and UPI/sync-detail changes. Same grouped
+     row + inline form as Login & sync; the prompt itself is one
+     shared dialog so every guarded action asks the same way. */
+  #protectForm{margin-top:14px}
+  #protectForm .set-input{margin-top:10px}
+  .protect-pin-input{text-align:center;font-size:22px;font-weight:700;
+    letter-spacing:.35em}
+  .protect-pin-input::placeholder{font-size:16px;font-weight:400;
+    letter-spacing:normal}
+  body.protect-open{overflow:hidden}
+  .protect-scrim{position:fixed;inset:0;z-index:74;background:rgba(10,10,10,.55);
+    display:flex;align-items:center;justify-content:center;
+    padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .protect-card{background:var(--white);color:var(--ink);border-radius:28px;
+    width:100%;max-width:400px;max-height:calc(100dvh - 44px);overflow:auto;
+    padding:26px 24px 22px;box-shadow:0 24px 60px rgba(0,0,0,.28);
+    animation:introIn .26s ease}
+  .protect-icon{width:44px;height:44px;border-radius:14px;display:flex;
+    align-items:center;justify-content:center;margin-bottom:14px}
+  .protect-icon svg{width:23px;height:23px}
+  .protect-card h2{font-size:23px;line-height:1.2;margin:0;font-weight:700;
+    letter-spacing:-.01em}
+  .protect-card .set-desc{font-size:14px;margin-top:7px}
+  .protect-card .set-input{margin-top:16px}
+  .protect-card .btn-black{background:#111110;color:#ffffff;box-shadow:none}
+  html[data-theme="dark"] .protect-card .btn-black{
+    background:#f5f5f2;color:#111110}
+  .protect-actions{margin-top:16px}
+  .protect-actions .btn{min-height:52px}
+  @media(prefers-reduced-motion:reduce){.protect-card{animation:none}}
+
   /* Segmented control fix: the sliding pill is sized from the real
      number of options (--seg-n), so a 2-option control (Language)
      gets a half-width pill that lands exactly under the selected
@@ -3235,7 +3268,7 @@ window.KUDUKA_IMAGES = {
   @media(prefers-reduced-motion:reduce){.cal-card{animation:none}}
 
   .confetti-canvas{position:fixed;inset:0;z-index:95;pointer-events:none}
-  @media print{.intro-scrim,.confetti-canvas,.award-scrim,.cal-scrim{display:none !important}}
+  @media print{.intro-scrim,.confetti-canvas,.award-scrim,.cal-scrim,.protect-scrim{display:none !important}}
 
   /* ===== Navigation: simple white capsule, fixed equal slots =====
      One floating white capsule, exactly the same width, height and
@@ -4479,14 +4512,12 @@ window.KUDUKA_IMAGES = {
     html:not(.is-phone) #page-sheet .box{height:48px;min-height:48px}
   }
   /* ===== Flip the coin: centre button + dot dance (2026-12-29) =====
-     The coin is a struck gold coin: milled (reeded) edge,
-     raised rim, an incised ring inside it, a domed field with
-     the light falling from the top-left, and the amount struck
-     into the face in the app's standard font (no currency
-     symbol inside the coin, so BHD/AED/… amounts fit the same
-     way). Idle, it carries an embossed ring with the app's red
-     dot set into it like enamel; the reverse is the same gold
-     with a red enamel ring. On mobile/tablet the bottom
+     The coin is a flat bright gold coin (reference image):
+     a thick gold rim, an orange-gold inner field, and a simple
+     embossed centre — the amount in the app's standard font
+     (no currency symbol inside the coin, so BHD/AED/… amounts
+     fit the same way), or an embossed ring and dot when idle.
+     The reverse is the same flat coin. On mobile/tablet the bottom
      capsule gains a raised gold coin in the centre slot
      (Dashboard, Sheet, coin, Pay, Settings): one tap flips it,
      a coin flies up to the sheet, the dots ripple, a highlight
@@ -4745,10 +4776,10 @@ window.KUDUKA_IMAGES = {
       linear-gradient(145deg,#ffe082 0%,#f0c24e 30%,#d69c28 54%,#f6d26e 76%,#b57e16 100%)}
   /* landing burst: gold flecks with the app's red */
   .coin-particle{position:fixed;z-index:65;pointer-events:none;border-radius:50%;
-    width:var(--s,10px);height:var(--s,10px);background:var(--red);
+    width:var(--s,10px);height:var(--s,10px);background:#ffc61a;
     animation:coinBurst .8s cubic-bezier(.15,.75,.35,1) both}
-  .coin-particle.p-ink{background:#b7791f}
-  .coin-particle.p-grey{background:#f2cf6b}
+  .coin-particle.p-ink{background:#ff9f0a}
+  .coin-particle.p-grey{background:#ffe082}
   @keyframes coinBurst{
     0%{transform:translate(-50%,-50%) scale(.4);opacity:1}
     70%{opacity:1}
@@ -4787,144 +4818,69 @@ window.KUDUKA_IMAGES = {
     box-shadow:inset 0 2px 3px rgba(255,255,255,.85),
       inset 0 -3px 5px rgba(110,62,0,.5),
       0 1px 0 rgba(255,246,200,.95),0 -1px 1px rgba(110,62,0,.4)}
-  /* ===== Real coin finish (2026-12-29, reference photo) =====
-     One struck-gold finish for every coin in the app — the big
-     Save today coin, the raised centre coin, the coin that flies
-     to the dot and the guide coin:
-     a thick reeded (milled) rim, each reed shaded groove-ridge-
-     slope and lit from the top-left; a smooth polished field
-     with diagonal light bands and the cartwheel sheen of mint
-     luster; a raised inner rim with an incised groove inside
-     it; and a domed centre boss with the red dot set into it
-     like enamel. The reverse is the same coin with a red
-     enamel ring. Amounts stay struck into the face in the
-     standard font, no currency symbol. */
-  .coin-face{--reed:2.4deg}
-  .nav-coin-face{--reed:4.2deg}
-  .fly-face{--reed:4.7deg}
-  .gd-nav .gd-coin{--reed:6.4deg}
+  /* ===== Flat gold coin (2026-12-29, reference image) =====
+     One flat finish for every coin in the app — the big Save
+     today coin, the raised centre coin, the coin that flies to
+     the dot and the guide coin: a thick bright gold rim, a
+     solid orange-gold inner field, a simple embossed centre
+     (ring and dot when idle; the amount in the standard font,
+     no currency symbol, when picked or flipping) and one flat
+     shine streak on the rim. No reeding, no domed metal, no
+     red enamel. The reverse is the same flat coin. */
   .coin-face,.nav-coin-face,.fly-face,.gd-nav .gd-coin{
+    color:#fff0b3;
+    text-shadow:0 2px 0 rgba(180,92,0,.75);
     background:
-      radial-gradient(circle at 31% 20%,rgba(255,255,238,.95) 0,
-        rgba(255,248,205,.55) 18%,rgba(255,248,205,0) 42%),
-      conic-gradient(from 215deg at 50% 50%,
-        rgba(255,246,200,0) 0deg,rgba(255,246,200,.38) 38deg,
-        rgba(255,246,200,0) 82deg,rgba(116,64,0,.16) 150deg,
-        rgba(116,64,0,0) 205deg,rgba(255,240,178,.3) 268deg,
-        rgba(255,240,178,0) 325deg),
+      radial-gradient(circle at 30% 22%,rgba(255,255,255,.32) 0,
+        rgba(255,255,255,0) 40%),
       radial-gradient(circle farthest-side at 50% 50%,
-        rgba(0,0,0,0) 0 76%,rgba(122,72,0,.38) 79%,
-        rgba(255,242,186,.9) 82%,rgba(146,90,8,.55) 85%,
-        rgba(0,0,0,0) 87.5%),
-      radial-gradient(circle at 50% 112%,rgba(96,52,0,.42),
-        rgba(96,52,0,0) 55%),
-      linear-gradient(148deg,#ffefa8 0%,#f9dc7a 20%,#eebd52 42%,
-        #f6d26e 60%,#d9a437 82%,#b57e16 100%)}
+        rgba(0,0,0,0) 0 69%,rgba(255,220,90,.95) 69.5% 71.5%,
+        rgba(214,110,0,.5) 72% 73.5%,rgba(0,0,0,0) 74%),
+      radial-gradient(circle farthest-side at 50% 50%,
+        #ffa200 0 73%,#ffc61a 73.5% 96.5%,#ef9a00 97% 100%)}
   .coin-back,.nav-coin-back,.fly-back{
     background:
-      radial-gradient(circle at 31% 20%,rgba(255,255,238,.95) 0,
-        rgba(255,248,205,.55) 18%,rgba(255,248,205,0) 42%),
-      conic-gradient(from 215deg at 50% 50%,
-        rgba(255,246,200,0) 0deg,rgba(255,246,200,.38) 38deg,
-        rgba(255,246,200,0) 82deg,rgba(116,64,0,.16) 150deg,
-        rgba(116,64,0,0) 205deg,rgba(255,240,178,.3) 268deg,
-        rgba(255,240,178,0) 325deg),
+      radial-gradient(circle at 30% 22%,rgba(255,255,255,.32) 0,
+        rgba(255,255,255,0) 40%),
       radial-gradient(circle farthest-side at 50% 50%,
-        rgba(0,0,0,0) 0 58%,rgba(122,72,0,.35) 60%,
-        rgba(198,47,12,.85) 62%,rgba(198,47,12,.85) 65%,
-        rgba(255,242,186,.8) 67%,rgba(0,0,0,0) 69%),
+        rgba(0,0,0,0) 0 69%,rgba(255,220,90,.95) 69.5% 71.5%,
+        rgba(214,110,0,.5) 72% 73.5%,rgba(0,0,0,0) 74%),
       radial-gradient(circle farthest-side at 50% 50%,
-        rgba(0,0,0,0) 0 76%,rgba(122,72,0,.38) 79%,
-        rgba(255,242,186,.9) 82%,rgba(146,90,8,.55) 85%,
-        rgba(0,0,0,0) 87.5%),
-      radial-gradient(circle at 50% 112%,rgba(96,52,0,.42),
-        rgba(96,52,0,0) 55%),
-      linear-gradient(148deg,#ffefa8 0%,#f9dc7a 20%,#eebd52 42%,
-        #f6d26e 60%,#d9a437 82%,#b57e16 100%)}
-  /* thick reeded rim: fine radial reeds, lit top-left, in
-     shadow at the bottom, like the milled edge of a real coin */
+        #ffa200 0 73%,#ffc61a 73.5% 96.5%,#ef9a00 97% 100%)}
+  /* flat shine streak across the thick rim, top-left */
   .coin-face::before,.nav-coin-face::before,.fly-face::before,
   .gd-nav .gd-coin::before{
     content:"";position:absolute;inset:0;border-radius:50%;
     pointer-events:none;
-    background:
-      linear-gradient(155deg,rgba(255,255,235,.75) 0%,
-        rgba(255,255,235,0) 34%,rgba(70,38,0,0) 62%,
-        rgba(70,38,0,.55) 100%),
-      repeating-conic-gradient(from 0deg,
-        #8a5a08 0deg calc(var(--reed) * .34),
-        #ffe9a0 calc(var(--reed) * .34) calc(var(--reed) * .67),
-        #c9962a calc(var(--reed) * .67) var(--reed));
-    -webkit-mask:radial-gradient(farthest-side,transparent 83%,#000 85.5%);
-    mask:radial-gradient(farthest-side,transparent 83%,#000 85.5%)}
-  /* domed centre boss, red enamel dot set into it */
+    background:radial-gradient(circle at 18% 14%,
+      rgba(255,255,255,.9) 0,rgba(255,255,255,.35) 16%,
+      rgba(255,255,255,0) 34%);
+    -webkit-mask:radial-gradient(farthest-side,transparent 73%,#000 76%);
+    mask:radial-gradient(farthest-side,transparent 73%,#000 76%)}
+  /* embossed centre: light gold ring and dot on the orange field */
   .coin-front:not(.has-amt)::after,
   .nav-coin-front:not(.has-amt)::after,.fly-front::after,
   .gd-nav .gd-coin::after{
-    content:"";width:35%;height:35%;border:none;border-radius:50%;
-    background:
-      radial-gradient(circle at 40% 34%,rgba(255,190,150,.95) 0,
-        rgba(255,140,90,0) 20%),
-      radial-gradient(circle closest-side at 50% 50%,
-        #ff6b3d 0 20%,#ec3d13 30%,#c22e08 35%,
-        rgba(122,72,0,0) 37%),
-      radial-gradient(circle at 34% 26%,#fff8d2 0,#f9dc7a 34%,
-        #e9b84a 66%,#c98f1d 100%);
-    box-shadow:inset 0 2px 3px rgba(255,255,238,.9),
-      inset 0 -4px 6px rgba(110,62,0,.55),
-      inset 3px 0 5px rgba(255,244,190,.35),
-      inset -3px 0 5px rgba(110,62,0,.35),
-      0 0 0 1.5px rgba(255,242,186,.65),
-      0 0 0 3px rgba(122,72,0,.32),
-      0 3px 6px rgba(96,52,0,.45)}
-  /* coin thickness: dark struck edge, domed shading, warm
-     shadow (a warm glow on dark, like the reference) */
-  .coin-face{color:#6e4303;
-    text-shadow:0 1px 0 rgba(255,248,205,.95),
-      0 -1px 1px rgba(90,50,0,.55);
-    box-shadow:inset 0 2px 3px rgba(255,255,238,.65),
-      inset 0 -6px 10px rgba(96,52,0,.38),
-      inset 5px 0 9px rgba(255,244,190,.28),
-      inset -6px 0 10px rgba(96,52,0,.3),
-      0 0 0 1px rgba(101,58,0,.55),
-      0 14px 26px rgba(146,90,8,.38),0 3px 8px rgba(96,52,0,.28)}
-  .nav-coin-face{color:#6e4303;
-    text-shadow:0 1px 0 rgba(255,248,205,.95),
-      0 -1px 1px rgba(90,50,0,.55);
-    box-shadow:inset 0 2px 3px rgba(255,255,238,.65),
-      inset 0 -4px 7px rgba(96,52,0,.38),
-      inset 3px 0 6px rgba(255,244,190,.28),
-      inset -4px 0 7px rgba(96,52,0,.3),
-      0 0 0 1px rgba(101,58,0,.55),0 0 0 5px var(--bg),
-      0 12px 22px rgba(146,90,8,.42)}
-  .fly-face{color:#6e4303;
-    text-shadow:0 1px 0 rgba(255,248,205,.95),
-      0 -1px 1px rgba(90,50,0,.55);
-    box-shadow:inset 0 2px 3px rgba(255,255,238,.65),
-      inset 0 -4px 7px rgba(96,52,0,.38),
-      inset 3px 0 6px rgba(255,244,190,.28),
-      inset -4px 0 7px rgba(96,52,0,.3),
-      0 0 0 1px rgba(101,58,0,.55),
-      0 12px 24px rgba(146,90,8,.42)}
-  .gd-nav .gd-coin{
-    box-shadow:inset 0 2px 3px rgba(255,255,238,.65),
-      inset 0 -3px 6px rgba(96,52,0,.38),
-      0 0 0 1px rgba(101,58,0,.55),0 0 0 4px var(--white),
-      0 6px 14px rgba(146,90,8,.42)}
+    content:"";width:37%;height:37%;border-radius:50%;
+    border:3px solid #ffd23e;
+    background:radial-gradient(circle closest-side at 50% 50%,
+      #ffd23e 0 24%,rgba(255,210,62,0) 27%);
+    box-shadow:0 2px 0 rgba(180,92,0,.6),
+      inset 0 2px 0 rgba(180,92,0,.35)}
+  .nav-coin-front:not(.has-amt)::after,.fly-front::after,
+  .gd-nav .gd-coin::after{border-width:2.5px}
+  /* soft flat shadow; the centre coin keeps its notch ring */
+  .coin-face{box-shadow:0 12px 24px rgba(217,119,6,.35)}
+  .nav-coin-face{box-shadow:0 0 0 5px var(--bg),
+    0 10px 20px rgba(217,119,6,.4)}
+  .fly-face{box-shadow:0 12px 24px rgba(217,119,6,.4)}
+  .gd-nav .gd-coin{box-shadow:0 0 0 4px var(--white),
+    0 6px 14px rgba(217,119,6,.4)}
   html[data-theme="dark"] .coin-face{
-    box-shadow:inset 0 2px 3px rgba(255,255,238,.65),
-      inset 0 -6px 10px rgba(96,52,0,.38),
-      inset 5px 0 9px rgba(255,244,190,.28),
-      inset -6px 0 10px rgba(96,52,0,.3),
-      0 0 0 1px rgba(101,58,0,.7),
-      0 8px 30px rgba(240,180,60,.3),0 14px 30px rgba(0,0,0,.5)}
+    box-shadow:0 8px 28px rgba(255,166,0,.28),0 14px 30px rgba(0,0,0,.5)}
   html[data-theme="dark"] .nav-coin-face{
-    box-shadow:inset 0 2px 3px rgba(255,255,238,.65),
-      inset 0 -4px 7px rgba(96,52,0,.38),
-      inset 3px 0 6px rgba(255,244,190,.28),
-      inset -4px 0 7px rgba(96,52,0,.3),
-      0 0 0 1px rgba(101,58,0,.7),0 0 0 5px var(--bg),
-      0 6px 24px rgba(240,180,60,.32),0 12px 24px rgba(0,0,0,.5)}
+    box-shadow:0 0 0 5px var(--bg),
+      0 6px 22px rgba(255,166,0,.3),0 12px 22px rgba(0,0,0,.5)}
   @media(prefers-reduced-motion:reduce){
     .coin,.coin.flipping,.coin-btn::before,.coin-btn.is-flipping::after,
     .nav-coin-disc,.nav-coin-disc.flipping,
@@ -5220,6 +5176,38 @@ window.KUDUKA_IMAGES = {
               </div>
             </div>
           </section>
+          <section class="set-section" id="protectionSection">
+            <h2 class="set-heading">Protection</h2>
+            <div class="set-group">
+              <div class="set-row" id="protectionCard">
+                <span class="set-icon tint-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.7 7 9.5 4-1.8 7-4.9 7-9.5V6z"/><path d="m9 11.8 2.2 2.2L15.4 9.8"/></svg></span>
+                <div class="set-main">
+                  <span class="set-title">PIN protection</span>
+                  <p class="set-desc">Ask for a PIN before deleting or resetting your boxes, restoring a backup, starting a new challenge, logging out, or changing your UPI ID and sync details on this device. Deleting your account always asks for your account password.</p>
+                  <p class="sync-status" role="status"><span class="sync-dot" id="protectDot" aria-hidden="true"></span><span id="protectStatus">Protection is off</span></p>
+                  <div class="sync-actions">
+                    <button class="btn btn-black" id="protectSetBtn" type="button">Set PIN</button>
+                    <button class="btn btn-black" id="protectChangeBtn" type="button" hidden>Change PIN</button>
+                    <button class="btn btn-ghost" id="protectOffBtn" type="button" hidden>Turn off</button>
+                  </div>
+                  <form class="sync-form" id="protectForm" novalidate hidden>
+                    <span class="set-title" id="protectFormTitle">Set a PIN</span>
+                    <p class="set-desc" id="protectFormDesc">Choose a 4–6 digit PIN. You will enter it before deleting, resetting or changing sync and account details on this device.</p>
+                    <input class="set-input protect-pin-input" id="protectCurrent" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Current PIN" aria-label="Current PIN" hidden />
+                    <input class="set-input protect-pin-input" id="protectNew" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="New PIN" aria-label="New PIN" />
+                    <input class="set-input protect-pin-input" id="protectAgain" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="New PIN again" aria-label="New PIN again" />
+                    <p class="sync-err" id="protectErr" role="alert"></p>
+                    <div class="sync-actions">
+                      <button class="btn btn-black" id="protectSubmitBtn" type="submit">Turn on protection</button>
+                      <button class="btn btn-ghost" id="protectCancelBtn" type="button">Cancel</button>
+                    </div>
+                    <button class="sync-link" id="protectForgotBtn" type="button" hidden>Forgot PIN? Use account password</button>
+                    <p class="settings-note">This PIN only guards this device — it does not lock your boxes or encrypt your backup. Keep it safe: as a guest, a forgotten PIN cannot be recovered.</p>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
           <section class="set-section">
             <h2 class="set-heading">Account</h2>
             <form class="set-group" id="settingsForm" novalidate>
@@ -5340,6 +5328,17 @@ window.KUDUKA_IMAGES = {
                     <button class="btn btn-black" id="reminderBtn" type="button">Turn on reminder</button>
                   </div>
                   <p class="settings-note" id="reminderNote" role="status"></p>
+                </div>
+              </div>
+              <div class="set-row" id="coinSoundCard">
+                <span class="set-icon tint-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/></svg></span>
+                <div class="set-main">
+                  <span class="set-title">Coin sound</span>
+                  <p class="set-desc">A short metallic sound when the coin flips. Turn it off here, or use your phone's silent mode.</p>
+                  <div class="theme-seg set-seg" id="coinSoundSeg" role="group" aria-label="Coin sound" style="--seg-n:2">
+                    <button type="button" data-coin-sound="on" aria-pressed="true">On</button>
+                    <button type="button" data-coin-sound="off" aria-pressed="false">Off</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -5471,7 +5470,7 @@ window.KUDUKA_IMAGES = {
                 <span class="set-icon tint-red" aria-hidden="true"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5h15M9.5 6V4h5v2M6.5 6.5l1 13.5h9l1-13.5"/><path d="M10 10.5v6M14 10.5v6"/></svg></span>
                 <span class="set-main">
                   <span class="set-title">Reset all boxes &amp; streak</span>
-                  <span class="set-desc">Clears every marked box, the streak and no-spend badges on this device. Logged in, confirm with your password; as a guest, type RESET.</span>
+                  <span class="set-desc">Clears every marked box, the streak and no-spend badges on this device. Logged in, confirm with your password. As a guest, enter your protection PIN if set, otherwise type RESET.</span>
                 </span>
                 <svg class="set-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
               </button>
@@ -5779,14 +5778,17 @@ window.KUDUKA_IMAGES = {
                 turns black and <b>Pay</b> shows below. Tap again to flip
                 again. There is no amount to type — every pick is a real box
                 on your sheet.</div></div>
-            <div class="guide-row"><div class="k">Dates decide the range</div>
-              <div class="v">No Small / Medium / Big to choose — the date does
-                it. The hint under the coin shows the amounts it picks
-                between: <b>days 1–10</b>
-                (salary week) bigger boxes, <b>days 11–21</b> normal boxes,
-                <b>day 22 to month-end</b> only the smallest boxes, so a huge
-                box never lands on a tough day. If you already saved well in the first 10 days, the coin keeps
-                it small for the rest of the month.</div></div>
+            <div class="guide-row"><div class="k">Flip again, go bigger</div>
+              <div class="v">No Small / Medium / Big to choose. The first flip
+                of the day is low and date-safe — <b>day 22 to month-end</b>
+                only the smallest boxes, so a huge box never lands on a tough
+                day, and if you already saved well in the first 10 days it
+                keeps small. Flip again and the range steps up: on Classic,
+                <b>₹200–500</b>, then <b>₹400–1,000</b>, then
+                <b>₹1,000–2,000</b> (other plans and currencies scale and cap
+                at your biggest remaining box). The lowest in each range is
+                still favoured. The hint under the coin shows the next range.
+                Saving a box, or a new day, resets the coin to low.</div></div>
           </div>
           <p style="margin-top:18px">Changed your mind after marking a box? Tap the done
             box on the sheet and choose <b>Undo</b>. Paid but forgot to mark it? Select
@@ -6128,7 +6130,18 @@ window.KUDUKA_IMAGES = {
             You can also keep using <b>Settings → Data → Export backup</b> any time.</p>
           <p><b>Reset</b>, inside <b>Settings → Advanced</b>, clears all boxes and the streak.
             Logged in, you confirm with your <b>account password</b>; as a guest, you
-            <b>type RESET</b> to confirm. Your UPI ID, name and appearance stay as they are.</p>
+            enter your <b>protection PIN</b> if set, otherwise <b>type RESET</b> to
+            confirm. Your UPI ID, name and appearance stay as they are.</p>
+          <p><b>PIN protection</b>, in <b>Settings → Protection</b>, is optional. Turn it
+            on and this device asks for your PIN before resetting or replacing your
+            boxes, restoring a backup, starting a new challenge, logging out, or
+            changing your UPI ID and sync details. <b>Delete account &amp; synced
+            data</b> always asks for your account password, and changing a saved
+            UPI ID while logged in does too. The PIN guards this device only — it
+            does not encrypt your boxes or backup, and as a guest a forgotten PIN
+            cannot be recovered, so keep an exported backup somewhere safe. Logged
+            in, you can change or turn off a forgotten PIN with your account
+            password.</p>
           <p>Keep the <b>backup file private</b> — it contains your UPI ID, name and
             progress, like a bank document. Only restore backup files you exported
             yourself. The <b>share-progress image</b> is the safe one to post: it
@@ -6278,8 +6291,11 @@ window.KUDUKA_IMAGES = {
               <div class="v">Login is optional and free. Log out any time — your boxes
                 stay on that device as a guest. <b>Forgot password</b> emails you a
                 single-use reset link that expires after one hour. <b>Delete account
-                &amp; synced data</b> in Settings removes your account and its synced
-                copy for good.</div></div>
+                &amp; synced data</b> in Settings asks for your account password first,
+                then removes your account and its synced copy for good. Optional
+                <b>PIN protection</b> in Settings guards delete, reset and
+                sync-detail changes on that device; the PIN is stored only as a
+                hash on the device and is never synced.</div></div>
             <div class="guide-row"><div class="k">Payments</div>
               <div class="v">The QR only carries your UPI ID, the box amount and a
                 short note. Payment happens inside your own UPI app
@@ -6521,6 +6537,24 @@ window.KUDUKA_IMAGES = {
       <span><i class="cal-swatch sw-ns">0</i>No-spend</span>
     </div>
     <p class="cal-stats" id="calStats"></p>
+  </div>
+</div>
+
+<!-- Protection prompt: PIN (device) or account password, asked the
+     same way before delete / reset / sync-detail changes. -->
+<div class="protect-scrim" id="protectScrim" hidden>
+  <div class="protect-card" role="dialog" aria-modal="true" aria-labelledby="protectGateTitle">
+    <span class="protect-icon tint-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+    <h2 id="protectGateTitle">Enter your PIN</h2>
+    <p class="set-desc" id="protectGateDesc"></p>
+    <form id="protectGateForm" novalidate>
+      <input class="set-input protect-pin-input" id="protectGateInput" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Protection PIN" aria-label="Protection PIN" />
+      <p class="sync-err" id="protectGateErr" role="alert"></p>
+      <div class="sync-actions protect-actions">
+        <button class="btn btn-ghost" id="protectGateCancel" type="button">Cancel</button>
+        <button class="btn btn-black" id="protectGateSubmit" type="submit">Continue</button>
+      </div>
+    </form>
   </div>
 </div>
 
@@ -6875,18 +6909,68 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      no pressure, mid-month a moderate one. If a good amount already
      went in during days 1\u201310 this month (\u2265₹2,000 or \u22653 boxes),
      stop suggesting big \u2014 smallest box, relaxed, all month. */
-  /* Coin pool for one stretch of the month, from the boxes still
-     left: salary week (1-10) picks among the bigger boxes,
-     mid-month (11-21) among the normal ones, month-end (22-end)
-     only among the five smallest. Falls back to everything left
-     when that stretch has no boxes of its own. */
-  function phasePool(phase, remaining){
+  /* Coin progression: the first flip of the day is low and
+     date-safe (month-end / saved-well-early: five smallest;
+     mid-month: low boxes; salary week: low-to-normal), weighted
+     to the lowest boxes. Flipping again steps the range up —
+     medium, then higher, then the top band. Classic: low, then
+     200-500, then 400-1,000, then 1,000-2,000. Other plans and
+     currencies scale with the plan and cap at the biggest
+     box, and every band falls back to the nearest remaining
+     boxes when its own range is already done. The lowest in
+     each band is still favoured. Saving a box (mark saved after
+     paying) or a new day resets the progression to low. */
+  function coinFlipCount(){
+    var s = load("scp_coin_flips", null);
+    return s && s.date === todayStr() && typeof s.count === "number" &&
+      s.count > 0 ? Math.floor(s.count) : 0;
+  }
+  function setCoinFlipCount(n){
+    save("scp_coin_flips", { date: todayStr(), count: n });
+  }
+  function resetCoinFlips(){ setCoinFlipCount(0); }
+  function coinBand(lo, hi, remaining){
     if (!remaining.length) return [];
-    if (phase === "tough") return remaining.slice(0, 5);
-    var inRange = phase === "early"
-      ? remaining.filter(function(a){ return a >= 30 * challenge.step; })
-      : remaining.filter(function(a){ return a <= 30 * challenge.step; });
-    return inRange.length ? inRange : remaining;
+    var inRange = remaining.filter(function(a){ return a >= lo && a <= hi; });
+    if (inRange.length) return inRange;
+    var above = remaining.filter(function(a){ return a > hi; });
+    if (above.length) return above.slice(0, 5);
+    return remaining.slice(-5);
+  }
+  function coinPoolForLevel(level, phase, goodEarly, remaining){
+    if (!remaining.length) return [];
+    /* Bands are fractions of the plan's biggest box, so Classic
+       steps 200-500 / 400-1,000 / 1,000-2,000 while Student,
+       365, Pocket, custom and other currencies scale and cap
+       the same way. */
+    var max = maxBox();
+    if (level <= 0){
+      if (goodEarly || phase === "tough") return remaining.slice(0, 5);
+      if (phase === "early")
+        return coinBand(roundAmt(max * 0.05), roundAmt(max * 0.2), remaining);
+      return coinBand(0, roundAmt(max * 0.15), remaining);
+    }
+    if (level === 1)
+      return coinBand(roundAmt(max * 0.1), roundAmt(max * 0.25), remaining);
+    if (level === 2)
+      return coinBand(roundAmt(max * 0.2), roundAmt(max * 0.5), remaining);
+    return coinBand(roundAmt(max * 0.5), max, remaining);
+  }
+  /* Weighted pick: lowest boxes in the band are favoured, with
+     enough spread that re-flips still feel like a game. */
+  function pickCoinAmount(choices){
+    var sorted = choices.slice().sort(function(a, b){ return a - b; });
+    var total = 0, weights = sorted.map(function(a, i){
+      var w = 1 / Math.pow(i + 1, 0.75);
+      total += w;
+      return w;
+    });
+    var r = Math.random() * total;
+    for (var i = 0; i < sorted.length; i++){
+      r -= weights[i];
+      if (r <= 0) return sorted[i];
+    }
+    return sorted[sorted.length - 1];
   }
   /* "between ₹20 and ₹100" — how the hint says the coin range. */
   function coinRangeText(pool){
@@ -6924,11 +7008,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       : (goodEarly || phase === "tough") ? remaining[0]
       : phase === "early" ? capped(Math.min(50 * challenge.step, maxBox() / 2))
       : capped(Math.min(25 * challenge.step, maxBox() / 4));
-    var pool = goodEarly ? remaining.slice(0, 5)
-      : phasePool(phase, remaining);
+    var coinLevel = Math.min(coinFlipCount(), 3);
+    var pool = coinPoolForLevel(coinLevel, phase, goodEarly, remaining);
     return { day: day, phase: phase, goodEarly: goodEarly,
              earlySum: earlySum, earlyCount: earlyCount,
-             suggested: suggested, pool: pool };
+             suggested: suggested, pool: pool, coinLevel: coinLevel };
   }
   var toastTimer = null;
   function toast(msg){
@@ -8710,11 +8794,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         : "Flip the coin";
       $("coinHint").textContent = smallest === null
         ? "Every box is done. Challenge complete."
-        : hasSel ? "That dot is picked above. Pay below — or flip again."
-        : todayLabel() + " · " + (sal.goodEarly
-            ? "saved well early — coin keeps it small, picks "
-            : phaseLabel(sal.phase) + " — coin picks ") +
-          coinRangeText(sal.pool) + ". Pay shows below.";
+        : hasSel ? "That dot is picked above. Pay below — or flip again for " +
+            coinRangeText(sal.pool) + "."
+        : sal.coinLevel > 0
+          ? todayLabel() + " · flip again — coin picks " +
+            coinRangeText(sal.pool) + ". Pay shows below."
+          : todayLabel() + " · " + (sal.goodEarly
+              ? "saved well early — coin keeps it small, picks "
+              : phaseLabel(sal.phase) + " — coin picks ") +
+            coinRangeText(sal.pool) + ". Pay shows below.";
       $("coinBtn").disabled = smallest === null;
       var navCoin = $("navCoinBtn");
       if (navCoin){
@@ -8996,6 +9084,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* ---------- marking boxes ---------- */
   function markSaved(amt){
+    resetCoinFlips(); /* saved/paid: next flip starts low again */
     var before = doneCount();
     state.marked[String(amt)] = todayStr();
     if (pendingPaid === amt) pendingPaid = null;
@@ -9157,10 +9246,74 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      box. One tap on the centre coin (or the Save today coin)
      flips both coins, sends a coin flying up to the sheet, rolls
      a ripple across the dots, then hops a red highlight between
-     the boxes in today's date range — fast, then slower — and
-     lands on one. That dot pops black and Pay shows below. */
+     the boxes in the current coin band — fast, then slower — and
+     lands on one. That dot pops black and Pay shows below.
+     First flip of the day is low/date-safe; re-flips step the
+     band up (see coinPoolForLevel). */
   var coinFlipping = false;
   var navCoinAmtUntil = 0;
+  /* Coin flip sound: short synthesized metallic ticks while the
+     coin spins, then a soft clink as it lands. No audio file.
+     Settings → General → Coin sound turns it off; the phone's
+     silent mode mutes it too. The AudioContext is created/resumed
+     inside the tap (primeCoinAudio) so iOS allows it. */
+  var coinSoundOn = load("scp_coin_sound", true) !== false;
+  var coinAudio = null;
+  function primeCoinAudio(){
+    if (!coinSoundOn) return null;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!coinAudio) coinAudio = new AC();
+      if (coinAudio.state === "suspended") coinAudio.resume();
+      return coinAudio;
+    } catch(e){ return null; }
+  }
+  function coinTone(ctx, freq, at, dur, gain, type){
+    var osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(gain, at + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    osc.connect(g); g.connect(ctx.destination);
+    osc.start(at); osc.stop(at + dur + 0.05);
+  }
+  function coinClink(ctx, at, vol){
+    coinTone(ctx, 2093, at, 0.65, 0.16 * vol, "sine");
+    coinTone(ctx, 3136, at, 0.45, 0.09 * vol, "sine");
+    coinTone(ctx, 4186, at + 0.01, 0.3, 0.05 * vol, "triangle");
+    try {
+      var len = Math.max(1, Math.floor(ctx.sampleRate * 0.03));
+      var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++)
+        data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      var src = ctx.createBufferSource(); src.buffer = buf;
+      var hp = ctx.createBiquadFilter();
+      hp.type = "highpass"; hp.frequency.value = 6500;
+      var g = ctx.createGain(); g.gain.value = 0.07 * vol;
+      src.connect(hp); hp.connect(g); g.connect(ctx.destination);
+      src.start(at);
+    } catch(e){}
+  }
+  function playCoinLandSound(){
+    var ctx = primeCoinAudio();
+    if (ctx) coinClink(ctx, ctx.currentTime + 0.01, 1);
+  }
+  function playCoinFlipSound(){
+    var ctx = primeCoinAudio();
+    if (!ctx) return;
+    var t = ctx.currentTime + 0.01;
+    /* spinning ticks, slowing as the coin settles, then the land */
+    var ticks = [0, 0.11, 0.22, 0.35, 0.5, 0.67, 0.86, 1.06, 1.27];
+    var freqs = [5233, 6593, 4400, 5873, 7399, 4939, 6593, 5544, 4400];
+    ticks.forEach(function(off, i){
+      coinTone(ctx, freqs[i % freqs.length], t + off, 0.09, 0.055, "triangle");
+      coinTone(ctx, freqs[i % freqs.length] * 1.5, t + off, 0.06, 0.02, "sine");
+    });
+    coinClink(ctx, t + 1.5, 1);
+  }
   function setNavCoinFace(text, hasAmt){
     var f = $("navCoinFront");
     if (!f) return;
@@ -9284,7 +9437,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!choices.length){ toast("Every box is done 🎉"); return; }
     if (choices.length > 1)
       choices = choices.filter(function(a){ return a !== state.selected; });
-    var amt = choices[Math.floor(Math.random() * choices.length)];
+    var amt = pickCoinAmount(choices);
+    setCoinFlipCount(coinFlipCount() + 1);
+    primeCoinAudio(); /* create/resume inside the tap, for iOS */
     var coin = $("coin"), btn = $("coinBtn"), navBtn = $("navCoinBtn"),
         disc = $("navCoinDisc");
     var reduced = window.matchMedia &&
@@ -9335,6 +9490,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     if (reduced){
       if (page !== "dashboard") go("dashboard");
+      playCoinLandSound();
       land();
       return;
     }
@@ -9362,6 +9518,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         void disc.offsetWidth;
         disc.classList.add("flipping");
       }
+      playCoinFlipSound();
       danceDots(choices, amt, DURATION);
       flyCoin(fromEl || btn, dotEl(amt), DURATION);
       setTimeout(land, DURATION + 70);
@@ -9384,9 +9541,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!amt){ toast("Every box is done 🎉"); return; }
     selectBox(amt, "Suggested box: " + cur() + fmt(amt));
   });
-  /* The date decides the range: bigger boxes in salary week,
-     only the smallest at month-end — never a huge box sprung
-     on a tough day. Both coins flip the same game. */
+  /* First flip low and date-safe, re-flips step up a band.
+     Both coins flip the same game. */
   $("coinBtn").addEventListener("click", function(){
     flipCoin(salaryInfo().pool, $("coinBtn"));
   });
@@ -9488,18 +9644,37 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     e.preventDefault();
     var upi = $("upiInput").value.trim();
     var name = $("nameInput").value.trim();
+    var goal = $("goalInput").value.trim().slice(0, 40);
     /* UPI may stay empty (goal-only save); a typed one must look right */
     var valid = upi === "" ||
       /^[a-zA-Z0-9.\-_]{2,}@[a-zA-Z][a-zA-Z0-9.\-]*$/.test(upi);
     $("upiErr").style.display = valid ? "none" : "block";
     if (!valid){ $("upiInput").focus(); return; }
-    state.upi = upi;
-    state.name = name;
-    state.goal = $("goalInput").value.trim().slice(0, 40);
-    persist(); renderAll();
-    $("savedNote").style.display = "block";
-    toast("Settings saved");
-    setTimeout(function(){ $("savedNote").style.display = "none"; }, 3000);
+    function doSave(){
+      state.upi = upi;
+      state.name = name;
+      state.goal = goal;
+      persist(); renderAll();
+      $("savedNote").style.display = "block";
+      toast("Settings saved");
+      setTimeout(function(){ $("savedNote").style.display = "none"; }, 3000);
+    }
+    /* Changing where the money goes (UPI ID / account name) is a
+       sync-detail change: PIN when protection is on; otherwise,
+       logged in with a UPI ID already saved, the account password.
+       First-time setup and goal-only saves stay one tap. */
+    var detailsChanged = upi !== state.upi || name !== state.name;
+    var anyChanged = detailsChanged || goal !== state.goal;
+    if (anyChanged && pinOn()){
+      requirePin("Enter your PIN",
+        "Enter your protection PIN to change your UPI ID and account details.",
+        "Save changes").then(function(ok){ if (ok) doSave(); });
+    } else if (detailsChanged && state.upi && loggedInEmail()){
+      protectGate({ mode: "password", title: "Enter your password",
+        desc: "Enter your account password to change your UPI ID and " +
+          "account details. This also updates your synced details.",
+        confirm: "Save changes" }).then(function(ok){ if (ok) doSave(); });
+    } else doSave();
   });
 
   /* ---------- challenge plans + custom challenge (Advanced) ----------
@@ -9511,6 +9686,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      Changing count/step starts fresh: boxes + streak reset after a
      two-tap warning. UPI ID, name and goal are kept. */
   function applyChallenge(count, step){
+    resetCoinFlips();
     challenge = { count: count, step: step };
     buildAmounts();
     state.marked = {};
@@ -9600,7 +9776,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     clearTimeout(challengeArmTimer);
     challengeArmed = false;
-    applyChallenge(count, step);
+    /* Switching clears every box — same protection as reset. */
+    requirePin("Enter your PIN",
+      "Enter your protection PIN to start a new challenge. " +
+        "This clears your marked boxes and streak.",
+      "Start new challenge", true).then(function(ok){
+        if (ok) applyChallenge(count, step);
+        else updateChallengeUI();
+      });
   });
   /* ---------- footer links (hardcoded) ----------
      Guide, Terms & privacy, LinkedIn, Instagram and email are
@@ -9626,6 +9809,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return typeof sync !== "undefined" && sync && sync.user &&
       sync.user.email ? sync.user.email : "";
   }
+  function loggedInEmail(){ return resetLoggedIn(); }
+  var resetMode = "reset"; /* password | pin | reset */
   function closeResetConfirm(){
     var box = $("resetConfirm");
     if (box) box.hidden = true;
@@ -9637,19 +9822,37 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function openResetConfirm(){
     var email = resetLoggedIn(), input = $("resetConfirmInput");
+    resetMode = email ? "password" : (pinOn() ? "pin" : "reset");
     setStaticText($("resetConfirmTitle"),
-      email ? "Enter your password" : "Type RESET to confirm");
-    setStaticText($("resetConfirmDesc"), email
-      ? "Enter your account password to reset all boxes, the streak " +
-        "and no-spend badges."
-      : "This clears every marked box, the streak and no-spend " +
-        "badges on this device. Type RESET to confirm.");
-    input.type = email ? "password" : "text";
-    input.placeholder = email ? "Account password" : "RESET";
+      resetMode === "password" ? "Enter your password"
+      : resetMode === "pin" ? "Enter your PIN"
+      : "Type RESET to confirm");
+    setStaticText($("resetConfirmDesc"),
+      resetMode === "password"
+        ? "Enter your account password to reset all boxes, the streak " +
+          "and no-spend badges."
+      : resetMode === "pin"
+        ? "Enter your protection PIN to reset all boxes, the streak " +
+          "and no-spend badges."
+        : "This clears every marked box, the streak and no-spend " +
+          "badges on this device. Type RESET to confirm.");
+    input.type = resetMode === "reset" ? "text" : "password";
+    input.placeholder = resetMode === "password" ? "Account password"
+      : resetMode === "pin" ? "Protection PIN" : "RESET";
     input.setAttribute("aria-label",
-      email ? "Account password" : "Type RESET to confirm");
+      resetMode === "password" ? "Account password"
+      : resetMode === "pin" ? "Protection PIN" : "Type RESET to confirm");
     input.setAttribute("autocomplete",
-      email ? "current-password" : "off");
+      resetMode === "password" ? "current-password" : "off");
+    if (resetMode === "pin"){
+      input.setAttribute("inputmode", "numeric");
+      input.setAttribute("maxlength", "6");
+      input.classList.add("protect-pin-input");
+    } else {
+      input.removeAttribute("inputmode");
+      input.removeAttribute("maxlength");
+      input.classList.remove("protect-pin-input");
+    }
     input.value = "";
     setStaticText($("resetConfirmErr"), "");
     $("resetConfirmBtn").disabled = true;
@@ -9659,6 +9862,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     input.focus();
   }
   function doReset(){
+    resetCoinFlips();
     closeResetConfirm();
     state.marked = {};
     state.noSpend = [];
@@ -9674,47 +9878,471 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
   $("resetCancelBtn").addEventListener("click", closeResetConfirm);
   $("resetConfirmInput").addEventListener("input", function(){
-    var v = $("resetConfirmInput").value;
-    $("resetConfirmBtn").disabled = resetLoggedIn()
-      ? v.length === 0
+    var input = $("resetConfirmInput");
+    if (resetMode === "pin")
+      input.value = input.value.replace(/\D/g, "").slice(0, 6);
+    var v = input.value;
+    $("resetConfirmBtn").disabled =
+      resetMode === "password" ? v.length === 0
+      : resetMode === "pin" ? !/^\d{4,6}$/.test(v)
       : v.trim().toUpperCase() !== "RESET";
   });
   $("resetConfirmForm").addEventListener("submit", function(e){
     e.preventDefault();
-    var email = resetLoggedIn(), v = $("resetConfirmInput").value;
-    if (!email){
+    var v = $("resetConfirmInput").value;
+    if (resetMode === "reset"){
       if (v.trim().toUpperCase() === "RESET") doReset();
       return;
     }
     if (!v) return;
     var btn = $("resetConfirmBtn");
     btn.disabled = true;
-    setStaticText(btn, "Checking\u2026");
+    setStaticText(btn, "Checking…");
     setStaticText($("resetConfirmErr"), "");
     if (typeof applyLang === "function") applyLang();
-    syncApi("auth/login",
-      { method: "POST", body: { email: email, password: v } })
-    .then(function(res){
-      if (res.user && res.user.email &&
-          res.user.email.toLowerCase() !== email.toLowerCase())
-        throw new Error("Wrong password");
-      doReset();
-    })
+    var check = resetMode === "pin"
+      ? verifyPin(v).then(function(ok){
+          if (!ok) throw new Error("Wrong PIN");
+          return true;
+        })
+      : verifyAccountPassword(v);
+    check.then(function(){ doReset(); })
     .catch(function(err){
       setStaticText(btn, "Reset everything");
       $("resetConfirmInput").value = "";
       btn.disabled = true;
-      setStaticText($("resetConfirmErr"), err.offline
-        ? "No connection \u2014 check your internet and try again. " +
-          "Nothing was reset."
-        : err.unavailable
-        ? "Sync is not switched on for this copy yet \u2014 " +
-          "nothing was reset."
-        : "Wrong password \u2014 nothing was reset.");
+      setStaticText($("resetConfirmErr"),
+        resetMode === "pin" ? "Wrong PIN — nothing was reset."
+        : passwordErrorText(err, "reset"));
       if (typeof applyLang === "function") applyLang();
       $("resetConfirmInput").focus();
     });
   });
+
+  /* ---------- protection PIN + password gate ----------
+     Optional device PIN (Settings → Protection) guarding delete,
+     reset, restore, challenge switch, logout, sync-conflict
+     overwrite and UPI/account-detail changes. Delete account
+     always asks the account password; changing a saved UPI ID
+     while logged in does too when no PIN is set. The PIN is
+     stored only as a salted hash on this device and is never
+     synced or put in a backup; it guards the buttons, it does
+     not encrypt the boxes. Account passwords are only sent to
+     the same-origin sync API, exactly like logging in. */
+  function pinRecord(){
+    var r = load("scp_protect_pin", null);
+    return r && typeof r.salt === "string" && typeof r.hash === "string"
+      ? r : null;
+  }
+  function pinOn(){ return !!pinRecord(); }
+  function pinSalt(){
+    try {
+      var a = new Uint8Array(12);
+      crypto.getRandomValues(a);
+      var s = "";
+      for (var i = 0; i < a.length; i++)
+        s += ("0" + a[i].toString(16)).slice(-2);
+      return s;
+    } catch(e){
+      return Date.now().toString(36) +
+        Math.floor(Math.random() * 1e12).toString(36);
+    }
+  }
+  function pinHash(pin, salt, algo){
+    var text = salt + ":" + pin;
+    if (algo === "sha256" && window.crypto && crypto.subtle &&
+        crypto.subtle.digest && window.TextEncoder){
+      return crypto.subtle.digest("SHA-256",
+        new TextEncoder().encode(text)).then(function(buf){
+          var bytes = new Uint8Array(buf), hex = "";
+          for (var i = 0; i < bytes.length; i++)
+            hex += ("0" + bytes[i].toString(16)).slice(-2);
+          return hex;
+        });
+    }
+    /* Fallback where WebCrypto is unavailable (plain http/file):
+       iterated FNV-1a. Casual-access guard only, not encryption. */
+    var h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (var round = 0; round < 4000; round++){
+      for (var j = 0; j < text.length; j++){
+        h1 ^= text.charCodeAt(j);
+        h1 = Math.imul(h1, 0x01000193);
+        h2 = Math.imul(h2 ^ text.charCodeAt(j), 0x85ebca6b);
+      }
+      text = h1.toString(16) + ":" + h2.toString(16) + ":" + salt;
+    }
+    return Promise.resolve(
+      ("0000000" + (h1 >>> 0).toString(16)).slice(-8) +
+      ("0000000" + (h2 >>> 0).toString(16)).slice(-8));
+  }
+  function setPinRecord(pin){
+    var algo = window.crypto && crypto.subtle && crypto.subtle.digest &&
+      window.TextEncoder ? "sha256" : "fnv";
+    var salt = pinSalt();
+    return pinHash(pin, salt, algo).then(function(hash){
+      save("scp_protect_pin", { salt: salt, hash: hash, algo: algo });
+      save("scp_protect_lock", 0);
+    });
+  }
+  function verifyPin(pin){
+    var rec = pinRecord();
+    if (!rec) return Promise.resolve(false);
+    return pinHash(pin, rec.salt, rec.algo || "fnv").then(function(hash){
+      if (hash.length !== rec.hash.length) return false;
+      var diff = 0;
+      for (var i = 0; i < hash.length; i++)
+        diff |= hash.charCodeAt(i) ^ rec.hash.charCodeAt(i);
+      return diff === 0;
+    });
+  }
+  function verifyAccountPassword(password){
+    var email = loggedInEmail();
+    if (!email) return Promise.reject(new Error("not logged in"));
+    return syncApi("auth/login",
+      { method: "POST", body: { email: email, password: password } })
+    .then(function(res){
+      if (res.user && res.user.email &&
+          res.user.email.toLowerCase() !== email.toLowerCase())
+        throw new Error("Wrong password");
+      return true;
+    });
+  }
+  function passwordErrorText(err, kind){
+    if (err && err.offline)
+      return kind === "reset"
+        ? "No connection — check your internet and try again. " +
+          "Nothing was reset."
+        : "No connection — check your internet and try again.";
+    if (err && err.unavailable)
+      return kind === "reset"
+        ? "Sync is not switched on for this copy yet — " +
+          "nothing was reset."
+        : kind === "stays"
+        ? "Sync is not switched on for this copy yet — " +
+          "protection stays on."
+        : "Sync is not switched on for this copy yet — " +
+          "nothing was changed.";
+    return kind === "reset" ? "Wrong password — nothing was reset."
+      : kind === "stays" ? "Wrong password — protection stays on."
+      : "Wrong password — nothing was changed.";
+  }
+  var protectGateState = null;
+  function closeProtectGate(result){
+    var st = protectGateState;
+    if (!st) return;
+    protectGateState = null;
+    $("protectScrim").hidden = true;
+    document.body.classList.remove("protect-open");
+    $("protectGateInput").value = "";
+    if (st.returnFocus && st.returnFocus.focus){
+      try { st.returnFocus.focus(); } catch(e){}
+    }
+    st.resolve(result);
+  }
+  function protectGate(opts){
+    if (opts.mode === "pin" && !pinOn()) return Promise.resolve(true);
+    if (protectGateState) closeProtectGate(false);
+    return new Promise(function(resolve){
+      protectGateState = { resolve: resolve, mode: opts.mode, tries: 0,
+        confirm: opts.confirm || "Continue",
+        returnFocus: document.activeElement };
+      setStaticText($("protectGateTitle"), opts.title);
+      setStaticText($("protectGateDesc"), opts.desc);
+      var btn = $("protectGateSubmit");
+      setStaticText(btn, protectGateState.confirm);
+      btn.className = "btn " + (opts.danger ? "btn-red" : "btn-black");
+      var input = $("protectGateInput");
+      input.value = "";
+      input.type = "password";
+      if (opts.mode === "pin"){
+        input.setAttribute("inputmode", "numeric");
+        input.setAttribute("maxlength", "6");
+        input.setAttribute("autocomplete", "off");
+        input.placeholder = "Protection PIN";
+        input.setAttribute("aria-label", "Protection PIN");
+        input.classList.add("protect-pin-input");
+      } else {
+        input.removeAttribute("inputmode");
+        input.removeAttribute("maxlength");
+        input.setAttribute("autocomplete", "current-password");
+        input.placeholder = "Account password";
+        input.setAttribute("aria-label", "Account password");
+        input.classList.remove("protect-pin-input");
+      }
+      setStaticText($("protectGateErr"), "");
+      var locked = opts.mode === "pin" &&
+        Date.now() < (load("scp_protect_lock", 0) || 0);
+      input.disabled = locked;
+      btn.disabled = locked;
+      if (locked)
+        setStaticText($("protectGateErr"),
+          "Too many wrong PINs. Wait a minute and try again.");
+      $("protectScrim").hidden = false;
+      document.body.classList.add("protect-open");
+      if (typeof applyLang === "function") applyLang();
+      setTimeout(function(){ if (!locked) input.focus(); }, 60);
+    });
+  }
+  function requirePin(title, desc, confirm, danger){
+    return protectGate({ mode: "pin", title: title, desc: desc,
+      confirm: confirm, danger: !!danger });
+  }
+  $("protectGateCancel").addEventListener("click", function(){
+    closeProtectGate(false);
+  });
+  $("protectScrim").addEventListener("click", function(e){
+    if (e.target === $("protectScrim")) closeProtectGate(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if (protectGateState && (e.key === "Escape" || e.key === "Esc"))
+      closeProtectGate(false);
+  });
+  $("protectGateInput").addEventListener("input", function(){
+    if (protectGateState && protectGateState.mode === "pin")
+      this.value = this.value.replace(/\D/g, "").slice(0, 6);
+  });
+  $("protectGateForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var st = protectGateState;
+    if (!st) return;
+    var input = $("protectGateInput"), btn = $("protectGateSubmit");
+    var v = input.value;
+    if (st.mode === "pin" && !/^\d{4,6}$/.test(v)){
+      setStaticText($("protectGateErr"), "Enter your 4–6 digit PIN.");
+      if (typeof applyLang === "function") applyLang();
+      input.focus();
+      return;
+    }
+    if (st.mode === "password" && !v){ input.focus(); return; }
+    btn.disabled = true;
+    setStaticText(btn, "Checking…");
+    setStaticText($("protectGateErr"), "");
+    if (typeof applyLang === "function") applyLang();
+    var check = st.mode === "pin"
+      ? verifyPin(v).then(function(ok){
+          if (!ok) throw new Error("Wrong PIN");
+          return true;
+        })
+      : verifyAccountPassword(v);
+    check.then(function(){
+      if (protectGateState === st) closeProtectGate(true);
+    }).catch(function(err){
+      if (protectGateState !== st) return;
+      btn.disabled = false;
+      setStaticText(btn, st.confirm);
+      input.value = "";
+      if (st.mode === "pin"){
+        st.tries++;
+        if (st.tries >= 5){
+          save("scp_protect_lock", Date.now() + 60000);
+          closeProtectGate(false);
+          toast("Too many wrong PINs. Wait a minute and try again.");
+          return;
+        }
+        setStaticText($("protectGateErr"),
+          "Wrong PIN — nothing was changed.");
+      } else {
+        setStaticText($("protectGateErr"),
+          passwordErrorText(err, "changed"));
+      }
+      if (typeof applyLang === "function") applyLang();
+      input.focus();
+    });
+  });
+
+  /* Settings → Protection: set / change / turn off the PIN.
+     Change and turn-off ask the current PIN, or the account
+     password when logged in and the PIN is forgotten. */
+  var protectMode = "set", protectUsePassword = false;
+  function updateProtectUI(){
+    var on = pinOn();
+    setStaticText($("protectStatus"),
+      on ? "Protection is on" : "Protection is off");
+    $("protectDot").className = "sync-dot" + (on ? " on" : "");
+    $("protectSetBtn").hidden = on;
+    $("protectChangeBtn").hidden = !on;
+    $("protectOffBtn").hidden = !on;
+    $("protectForgotBtn").hidden =
+      $("protectForm").hidden || protectMode === "set" || !loggedInEmail();
+    /* lang is assigned further down; skip translation until then */
+    if (typeof applyLang === "function" && typeof lang === "string")
+      applyLang();
+  }
+  function configureProtectCurrent(){
+    var current = $("protectCurrent");
+    current.value = "";
+    current.type = "password";
+    if (protectUsePassword){
+      current.removeAttribute("inputmode");
+      current.removeAttribute("maxlength");
+      current.setAttribute("autocomplete", "current-password");
+      current.placeholder = "Account password";
+      current.setAttribute("aria-label", "Account password");
+      current.classList.remove("protect-pin-input");
+      setStaticText($("protectForgotBtn"), "Use PIN instead");
+    } else {
+      current.setAttribute("inputmode", "numeric");
+      current.setAttribute("maxlength", "6");
+      current.setAttribute("autocomplete", "off");
+      current.placeholder = "Current PIN";
+      current.setAttribute("aria-label", "Current PIN");
+      current.classList.add("protect-pin-input");
+      setStaticText($("protectForgotBtn"),
+        "Forgot PIN? Use account password");
+    }
+    if (typeof applyLang === "function") applyLang();
+  }
+  function closeProtectForm(){
+    $("protectForm").hidden = true;
+    protectUsePassword = false;
+    ["protectCurrent", "protectNew", "protectAgain"].forEach(function(id){
+      $(id).value = "";
+    });
+    setStaticText($("protectErr"), "");
+    updateProtectUI();
+  }
+  function openProtectForm(mode){
+    protectMode = mode;
+    protectUsePassword = false;
+    $("protectCurrent").value = "";
+    $("protectNew").value = "";
+    $("protectAgain").value = "";
+    setStaticText($("protectErr"), "");
+    $("protectCurrent").hidden = mode === "set";
+    $("protectNew").hidden = $("protectAgain").hidden = mode === "off";
+    configureProtectCurrent();
+    setStaticText($("protectFormTitle"),
+      mode === "set" ? "Set a PIN"
+      : mode === "change" ? "Change your PIN" : "Turn off protection");
+    setStaticText($("protectFormDesc"),
+      mode === "set"
+        ? "Choose a 4–6 digit PIN. You will enter it before deleting, " +
+          "resetting or changing sync and account details on this device."
+      : mode === "change"
+        ? "Enter your current PIN, then choose a new 4–6 digit PIN."
+        : "Enter your PIN to turn protection off on this device.");
+    setStaticText($("protectSubmitBtn"),
+      mode === "set" ? "Turn on protection"
+      : mode === "change" ? "Change PIN" : "Turn off protection");
+    $("protectForm").hidden = false;
+    updateProtectUI();
+    setTimeout(function(){
+      (mode === "set" ? $("protectNew") : $("protectCurrent")).focus();
+    }, 60);
+  }
+  $("protectSetBtn").addEventListener("click", function(){
+    openProtectForm("set");
+  });
+  $("protectChangeBtn").addEventListener("click", function(){
+    openProtectForm("change");
+  });
+  $("protectOffBtn").addEventListener("click", function(){
+    openProtectForm("off");
+  });
+  $("protectCancelBtn").addEventListener("click", closeProtectForm);
+  $("protectForgotBtn").addEventListener("click", function(){
+    protectUsePassword = !protectUsePassword;
+    configureProtectCurrent();
+    $("protectCurrent").focus();
+  });
+  ["protectCurrent", "protectNew", "protectAgain"].forEach(function(id){
+    $(id).addEventListener("input", function(){
+      if (id === "protectCurrent" && protectUsePassword) return;
+      this.value = this.value.replace(/\D/g, "").slice(0, 6);
+    });
+  });
+  $("protectForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var mode = protectMode;
+    var newPin = $("protectNew").value;
+    var again = $("protectAgain").value;
+    var err = $("protectErr");
+    function fail(text){
+      setStaticText(err, text);
+      if (typeof applyLang === "function") applyLang();
+    }
+    if (mode !== "off"){
+      if (!/^\d{4,6}$/.test(newPin)){
+        fail("Choose a 4–6 digit PIN, and enter it again.");
+        $("protectNew").focus();
+        return;
+      }
+      if (newPin !== again){
+        fail("PINs do not match — enter the same PIN twice.");
+        $("protectAgain").focus();
+        return;
+      }
+    }
+    var btn = $("protectSubmitBtn");
+    var label = mode === "set" ? "Turn on protection"
+      : mode === "change" ? "Change PIN" : "Turn off protection";
+    btn.disabled = true;
+    setStaticText(btn, "Checking…");
+    setStaticText(err, "");
+    if (typeof applyLang === "function") applyLang();
+    function done(){
+      btn.disabled = false;
+      closeProtectForm();
+    }
+    function failAsync(text){
+      btn.disabled = false;
+      setStaticText(btn, label);
+      fail(text);
+    }
+    if (mode === "set"){
+      setPinRecord(newPin).then(function(){
+        done();
+        toast("PIN protection is on");
+      });
+      return;
+    }
+    var current = $("protectCurrent").value;
+    var check = protectUsePassword
+      ? verifyAccountPassword(current)
+      : verifyPin(current).then(function(ok){
+          if (!ok) throw new Error("Wrong PIN");
+          return true;
+        });
+    check.then(function(){
+      if (mode === "change"){
+        return setPinRecord(newPin).then(function(){
+          done();
+          toast("PIN changed");
+        });
+      }
+      try { localStorage.removeItem("scp_protect_pin"); } catch(e2){}
+      save("scp_protect_lock", 0);
+      done();
+      toast("PIN protection is off");
+    }).catch(function(err2){
+      failAsync(protectUsePassword
+        ? passwordErrorText(err2, "stays")
+        : "Wrong PIN — protection stays on.");
+      $("protectCurrent").value = "";
+      $("protectCurrent").focus();
+    });
+  });
+  updateProtectUI();
+
+  /* Settings → General → Coin sound toggle. Turning it on plays
+     one soft clink so the volume is no surprise. */
+  function updateCoinSoundUI(){
+    document.querySelectorAll("#coinSoundSeg button").forEach(function(b){
+      var on = (b.getAttribute("data-coin-sound") === "on") === coinSoundOn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  document.querySelectorAll("#coinSoundSeg button").forEach(function(b){
+    b.addEventListener("click", function(){
+      coinSoundOn = b.getAttribute("data-coin-sound") === "on";
+      save("scp_coin_sound", coinSoundOn);
+      updateCoinSoundUI();
+      toast(coinSoundOn ? "Coin sound on" : "Coin sound off");
+      if (coinSoundOn) playCoinLandSound();
+    });
+  });
+  updateCoinSoundUI();
 
   /* ---------- privacy & terms page ---------- */
   var privacyReturn = "dashboard";
@@ -9766,7 +10394,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Surprise me — pick a random box":"സർപ്രൈസ് — ഒരു ബോക്സ് തിരഞ്ഞെടുക്കുക",
     "Flip the coin":"കോയിൻ ഫ്ലിപ്പ് ചെയ്യൂ",
     "One tap picks today's box in the dots. Pay shows below.":"ഒരു ടാപ്പിൽ ഇന്നത്തെ ബോക്സ് ഡോട്ടുകളിൽ തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും.",
-    "That dot is picked above. Pay below — or flip again.":"ആ ഡോട്ട് മുകളിൽ തിരഞ്ഞെടുത്തു. താഴെ Pay ചെയ്യൂ — അല്ലെങ്കിൽ വീണ്ടും ഫ്ലിപ്പ് ചെയ്യൂ.",
+
     "Small":"ചെറുത്","Medium":"ഇടത്തരം","Big":"വലുത്",
     "Tight day":"കാശ് കുറഞ്ഞ ദിവസം","Normal day":"സാധാരണ ദിവസം","Good day":"നല്ല ദിവസം",
     "Flipping…":"ഫ്ലിപ്പ് ചെയ്യുന്നു…",
@@ -9929,7 +10557,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Changes sync automatically. Logging out keeps your boxes on this device as a guest.":
       "മാറ്റങ്ങൾ സ്വയം സിങ്ക് ചെയ്യും. ലോഗ് ഔട്ട് ചെയ്താലും നിങ്ങളുടെ ബോക്സുകൾ ഗസ്റ്റായി ഈ ഉപകരണത്തിൽ നിൽക്കും.",
     "Delete account & synced data":"അക്കൗണ്ടും സിങ്ക് ചെയ്ത ഡാറ്റയും ഇല്ലാതാക്കുക",
-    "Tap again to delete account":"അക്കൗണ്ട് ഇല്ലാതാക്കാൻ വീണ്ടും തൊടുക",
     "Syncing…":"സിങ്ക് ചെയ്യുന്നു…","Synced ✓":"സിങ്ക് ചെയ്തു ✓",
     "Offline — changes will sync when you are back online":
       "ഓഫ്‌ലൈൻ — ഓൺലൈനിൽ വരുമ്പോൾ മാറ്റങ്ങൾ സിങ്ക് ചെയ്യും",
@@ -9952,8 +10579,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "ബാക്കപ്പ് ഫയലിൽ നിന്ന് നിങ്ങളുടെ ബോക്സുകൾ, UPI ID, ക്രമീകരണങ്ങൾ എന്നിവ തിരികെ കൊണ്ടുവരിക.",
     "Save Guide v5 as a PDF to read offline.":"ഓഫ്‌ലൈനിൽ വായിക്കാൻ ഗൈഡ് v5 PDF ആയി സേവ് ചെയ്യുക.",
     "How your data and money stay yours.":"നിങ്ങളുടെ ഡാറ്റയും പണവും നിങ്ങളുടേതായി തന്നെ നിൽക്കുന്നത് എങ്ങനെ.",
-    "Clears every marked box, the streak and no-spend badges on this device. Logged in, confirm with your password; as a guest, type RESET.":
-      "ഈ ഉപകരണത്തിലെ അടയാളപ്പെടുത്തിയ എല്ലാ ബോക്സുകളും സ്ട്രീക്കും ചെലവില്ലാത്ത ദിവസ ബാഡ്ജുകളും മായ്ക്കുന്നു. ലോഗിൻ ചെയ്തിട്ടുണ്ടെങ്കിൽ പാസ്‌വേഡ് നൽകി സ്ഥിരീകരിക്കുക; ഗസ്റ്റ് ആണെങ്കിൽ RESET എന്ന് ടൈപ്പ് ചെയ്യുക.","Reset all boxes & streak":"എല്ലാ ബോക്സുകളും സ്ട്രീക്കും റീസെറ്റ് ചെയ്യുക",
+    "Clears every marked box, the streak and no-spend badges on this device. Logged in, confirm with your password. As a guest, enter your protection PIN if set, otherwise type RESET.":
+      "ഈ ഉപകരണത്തിലെ അടയാളപ്പെടുത്തിയ എല്ലാ ബോക്സുകളും സ്ട്രീക്കും ചെലവില്ലാത്ത ദിവസ ബാഡ്ജുകളും മായ്ക്കുന്നു. ലോഗിൻ ചെയ്തിട്ടുണ്ടെങ്കിൽ പാസ്‌വേഡ് നൽകി സ്ഥിരീകരിക്കുക. ഗസ്റ്റ് ആണെങ്കിൽ സംരക്ഷണ PIN ഉണ്ടെങ്കിൽ അത് നൽകുക, അല്ലെങ്കിൽ RESET എന്ന് ടൈപ്പ് ചെയ്യുക.","Reset all boxes & streak":"എല്ലാ ബോക്സുകളും സ്ട്രീക്കും റീസെറ്റ് ചെയ്യുക",
     "Type RESET to confirm":"സ്ഥിരീകരിക്കാൻ RESET എന്ന് ടൈപ്പ് ചെയ്യുക",
     "Enter your password":"നിങ്ങളുടെ പാസ്‌വേഡ് നൽകുക",
     "Enter your account password to reset all boxes, the streak and no-spend badges.":
@@ -9968,6 +10595,79 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "കണക്ഷൻ ഇല്ല — ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക. ഒന്നും റീസെറ്റ് ചെയ്തിട്ടില്ല.",
     "Sync is not switched on for this copy yet — nothing was reset.":
       "ഈ കോപ്പിക്ക് സിങ്ക് ഇതുവരെ ഓണാക്കിയിട്ടില്ല — ഒന്നും റീസെറ്റ് ചെയ്തിട്ടില്ല.",
+    "Protection":"സംരക്ഷണം","PIN protection":"PIN സംരക്ഷണം",
+    "Ask for a PIN before deleting or resetting your boxes, restoring a backup, starting a new challenge, logging out, or changing your UPI ID and sync details on this device. Deleting your account always asks for your account password.":
+      "ഈ ഉപകരണത്തിൽ ബോക്സുകൾ ഇല്ലാതാക്കുന്നതിനോ റീസെറ്റ് ചെയ്യുന്നതിനോ, ബാക്കപ്പ് പുനഃസ്ഥാപിക്കുന്നതിനോ, പുതിയ ചലഞ്ച് തുടങ്ങുന്നതിനോ, ലോഗ് ഔട്ട് ചെയ്യുന്നതിനോ, UPI ID-യും സിങ്ക് വിവരങ്ങളും മാറ്റുന്നതിനോ മുമ്പ് ഒരു PIN ചോദിക്കുക. അക്കൗണ്ട് ഇല്ലാതാക്കാൻ എപ്പോഴും അക്കൗണ്ട് പാസ്‌വേഡ് ചോദിക്കും.",
+    "Protection is off":"സംരക്ഷണം ഓഫാണ്",
+    "Protection is on":"സംരക്ഷണം ഓണാണ്",
+    "Set PIN":"PIN സജ്ജമാക്കുക","Change PIN":"PIN മാറ്റുക",
+    "Turn off":"ഓഫാക്കുക","Set a PIN":"ഒരു PIN സജ്ജമാക്കുക",
+    "Change your PIN":"നിങ്ങളുടെ PIN മാറ്റുക",
+    "Turn off protection":"സംരക്ഷണം ഓഫാക്കുക",
+    "Choose a 4–6 digit PIN. You will enter it before deleting, resetting or changing sync and account details on this device.":
+      "4–6 അക്ക PIN തിരഞ്ഞെടുക്കുക. ഈ ഉപകരണത്തിൽ ഇല്ലാതാക്കുന്നതിനോ റീസെറ്റ് ചെയ്യുന്നതിനോ സിങ്ക്/അക്കൗണ്ട് വിവരങ്ങൾ മാറ്റുന്നതിനോ മുമ്പ് അത് നൽകണം.",
+    "Enter your current PIN, then choose a new 4–6 digit PIN.":
+      "നിലവിലെ PIN നൽകുക, പിന്നെ പുതിയ 4–6 അക്ക PIN തിരഞ്ഞെടുക്കുക.",
+    "Enter your PIN to turn protection off on this device.":
+      "ഈ ഉപകരണത്തിൽ സംരക്ഷണം ഓഫാക്കാൻ നിങ്ങളുടെ PIN നൽകുക.",
+    "Turn on protection":"സംരക്ഷണം ഓണാക്കുക",
+    "Forgot PIN? Use account password":"PIN മറന്നോ? അക്കൗണ്ട് പാസ്‌വേഡ് ഉപയോഗിക്കുക",
+    "Use PIN instead":"പകരം PIN ഉപയോഗിക്കുക",
+    "This PIN only guards this device — it does not lock your boxes or encrypt your backup. Keep it safe: as a guest, a forgotten PIN cannot be recovered.":
+      "ഈ PIN ഈ ഉപകരണത്തെ മാത്രമേ കാക്കൂ — ബോക്സുകളോ ബാക്കപ്പോ എൻക്രിപ്റ്റ് ചെയ്യില്ല. സുരക്ഷിതമായി സൂക്ഷിക്കുക: ഗസ്റ്റ് ആണെങ്കിൽ മറന്ന PIN തിരികെ കിട്ടില്ല.",
+    "PIN protection is on":"PIN സംരക്ഷണം ഓണാണ്",
+    "PIN changed":"PIN മാറ്റി",
+    "PIN protection is off":"PIN സംരക്ഷണം ഓഫാണ്",
+    "Choose a 4–6 digit PIN, and enter it again.":
+      "4–6 അക്ക PIN തിരഞ്ഞെടുത്ത് വീണ്ടും നൽകുക.",
+    "PINs do not match — enter the same PIN twice.":
+      "PIN-കൾ ഒത്തുപോകുന്നില്ല — ഒരേ PIN രണ്ടുതവണ നൽകുക.",
+    "Wrong PIN — protection stays on.":
+      "തെറ്റായ PIN — സംരക്ഷണം ഓണായി തുടരും.",
+    "Wrong password — protection stays on.":
+      "തെറ്റായ പാസ്‌വേഡ് — സംരക്ഷണം ഓണായി തുടരും.",
+    "Sync is not switched on for this copy yet — protection stays on.":
+      "ഈ കോപ്പിക്ക് സിങ്ക് ഇതുവരെ ഓണാക്കിയിട്ടില്ല — സംരക്ഷണം ഓണായി തുടരും.",
+    "Enter your PIN":"നിങ്ങളുടെ PIN നൽകുക",
+    "Enter your 4–6 digit PIN.":"നിങ്ങളുടെ 4–6 അക്ക PIN നൽകുക.",
+    "Enter your protection PIN to reset all boxes, the streak and no-spend badges.":
+      "എല്ലാ ബോക്സുകളും സ്ട്രീക്കും ചെലവില്ലാത്ത ദിവസ ബാഡ്ജുകളും റീസെറ്റ് ചെയ്യാൻ സംരക്ഷണ PIN നൽകുക.",
+    "Wrong PIN — nothing was reset.":
+      "തെറ്റായ PIN — ഒന്നും റീസെറ്റ് ചെയ്തിട്ടില്ല.",
+    "Wrong PIN — nothing was changed.":
+      "തെറ്റായ PIN — ഒന്നും മാറ്റിയിട്ടില്ല.",
+    "Wrong password — nothing was changed.":
+      "തെറ്റായ പാസ്‌വേഡ് — ഒന്നും മാറ്റിയിട്ടില്ല.",
+    "Sync is not switched on for this copy yet — nothing was changed.":
+      "ഈ കോപ്പിക്ക് സിങ്ക് ഇതുവരെ ഓണാക്കിയിട്ടില്ല — ഒന്നും മാറ്റിയിട്ടില്ല.",
+    "Too many wrong PINs. Wait a minute and try again.":
+      "തെറ്റായ PIN പലതവണ നൽകി. ഒരു മിനിറ്റ് കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക.",
+    "Continue":"തുടരുക","Save changes":"മാറ്റങ്ങൾ സേവ് ചെയ്യുക",
+    "Enter your protection PIN to change your UPI ID and account details.":
+      "UPI ID-യും അക്കൗണ്ട് വിവരങ്ങളും മാറ്റാൻ നിങ്ങളുടെ സംരക്ഷണ PIN നൽകുക.",
+    "Enter your account password to change your UPI ID and account details. This also updates your synced details.":
+      "UPI ID-യും അക്കൗണ്ട് വിവരങ്ങളും മാറ്റാൻ അക്കൗണ്ട് പാസ്‌വേഡ് നൽകുക. സിങ്ക് ചെയ്ത വിവരങ്ങളും മാറും.",
+    "Enter your protection PIN to start a new challenge. This clears your marked boxes and streak.":
+      "പുതിയ ചലഞ്ച് തുടങ്ങാൻ സംരക്ഷണ PIN നൽകുക. അടയാളപ്പെടുത്തിയ ബോക്സുകളും സ്ട്രീക്കും മായും.",
+    "Enter your protection PIN to restore this backup. It replaces your current boxes, UPI ID and settings.":
+      "ഈ ബാക്കപ്പ് പുനഃസ്ഥാപിക്കാൻ സംരക്ഷണ PIN നൽകുക. നിലവിലെ ബോക്സുകളും UPI ID-യും ക്രമീകരണങ്ങളും മാറും.",
+    "Enter your protection PIN to keep this device's data. Your account copy will be replaced.":
+      "ഈ ഉപകരണത്തിലെ ഡാറ്റ നിലനിർത്താൻ സംരക്ഷണ PIN നൽകുക. അക്കൗണ്ട് കോപ്പി മാറും.",
+    "Enter your protection PIN to use account data. This device's boxes will be replaced.":
+      "അക്കൗണ്ട് ഡാറ്റ ഉപയോഗിക്കാൻ സംരക്ഷണ PIN നൽകുക. ഈ ഉപകരണത്തിലെ ബോക്സുകൾ മാറും.",
+    "Enter your protection PIN to log out. Your boxes stay on this device as a guest.":
+      "ലോഗ് ഔട്ട് ചെയ്യാൻ സംരക്ഷണ PIN നൽകുക. ബോക്സുകൾ ഗസ്റ്റായി ഈ ഉപകരണത്തിൽ നിൽക്കും.",
+    "Delete account?":"അക്കൗണ്ട് ഇല്ലാതാക്കണോ?",
+    "Delete account":"അക്കൗണ്ട് ഇല്ലാതാക്കുക",
+    "Enter your account password to delete your account and synced data for good. Boxes on this device stay as a guest.":
+      "അക്കൗണ്ടും സിങ്ക് ചെയ്ത ഡാറ്റയും എന്നെന്നേക്കുമായി ഇല്ലാതാക്കാൻ അക്കൗണ്ട് പാസ്‌വേഡ് നൽകുക. ഈ ഉപകരണത്തിലെ ബോക്സുകൾ ഗസ്റ്റായി നിൽക്കും.",
+    "Could not delete account — check your connection and try again.":
+      "അക്കൗണ്ട് ഇല്ലാതാക്കാനായില്ല — കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+    "Coin sound":"കോയിൻ ശബ്ദം",
+    "A short metallic sound when the coin flips. Turn it off here, or use your phone's silent mode.":
+      "കോയിൻ ഫ്ലിപ്പ് ചെയ്യുമ്പോൾ ചെറിയ ലോഹശബ്ദം. ഇവിടെ ഓഫാക്കുക, അല്ലെങ്കിൽ ഫോണിന്റെ സൈലന്റ് മോഡ് ഉപയോഗിക്കുക.",
+    "Coin sound on":"കോയിൻ ശബ്ദം ഓണാണ്",
+    "Coin sound off":"കോയിൻ ശബ്ദം ഓഫാണ്",
     "Selected":"തിരഞ്ഞെടുത്തു","Mark saved":"സേവ് ചെയ്തതായി അടയാളപ്പെടുത്തുക","Undo":"പഴയപടിയാക്കുക",
     "Selected — tap Pay to get your QR":"തിരഞ്ഞെടുത്തു — QR ലഭിക്കാൻ അടയ്ക്കുക തൊടുക",
     "Pay via UPI":"UPI വഴി അടയ്ക്കുക","Scan to pay":"സ്കാൻ ചെയ്ത് അടയ്ക്കുക",
@@ -10263,6 +10963,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      "$1 $2 · നേരത്തെ നന്നായി സേവ് ചെയ്തു — കോയിൻ ചെറുത് തന്നെ, ₹$3 നും ₹$4 നും ഇടയിൽ തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും."],
     [/^(\d+) (\w+) · picking between ₹([\d,]+) and ₹([\d,]+)…$/,
      "$1 $2 · ₹$3 നും ₹$4 നും ഇടയിൽ തിരഞ്ഞെടുക്കുന്നു…"],
+    [/^That dot is picked above\. Pay below — or flip again for between ₹([\d,]+) and ₹([\d,]+)\.$/,
+     "ആ ഡോട്ട് മുകളിൽ തിരഞ്ഞെടുത്തു. താഴെ Pay ചെയ്യൂ — അല്ലെങ്കിൽ ₹$1 നും ₹$2 നും ഇടയിലുള്ളതിന് വീണ്ടും ഫ്ലിപ്പ് ചെയ്യൂ."],
+    [/^That dot is picked above\. Pay below — or flip again for ₹([\d,]+)\.$/,
+     "ആ ഡോട്ട് മുകളിൽ തിരഞ്ഞെടുത്തു. താഴെ Pay ചെയ്യൂ — അല്ലെങ്കിൽ ₹$1-ന് വീണ്ടും ഫ്ലിപ്പ് ചെയ്യൂ."],
+    [/^(\d+) (\w+) · flip again — coin picks between ₹([\d,]+) and ₹([\d,]+)\. Pay shows below\.$/,
+     "$1 $2 · വീണ്ടും ഫ്ലിപ്പ് ചെയ്യൂ — കോയിൻ ₹$3 നും ₹$4 നും ഇടയിൽ തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും."],
+    [/^(\d+) (\w+) · flip again — coin picks ₹([\d,]+)\. Pay shows below\.$/,
+     "$1 $2 · വീണ്ടും ഫ്ലിപ്പ് ചെയ്യൂ — കോയിൻ ₹$3 തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും."],
     [/^Auto follows your device — currently (dark|light)\.$/,
      function(m, w){ return "ഓട്ടോ ഉപകരണം അനുസരിക്കുന്നു — ഇപ്പോൾ " + (w === "dark" ? "ഇരുണ്ടത്" : "വെളിച്ചം") + "."; }],
     [/^Reminder on for (.+)\. It works best while Chillarakudukka is open or added to your Home Screen\.$/,
@@ -10630,6 +11338,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     };
   }
   function applyRestore(data, silent){
+    resetCoinFlips();
     state.upi = data.upi;
     state.name = data.name;
     state.goal = data.goal || "";
@@ -10678,7 +11387,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!silent) toast("Backup restored ✓");
   }
   $("restoreBtn").addEventListener("click", function(){
-    if (pendingRestore){ applyRestore(pendingRestore); return; }
+    if (pendingRestore){
+      /* Restoring replaces boxes, UPI ID and settings — PIN first. */
+      var data = pendingRestore;
+      requirePin("Enter your PIN",
+        "Enter your protection PIN to restore this backup. " +
+          "It replaces your current boxes, UPI ID and settings.",
+        "Restore backup", true).then(function(ok){
+          if (ok && pendingRestore === data) applyRestore(data);
+        });
+      return;
+    }
     $("restoreFile").click();
   });
   $("restoreFile").addEventListener("change", function(e){
@@ -10752,9 +11471,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     mailConfigured: null, /* null = unknown yet */
     resetToken: "",
     timer: null,
-    pendingRemote: null,  /* { data, version } awaiting a choice */
-    deleteArmed: false,
-    deleteTimer: null
+    pendingRemote: null   /* { data, version } awaiting a choice */
   };
   (function captureResetToken(){
     var token = "";
@@ -10831,6 +11548,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       setSyncStatus("Guest mode — data stays on this device", "");
     }
     applyMailUI();
+    if (typeof updateProtectUI === "function") updateProtectUI();
   }
   function syncApi(path, opts){
     opts = opts || {};
@@ -11027,19 +11745,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   $("syncKeepLocalBtn").addEventListener("click", function(){
     if (!sync.pendingRemote) return;
-    sync.version = sync.pendingRemote.version;
-    clearSyncConflict();
-    sync.dirty = true; pushSync();
+    requirePin("Enter your PIN",
+      "Enter your protection PIN to keep this device's data. " +
+        "Your account copy will be replaced.",
+      "Keep this device", true).then(function(ok){
+        if (!ok || !sync.pendingRemote) return;
+        sync.version = sync.pendingRemote.version;
+        clearSyncConflict();
+        sync.dirty = true; pushSync();
+      });
   });
   $("syncUseRemoteBtn").addEventListener("click", function(){
     if (!sync.pendingRemote) return;
-    var remote = sync.pendingRemote.data;
-    sync.version = sync.pendingRemote.version;
-    clearSyncConflict();
-    applySyncedData(remote);
-    sync.lastSync = new Date().toISOString();
-    sync.dirty = false; syncMetaSave(); syncedStatus();
-    toast("Account data loaded ✓");
+    requirePin("Enter your PIN",
+      "Enter your protection PIN to use account data. " +
+        "This device's boxes will be replaced.",
+      "Use account data", true).then(function(ok){
+        if (!ok || !sync.pendingRemote) return;
+        var remote = sync.pendingRemote.data;
+        sync.version = sync.pendingRemote.version;
+        clearSyncConflict();
+        applySyncedData(remote);
+        sync.lastSync = new Date().toISOString();
+        sync.dirty = false; syncMetaSave(); syncedStatus();
+        toast("Account data loaded ✓");
+      });
   });
   document.querySelectorAll("#syncModeSeg button").forEach(function(b){
     b.addEventListener("click", function(){
@@ -11227,39 +11957,41 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (sync.dirty) pushSync(); else pullSync();
   });
   $("syncLogoutBtn").addEventListener("click", function(){
-    syncApi("auth/logout", { method: "POST", body: {} })
-      .catch(function(){})
-      .then(function(){
-        sync.user = null; sync.version = 0; sync.dirty = false;
-        $("syncWelcomeNote").hidden = true;
-        clearSyncConflict(); syncMetaSave(); updateSyncUI();
-        toast("Logged out — guest mode, boxes stay on this device");
+    requirePin("Enter your PIN",
+      "Enter your protection PIN to log out. " +
+        "Your boxes stay on this device as a guest.",
+      "Log out").then(function(ok){
+        if (!ok) return;
+        syncApi("auth/logout", { method: "POST", body: {} })
+          .catch(function(){})
+          .then(function(){
+            sync.user = null; sync.version = 0; sync.dirty = false;
+            $("syncWelcomeNote").hidden = true;
+            clearSyncConflict(); syncMetaSave(); updateSyncUI();
+            toast("Logged out — guest mode, boxes stay on this device");
+          });
       });
   });
+  /* Delete account & synced data always asks for the account
+     password first (checked with the same login call as reset),
+     and only reports deletion when the server confirms it. */
   $("syncDeleteBtn").addEventListener("click", function(){
-    var btn = $("syncDeleteBtn");
-    if (!sync.deleteArmed){
-      sync.deleteArmed = true;
-      btn.textContent = "Tap again to delete account";
-      if (typeof applyLang === "function") applyLang();
-      clearTimeout(sync.deleteTimer);
-      sync.deleteTimer = setTimeout(function(){
-        sync.deleteArmed = false;
-        btn.textContent = "Delete account & synced data";
-        if (typeof applyLang === "function") applyLang();
-      }, 5000);
-      return;
-    }
-    clearTimeout(sync.deleteTimer);
-    sync.deleteArmed = false;
-    btn.textContent = "Delete account & synced data";
-    syncApi("auth/account", { method: "DELETE" })
-      .catch(function(){})
-      .then(function(){
-        sync.user = null; sync.version = 0; sync.dirty = false;
-        $("syncWelcomeNote").hidden = true;
-        clearSyncConflict(); syncMetaSave(); updateSyncUI();
-        toast("Account deleted — guest mode, boxes stay on this device");
+    protectGate({ mode: "password", title: "Delete account?",
+      desc: "Enter your account password to delete your account and " +
+        "synced data for good. Boxes on this device stay as a guest.",
+      confirm: "Delete account", danger: true }).then(function(ok){
+        if (!ok) return;
+        syncApi("auth/account", { method: "DELETE" })
+          .then(function(){
+            sync.user = null; sync.version = 0; sync.dirty = false;
+            $("syncWelcomeNote").hidden = true;
+            clearSyncConflict(); syncMetaSave(); updateSyncUI();
+            toast("Account deleted — guest mode, boxes stay on this device");
+          })
+          .catch(function(){
+            toast("Could not delete account — check your connection " +
+              "and try again.");
+          });
       });
   });
   window.addEventListener("online", function(){
