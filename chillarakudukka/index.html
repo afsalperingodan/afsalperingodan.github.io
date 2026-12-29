@@ -4478,6 +4478,280 @@ window.KUDUKA_IMAGES = {
     html:not(.is-phone) #page-dashboard .cards{gap:18px}
     html:not(.is-phone) #page-sheet .box{height:48px;min-height:48px}
   }
+  /* ===== Flip the coin: centre button + dot dance (2026-12-29) =====
+     The coin speaks the app's own language — flat ink, red and
+     grey, no gold, no gradients, no shine — with a standard coin
+     face: a solid rim ring, the amount alone in the app's standard
+     font (no currency symbol inside the coin, so BHD/AED/… amounts
+     fit the same way), and a plain ring-and-dot emblem when idle. On mobile/tablet the bottom
+     capsule gains a raised red coin in the centre slot
+     (Dashboard, Sheet, coin, Pay, Settings): one tap flips it,
+     a coin flies up to the sheet, the dots ripple, a highlight
+     hops between the boxes the date allows and lands on one,
+     and Pay shows below. The Save today coin is the same coin,
+     bigger. The date still decides the range: days 1-10 bigger
+     boxes, 11-21 normal, 22-month-end smallest. */
+  .coin-stage{position:relative;display:flex;align-items:center;gap:18px;margin-top:22px}
+  .coin-btn{position:relative;flex:0 0 auto;width:92px;height:92px;border-radius:50%;padding:0;
+    perspective:700px;-webkit-tap-highlight-color:transparent}
+  /* dotted ring slowly turning around the coin, like the sheet dots */
+  .coin-btn::before{content:"";position:absolute;inset:-9px;border-radius:50%;
+    border:2.5px dotted rgba(17,17,16,.32);
+    border-color:color-mix(in srgb,var(--ink) 34%,transparent);
+    animation:coinRing 30s linear infinite}
+  .coin-btn.is-flipping::before{border-color:var(--red);
+    animation:coinRing .8s linear infinite}
+  @keyframes coinRing{to{transform:rotate(360deg)}}
+  /* soft shadow under the coin; shrinks while it is in the air */
+  .coin-btn::after{content:"";position:absolute;left:14%;right:14%;bottom:-11px;height:11px;
+    border-radius:50%;background:radial-gradient(ellipse at center,rgba(17,17,16,.22),transparent 68%);
+    filter:blur(2px)}
+  .coin-btn.is-flipping::after{animation:coinShadow 1.5s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes coinShadow{
+    0%,100%{transform:scale(1);opacity:1}
+    35%{transform:scale(.52);opacity:.4}
+    70%{transform:scale(.78);opacity:.65}
+  }
+  .coin{position:relative;z-index:1;display:block;width:100%;height:100%;
+    transform-style:preserve-3d;animation:coinBob 3.4s ease-in-out infinite}
+  @keyframes coinBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+  .coin-face{position:absolute;inset:0;border-radius:50%;display:flex;
+    align-items:center;justify-content:center;text-align:center;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    font-weight:800;background:var(--ink);color:var(--white);
+    box-shadow:inset 0 0 0 3px rgba(255,255,255,.16),
+      0 12px 24px rgba(17,17,16,.22)}
+  /* solid rim ring printed on the face, like a standard coin */
+  .coin-face::before{content:"";position:absolute;inset:7px;border-radius:50%;
+    border:1.5px solid currentColor;opacity:.45;pointer-events:none}
+  /* idle emblem: plain ring with a centre dot — no currency symbol */
+  .coin-front:not(.has-amt)::after{content:"";width:32%;height:32%;
+    border:2.5px solid currentColor;border-radius:50%;opacity:.92;
+    background:radial-gradient(circle,currentColor 0 17%,transparent 18%)}
+  .coin-front.has-amt,.coin-back.has-amt{
+    font-family:inherit;font-weight:700;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 6px}
+  .coin-front.has-amt{font-size:23px}
+  .coin-back{transform:rotateY(180deg);font-size:30px;
+    background:var(--red);color:#fff;
+    box-shadow:0 12px 24px rgba(230,59,18,.3)}
+  .coin-back.has-amt{font-size:22px}
+  .coin-btn:active .coin{animation:none;transform:scale(.95)}
+  .coin-btn:focus-visible{outline:2px solid var(--red);outline-offset:12px}
+  .coin-btn[disabled]{opacity:.45;cursor:default}
+  .coin.flipping{animation:coinFlip 1.5s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes coinFlip{
+    0%{transform:translateY(0) rotateY(0) scale(1)}
+    30%{transform:translateY(-38px) rotateY(540deg) scale(1.07)}
+    55%{transform:translateY(-20px) rotateY(1080deg) scale(1.03)}
+    78%{transform:translateY(2px) rotateY(1620deg) scale(.96,.9)}
+    90%{transform:translateY(-6px) rotateY(1740deg) scale(1.02)}
+    100%{transform:translateY(0) rotateY(1800deg) scale(1)}
+  }
+  .coin-copy{min-width:0}
+  .coin-title{font-size:22px;font-weight:700;line-height:1.15;color:var(--ink)}
+  .coin-hint{color:var(--muted);font-size:14.5px;line-height:1.45;margin-top:5px}
+  /* date decides the range: three stretches of the month, today lit.
+     The little dot on each card is sized + coloured by the stretch:
+     big red early, ink mid-month, small grey at month-end. */
+  .date-row{display:grid;grid-template-columns:10fr 11fr 10fr;gap:8px;margin-top:20px}
+  .date-card{position:relative;border:1.5px solid var(--line);background:var(--white);
+    border-radius:18px;padding:9px 5px 8px;text-align:center;color:var(--muted)}
+  .date-card b{display:block;font-size:13.5px;font-weight:700;line-height:1.25;color:var(--ink)}
+  .date-card .d-amt{display:block;font-size:12.5px;line-height:1.3;white-space:nowrap}
+  .date-card .d-coin{position:absolute;top:-7px;right:-6px;border-radius:50%;
+    box-shadow:0 0 0 3px var(--white)}
+  .date-card[data-date-phase="early"] .d-coin{width:26px;height:26px;background:var(--red)}
+  .date-card[data-date-phase="mid"] .d-coin{width:19px;height:19px;background:var(--ink)}
+  .date-card[data-date-phase="tough"] .d-coin{width:13px;height:13px;top:-4px;right:-3px;
+    background:#cfcfcb}
+  html[data-theme="dark"] .date-card[data-date-phase="tough"] .d-coin{background:#55554f}
+  .date-card .d-tag{display:none;position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+    background:var(--white);color:var(--red-dark);border:1.5px solid rgba(240,74,35,.4);
+    font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    padding:1.5px 8px;border-radius:999px;line-height:1.3;white-space:nowrap}
+  .date-card.today{border-color:transparent;color:rgba(255,255,255,.92);
+    background:var(--red);box-shadow:0 9px 20px rgba(230,59,18,.28)}
+  .date-card.today b{color:#fff}
+  .date-card.today .d-tag{display:block}
+  @media(min-width:900px){
+    html:not(.is-phone) #page-dashboard .coin-stage{margin-top:auto;padding-top:18px}
+    html:not(.is-phone) #page-dashboard .coin-btn{width:80px;height:80px}
+    html:not(.is-phone) #page-dashboard .coin-front.has-amt{font-size:21px}
+    html:not(.is-phone) #page-dashboard .coin-back.has-amt{font-size:20px}
+    html:not(.is-phone) #page-dashboard .date-row{margin-top:17px}
+    html:not(.is-phone) #page-dashboard .card-save:has(.save-selected:not([hidden])) .coin-stage{margin-top:16px;padding-top:0}
+    html:not(.is-phone) #page-dashboard .save-selected{margin-top:16px}
+  }
+  @media(min-width:900px) and (max-height:720px){
+    html:not(.is-phone) #page-dashboard .coin-btn{width:68px;height:68px}
+    html:not(.is-phone) #page-dashboard .coin-title{font-size:19px}
+    html:not(.is-phone) #page-dashboard .date-card{padding:7px 4px 6px}
+  }
+  @media(max-width:899px){
+    .coin-stage{margin-top:16px;gap:15px}
+    .coin-btn{width:76px;height:76px}
+    .coin-front.has-amt{font-size:20px}
+    .coin-back.has-amt{font-size:19px}
+    .coin-title{font-size:20px}
+    .date-row{margin-top:17px}
+  }
+  html.is-phone .coin-stage{margin-top:13px;gap:13px}
+  html.is-phone .coin-btn{width:68px;height:68px}
+  html.is-phone .coin-front.has-amt{font-size:18px}
+  html.is-phone .coin-back{font-size:24px}
+  html.is-phone .coin-back.has-amt{font-size:17px}
+  html.is-phone .coin-title{font-size:18px}
+  html.is-phone .coin-hint{font-size:13px;margin-top:3px}
+  html.is-phone .date-row{margin-top:15px;gap:7px}
+  html.is-phone .date-card{border-radius:15px;padding:8px 3px 7px}
+  html.is-phone .date-card b{font-size:12.5px}
+  html.is-phone .date-card .d-amt{font-size:11px}
+
+  /* ===== Bottom capsule: five slots, coin in the centre =====
+     Dashboard, Sheet, [coin], Pay, Settings. The coin is a raised
+     red disc sitting in a notch of page colour, so it reads as
+     the one action button among the four page icons. The grey
+     oval keeps its exact slot size and slides as before — Pay is
+     now the 4th slot, Settings the 5th. */
+  #bottomBar,html.is-phone #bottomBar{
+    grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+    width:min(384px,calc(100% - 32px)) !important}
+  #bottomBar::before{width:calc((100% - 18px)/5) !important}
+  #bottomBar:has(>button:nth-child(2).active)::before{
+    transform:translateX(calc(100% + 2px))}
+  #bottomBar:has(>button:nth-child(4).active)::before{
+    transform:translateX(calc(300% + 6px))}
+  #bottomBar:has(>button:nth-child(5).active)::before{
+    transform:translateX(calc(400% + 8px))}
+  @media(min-width:700px) and (max-width:899px){
+    html:not(.is-phone) #bottomBar::before{
+      width:calc((100% - 20px)/5) !important}
+  }
+  #bottomBar button.nav-coin,html.is-phone #bottomBar button.nav-coin{
+    overflow:visible !important;background:transparent !important}
+  .nav-coin-disc{position:relative;display:block;width:52px;height:52px;flex:0 0 52px;
+    transform-style:preserve-3d;perspective:600px;
+    animation:navCoinBob 3.4s ease-in-out infinite}
+  @keyframes navCoinBob{
+    0%,100%{transform:translateY(-13px)}
+    50%{transform:translateY(-16px)}}
+  .nav-coin-face{position:absolute;inset:0;border-radius:50%;display:flex;
+    align-items:center;justify-content:center;text-align:center;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    font-size:21px;font-weight:800;background:var(--red);color:#fff;
+    box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.18),
+      0 0 0 4px var(--bg),0 10px 20px rgba(230,59,18,.35)}
+  .nav-coin-face::before{content:"";position:absolute;inset:5px;border-radius:50%;
+    border:1.5px solid currentColor;opacity:.45;pointer-events:none}
+  .nav-coin-front:not(.has-amt)::after{content:"";width:34%;height:34%;
+    border:2px solid currentColor;border-radius:50%;opacity:.92;
+    background:radial-gradient(circle,currentColor 0 17%,transparent 18%)}
+  .nav-coin-back{transform:rotateY(180deg);background:var(--ink);color:var(--white);
+    box-shadow:0 0 0 4px var(--bg),0 10px 20px rgba(17,17,16,.28)}
+  .nav-coin-front.has-amt{font-size:14.5px;font-weight:700;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 3px}
+  #bottomBar button.nav-coin:active .nav-coin-disc{animation:none;
+    transform:translateY(-11px) scale(.94)}
+  #bottomBar button.nav-coin:focus-visible{outline:2px solid var(--red);
+    outline-offset:-2px}
+  #bottomBar button.nav-coin[disabled]{opacity:.45;cursor:default}
+  #bottomBar button.nav-coin[disabled] .nav-coin-disc{animation:none;
+    transform:translateY(-13px)}
+  .nav-coin-disc.flipping{animation:navCoinFlip 1.5s cubic-bezier(.2,.7,.3,1) both}
+  @keyframes navCoinFlip{
+    0%{transform:translateY(-13px) rotateY(0) scale(1)}
+    30%{transform:translateY(-38px) rotateY(540deg) scale(1.09)}
+    55%{transform:translateY(-26px) rotateY(1080deg) scale(1.04)}
+    78%{transform:translateY(-9px) rotateY(1620deg) scale(.95,.9)}
+    90%{transform:translateY(-17px) rotateY(1740deg) scale(1.02)}
+    100%{transform:translateY(-13px) rotateY(1800deg) scale(1)}
+  }
+  @media(min-width:700px) and (max-width:899px){
+    html:not(.is-phone) .nav-coin-disc{width:54px;height:54px;flex-basis:54px}
+  }
+
+  /* ===== The dot dance =====
+     A ripple rolls across every dot, then a red highlight hops
+     between the boxes in today's range — fast, then slower and
+     slower — and lands on the picked dot, which pops black. */
+  #page-dashboard .card-sheet .dots .dot-wave{
+    animation:dotWave .55s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes dotWave{
+    0%{transform:scale(1)}
+    40%{transform:scale(1.3)}
+    100%{transform:scale(1)}}
+  #page-dashboard .card-sheet .dots button.dot.hop{
+    background:var(--red);transform:scale(1.55);z-index:2;
+    box-shadow:0 0 0 3px var(--white),0 0 0 5px var(--red);
+    transition:transform .12s cubic-bezier(.34,1.56,.64,1),
+      background-color .1s ease,box-shadow .12s ease}
+  #page-dashboard .card-sheet .dots button.dot.dot-pop{
+    animation:dotPop .6s cubic-bezier(.34,1.56,.64,1) both}
+  @keyframes dotPop{
+    0%{transform:scale(1.38);background:var(--red);
+      box-shadow:0 0 0 3px var(--white),0 0 0 6px var(--red)}
+    45%{transform:scale(2);background:var(--red);
+      box-shadow:0 0 0 3px var(--white),0 0 0 8px rgba(230,59,18,.35)}
+    100%{transform:scale(1.38);background:var(--ink);
+      box-shadow:0 0 0 0 transparent}}
+  /* the coin that flies from the button to the picked dot */
+  .fly-coin{position:fixed;z-index:65;width:46px;height:46px;
+    margin:-23px 0 0 -23px;pointer-events:none;
+    transform-style:preserve-3d;will-change:transform}
+  .fly-face{position:absolute;inset:0;border-radius:50%;display:flex;
+    align-items:center;justify-content:center;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    font-size:19px;font-weight:800;background:var(--red);color:#fff;
+    box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.18),
+      0 12px 24px rgba(230,59,18,.35)}
+  .fly-face::before{content:"";position:absolute;inset:5px;border-radius:50%;
+    border:1.5px solid currentColor;opacity:.45;pointer-events:none}
+  .fly-front::after{content:"";width:34%;height:34%;
+    border:2px solid currentColor;border-radius:50%;opacity:.92;
+    background:radial-gradient(circle,currentColor 0 17%,transparent 18%)}
+  .fly-back{transform:rotateY(180deg);background:var(--ink);color:var(--white);
+    box-shadow:0 12px 24px rgba(17,17,16,.3)}
+  /* landing burst: plain sheet dots in red, ink and grey */
+  .coin-particle{position:fixed;z-index:65;pointer-events:none;border-radius:50%;
+    width:var(--s,10px);height:var(--s,10px);background:var(--red);
+    animation:coinBurst .8s cubic-bezier(.15,.75,.35,1) both}
+  .coin-particle.p-ink{background:var(--ink)}
+  .coin-particle.p-grey{background:#cfcfcb}
+  html[data-theme="dark"] .coin-particle.p-grey{background:#55554f}
+  @keyframes coinBurst{
+    0%{transform:translate(-50%,-50%) scale(.4);opacity:1}
+    70%{opacity:1}
+    100%{transform:translate(calc(-50% + var(--x,0px)),calc(-50% + var(--y,0px)))
+      scale(1);opacity:0}
+  }
+  .coin-pulse{position:fixed;z-index:64;pointer-events:none;border-radius:50%;
+    border:2.5px solid var(--red);animation:coinPulse .65s ease-out both}
+  @keyframes coinPulse{
+    0%{transform:translate(-50%,-50%) scale(.6);opacity:.95}
+    100%{transform:translate(-50%,-50%) scale(2.4);opacity:0}
+  }
+  /* guide diagram: the centre coin in the mini capsule */
+  .gd-nav .gd-coin{position:relative;flex:0 0 auto;width:34px;height:34px;
+    border-radius:50%;background:var(--red);color:#fff;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),
+      0 0 0 3px var(--white),0 6px 14px rgba(230,59,18,.3);
+    transform:translateY(-7px)}
+  .gd-nav .gd-coin::before{content:"";position:absolute;inset:4px;
+    border-radius:50%;border:1.5px solid currentColor;opacity:.45}
+  .gd-nav .gd-coin::after{content:"";width:34%;height:34%;
+    border:2px solid currentColor;border-radius:50%;opacity:.92;
+    background:radial-gradient(circle,currentColor 0 17%,transparent 18%)}
+  @media(prefers-reduced-motion:reduce){
+    .coin,.coin.flipping,.coin-btn::before,.coin-btn.is-flipping::after,
+    .nav-coin-disc,.nav-coin-disc.flipping,
+    #page-dashboard .card-sheet .dots .dot-wave,
+    #page-dashboard .card-sheet .dots button.dot.dot-pop,
+    .coin-particle,.coin-pulse{animation:none}
+    .nav-coin-disc{transform:translateY(-13px)}
+    .coin-btn:active .coin{transform:none}
+  }
+
 </style>
 </head>
 <body>
@@ -4581,11 +4855,20 @@ window.KUDUKA_IMAGES = {
           <div class="label">Save today</div>
           <p class="save-sub" id="saveSub">Any box, any order — small on tight days, big on good days.</p>
           <button class="suggest-btn" id="suggestBtn" type="button" hidden></button>
-          <form class="save-form" id="saveTodayForm">
-            <label class="save-input"><span>₹</span><input id="saveAmtInput" type="number" inputmode="numeric" min="20" max="2000" step="20" placeholder="500" aria-label="Amount you want to save" /></label>
-            <button class="find-btn" type="submit">Find my box <span class="find-arrow" aria-hidden="true">→</span></button>
-          </form>
-          <button class="surprise-btn" id="surpriseBtn" type="button">Surprise me — pick a random box</button>
+          <div class="coin-stage">
+            <button class="coin-btn" id="coinBtn" type="button" aria-label="Flip the coin to pick today's box">
+              <span class="coin" id="coin" aria-hidden="true"><span class="coin-face coin-front" id="coinFront"></span><span class="coin-face coin-back" id="coinBack">?</span></span>
+            </button>
+            <div class="coin-copy">
+              <div class="coin-title" id="coinTitle">Flip the coin</div>
+              <div class="coin-hint" id="coinHint">One tap picks today's box in the dots. Pay shows below.</div>
+            </div>
+          </div>
+          <div class="date-row" role="group" aria-label="The date decides the coin range">
+            <div class="date-card" data-date-phase="early"><span class="d-tag">Today</span><span class="d-coin" aria-hidden="true"></span><b class="d-dates">1–10</b><span class="d-amt">₹600–2,000</span></div>
+            <div class="date-card" data-date-phase="mid"><span class="d-tag">Today</span><span class="d-coin" aria-hidden="true"></span><b class="d-dates">11–21</b><span class="d-amt">₹20–600</span></div>
+            <div class="date-card" data-date-phase="tough"><span class="d-tag">Today</span><span class="d-coin" aria-hidden="true"></span><b class="d-dates">22–31</b><span class="d-amt">₹20–100</span></div>
+          </div>
           <div class="save-selected" id="dashSelected" hidden>
             <div>
               <div class="label">Your box</div>
@@ -5310,12 +5593,23 @@ window.KUDUKA_IMAGES = {
             <div class="guide-row"><div class="k">Kuduka suggests</div>
               <div class="v">One tap picks a box that fits the day of the month — bigger in
                 salary week, smallest at month-end.</div></div>
-            <div class="guide-row"><div class="k">Find my box</div>
-              <div class="v">Type the amount you can save today and it finds the closest
-                remaining box.</div></div>
-            <div class="guide-row"><div class="k">Surprise me</div>
-              <div class="v">Picks a random remaining box — but always inside today's
-                salary-cycle range, so a huge box never lands on a tough day.</div></div>
+            <div class="guide-row"><div class="k">Flip the coin</div>
+              <div class="v">Tap the red coin in the middle of the bottom
+                buttons (or the coin in <b>Save today</b>) and it plays for
+                you — the coin flies up to the sheet, the dots ripple, a
+                highlight hops between the boxes and lands on one. That dot
+                turns black and <b>Pay</b> shows below. Tap again to flip
+                again. There is no amount to type — every pick is a real box
+                on your sheet.</div></div>
+            <div class="guide-row"><div class="k">Dates decide the range</div>
+              <div class="v">No Small / Medium / Big to choose — the date does
+                it. The three cards under the coin show each stretch of the
+                month and the amounts the coin picks between: <b>days 1–10</b>
+                (salary week) bigger boxes, <b>days 11–21</b> normal boxes,
+                <b>day 22 to month-end</b> only the smallest boxes, so a huge
+                box never lands on a tough day. Today's stretch is lit up.
+                If you already saved well in the first 10 days, the coin keeps
+                it small for the rest of the month.</div></div>
           </div>
           <p style="margin-top:18px">Changed your mind after marking a box? Tap the done
             box on the sheet and choose <b>Undo</b>. Paid but forgot to mark it? Select
@@ -5515,12 +5809,12 @@ window.KUDUKA_IMAGES = {
               </div>
               <div class="gd-card gd-save"><div class="label">Save today</div>
                 <p>Any box, any order — small on tight days, big on good days.</p>
-                <div class="gd-btn"><span>Find my box →</span></div>
+                <div class="gd-btn"><span>Flip the coin</span></div>
               </div>
             </div>
-            <div class="gd-nav"><span class="on">Dashboard</span><span>Sheet</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill-opacity=".12" stroke-width="1.85" d="M13.4 3.2 10.6 3.8A7.9 8.5 0 1 0 10.6 20.8L13.4 20.2A7.9 8.5 0 1 1 13.4 3.2Z"/><path stroke-width="1.25" opacity=".85" d="M5.15 6.6 7.15 6M3.85 8.9 5.9 8.3M3.15 11.4 5.15 10.9M3.35 13.9 5.3 13.4M4.05 16.3 6.05 15.7M5.6 18.5 7.6 17.9"/><ellipse cx="13.4" cy="11.7" rx="7.9" ry="8.5" stroke-width="1.85"/><path stroke-width="1.7" d="M10.6 8.2h5.6M10.6 10.4h5.6M11.2 8.2c2.6 0 4.2 1 4.2 2.5 0 1.8-2 2.7-4.4 2.7h-.4l4.6 3.4"/></svg>Pay</span><span>Settings</span></div>
+            <div class="gd-nav"><span class="on">Dashboard</span><span>Sheet</span><span class="gd-coin" aria-hidden="true"></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill-opacity=".12" stroke-width="1.85" d="M13.4 3.2 10.6 3.8A7.9 8.5 0 1 0 10.6 20.8L13.4 20.2A7.9 8.5 0 1 1 13.4 3.2Z"/><path stroke-width="1.25" opacity=".85" d="M5.15 6.6 7.15 6M3.85 8.9 5.9 8.3M3.15 11.4 5.15 10.9M3.35 13.9 5.3 13.4M4.05 16.3 6.05 15.7M5.6 18.5 7.6 17.9"/><ellipse cx="13.4" cy="11.7" rx="7.9" ry="8.5" stroke-width="1.85"/><path stroke-width="1.7" d="M10.6 8.2h5.6M10.6 10.4h5.6M11.2 8.2c2.6 0 4.2 1 4.2 2.5 0 1.8-2 2.7-4.4 2.7h-.4l4.6 3.4"/></svg>Pay</span><span>Settings</span></div>
             <div class="gd-cap">The dashboard — your total, streak, sheet and Save today,
-              with Dashboard, Sheet, Pay and Settings below.</div>
+              with Dashboard, Sheet, the coin, Pay and Settings below.</div>
           </div>
           <div class="guide-rows">
             <div class="guide-row"><div class="k">Dashboard</div>
@@ -5535,7 +5829,7 @@ window.KUDUKA_IMAGES = {
                 <b>All / Remaining / Done</b>, then Pay, Mark saved, or Undo from the bar
                 that appears.</div></div>
             <div class="guide-row"><div class="k">Pay</div>
-              <div class="v">The <b>coin</b> button. The page holds the selected box, who
+              <div class="v">The <b>₹</b> button beside the centre coin. The page holds the selected box, who
                 it pays to, the QR to save and scan, Copy UPI ID, and
                 “I've paid — mark as saved.”</div></div>
             <div class="guide-row"><div class="k">Settings</div>
@@ -5556,11 +5850,12 @@ window.KUDUKA_IMAGES = {
           <h2>Buttons and swiping</h2>
           <div class="guide-rows">
             <div class="guide-row"><div class="k">Bottom buttons</div>
-              <div class="v">Four icons, always in the same order:
-                <b>Dashboard</b> (dots), <b>Sheet</b> (four squares),
-                <b>Pay</b> (the ₹ coin) and <b>Settings</b> (gear).
-                On a phone they show as icons only; on a computer the
-                page you are on also shows its name.</div></div>
+              <div class="v">Always in the same order:
+                <b>Dashboard</b> (dots), <b>Sheet</b> (four squares), the red
+                <b>coin</b> in the centre — tap it and it flips and picks
+                today's box in the dots — then <b>Pay</b> (₹) and
+                <b>Settings</b> (gear). On a phone they show as icons only;
+                on a computer the page you are on also shows its name.</div></div>
             <div class="guide-row"><div class="k">Swipe between pages</div>
               <div class="v">Swipe <b>left</b> for the next page and
                 <b>right</b> for the previous one —
@@ -5884,6 +6179,7 @@ window.KUDUKA_IMAGES = {
 <nav class="bottombar" id="bottomBar" aria-label="Main">
   <button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg><span class="nav-label">Dashboard</span></button>
   <button data-page="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none"/></svg><span class="nav-label">Sheet</span></button>
+  <button type="button" class="nav-coin" id="navCoinBtn" aria-label="Flip the coin to pick today's box"><span class="nav-coin-disc" id="navCoinDisc" aria-hidden="true"><span class="nav-coin-face nav-coin-front" id="navCoinFront"></span><span class="nav-coin-face nav-coin-back">?</span></span></button>
   <button data-page="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="coin-edge" fill-opacity=".12" stroke-width="1.85" d="M13.4 3.2 10.6 3.8A7.9 8.5 0 1 0 10.6 20.8L13.4 20.2A7.9 8.5 0 1 1 13.4 3.2Z"/><path stroke-width="1.25" opacity=".85" d="M5.15 6.6 7.15 6M3.85 8.9 5.9 8.3M3.15 11.4 5.15 10.9M3.35 13.9 5.3 13.4M4.05 16.3 6.05 15.7M5.6 18.5 7.6 17.9"/><ellipse cx="13.4" cy="11.7" rx="7.9" ry="8.5" stroke-width="1.85"/><text class="coin-rupee" x="13.5" y="16.6" text-anchor="middle" font-size="13" font-weight="700">&#8377;</text></svg><span class="nav-label">Pay</span></button>
   <button data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none"/><path fill="none" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="nav-label">Settings</span></button>
 </nav>
@@ -6402,6 +6698,40 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      no pressure, mid-month a moderate one. If a good amount already
      went in during days 1\u201310 this month (\u2265₹2,000 or \u22653 boxes),
      stop suggesting big \u2014 smallest box, relaxed, all month. */
+  /* Coin pool for one stretch of the month, from the boxes still
+     left: salary week (1-10) picks among the bigger boxes,
+     mid-month (11-21) among the normal ones, month-end (22-end)
+     only among the five smallest. Falls back to everything left
+     when that stretch has no boxes of its own. */
+  function phasePool(phase, remaining){
+    if (!remaining.length) return [];
+    if (phase === "tough") return remaining.slice(0, 5);
+    var inRange = phase === "early"
+      ? remaining.filter(function(a){ return a >= 30 * challenge.step; })
+      : remaining.filter(function(a){ return a <= 30 * challenge.step; });
+    return inRange.length ? inRange : remaining;
+  }
+  /* "₹20–100" for a pool (one amount when only one box is in it). */
+  function rangeLabel(pool){
+    if (!pool.length) return "—";
+    var lo = Math.min.apply(null, pool), hi = Math.max.apply(null, pool);
+    return lo === hi ? cur() + fmt(lo) : cur() + fmt(lo) + "–" + fmt(hi);
+  }
+  /* "between ₹20 and ₹100" — how the hint says the coin range. */
+  function coinRangeText(pool){
+    if (!pool.length) return "";
+    var lo = Math.min.apply(null, pool), hi = Math.max.apply(null, pool);
+    return lo === hi ? cur() + fmt(lo)
+      : "between " + cur() + fmt(lo) + " and " + cur() + fmt(hi);
+  }
+  function todayLabel(){
+    return new Date().toLocaleDateString("en-IN",
+      { day: "numeric", month: "short" });
+  }
+  function phaseLabel(phase){
+    return phase === "early" ? "salary week"
+      : phase === "tough" ? "month-end" : "mid-month";
+  }
   function salaryInfo(){
     var now = new Date(), day = now.getDate();
     var phase = day <= 10 ? "early" : (day >= 22 ? "tough" : "mid");
@@ -6423,12 +6753,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       : (goodEarly || phase === "tough") ? remaining[0]
       : phase === "early" ? capped(Math.min(50 * challenge.step, maxBox() / 2))
       : capped(Math.min(25 * challenge.step, maxBox() / 4));
-    var pool = !remaining.length ? []
-      : (goodEarly || phase === "tough") ? remaining.slice(0, 5)
-      : phase === "early" ? (remaining.filter(function(a){ return a >= 30 * challenge.step; }).length
-            ? remaining.filter(function(a){ return a >= 30 * challenge.step; }) : remaining)
-      : (remaining.filter(function(a){ return a <= 30 * challenge.step; }).length
-            ? remaining.filter(function(a){ return a <= 30 * challenge.step; }) : remaining);
+    var pool = goodEarly ? remaining.slice(0, 5)
+      : phasePool(phase, remaining);
     return { day: day, phase: phase, goodEarly: goodEarly,
              earlySum: earlySum, earlyCount: earlyCount,
              suggested: suggested, pool: pool };
@@ -6531,7 +6857,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderActionBar();
     if (typeof applyLang === "function") applyLang();
   }
-  document.querySelectorAll("#sideNav button, #bottomBar button").forEach(function(b){
+  document.querySelectorAll("#sideNav button[data-page], #bottomBar button[data-page]").forEach(function(b){
     b.addEventListener("click", function(){ go(b.getAttribute("data-page")); });
   });
   /* Logo + title (desktop header, mobile header, footer) -> dashboard */
@@ -7985,10 +8311,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("introLede").textContent = challenge.count + " boxes from " + cur() + fmt(challenge.step) + " to " + cur() + fmt(maxBox()) +
       ". Fill them all and you save " + cur() + fmt(TOTAL_GOAL) +
       " — into your own savings account, at your own pace.";
-    var saveInput = $("saveAmtInput");
-    saveInput.min = challenge.step;
-    saveInput.max = maxBox();
-    saveInput.step = challenge.step;
     $("statStreak").textContent = streak;
     $("statBoxes").textContent = boxes;
     $("statPct").textContent = Math.round(total / TOTAL_GOAL * 100);
@@ -8207,7 +8529,58 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ? (sal.day <= 29 ? "Salary-end days (22–29) — the smallest box is enough. No pressure."
                          : "Month-end — the smallest box is enough. No pressure.")
       : "Any box, any order — even " + cur() + fmt(smallest) + " keeps your streak.";
-    $("saveAmtInput").placeholder = sal.suggested ? fmt(sal.suggested) : "500";
+    /* Date cards: the range the coin picks between in each stretch
+       of the month, today lit up. Saved well early = today's card
+       shows the small range the coin really uses. */
+    var remainingBoxes = AMOUNTS.filter(function(a){ return !isDone(a); });
+    var datePools = { early: phasePool("early", remainingBoxes),
+                      mid: phasePool("mid", remainingBoxes),
+                      tough: phasePool("tough", remainingBoxes) };
+    if (sal.goodEarly) datePools[sal.phase] = sal.pool;
+    var nowD = new Date();
+    var daysInMonth = new Date(nowD.getFullYear(), nowD.getMonth() + 1, 0).getDate();
+    document.querySelectorAll("[data-date-phase]").forEach(function(card){
+      var phase = card.getAttribute("data-date-phase");
+      card.classList.toggle("today", phase === sal.phase);
+      card.querySelector(".d-amt").textContent = rangeLabel(datePools[phase]);
+      if (phase === "tough")
+        card.querySelector(".d-dates").textContent = "22–" + daysInMonth;
+      card.setAttribute("aria-label",
+        (phase === "early" ? "Days 1 to 10, salary week"
+          : phase === "mid" ? "Days 11 to 21, mid-month"
+          : "Day 22 to month-end") +
+        " — coin picks " + coinRangeText(datePools[phase]) +
+        (phase === sal.phase ? " (today)" : ""));
+    });
+    /* Coin face mirrors the selected dot; Pay sits below it. */
+    if (!coinFlipping){
+      var coinFront = $("coinFront");
+      coinFront.textContent = hasSel ? fmt(state.selected) : "";
+      coinFront.classList.toggle("has-amt", hasSel);
+      $("coinTitle").textContent = smallest === null ? "Kuduka is full"
+        : hasSel ? "Your box is " + cur() + fmt(state.selected)
+        : "Flip the coin";
+      $("coinHint").textContent = smallest === null
+        ? "Every box is done. Challenge complete."
+        : hasSel ? "That dot is picked above. Pay below — or flip again."
+        : todayLabel() + " · " + (sal.goodEarly
+            ? "saved well early — coin keeps it small, picks "
+            : phaseLabel(sal.phase) + " — coin picks ") +
+          coinRangeText(sal.pool) + ". Pay shows below.";
+      $("coinBtn").disabled = smallest === null;
+      var navCoin = $("navCoinBtn");
+      if (navCoin){
+        navCoin.disabled = smallest === null;
+        navCoin.setAttribute("aria-label", smallest === null
+          ? "Every box is done"
+          : "Flip the coin to pick today's box " + coinRangeText(sal.pool));
+        if (!(Date.now() < navCoinAmtUntil))
+          setNavCoinFace("", false);
+      }
+      $("coinBtn").setAttribute("aria-label", smallest === null
+        ? "Every box is done"
+        : "Flip the coin to pick today's box " + coinRangeText(sal.pool));
+    }
     var suggestBtn = $("suggestBtn");
     suggestBtn.hidden = savedToday || hasSel || !sal.suggested;
     if (sal.suggested)
@@ -8540,7 +8913,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return;
     }
     state.selected = amt;
-    $("saveAmtInput").value = amt;
     persist();
     kuduka.dotSurpriseAmt = amt;   /* surprise holds while selected */
     kudukaFlash("excited",
@@ -8632,40 +9004,246 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("payChangeBtn").addEventListener("click", function(){ go("sheet"); });
 
 
-  /* ---------- save today: find my box / surprise me ---------- */
+  /* ---------- flip the coin: centre button + dot dance ----------
+     No amount text box: a typed amount may not be a remaining
+     box. One tap on the centre coin (or the Save today coin)
+     flips both coins, sends a coin flying up to the sheet, rolls
+     a ripple across the dots, then hops a red highlight between
+     the boxes in today's date range — fast, then slower — and
+     lands on one. That dot pops black and Pay shows below. */
+  var coinFlipping = false;
+  var navCoinAmtUntil = 0;
+  function setNavCoinFace(text, hasAmt){
+    var f = $("navCoinFront");
+    if (!f) return;
+    f.textContent = text;
+    f.classList.toggle("has-amt", !!hasAmt);
+  }
   function selectBox(amt, note){
     state.selected = amt;
-    $("saveAmtInput").value = amt;
     persist(); renderAll();
     toast(note || ("Your box: " + cur() + fmt(amt)));
   }
-  $("saveTodayForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var remaining = AMOUNTS.filter(function(a){ return !isDone(a); });
-    if (!remaining.length){ toast("Every box is done 🎉"); return; }
-    var want = parseFloat($("saveAmtInput").value);
-    if (!want || want <= 0){ toast("Type an amount first"); $("saveAmtInput").focus(); return; }
-    want = roundAmt(want);
-    var best = remaining[0];
-    remaining.forEach(function(a){
-      if (Math.abs(a - want) < Math.abs(best - want) ||
-          (Math.abs(a - want) === Math.abs(best - want) && a > best)) best = a;
+  function dotEl(amt){
+    return document.querySelector('#sheetDots [data-amt="' + amt + '"]');
+  }
+  /* Landing burst at the picked dot: a red pulse ring plus plain
+     sheet dots in red, ink and grey flying out. Decoration only —
+     skipped when the user prefers reduced motion. */
+  function dotBurst(el){
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    if (!r.width) return;
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var pulse = document.createElement("span");
+    pulse.className = "coin-pulse";
+    pulse.style.left = cx + "px"; pulse.style.top = cy + "px";
+    pulse.style.width = Math.max(r.width, 18) + "px";
+    pulse.style.height = Math.max(r.height, 18) + "px";
+    document.body.appendChild(pulse);
+    var bits = [pulse];
+    var tones = ["", " p-ink", " p-grey"];
+    for (var i = 0; i < 14; i++){
+      var bit = document.createElement("span");
+      bit.className = "coin-particle" + tones[i % 3];
+      var angle = (i / 14) * Math.PI * 2 + Math.random() * .5;
+      var dist = 34 + Math.random() * 42;
+      bit.style.left = cx + "px"; bit.style.top = cy + "px";
+      bit.style.setProperty("--x", Math.round(Math.cos(angle) * dist) + "px");
+      bit.style.setProperty("--y", Math.round(Math.sin(angle) * dist - 10) + "px");
+      bit.style.setProperty("--s", (6 + Math.random() * 6) + "px");
+      bit.style.animationDelay = Math.round(Math.random() * 60) + "ms";
+      document.body.appendChild(bit);
+      bits.push(bit);
+    }
+    setTimeout(function(){
+      bits.forEach(function(b){ if (b.parentNode) b.parentNode.removeChild(b); });
+    }, 1050);
+  }
+  /* A coin flies from the tapped button in an arc to the picked
+     dot, spinning as it goes and shrinking onto the dot. */
+  function flyCoin(fromEl, toEl, duration){
+    if (!fromEl || !toEl || !document.body.animate) return;
+    var a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+    if (!a.width || !b.width) return;
+    var fly = document.createElement("span");
+    fly.className = "fly-coin";
+    fly.setAttribute("aria-hidden", "true");
+    fly.innerHTML = '<span class="fly-face fly-front"></span>' +
+                    '<span class="fly-face fly-back">?</span>';
+    fly.style.left = (a.left + a.width / 2) + "px";
+    fly.style.top = (a.top + a.height / 2) + "px";
+    document.body.appendChild(fly);
+    var dx = (b.left + b.width / 2) - (a.left + a.width / 2);
+    var dy = (b.top + b.height / 2) - (a.top + a.height / 2);
+    var mx = dx * .5, my = dy * .5 - Math.max(90, Math.abs(dy) * .35);
+    var endScale = Math.min(.8, Math.max(.32, b.width * 1.7 / 46));
+    function tf(x, y, ry, sc){
+      return "perspective(650px) translate(" + Math.round(x) + "px," +
+             Math.round(y) + "px) rotateY(" + ry + "deg) scale(" + sc + ")";
+    }
+    var anim = fly.animate([
+      { transform: tf(0, 0, 0, 1), offset: 0 },
+      { transform: tf(mx, my, 900, 1.14), offset: .45 },
+      { transform: tf(dx, dy, 1800, endScale), offset: 1 }
+    ], { duration: duration, easing: "cubic-bezier(.3,.7,.3,1)",
+         fill: "forwards" });
+    function done(){ if (fly.parentNode) fly.parentNode.removeChild(fly); }
+    if (anim) anim.onfinish = done;
+    setTimeout(done, duration + 350);
+  }
+  /* Ripple across every dot, then the highlight hops between the
+     candidate boxes, easing out, and stops on the picked one. */
+  function danceDots(choices, amt, duration){
+    var wrap = $("sheetDots");
+    if (!wrap) return;
+    var cols = challenge.count > 200 ? 25 : challenge.count > 100 ? 20 : 10;
+    var all = wrap.children;
+    for (var i = 0; i < all.length; i++){
+      all[i].style.animationDelay =
+        ((Math.floor(i / cols) + (i % cols)) * 16) + "ms";
+      all[i].classList.add("dot-wave");
+    }
+    setTimeout(function(){
+      for (var j = 0; j < all.length; j++){
+        all[j].classList.remove("dot-wave");
+        all[j].style.animationDelay = "";
+      }
+    }, duration + 500);
+    var hops = Math.min(18, Math.max(10, choices.length * 2));
+    var seq = [], last = null;
+    for (var h = 0; h < hops - 1; h++){
+      var pick = choices[Math.floor(Math.random() * choices.length)];
+      if (choices.length > 1 && pick === last)
+        pick = choices[(choices.indexOf(pick) + 1) % choices.length];
+      seq.push(pick); last = pick;
+    }
+    seq.push(amt);
+    var prev = null;
+    seq.forEach(function(a, idx){
+      var u = hops === 1 ? 1 : idx / (hops - 1);
+      var t = duration * (.35 * u + .65 * Math.pow(u, 1.8));
+      setTimeout(function(){
+        if (prev) prev.classList.remove("hop");
+        var el = dotEl(a);
+        if (el){ el.classList.add("hop"); prev = el; }
+      }, Math.round(t));
     });
-    selectBox(best, best === want ? ("Your box: " + cur() + fmt(best))
-                                  : ("Closest box to " + cur() + fmt(want) + ": " + cur() + fmt(best)));
-  });
+  }
+  function flipCoin(pool, fromEl){
+    if (coinFlipping) return;
+    var choices = (pool || []).filter(function(a){ return !isDone(a); });
+    if (!choices.length){ toast("Every box is done 🎉"); return; }
+    if (choices.length > 1)
+      choices = choices.filter(function(a){ return a !== state.selected; });
+    var amt = choices[Math.floor(Math.random() * choices.length)];
+    var coin = $("coin"), btn = $("coinBtn"), navBtn = $("navCoinBtn"),
+        disc = $("navCoinDisc");
+    var reduced = window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var flicker = null;
+    function land(){
+      if (flicker) clearInterval(flicker);
+      coinFlipping = false;
+      coin.classList.remove("flipping");
+      btn.classList.remove("is-flipping");
+      btn.disabled = false;
+      if (disc) disc.classList.remove("flipping");
+      if (navBtn) navBtn.disabled = false;
+      $("coinBack").textContent = "?";
+      $("coinBack").classList.remove("has-amt");
+      /* the centre coin shows the picked amount for a moment */
+      navCoinAmtUntil = Date.now() + 2400;
+      setNavCoinFace(fmt(amt), true);
+      setTimeout(function(){
+        if (!(Date.now() < navCoinAmtUntil))
+          setNavCoinFace("", false);
+      }, 2500);
+      if (!reduced && navigator.vibrate){
+        try { navigator.vibrate(16); } catch(e){}
+      }
+      kuduka.dotSurpriseAmt = amt;
+      kudukaFlash("excited",
+        amt >= maxBox() / 2 ? "Wow! " + cur() + fmt(amt) + "?!"
+                            : "Oh! A " + cur() + fmt(amt) + " box!", 600000);
+      selectBox(amt, "Coin picked: " + cur() + fmt(amt));
+      var d = dotEl(amt);
+      if (d && !reduced){
+        d.classList.add("dot-pop");
+        dotBurst(d);
+        setTimeout(function(){ d.classList.remove("dot-pop"); }, 700);
+      }
+      /* Pay shows below the coin — bring it into view if the
+         dance left it off-screen (phones). Desktop sees it all. */
+      setTimeout(function(){
+        if (page !== "dashboard") return;
+        var sel = $("dashSelected");
+        if (!sel || sel.hidden) return;
+        var r = sel.getBoundingClientRect();
+        if (r.bottom > window.innerHeight - 96 || r.top < 0)
+          sel.scrollIntoView({ behavior: reduced ? "auto" : "smooth",
+                               block: "center" });
+      }, reduced ? 60 : 480);
+    }
+    if (reduced){
+      if (page !== "dashboard") go("dashboard");
+      land();
+      return;
+    }
+    coinFlipping = true;
+    btn.disabled = true;
+    if (navBtn) navBtn.disabled = true;
+    btn.classList.add("is-flipping");
+    $("coinTitle").textContent = "Flipping…";
+    $("coinHint").textContent = todayLabel() + " · picking " +
+      coinRangeText(choices) + "…";
+    /* amounts flicker past on both faces while the coin spins */
+    var front = $("coinFront"), back = $("coinBack");
+    front.classList.add("has-amt"); back.classList.add("has-amt");
+    flicker = setInterval(function(){
+      front.textContent = fmt(choices[Math.floor(Math.random() * choices.length)]);
+      back.textContent = fmt(choices[Math.floor(Math.random() * choices.length)]);
+    }, 85);
+    var DURATION = 1500;
+    function startDance(){
+      coin.classList.remove("flipping");
+      void coin.offsetWidth; /* restart the flip animation */
+      coin.classList.add("flipping");
+      if (disc){
+        disc.classList.remove("flipping");
+        void disc.offsetWidth;
+        disc.classList.add("flipping");
+      }
+      danceDots(choices, amt, DURATION);
+      flyCoin(fromEl || btn, dotEl(amt), DURATION);
+      setTimeout(land, DURATION + 70);
+    }
+    /* The dance happens on the dashboard dots: go there first if
+       needed, and scroll the sheet into view on phones. */
+    var delay = 0;
+    if (page !== "dashboard"){ go("dashboard"); delay = 420; }
+    setTimeout(function(){
+      var dots = $("sheetDots"), r = dots.getBoundingClientRect();
+      if (r.bottom < 80 || r.top > window.innerHeight - 150){
+        $("sheetCard").scrollIntoView({ behavior: "smooth",
+                                        block: "center" });
+        setTimeout(startDance, 500);
+      } else startDance();
+    }, delay);
+  }
   $("suggestBtn").addEventListener("click", function(){
     var amt = salaryInfo().suggested;
     if (!amt){ toast("Every box is done 🎉"); return; }
     selectBox(amt, "Suggested box: " + cur() + fmt(amt));
   });
-  $("surpriseBtn").addEventListener("click", function(){
-    /* Surprise stays inside today's salary-cycle range: never a big
-       box sprung on a tough month-end day. */
-    var pool = salaryInfo().pool;
-    if (!pool.length){ toast("Every box is done 🎉"); return; }
-    var amt = pool[Math.floor(Math.random() * pool.length)];
-    selectBox(amt, "Surprise box: " + cur() + fmt(amt));
+  /* The date decides the range: bigger boxes in salary week,
+     only the smallest at month-end — never a huge box sprung
+     on a tough day. Both coins flip the same game. */
+  $("coinBtn").addEventListener("click", function(){
+    flipCoin(salaryInfo().pool, $("coinBtn"));
+  });
+  $("navCoinBtn").addEventListener("click", function(){
+    flipCoin(salaryInfo().pool, $("navCoinDisc"));
   });
 
   /* ---------- copy UPI ID ---------- */
@@ -9038,6 +9616,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "സ്ട്രീക്ക് തുടങ്ങാൻ ആദ്യ ബോക്സ് സേവ് ചെയ്യുക.",
     "Find my box":"എന്റെ ബോക്സ് കണ്ടെത്തുക",
     "Surprise me — pick a random box":"സർപ്രൈസ് — ഒരു ബോക്സ് തിരഞ്ഞെടുക്കുക",
+    "Flip the coin":"കോയിൻ ഫ്ലിപ്പ് ചെയ്യൂ",
+    "One tap picks today's box in the dots. Pay shows below.":"ഒരു ടാപ്പിൽ ഇന്നത്തെ ബോക്സ് ഡോട്ടുകളിൽ തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും.",
+    "That dot is picked above. Pay below — or flip again.":"ആ ഡോട്ട് മുകളിൽ തിരഞ്ഞെടുത്തു. താഴെ Pay ചെയ്യൂ — അല്ലെങ്കിൽ വീണ്ടും ഫ്ലിപ്പ് ചെയ്യൂ.",
+    "Small":"ചെറുത്","Medium":"ഇടത്തരം","Big":"വലുത്",
+    "Tight day":"കാശ് കുറഞ്ഞ ദിവസം","Normal day":"സാധാരണ ദിവസം","Good day":"നല്ല ദിവസം",
+    "Flipping…":"ഫ്ലിപ്പ് ചെയ്യുന്നു…",
+    "Picking today's box in the dots…":"ഇന്നത്തെ ബോക്സ് ഡോട്ടുകളിൽ തിരഞ്ഞെടുക്കുന്നു…",
+    "Kuduka is full":"കുടുക്ക നിറഞ്ഞു",
+    "Every box is done. Challenge complete.":"എല്ലാ ബോക്സും കഴിഞ്ഞു. ചലഞ്ച് പൂർത്തിയായി.",
     "Your box":"നിങ്ങളുടെ ബോക്സ്","Change":"മാറ്റുക","Pick amount":"തുക തിരഞ്ഞെടുക്കുക",
     "How it works":"എങ്ങനെ പ്രവർത്തിക്കുന്നു","Pick a box":"ഒരു ബോക്സ് തിരഞ്ഞെടുക്കുക",
     "Bigger boxes in salary week (days 1–10), small ones at month-end.":
@@ -9512,6 +10099,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     [/^Closest box to ₹([\d,]+): ₹([\d,]+)$/, "₹$1-ന് ഏറ്റവും അടുത്ത ബോക്സ്: ₹$2"],
     [/^Suggested box: ₹([\d,]+)$/, "നിർദ്ദേശിച്ച ബോക്സ്: ₹$1"],
     [/^Surprise box: ₹([\d,]+)$/, "സർപ്രൈസ് ബോക്സ്: ₹$1"],
+    [/^Coin picked: ₹([\d,]+)$/, "കോയിൻ തിരഞ്ഞെടുത്തു: ₹$1"],
+    [/^Small box: ₹([\d,]+)$/, "ചെറിയ ബോക്സ്: ₹$1"],
+    [/^Medium box: ₹([\d,]+)$/, "ഇടത്തരം ബോക്സ്: ₹$1"],
+    [/^Big box: ₹([\d,]+)$/, "വലിയ ബോക്സ്: ₹$1"],
+    [/^Your box is ₹([\d,]+)$/, "നിങ്ങളുടെ ബോക്സ് ₹$1 ആണ്"],
+    [/^(\d+) (\w+) · (salary week|mid-month|month-end) — coin picks between ₹([\d,]+) and ₹([\d,]+)\. Pay shows below\.$/,
+     function(m, d, mon, phase, lo, hi){
+       var p = phase === "salary week" ? "ശമ്പള ആഴ്ച"
+         : phase === "month-end" ? "മാസാവസാനം" : "മാസമധ്യം";
+       return d + " " + mon + " · " + p + " — കോയിൻ ₹" + lo + " നും ₹" + hi +
+         " നും ഇടയിൽ തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും.";
+     }],
+    [/^(\d+) (\w+) · saved well early — coin keeps it small, picks between ₹([\d,]+) and ₹([\d,]+)\. Pay shows below\.$/,
+     "$1 $2 · നേരത്തെ നന്നായി സേവ് ചെയ്തു — കോയിൻ ചെറുത് തന്നെ, ₹$3 നും ₹$4 നും ഇടയിൽ തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും."],
+    [/^(\d+) (\w+) · picking between ₹([\d,]+) and ₹([\d,]+)…$/,
+     "$1 $2 · ₹$3 നും ₹$4 നും ഇടയിൽ തിരഞ്ഞെടുക്കുന്നു…"],
     [/^Auto follows your device — currently (dark|light)\.$/,
      function(m, w){ return "ഓട്ടോ ഉപകരണം അനുസരിക്കുന്നു — ഇപ്പോൾ " + (w === "dark" ? "ഇരുണ്ടത്" : "വെളിച്ചം") + "."; }],
     [/^Reminder on for (.+)\. It works best while Chillarakudukka is open or added to your Home Screen\.$/,
@@ -9627,8 +10230,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           cur() + fmt(roundAmt(count * step)) + " · total " +
           cur() + fmt(roundAmt(step * count * (count + 1) / 2)));
       });
-    var sym = document.querySelector(".save-input span");
-    if (sym) sym.textContent = cur().trim();
+    var coinFront = $("coinFront");
+    if (coinFront && !coinFront.classList.contains("has-amt"))
+      coinFront.textContent = "";
+    if (!(Date.now() < navCoinAmtUntil)) setNavCoinFace("", false);
     var note = $("currencyNote");
     if (note) note.textContent = currency === "INR" ? "" :
       (currencyPlanOn
