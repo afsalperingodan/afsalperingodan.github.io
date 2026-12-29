@@ -4515,8 +4515,8 @@ window.KUDUKA_IMAGES = {
      The coin is a flat bright gold coin (reference image):
      a thick gold rim, an orange-gold inner field, and a simple
      embossed centre — the amount in the app's standard font
-     (no currency symbol inside the coin, so BHD/AED/… amounts
-     fit the same way), or an embossed ring and dot when idle.
+     (no currency symbol beside the amount, so BHD/AED/… amounts
+     fit the same way), or a big pale-gold $ when idle.
      The reverse is the same flat coin. On mobile/tablet the bottom
      capsule gains a raised gold coin in the centre slot
      (Dashboard, Sheet, coin, Pay, Settings): one tap flips it,
@@ -4823,8 +4823,8 @@ window.KUDUKA_IMAGES = {
      today coin, the raised centre coin, the coin that flies to
      the dot and the guide coin: a thick bright gold rim, a
      solid orange-gold inner field, a simple embossed centre
-     (ring and dot when idle; the amount in the standard font,
-     no currency symbol, when picked or flipping) and one flat
+     (a big pale-gold $ when idle; the amount in the standard
+     font, no currency symbol, when picked or flipping) and one flat
      shine streak on the rim. No reeding, no domed metal, no
      red enamel. The reverse is the same flat coin. */
   .coin-face,.nav-coin-face,.fly-face,.gd-nav .gd-coin{
@@ -4857,18 +4857,48 @@ window.KUDUKA_IMAGES = {
       rgba(255,255,255,0) 34%);
     -webkit-mask:radial-gradient(farthest-side,transparent 73%,#000 76%);
     mask:radial-gradient(farthest-side,transparent 73%,#000 76%)}
-  /* embossed centre: light gold ring and dot on the orange field */
+  /* centre: a big pale-gold $ struck on the orange field, like
+     the reference coin — bold standard font, a diagonal shine
+     through the glyph and a burnt-orange drop beneath it so it
+     sits raised off the field, not printed flat. It shows only
+     while idle: a picked/flipping amount takes its place. */
   .coin-front:not(.has-amt)::after,
   .nav-coin-front:not(.has-amt)::after,.fly-front::after,
   .gd-nav .gd-coin::after{
-    content:"";width:37%;height:37%;border-radius:50%;
-    border:3px solid #ffd23e;
-    background:radial-gradient(circle closest-side at 50% 50%,
-      #ffd23e 0 24%,rgba(255,210,62,0) 27%);
-    box-shadow:0 2px 0 rgba(180,92,0,.6),
-      inset 0 2px 0 rgba(180,92,0,.35)}
-  .nav-coin-front:not(.has-amt)::after,.fly-front::after,
-  .gd-nav .gd-coin::after{border-width:2.5px}
+    content:"$";display:block;width:auto;height:auto;
+    border:0;border-radius:0;box-shadow:none;
+    font-family:inherit;font-weight:900;line-height:.92;
+    letter-spacing:0;text-align:center;
+    background:linear-gradient(135deg,#fff8c2 0%,#ffe97a 34%,
+      #ffd23e 52%,#fff3a6 68%,#ffdf5e 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;-webkit-text-fill-color:transparent;
+    text-shadow:none;
+    filter:drop-shadow(0 3px 0 rgba(198,96,0,.9));
+    transform:translateY(-1px)}
+  .coin-front:not(.has-amt)::after{font-size:54px}
+  .nav-coin-front:not(.has-amt)::after{font-size:31px;
+    filter:drop-shadow(0 2px 0 rgba(198,96,0,.9))}
+  .fly-front::after{font-size:27px;
+    filter:drop-shadow(0 2px 0 rgba(198,96,0,.9))}
+  .gd-nav .gd-coin::after{font-size:20px;
+    filter:drop-shadow(0 1.5px 0 rgba(198,96,0,.9))}
+  @media(min-width:900px){
+    html:not(.is-phone) #page-dashboard .coin-front:not(.has-amt)::after{
+      font-size:47px}
+  }
+  @media(min-width:900px) and (max-height:720px){
+    html:not(.is-phone) #page-dashboard .coin-front:not(.has-amt)::after{
+      font-size:40px}
+  }
+  @media(max-width:899px){
+    .coin-front:not(.has-amt)::after{font-size:45px}
+  }
+  html.is-phone .coin-front:not(.has-amt)::after{font-size:40px}
+  @media(min-width:700px) and (max-width:899px){
+    html:not(.is-phone) .nav-coin-front:not(.has-amt)::after{
+      font-size:32px}
+  }
   /* soft flat shadow; the centre coin keeps its notch ring */
   .coin-face{box-shadow:0 12px 24px rgba(217,119,6,.35)}
   .nav-coin-face{box-shadow:0 0 0 5px var(--bg),
@@ -5778,17 +5808,23 @@ window.KUDUKA_IMAGES = {
                 turns black and <b>Pay</b> shows below. Tap again to flip
                 again. There is no amount to type — every pick is a real box
                 on your sheet.</div></div>
-            <div class="guide-row"><div class="k">Flip again, go bigger</div>
+            <div class="guide-row"><div class="k">Flip again, walk up and down</div>
               <div class="v">No Small / Medium / Big to choose. The first flip
                 of the day is low and date-safe — <b>day 22 to month-end</b>
                 only the smallest boxes, so a huge box never lands on a tough
                 day, and if you already saved well in the first 10 days it
-                keeps small. Flip again and the range steps up: on Classic,
-                <b>₹200–500</b>, then <b>₹400–1,000</b>, then
-                <b>₹1,000–2,000</b> (other plans and currencies scale and cap
-                at your biggest remaining box). The lowest in each range is
-                still favoured. The hint under the coin shows the next range.
-                Saving a box, or a new day, resets the coin to low.</div></div>
+                keeps small. Flip again and the coin walks to a neighbouring
+                higher area, a step at a time. Once it reaches the top it
+                turns around and walks back down the same way: after a
+                <b>₹1,980</b> pick, the next flip lands near
+                <b>₹1,500–1,800</b>, then <b>₹900-something</b>, then
+                <b>₹500-something</b>, then lower still — never straight to
+                the smallest, and never stuck at the top. Keep flipping and
+                it walks back up again (other plans and currencies scale and
+                cap at your biggest remaining box). The hint under the coin
+                shows whether the next flip is a little more or a little
+                less, and its range. Saving a box, or a new day, resets the
+                coin to low.</div></div>
           </div>
           <p style="margin-top:18px">Changed your mind after marking a box? Tap the done
             box on the sheet and choose <b>Undo</b>. Paid but forgot to mark it? Select
@@ -6909,26 +6945,60 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      no pressure, mid-month a moderate one. If a good amount already
      went in during days 1\u201310 this month (\u2265₹2,000 or \u22653 boxes),
      stop suggesting big \u2014 smallest box, relaxed, all month. */
-  /* Coin progression: the first flip of the day is low and
-     date-safe (month-end / saved-well-early: five smallest;
-     mid-month: low boxes; salary week: low-to-normal), weighted
-     to the lowest boxes. Flipping again steps the range up —
-     medium, then higher, then the top band. Classic: low, then
-     200-500, then 400-1,000, then 1,000-2,000. Other plans and
-     currencies scale with the plan and cap at the biggest
-     box, and every band falls back to the nearest remaining
-     boxes when its own range is already done. The lowest in
-     each band is still favoured. Saving a box (mark saved after
-     paying) or a new day resets the progression to low. */
-  function coinFlipCount(){
+  /* Coin walk: we don't know why someone flips again — the
+     amount may feel too high or too low — so the coin walks
+     to a neighbouring area each flip, never jumping straight
+     to the smallest or staying stuck at the top. The first
+     flip of the day is low and date-safe (month-end / saved-
+     well-early: five smallest; mid-month: low boxes; salary
+     week: low-to-normal). Flipping again steps up a band at
+     a time; once it reaches the top band it turns around and
+     steps back down a band at a time, then up again.
+     Classic walk: low, 200-600, 500-1,100, 1,100-1,840,
+     1,400-2,000, then back down — after a 1,980 pick the
+     next flip lands near 1,500-1,800, then 900-something,
+     then 500-something, then lower still. Bands overlap, so
+     re-flips stay in that kind of area without repeating the
+     exact amount. Picking a dot by hand re-anchors the walk
+     there: a mid/high dot flips to a little less, a low dot
+     to a little more. Other plans and currencies scale with
+     the plan's biggest box, and every band falls back to the
+     nearest remaining boxes when its own range is done.
+     Saving a box or a new day resets the walk to low. */
+  var COIN_BANDS = [[0, 0.1], [0.1, 0.3], [0.25, 0.55],
+                    [0.55, 0.92], [0.7, 1]];
+  function coinState(){
     var s = load("scp_coin_flips", null);
-    return s && s.date === todayStr() && typeof s.count === "number" &&
-      s.count > 0 ? Math.floor(s.count) : 0;
+    if (!s || s.date !== todayStr() || typeof s.count !== "number" ||
+        s.count <= 0)
+      return { count: 0, last: null, band: 0, dir: 1 };
+    var count = Math.floor(s.count);
+    /* Older saves only kept the count: resume the walk from
+       the band that count had reached, anchored on the
+       currently picked dot. */
+    var band = typeof s.band === "number"
+      ? Math.max(0, Math.min(COIN_BANDS.length - 1, Math.floor(s.band)))
+      : Math.min(count, COIN_BANDS.length - 1);
+    return { count: count,
+             last: typeof s.last === "number" ? s.last
+                   : (state.selected !== null && !isDone(state.selected)
+                      ? state.selected : null),
+             band: band, dir: s.dir === -1 ? -1 : 1 };
   }
-  function setCoinFlipCount(n){
-    save("scp_coin_flips", { date: todayStr(), count: n });
+  function coinFlipCount(){ return coinState().count; }
+  function resetCoinFlips(){
+    save("scp_coin_flips", { date: todayStr(), count: 0 });
   }
-  function resetCoinFlips(){ setCoinFlipCount(0); }
+  /* After a pick, the next flip moves one band further in
+     the same direction, turning around at the top and
+     bottom bands so the walk keeps going both ways. */
+  function advanceCoin(amt, band, dir){
+    var next = band + dir, nextDir = dir;
+    if (next > COIN_BANDS.length - 1){ next = COIN_BANDS.length - 2; nextDir = -1; }
+    if (next < 0){ next = 1; nextDir = 1; }
+    save("scp_coin_flips", { date: todayStr(),
+      count: coinFlipCount() + 1, last: amt, band: next, dir: nextDir });
+  }
   function coinBand(lo, hi, remaining){
     if (!remaining.length) return [];
     var inRange = remaining.filter(function(a){ return a >= lo && a <= hi; });
@@ -6937,31 +7007,79 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (above.length) return above.slice(0, 5);
     return remaining.slice(-5);
   }
-  function coinPoolForLevel(level, phase, goodEarly, remaining){
-    if (!remaining.length) return [];
-    /* Bands are fractions of the plan's biggest box, so Classic
-       steps 200-500 / 400-1,000 / 1,000-2,000 while Student,
-       365, Pocket, custom and other currencies scale and cap
-       the same way. */
-    var max = maxBox();
-    if (level <= 0){
-      if (goodEarly || phase === "tough") return remaining.slice(0, 5);
-      if (phase === "early")
-        return coinBand(roundAmt(max * 0.05), roundAmt(max * 0.2), remaining);
-      return coinBand(0, roundAmt(max * 0.15), remaining);
-    }
-    if (level === 1)
-      return coinBand(roundAmt(max * 0.1), roundAmt(max * 0.25), remaining);
-    if (level === 2)
-      return coinBand(roundAmt(max * 0.2), roundAmt(max * 0.5), remaining);
-    return coinBand(roundAmt(max * 0.5), max, remaining);
+  /* The next flip's pool: its band, kept on the walk's side
+     of the last amount (a little less going down, a little
+     more going up). If that leaves almost nothing — the
+     band is mostly saved already — widen to the nearest
+     remaining boxes on that side instead. */
+  function coinDirectedPool(band, dir, anchor, remaining){
+    var max = maxBox(), range = COIN_BANDS[band];
+    var pool = coinBand(roundAmt(max * range[0]),
+                        roundAmt(max * range[1]), remaining);
+    if (anchor === null || anchor === undefined) return pool;
+    var directed = pool.filter(function(a){
+      return dir < 0 ? a < anchor : a > anchor;
+    });
+    if (directed.length >= 3) return directed;
+    var side = remaining.filter(function(a){
+      return dir < 0 ? a < anchor : a > anchor;
+    }).sort(function(a, b){
+      return Math.abs(a - anchor) - Math.abs(b - anchor);
+    }).slice(0, 8).sort(function(a, b){ return a - b; });
+    return side.length ? side : (directed.length ? directed : pool);
   }
-  /* Weighted pick: lowest boxes in the band are favoured, with
+  /* What the next flip will do: { pool, band, dir }. */
+  function coinNext(phase, goodEarly, remaining){
+    if (!remaining.length) return { pool: [], band: 0, dir: 1 };
+    var stored = coinState();
+    var anchor = state.selected !== null && !isDone(state.selected)
+      ? state.selected : null;
+    if (anchor !== null && anchor !== stored.last){
+      /* A dot picked by hand: walk from there — a mid/high
+         pick flips to a little less, a low pick to a little
+         more, one neighbouring band at a time. */
+      var frac = anchor / maxBox(), dir = frac >= 0.4 ? -1 : 1;
+      var nearest = 0, best = Infinity;
+      COIN_BANDS.forEach(function(range, i){
+        var d = Math.abs((range[0] + range[1]) / 2 - frac);
+        if (d < best){ best = d; nearest = i; }
+      });
+      var band = nearest + dir;
+      if (band < 0 || band > COIN_BANDS.length - 1){
+        dir = -dir; band = nearest + dir;
+      }
+      return { pool: coinDirectedPool(band, dir, anchor, remaining),
+               band: band, dir: dir };
+    }
+    if (!stored.count){
+      /* First flip of the day: low and date-safe. */
+      var max = maxBox();
+      var pool = (goodEarly || phase === "tough")
+        ? remaining.slice(0, 5)
+        : phase === "early"
+          ? coinBand(roundAmt(max * 0.05), roundAmt(max * 0.2), remaining)
+          : coinBand(0, roundAmt(max * 0.15), remaining);
+      return { pool: pool, band: 0, dir: 1 };
+    }
+    return { pool: coinDirectedPool(stored.band, stored.dir,
+                                     stored.last, remaining),
+             band: stored.band, dir: stored.dir };
+  }
+  /* Weighted pick inside the band: going up it favours the
+     lower part of the band (a little more, not a leap);
+     coming down it favours the upper part (nearest below
+     the last amount, not a drop to the band's floor). A
+     slight bias to smaller boxes runs through both, with
      enough spread that re-flips still feel like a game. */
-  function pickCoinAmount(choices){
+  function pickCoinAmount(choices, dir){
     var sorted = choices.slice().sort(function(a, b){ return a - b; });
+    var last = Math.max(1, sorted.length - 1);
+    var target = last * (dir < 0 ? 0.72 : 0.32);
+    var sigma = Math.max(1.2, sorted.length * 0.2);
     var total = 0, weights = sorted.map(function(a, i){
-      var w = 1 / Math.pow(i + 1, 0.75);
+      var d = i - target;
+      var w = Math.exp(-(d * d) / (2 * sigma * sigma)) *
+              (1 - (dir < 0 ? 0.08 : 0.2) * i / last);
       total += w;
       return w;
     });
@@ -7008,11 +7126,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       : (goodEarly || phase === "tough") ? remaining[0]
       : phase === "early" ? capped(Math.min(50 * challenge.step, maxBox() / 2))
       : capped(Math.min(25 * challenge.step, maxBox() / 4));
-    var coinLevel = Math.min(coinFlipCount(), 3);
-    var pool = coinPoolForLevel(coinLevel, phase, goodEarly, remaining);
+    var coin = coinNext(phase, goodEarly, remaining);
     return { day: day, phase: phase, goodEarly: goodEarly,
              earlySum: earlySum, earlyCount: earlyCount,
-             suggested: suggested, pool: pool, coinLevel: coinLevel };
+             suggested: suggested, pool: coin.pool,
+             coinLevel: coinFlipCount(),
+             coinBand: coin.band, coinDir: coin.dir };
   }
   var toastTimer = null;
   function toast(msg){
@@ -8795,10 +8914,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       $("coinHint").textContent = smallest === null
         ? "Every box is done. Challenge complete."
         : hasSel ? "That dot is picked above. Pay below — or flip again for " +
+            (sal.coinDir < 0 ? "a little less, " : "a little more, ") +
             coinRangeText(sal.pool) + "."
         : sal.coinLevel > 0
-          ? todayLabel() + " · flip again — coin picks " +
-            coinRangeText(sal.pool) + ". Pay shows below."
+          ? todayLabel() + " · flip again for " +
+            (sal.coinDir < 0 ? "a little less" : "a little more") +
+            " — coin picks " + coinRangeText(sal.pool) +
+            ". Pay shows below."
           : todayLabel() + " · " + (sal.goodEarly
               ? "saved well early — coin keeps it small, picks "
               : phaseLabel(sal.phase) + " — coin picks ") +
@@ -9248,8 +9370,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      a ripple across the dots, then hops a red highlight between
      the boxes in the current coin band — fast, then slower — and
      lands on one. That dot pops black and Pay shows below.
-     First flip of the day is low/date-safe; re-flips step the
-     band up (see coinPoolForLevel). */
+     First flip of the day is low/date-safe; re-flips walk a
+     band at a time, up to the top and back down (coinNext). */
   var coinFlipping = false;
   var navCoinAmtUntil = 0;
   /* Coin flip sound: short synthesized metallic ticks while the
@@ -9431,14 +9553,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }, Math.round(t));
     });
   }
-  function flipCoin(pool, fromEl){
+  function flipCoin(fromEl){
     if (coinFlipping) return;
-    var choices = (pool || []).filter(function(a){ return !isDone(a); });
+    var sal = salaryInfo();
+    var choices = (sal.pool || []).filter(function(a){ return !isDone(a); });
     if (!choices.length){ toast("Every box is done 🎉"); return; }
     if (choices.length > 1)
       choices = choices.filter(function(a){ return a !== state.selected; });
-    var amt = pickCoinAmount(choices);
-    setCoinFlipCount(coinFlipCount() + 1);
+    var amt = pickCoinAmount(choices, sal.coinDir);
+    advanceCoin(amt, sal.coinBand, sal.coinDir);
     primeCoinAudio(); /* create/resume inside the tap, for iOS */
     var coin = $("coin"), btn = $("coinBtn"), navBtn = $("navCoinBtn"),
         disc = $("navCoinDisc");
@@ -9541,13 +9664,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (!amt){ toast("Every box is done 🎉"); return; }
     selectBox(amt, "Suggested box: " + cur() + fmt(amt));
   });
-  /* First flip low and date-safe, re-flips step up a band.
-     Both coins flip the same game. */
+  /* First flip low and date-safe; re-flips walk a band at a
+     time, up to the top and back down again. Both coins
+     flip the same game. */
   $("coinBtn").addEventListener("click", function(){
-    flipCoin(salaryInfo().pool, $("coinBtn"));
+    flipCoin($("coinBtn"));
   });
   $("navCoinBtn").addEventListener("click", function(){
-    flipCoin(salaryInfo().pool, $("navCoinDisc"));
+    flipCoin($("navCoinDisc"));
   });
 
   /* ---------- copy UPI ID ---------- */
@@ -10971,6 +11095,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      "$1 $2 · വീണ്ടും ഫ്ലിപ്പ് ചെയ്യൂ — കോയിൻ ₹$3 നും ₹$4 നും ഇടയിൽ തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും."],
     [/^(\d+) (\w+) · flip again — coin picks ₹([\d,]+)\. Pay shows below\.$/,
      "$1 $2 · വീണ്ടും ഫ്ലിപ്പ് ചെയ്യൂ — കോയിൻ ₹$3 തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും."],
+    [/^That dot is picked above\. Pay below — or flip again for a little (less|more), between ₹([\d,]+) and ₹([\d,]+)\.$/,
+     function(m, dir, lo, hi){
+       return "ആ ഡോട്ട് മുകളിൽ തിരഞ്ഞെടുത്തു. താഴെ Pay ചെയ്യൂ — അല്ലെങ്കിൽ കുറച്ച് " +
+         (dir === "less" ? "കുറവിന്" : "കൂടുതലിന്") + ", ₹" + lo + " നും ₹" + hi +
+         " നും ഇടയിലുള്ളതിന് വീണ്ടും ഫ്ലിപ്പ് ചെയ്യൂ.";
+     }],
+    [/^That dot is picked above\. Pay below — or flip again for a little (less|more), ₹([\d,]+)\.$/,
+     function(m, dir, amt){
+       return "ആ ഡോട്ട് മുകളിൽ തിരഞ്ഞെടുത്തു. താഴെ Pay ചെയ്യൂ — അല്ലെങ്കിൽ കുറച്ച് " +
+         (dir === "less" ? "കുറവിന്" : "കൂടുതലിന്") + ", ₹" + amt + "-ന് വീണ്ടും ഫ്ലിപ്പ് ചെയ്യൂ.";
+     }],
+    [/^(\d+) (\w+) · flip again for a little (less|more) — coin picks between ₹([\d,]+) and ₹([\d,]+)\. Pay shows below\.$/,
+     function(m, d, mon, dir, lo, hi){
+       return d + " " + mon + " · കുറച്ച് " + (dir === "less" ? "കുറവിന്" : "കൂടുതലിന്") +
+         " വീണ്ടും ഫ്ലിപ്പ് ചെയ്യൂ — കോയിൻ ₹" + lo + " നും ₹" + hi +
+         " നും ഇടയിൽ തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും.";
+     }],
+    [/^(\d+) (\w+) · flip again for a little (less|more) — coin picks ₹([\d,]+)\. Pay shows below\.$/,
+     function(m, d, mon, dir, amt){
+       return d + " " + mon + " · കുറച്ച് " + (dir === "less" ? "കുറവിന്" : "കൂടുതലിന്") +
+         " വീണ്ടും ഫ്ലിപ്പ് ചെയ്യൂ — കോയിൻ ₹" + amt + " തിരഞ്ഞെടുക്കും. Pay താഴെ കാണിക്കും.";
+     }],
     [/^Auto follows your device — currently (dark|light)\.$/,
      function(m, w){ return "ഓട്ടോ ഉപകരണം അനുസരിക്കുന്നു — ഇപ്പോൾ " + (w === "dark" ? "ഇരുണ്ടത്" : "വെളിച്ചം") + "."; }],
     [/^Reminder on for (.+)\. It works best while Chillarakudukka is open or added to your Home Screen\.$/,
