@@ -2873,8 +2873,11 @@ window.KUDUKA_IMAGES = {
   /* Saved chart: pill bars, on the Sheet page only. One pill
      for each day of this week / this month — the same pills as
      the amount boxes: an empty grey pill for a day with no
-     save, black fill rising with the day's total (a full pill
-     is the biggest day shown), red fill for the tapped day, a
+     save, black fill rising with the day's total on a fixed
+     0–10 scale (a full pill is the plan's biggest box, so a
+     small box fills very little and the biggest box fills it
+     all — the same scale every week and month, faint level
+     lines every tenth), red fill for the tapped day, a
      small red dot under today, and a dashed outline for days
      still to come. Last week / last month keeps only its
      total, in the grey pill under the chart next to this
@@ -2922,14 +2925,18 @@ window.KUDUKA_IMAGES = {
   .chart-col.now .chart-val{color:var(--ink)}
   .chart-col.sel .chart-val{color:var(--red)}
   .chart-track{width:min(34px,82%);height:var(--track-h);border-radius:999px;
-    background:#e8e8e5;display:flex;align-items:flex-end;overflow:hidden}
+    background-color:#e8e8e5;
+    background-image:repeating-linear-gradient(to top,
+      transparent 0 calc(10% - 1px),
+      rgba(17,17,16,.09) calc(10% - 1px) 10%);
+    display:flex;align-items:flex-end;overflow:hidden}
   .chart-bars.mode-month .chart-track{width:min(14px,84%)}
   .chart-fill{display:block;width:100%;border-radius:999px;
     background:var(--ink);transform-origin:50% 100%}
   .chart-col.sel .chart-track{outline:2px solid var(--red);outline-offset:2px}
   .chart-col.sel .chart-fill{background:var(--red)}
   .chart-col.future .chart-track{background:transparent;
-    border:1.5px dashed #d8d8d3}
+    background-image:none;border:1.5px dashed #d8d8d3}
   .chart-day{display:flex;flex-direction:column;align-items:center;gap:1px;
     min-height:29px;line-height:1.15;text-align:center}
   .chart-bars.mode-month .chart-day{min-height:15px}
@@ -2945,7 +2952,10 @@ window.KUDUKA_IMAGES = {
   @keyframes chartGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
   .chart-bars.anim .chart-fill{animation:chartGrow .5s cubic-bezier(.22,1,.36,1) both;
     animation-delay:var(--d,0ms)}
-  html[data-theme="dark"] .chart-track{background:#2b2b29}
+  html[data-theme="dark"] .chart-track{background-color:#2b2b29;
+    background-image:repeating-linear-gradient(to top,
+      transparent 0 calc(10% - 1px),
+      rgba(255,255,255,.10) calc(10% - 1px) 10%)}
   html[data-theme="dark"] .chart-col.future .chart-track{
     background:transparent;border-color:#3d3d3a}
   html[data-theme="dark"] .chart-col.future .chart-day b{color:#6d6d68}
@@ -5841,12 +5851,15 @@ window.KUDUKA_IMAGES = {
             <div class="guide-row"><div class="k">Week</div>
               <div class="v">One pill for each day, Monday to Sunday — the
                 black fill rises with what you saved that day and the amount
-                sits on top. Last week's total stays in the grey pill under
+                sits on top. The scale is fixed from 0 to 10: a full pill is
+                your plan's biggest box (₹2,000 on Classic), so ₹20 fills
+                very little, ₹580 fills under a third, and ₹2,000 fills it
+                all. Last week's total stays in the grey pill under
                 the chart.</div></div>
             <div class="guide-row"><div class="k">Month</div>
-              <div class="v">One pill for each day of this month. A fuller
-                pill means more saved that day; last month's total is in
-                the grey pill below.</div></div>
+              <div class="v">One pill for each day of this month, on the
+                same 0–10 scale. A fuller pill means more saved that day;
+                last month's total is in the grey pill below.</div></div>
             <div class="guide-row"><div class="k">Tap a day</div>
               <div class="v"><b>Tap any day</b> — it turns red and its exact
                 saved total appears above the chart. Tap it again to go
@@ -7606,9 +7619,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      Week: one pill per day of this week (Mon-Sun), amount on
      top, day + date underneath. Month: one pill per day of
      this month, date underneath every few days. Black fill
-     rises in direct proportion to that day's total (a full
-     pill is the biggest day shown, any save keeps a visible
-     cap); no save = empty grey pill, a day still to come =
+     rises in direct proportion to that day's total on a fixed
+     0–10 scale anchored to the plan itself: level 10 (a full
+     pill) is the plan's biggest box — ₹2,000 on Classic, so
+     ₹20 fills very little, ₹580 sits under a third (level
+     2.9) and ₹2,000 fills it all, whatever else was saved
+     that week or month; other plans and currencies scale to
+     their own biggest box the same way. A day over the
+     biggest box (several boxes at once) caps at full, and
+     any save keeps a small visible cap; no save = empty
+     grey pill, a day still to come =
      dashed outline, today gets a red dot underneath, and the
      tapped day turns red. Last week / last month keeps only
      its total, in the grey pill under the chart — no % and
@@ -7668,7 +7688,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function renderChart(){
     var data = chartData(), cols = data.cols;
     var week = chartMode === "week";
-    var max = cols.reduce(function(m, c){ return Math.max(m, c.value); }, 0);
+    /* Fixed scale top: the plan's biggest box (level 10). */
+    var scaleTop = maxBox() > 0 ? maxBox() : 1;
     var periodTotal = cols.reduce(function(s, c){ return s + c.value; }, 0);
     if (chartSel !== null && !cols[chartSel]) chartSel = null;
     var selCol = chartSel !== null ? cols[chartSel] : null;
@@ -7692,12 +7713,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       (chartAnim ? " anim" : "");
     chartAnim = false;
     $("chartBars").innerHTML = cols.map(function(c, i){
-      /* Full pill = biggest day shown; any save keeps a
-         visible cap so a small box never disappears. */
-      var pct = c.value > 0 && max > 0
-        ? Math.max(4, Math.round(c.value / max * 100)) : 0;
+      /* Exact share of the biggest box, capped at full; any
+         save keeps a small visible cap so a tiny box still
+         shows — as very little, not as a full pill. */
+      var pct = c.value > 0
+        ? Math.min(100, Math.round(c.value / scaleTop * 1000) / 10) : 0;
+      var level = c.value > 0
+        ? Math.max(0.1, Math.min(10,
+            Math.round(c.value / scaleTop * 100) / 10)) : 0;
       var fillH = c.value > 0
-        ? "max(" + (week ? 16 : 11) + "px," + pct + "%)" : "0";
+        ? "max(" + (week ? 7 : 6) + "px," + pct + "%)" : "0";
       var val = week
         ? '<span class="chart-val">' +
           (c.value > 0 ? cur() + fmt(c.value) : "") + "</span>"
@@ -7715,7 +7740,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (i === chartSel ? " sel" : "") +
         '" data-chart-idx="' + i + '" aria-pressed="' +
         (i === chartSel ? "true" : "false") +
-        '" aria-label="' + c.title + ": " + cur() + fmt(c.value) + ' saved">' +
+        '" aria-label="' + c.title + ": " + cur() + fmt(c.value) +
+        " saved, level " + level + ' of 10">' +
         val +
         '<span class="chart-track"><span class="chart-fill" style="height:' +
         fillH + ";--d:" + (i * (week ? 45 : 14)) + 'ms"></span></span>' +
