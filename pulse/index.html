@@ -281,6 +281,47 @@ svg.ic{width:20px;height:20px;flex:none}
   .catbar{grid-template-columns:88px 1fr 68px}
   .countnum{font-size:88px}
 }
+
+/* ===== simple layout (habit-first) ===== */
+.app{max-width:920px}
+.stack{display:flex;flex-direction:column;gap:20px}
+.pulse-svg{height:112px}
+.streak-grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.streak{padding:22px;min-height:196px}
+.nav button{padding:10px 20px}
+.more-row{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border:0;background:#fff;border-radius:26px;padding:20px 22px;box-shadow:var(--shadow);transition:transform .35s var(--spring)}
+.more-row:hover{transform:translateY(-2px)}
+.more-row .emoji-badge{width:56px;height:56px;font-size:30px;border-radius:19px}
+.more-row .t{font-weight:500;font-size:18px}
+.more-row .d{color:var(--muted);font-size:14px;margin-top:2px}
+.more-row .chev{margin-left:auto;font-size:22px;color:var(--muted)}
+.wiz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:12px;margin-top:16px}
+.wiz-tile{border:2px solid var(--line);background:#fff;border-radius:24px;padding:18px 10px 14px;text-align:center;transition:.3s var(--spring);min-height:118px}
+.wiz-tile .e{font-size:38px;line-height:1.15;display:block}
+.wiz-tile .n{font-weight:500;font-size:15px;margin-top:7px;display:block}
+.wiz-tile.on{border-color:var(--ink);background:var(--mint2);transform:translateY(-2px)}
+.wiz-tile .tick2{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.wiz-tile.on .tick2{color:var(--ink);font-weight:500}
+.freq-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 2px;border-bottom:1px solid #f0edf6}
+.freq-row:last-child{border-bottom:0}
+.freq-row .fn{flex:1;min-width:140px;font-weight:500}
+.pills{display:flex;background:var(--bg);border-radius:999px;padding:4px;gap:2px}
+.pills button{border:0;background:none;border-radius:999px;padding:7px 13px;font-weight:500;font-size:13.5px;color:var(--muted);min-height:38px}
+.pills button.on{background:var(--ink);color:#fff}
+.habit-row{display:flex;gap:14px;align-items:center;padding:16px 2px;border-bottom:1px solid #f0edf6;flex-wrap:wrap}
+.habit-row:last-child{border-bottom:0}
+.backbar{margin-bottom:14px}
+@media (max-width:640px){
+  .streak-grid{grid-template-columns:1fr 1fr;gap:11px}
+  .streak{min-height:0;padding:16px}
+  .wiz-grid{grid-template-columns:1fr 1fr 1fr;gap:9px}
+  .wiz-tile{min-height:104px;padding:14px 6px 11px}
+  .wiz-tile .e{font-size:31px}
+  .wiz-tile .n{font-size:13.5px}
+  .nav button span{display:inline!important;font-size:13px}
+  .nav button{padding:9px 13px}
+  .freq-row .fn{min-width:110px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -358,6 +399,7 @@ svg.ic{width:20px;height:20px;flex:none}
     <button class="iconbtn" data-nav="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2.1-1.63-2-3.46-2.48 1a7 7 0 0 0-2.42-1.4L13.66 2.6h-3.32l-.4 2.51a7 7 0 0 0-2.42 1.4l-2.48-1-2 3.46 2.1 1.63A7 7 0 0 0 5 12c0 .47.05.94.14 1.4L3.04 15.03l2 3.46 2.48-1a7 7 0 0 0 2.42 1.4l.4 2.51h3.32l.4-2.51a7 7 0 0 0 2.42-1.4l2.48 1 2-3.46-2.1-1.63c.09-.46.14-.93.14-1.4Z"/></svg></button>
   </header>
   <div id="checkinBanner"></div>
+  <div class="backbar" id="backBar" hidden><button class="btn ghost small" data-nav="more">← More</button></div>
   <main>
     <section class="view on" id="view-today"></section>
     <section class="view" id="view-habits"></section>
@@ -365,6 +407,7 @@ svg.ic{width:20px;height:20px;flex:none}
     <section class="view" id="view-food"></section>
     <section class="view" id="view-money"></section>
     <section class="view" id="view-plans"></section>
+    <section class="view" id="view-more"></section>
     <section class="view" id="view-settings"></section>
   </main>
 </div>
@@ -411,6 +454,7 @@ var ICONS={
   food:'<path d="M5 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M7 3v18M17 3c-1.7 1.8-2.5 4.4-2.5 7 0 2 .8 3 2.5 3v8"/>',
   money:'<rect x="3" y="6" width="18" height="13" rx="3.5"/><path d="M3 10h18M7 15h4"/>',
   plans:'<rect x="3.5" y="5" width="17" height="16" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
   settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
   flame:'<path d="M12 3c1 3.2-3.4 5-3.4 8.4a3.4 3.4 0 0 0 6.8 0c0-1.2-.5-2.2-1.2-3.1 2 .9 3.3 2.8 3.3 5A5.5 5.5 0 0 1 12 19a5.5 5.5 0 0 1-5.5-5.6C6.5 8.6 11 6.4 12 3Z"/>',
   drop:'<path d="M12 3.5c3 4 6 7.3 6 10.6a6 6 0 1 1-12 0C6 10.8 9 7.5 12 3.5Z"/>',
@@ -565,6 +609,7 @@ function paintStatus(){
 
 /* ================= domain logic ================= */
 function habitById(id){return state.habits.filter(function(h){return h.id===id})[0]}
+function activeHabits(){return state.habits.filter(function(h){return !h.archived})}
 function scheduledOn(h,date){
   var t=h.scheduleType||"daily";
   if(t==="daily")return true;
@@ -658,7 +703,7 @@ function plansOn(date){return state.plans.filter(function(p){return p.date===dat
 /* Life Pulse daily score: null = untracked (gap in the line) */
 function dayScore(date){
   var parts={},weights={},tracked=false;
-  var sched=state.habits.filter(function(h){return scheduledOn(h,date)&&(!h.createdAt||h.createdAt<=date)});
+  var sched=activeHabits().filter(function(h){return scheduledOn(h,date)&&(!h.createdAt||h.createdAt<=date)});
   var marked=sched.filter(function(h){return checkin(date,h.id)});
   if(sched.length&&(marked.length||date<todayStr())){
     tracked=true;
@@ -965,13 +1010,16 @@ function handleImportFile(file){
 
 /* ================= render: today ================= */
 var SUGGESTIONS=[
-  {name:"Gym",category:"Health",icon:"gym",emoji:"🏋️",scheduleType:"weekdays",weekdays:[1,2,3,4,5],firstStep:"Put on your gym shoes"},
-  {name:"No sugar",category:"Food",icon:"sugar",emoji:"🚫",scheduleType:"daily",firstStep:"Make tea without sugar"},
-  {name:"Drink water",category:"Health",icon:"drop",emoji:"💧",scheduleType:"daily",firstStep:"Fill your bottle now"},
-  {name:"Think before talking",category:"Communication",icon:"chat",emoji:"🤔",scheduleType:"daily",firstStep:"Pause 3 seconds before replying"},
-  {name:"Be on time",category:"Discipline",icon:"clock",emoji:"⏰",scheduleType:"daily",firstStep:"Leave 10 minutes early"},
-  {name:"Dress neatly",category:"Appearance",icon:"shirt",emoji:"👔",scheduleType:"daily",firstStep:"Lay out tomorrow's clothes"},
-  {name:"Study",category:"Learning",icon:"book",emoji:"📚",scheduleType:"timesWeek",timesPerWeek:5,firstStep:"Open the book to page one"}
+  {name:"Gym",category:"Health",icon:"gym",emoji:"🏋️",scheduleType:"weekdays",weekdays:[1,2,3,4,5],timesPerWeek:5,firstStep:"Put on your gym shoes"},
+  {name:"Drink water",category:"Health",icon:"drop",emoji:"💧",scheduleType:"daily",timesPerWeek:3,firstStep:"Fill your bottle now"},
+  {name:"No sugar",category:"Food",icon:"sugar",emoji:"🚫",scheduleType:"daily",timesPerWeek:3,firstStep:"Make tea without sugar"},
+  {name:"Think before talking",category:"Communication",icon:"chat",emoji:"🤔",scheduleType:"daily",timesPerWeek:3,firstStep:"Pause 3 seconds before replying"},
+  {name:"Be on time",category:"Discipline",icon:"clock",emoji:"⏰",scheduleType:"daily",timesPerWeek:3,firstStep:"Leave 10 minutes early"},
+  {name:"Prayer",category:"Faith",icon:"spark",emoji:"🤲",scheduleType:"daily",timesPerWeek:3,firstStep:"Stop, breathe, pray"},
+  {name:"Reading",category:"Learning",icon:"book",emoji:"📚",scheduleType:"timesWeek",timesPerWeek:5,firstStep:"Open the book to page one"},
+  {name:"Dress neatly",category:"Appearance",icon:"shirt",emoji:"👔",scheduleType:"daily",timesPerWeek:3,firstStep:"Lay out tomorrow's clothes"},
+  {name:"Sleep on time",category:"Health",icon:"moon",emoji:"😴",scheduleType:"daily",timesPerWeek:3,firstStep:"Phone down, lights low"},
+  {name:"Save money",category:"Money",icon:"money",emoji:"🐷",scheduleType:"timesWeek",timesPerWeek:3,firstStep:"Move a small amount to savings"}
 ];
 function suggestionChips(){
   var existing=state.habits.map(function(h){return h.name.toLowerCase()});
@@ -1033,8 +1081,8 @@ function streakCard(h,idx){
 var arcIndex=0;
 function arcPicker(){
   var today=todayStr();
-  var list=state.habits.filter(function(h){return scheduledOn(h,today)});
-  if(!list.length)list=state.habits.slice();
+  var list=activeHabits().filter(function(h){return scheduledOn(h,today)});
+  if(!list.length)list=activeHabits().slice();
   if(!list.length)return "";
   if(arcIndex>=list.length)arcIndex=0;
   var cards=list.map(function(h,i){
@@ -1052,8 +1100,44 @@ function arcPicker(){
     +'<button class="btn ghost" data-action="arc-skip" data-id="'+centre.id+'">Not done</button>'
     +'</div></div>';
 }
+
+/* ===== first-run habit setup wizard ===== */
+var wizardSel=null;
+function wizardState(){
+  if(!wizardSel){
+    wizardSel={};
+    ["Gym","Drink water","No sugar","Think before talking","Be on time"].forEach(function(n){
+      var sg=SUGGESTIONS.filter(function(x){return x.name===n})[0];
+      if(sg)wizardSel[n]=sg.scheduleType;
+    });
+  }
+  return wizardSel;
+}
+function habitSetupHTML(){
+  var sel=wizardState();
+  var tiles=SUGGESTIONS.map(function(sg,i){
+    var on=!!sel[sg.name];
+    return '<button type="button" class="wiz-tile'+(on?" on":"")+'" data-action="wizard-toggle" data-name="'+esc(sg.name)+'" aria-pressed="'+on+'" style="'+(on?"":"background:"+PASTELS[i%6].replace("var(--","var(--").replace("2)","2)"))+'">'
+      +'<span class="e" aria-hidden="true">'+esc(sg.emoji)+'</span><span class="n">'+esc(sg.name)+'</span>'
+      +'<span class="tick2">'+(on?"✓ Selected":"Tap to add")+'</span></button>';
+  }).join("");
+  var chosen=SUGGESTIONS.filter(function(sg){return sel[sg.name]});
+  var freq=chosen.map(function(sg){
+    var cur=sel[sg.name];
+    var opts=[["daily","Daily"],["weekdays","Weekdays"],["timesWeek",(sg.timesPerWeek||3)+"× / week"]];
+    return '<div class="freq-row"><span style="font-size:24px" aria-hidden="true">'+esc(sg.emoji)+'</span><span class="fn">'+esc(sg.name)+'</span>'
+      +'<span class="pills">'+opts.map(function(o){
+        return '<button type="button" class="'+(cur===o[0]?"on":"")+'" data-action="wizard-freq" data-name="'+esc(sg.name)+'" data-val="'+o[0]+'">'+o[1]+'</button>'}).join("")+'</span></div>';
+  }).join("");
+  return '<section class="card"><h2 style="font-size:24px">Set up your streaks</h2>'
+    +'<p class="sub">Tap the habits you want. That is the whole setup — change anything later.</p>'
+    +'<div class="wiz-grid">'+tiles+'</div>'
+    +(chosen.length?'<div style="margin-top:18px"><div class="eyebrow">How often?</div>'+freq+'</div>':'<p class="muted" style="margin-top:16px">Pick at least one habit to begin.</p>')
+    +'<button class="btn" style="width:100%;margin-top:20px;padding:16px;font-size:17px" data-action="wizard-done" '+(chosen.length?"":"disabled")+'>Start my streaks ('+chosen.length+') <span class="arr">→</span></button>'
+    +'<p class="muted small" style="text-align:center;margin-top:12px">Want your own? <button class="linkbtn" data-action="show-add-habit">Add a custom habit</button></p></section>';
+}
 function renderToday(){
-  var today=todayStr(),tomorrow=addDays(today,1);
+  var today=todayStr();
   var hour=new Date().getHours();
   var greet=hour<12?"Good morning":hour<17?"Good afternoon":"Good evening";
   var name=state.profile.name||(auth.email?auth.email.split("@")[0]:"");
@@ -1062,104 +1146,37 @@ function renderToday(){
   var vsChip="";
   if(ds&&ys){var diff=ds.score-ys.score;vsChip='<span class="chip" style="background:'+(diff>=0?"var(--mint2)":"var(--pink2)")+';border:0">'+(diff>=0?"▲ +":"▼ ")+diff+' vs yesterday</span>'}
   else if(ds)vsChip='<span class="chip" style="background:var(--blue2);border:0">First pulse logged</span>';
-  var breakChips="";
-  if(ds){var cols=["var(--pink2)","var(--mint2)","var(--blue2)","var(--vanilla2)","var(--alice2)"];var bi=0;
-    breakChips='<div class="breakchips">'+Object.keys(ds.parts).map(function(k){
-      return '<span style="background:'+cols[bi++%5]+'">'+esc(k)+' '+ds.parts[k]+'%</span>'}).join("")+'</div>';}
-  var schedToday=state.habits.filter(function(h){return scheduledOn(h,today)});
+  var habits=activeHabits();
+  var schedToday=habits.filter(function(h){return scheduledOn(h,today)});
   var doneToday=schedToday.filter(function(h){return checkin(today,h.id)==="done"}).length;
-  var pct=ds?ds.score:0;
-  var circ=2*Math.PI*44;
-  var gymPlan=state.gymPlan[dowMon(today)],gymLog=state.gymLogs[today];
-  var ft=foodTotals(today),calT=+state.settings.calorieTarget||2000,watT=+state.settings.waterTarget||8;
-  var snap=moneySnapshot(),sugg=smartSuggestions()[0];
-  var tomPlans=plansOn(tomorrow),todayPlans=plansOn(today);
-  var nextHabit=schedToday.filter(function(h){return checkin(today,h.id)!=="done"})[0];
 
-  var html='<div class="viewhead"><h1>'+greet+(name?", "+esc(name):"")+'.</h1><p>'+fmtDate(today)+' · '+(schedToday.length?doneToday+" of "+schedToday.length+" habits done":"Add a habit to start your pulse")+'</p></div>';
-  html+='<div class="bento">';
+  var html='<div class="viewhead"><h1>'+greet+(name?", "+esc(name):"")+'.</h1><p>'+fmtDate(today)
+    +(schedToday.length?' · '+doneToday+' of '+schedToday.length+' habits done':'')+'</p></div>';
+  html+='<div class="stack">';
 
-  /* Life Pulse */
-  html+='<section class="card pulse-card span7"><div class="spread"><div><div class="eyebrow">Life Pulse · last 14 days</div>'
-    +'<div class="row" style="margin-top:8px;align-items:baseline"><span class="pulse-score">'+(ds?ds.score:"—")+'</span><span class="muted">/ 100 today</span>'+vsChip+'</div></div>'
-    +'<div class="blob" style="width:58px;height:58px"></div></div>'
+  /* 1 — Life Pulse, small */
+  html+='<section class="card pulse-card"><div class="spread"><div><div class="eyebrow">Life Pulse · last 14 days</div>'
+    +'<div class="row" style="margin-top:6px;align-items:baseline"><span class="pulse-score" style="font-size:42px">'+(ds?ds.score:"—")+'</span><span class="muted">/ 100 today</span>'+vsChip+'</div></div>'
+    +'<div class="blob" style="width:48px;height:48px"></div></div>'
     +graph.svg
-    +(ds?breakChips:'<p class="muted small" style="margin-top:8px">Nothing tracked yet today. Mark a habit, log food or money — your heartbeat line starts here. Untracked days stay blank, never fake.</p>')
+    +(ds?'':'<p class="muted small">Mark a habit below and your heartbeat line starts. Good day up, missed day down.</p>')
     +'</section>';
 
-  /* Start Now + progress */
-  html+='<section class="card start-card span5"><div><div class="eyebrow" style="color:#c9c6d4">5-second Start Now</div>'
-    +'<h2 style="margin-top:8px">'+(nextHabit?'<span aria-hidden="true">'+esc(habitEmoji(nextHabit))+'</span> '+esc(nextHabit.name):"Everything done. Beautiful.")+'</h2>'
-    +'<p class="sub" style="margin-top:6px">'+(nextHabit?("First step: "+esc(nextHabit.firstStep||"just begin — shoes on, phone down")):"Rest, review tomorrow, keep the streak warm.")+'</p></div>'
-    +'<div class="spread"><button class="btn start-btn" data-action="start-now">Start Now <span class="arr">→</span></button>'
-    +'<div class="ringwrap"><div class="ring"><svg width="104" height="104"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle cx="52" cy="52" r="44" fill="none" stroke="#EFF0A3" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+(circ*(1-pct/100))+'"/></svg><div class="val">'+pct+'%</div></div></div></div>'
-    +'</section>';
-
-  /* Streak boxes */
-  html+='<section class="card span12"><div class="spread"><div><h2>Streak boxes</h2><p class="sub">Tap a box when it\'s done. The last 7 days ride along.</p></div>'
-    +'<button class="btn ghost small" data-nav="habits">Manage habits <span class="arr">→</span></button></div>';
-  if(state.habits.length){
-    html+='<div class="streak-grid">'+state.habits.map(streakCard).join("")+'</div>';
-  }else{
-    html+='<div class="empty"><div class="big">Your streaks start with one habit</div>Pick a suggestion — you can change everything later.</div>';
-  }
-  html+=suggestionChips()+'</section>';
-
-  /* Arc picker */
-  if(state.habits.length){
-    html+='<section class="card span7"><h2>Today\'s check-in</h2><p class="sub">Scroll the curve, land on a habit, mark it.</p>'+arcPicker()+'</section>';
+  if(!habits.length){
+    html+=habitSetupHTML()+'</div>';
+    $("#view-today").innerHTML=html;
+    return;
   }
 
-  /* Gym + food mini */
-  html+='<section class="card '+(state.habits.length?"span5":"span12")+'"><div class="spread"><h2>Gym today</h2><button class="btn ghost small" data-nav="gym">Plan <span class="arr">→</span></button></div>';
-  if(gymPlan.rest){
-    html+='<p style="margin-top:10px"><strong style="font-weight:600">Rest day</strong> <span class="muted">— recovery is training too.</span></p>';
-  }else if(gymPlan.title||gymPlan.exercises.length){
-    html+='<p style="margin-top:10px"><strong style="font-weight:600">'+esc(gymPlan.title||DAYS_FULL[dowMon(today)-1]+" workout")+'</strong>'+(gymPlan.focus?' <span class="muted">· '+esc(gymPlan.focus)+'</span>':"")+'</p>'
-      +'<p class="muted small">'+gymPlan.exercises.length+' exercises planned</p>'
-      +'<button class="btn '+(gymLog&&gymLog.done?"pastel":"")+' small" style="margin-top:12px" data-action="toggle-gym-today">'+(gymLog&&gymLog.done?"Session done ✓":"Mark session done")+' <span class="arr">✓</span></button>';
-  }else{
-    html+='<p class="muted" style="margin-top:10px">No workout set for '+DAYS_FULL[dowMon(today)-1]+' yet. Build your 5-day split in Gym.</p>'
-      +'<button class="btn small" style="margin-top:12px" data-nav="gym">Set up gym <span class="arr">→</span></button>';
-  }
-  html+='<div style="border-top:1px solid #f0edf6;margin-top:18px;padding-top:16px"><div class="spread"><h2 style="font-size:18px">Food &amp; water</h2><button class="btn ghost small" data-nav="food">Log <span class="arr">→</span></button></div>'
-    +'<div class="spread" style="margin-top:10px"><span>'+num(ft.kcal)+' / '+num(calT)+' kcal</span><span class="muted small">'+ft.water+' / '+watT+' glasses</span></div>'
-    +'<div class="bar" style="margin-top:7px"><i style="width:'+Math.min(100,ft.kcal/calT*100)+'%"></i></div>'
-    +'<div class="bar blue" style="margin-top:7px"><i style="width:'+Math.min(100,ft.water/watT*100)+'%"></i></div>'
-    +'<div class="row" style="margin-top:12px"><button class="btn pastel small" data-action="water-plus">+ Glass of water</button>'
-    +'<span class="chip">'+(state.food[today]&&state.food[today].sugar==="no"?"No sugar ✓":state.food[today]&&state.food[today].sugar==="yes"?"Sugar today":"Sugar not logged")+'</span></div></div></section>';
+  /* 2 — big streak boxes */
+  html+='<section><div class="spread" style="margin:2px 4px 14px"><div><h2 style="font-size:24px">Your streaks</h2>'
+    +'<p class="muted small">Tap a box when it is done today.</p></div>'
+    +'<button class="btn ghost small" data-nav="habits">Manage <span class="arr">→</span></button></div>'
+    +'<div class="streak-grid" style="margin-top:0">'+habits.map(streakCard).join("")+'</div></section>';
 
-  /* Money snapshot */
-  html+='<section class="card span7"><div class="spread"><div><h2>Money snapshot</h2><p class="sub">This month, from what you\'ve logged.</p></div>'
-    +'<button class="btn ghost small" data-nav="money">Money <span class="arr">→</span></button></div>'
-    +'<div class="stat-row">'
-    +'<div class="stat" style="background:var(--mint2)"><div class="v">'+money(snap.balance)+'</div><div class="l">Balance (logged)</div></div>'
-    +'<div class="stat" style="background:var(--blue2)"><div class="v">'+money(snap.monthIncome)+'</div><div class="l">In this month</div></div>'
-    +'<div class="stat" style="background:var(--pink2)"><div class="v">'+money(snap.monthExpense)+'</div><div class="l">Out this month</div></div>'
-    +'<div class="stat" style="background:var(--vanilla2)"><div class="v">'+money(snap.debt)+'</div><div class="l">Debt remaining</div></div>'
-    +'</div>'
-    +(sugg?'<div class="suggest"><div class="eyebrow">Smart suggestion</div><h3 style="margin-top:5px">'+esc(sugg.title)+'</h3><p>'+esc(sugg.text)+'</p>'
-      +(sugg.goalId?'<button class="btn small" data-action="prefill-payment" data-id="'+sugg.goalId+'" data-amount="'+sugg.amount+'">'+esc(sugg.label)+' <span class="arr">→</span></button>':"")
-      +'</div>':"")
-    +'</section>';
-
-  /* Tomorrow */
-  html+='<section class="card span5"><div class="spread"><div><h2>Tomorrow</h2><p class="sub">'+fmtDate(tomorrow)+'</p></div>'
-    +'<button class="btn ghost small" data-nav="plans">All plans <span class="arr">→</span></button></div>';
-  var listHtml=function(plans){
-    if(!plans.length)return '<p class="muted small" style="padding:12px 0">Nothing planned yet.</p>';
-    return '<div class="list">'+plans.map(function(p){
-      return '<div class="planitem'+(p.done?" done":"")+'"><button class="check" data-action="toggle-plan" data-id="'+p.id+'" aria-label="Toggle plan">'+(p.done?"✓":"")+'</button>'
-        +'<div style="flex:1"><div class="ptitle" style="font-weight:500">'+esc(p.title)+'</div>'
-        +(p.time||p.note?'<div class="muted small">'+esc([p.time,p.note].filter(Boolean).join(" · "))+'</div>':"")+'</div></div>';
-    }).join("")+'</div>';
-  };
-  html+=listHtml(tomPlans);
-  if(todayPlans.length)html+='<div class="eyebrow" style="margin-top:14px">Still today</div>'+listHtml(todayPlans);
-  html+='<form id="quickPlanForm" class="row" style="margin-top:14px"><input name="title" required placeholder="Add for tomorrow…" style="flex:1;border:1.5px solid var(--line);border-radius:999px;padding:10px 17px;min-width:160px"><button class="btn small" type="submit">Add <span class="arr">+</span></button></form>';
-  html+='<div class="row" style="margin-top:16px">'+state.settings.checkinTimes.map(function(t,i){
-    return '<span class="chip" style="background:'+PASTELS[i%6]+';border:0">'+icon("clock","ic")+" "+esc(t)+' check-in</span>'}).join("")+'</div>';
-  html+='</section></div>';
+  /* 3 — curved check-in */
+  html+='<section class="card"><h2>Check-in</h2><p class="sub">Scroll the curve, land on a habit, mark it.</p>'+arcPicker()+'</section>';
+  html+='</div>';
   $("#view-today").innerHTML=html;
   initArc();
 }
@@ -1194,29 +1211,55 @@ function initArc(){
 
 /* ================= render: habits ================= */
 var editingHabitId=null;
+var showAddHabit=false;
 function renderHabits(){
   var today=todayStr(),h=editingHabitId?habitById(editingHabitId):null;
-  var html='<div class="viewhead"><h1>Habits</h1><p>Daily, selected days, times a week or monthly — your rhythm, your rules.</p></div>';
-  html+='<div class="bento"><section class="card span7"><h2>Your streak boxes</h2><p class="sub">Tap to mark today. Skipped days stay honest, streaks restart kindly.</p>';
-  if(state.habits.length){
-    html+='<div class="list" style="margin-top:10px">'+state.habits.map(function(hb,i){
-      var c=checkin(today,hb.id);
-      return '<div class="listitem"><span class="emoji-badge habit-badge" style="background:'+PASTELS[i%6]+'" aria-hidden="true">'+esc(habitEmoji(hb))+'</span>'
-        +'<div style="flex:1;min-width:150px"><div style="font-weight:500">'+esc(hb.name)+'</div>'
-        +'<div class="muted small">'+esc(hb.category||"Habit")+' · '+esc(scheduleLabel(hb))+' · '+streakOf(hb)+' streak · '+consistencyOf(hb)+'% consistency</div></div>'
-        +'<div class="seg" role="group" aria-label="Today for '+esc(hb.name)+'">'
-        +'<button data-action="set-checkin" data-id="'+hb.id+'" data-val="done" class="'+(c==="done"?"on":"")+'">Done</button>'
-        +'<button data-action="set-checkin" data-id="'+hb.id+'" data-val="skipped" class="'+(c==="skipped"?"on":"")+'">Skip</button>'
-        +'<button data-action="set-checkin" data-id="'+hb.id+'" data-val="" class="'+(!c?"on":"")+'">Clear</button></div>'
-        +'<button class="iconbtn" data-action="edit-habit" data-id="'+hb.id+'" aria-label="Edit '+esc(hb.name)+'">✎</button>'
-        +'<button class="iconbtn" data-action="delete-habit" data-id="'+hb.id+'" aria-label="Delete '+esc(hb.name)+'">×</button></div>';
-    }).join("")+'</div>';
-  }else html+='<div class="empty"><div class="big">No habits yet</div>Add your first one, or tap a suggestion.</div>';
-  html+=suggestionChips()+'</section>';
-
+  var habits=activeHabits(),archived=state.habits.filter(function(x){return x.archived});
+  var html='<div class="viewhead"><h1>Habits</h1><p>Your streaks, last 7 days, and nothing else to manage.</p></div>';
+  html+='<div class="stack">';
+  if(!habits.length&&!archived.length){
+    html+=habitSetupHTML();
+  }else{
+    html+='<section class="card"><div class="spread"><h2>Your habits</h2>'
+      +'<button class="btn small" data-action="show-add-habit">+ Add habit</button></div>';
+    if(habits.length){
+      html+='<div style="margin-top:8px">'+habits.map(function(hb,i){
+        var c=checkin(today,hb.id);
+        var squares="";
+        for(var k=6;k>=0;k--){
+          var d=addDays(today,-k),st=checkin(d,hb.id),cls="",mark=DAYS[dowMon(d)-1][0];
+          if(st==="done"){cls="done";mark="✓"}else if(st==="skipped")cls="skip";
+          else if(d<today&&scheduledOn(hb,d))cls="miss";
+          if(d===today)cls+=" today";
+          squares+='<i class="'+cls+'" title="'+fmtDate(d)+'">'+mark+'</i>';
+        }
+        return '<div class="habit-row"><span class="emoji-badge habit-badge" style="background:'+PASTELS[i%6]+'" aria-hidden="true">'+esc(habitEmoji(hb))+'</span>'
+          +'<div style="flex:1;min-width:150px"><div style="font-weight:500;font-size:17px">'+esc(hb.name)+'</div>'
+          +'<div class="muted small">'+streakOf(hb)+' streak · '+esc(scheduleLabel(hb))+' · '+consistencyOf(hb)+'% consistency</div>'
+          +'<div class="week7" style="max-width:250px">'+squares+'</div></div>'
+          +'<div class="seg" role="group" aria-label="Today for '+esc(hb.name)+'">'
+          +'<button data-action="set-checkin" data-id="'+hb.id+'" data-val="done" class="'+(c==="done"?"on":"")+'">Done</button>'
+          +'<button data-action="set-checkin" data-id="'+hb.id+'" data-val="skipped" class="'+(c==="skipped"?"on":"")+'">Skip</button>'
+          +'<button data-action="set-checkin" data-id="'+hb.id+'" data-val="" class="'+(!c?"on":"")+'">Clear</button></div>'
+          +'<button class="btn ghost small" data-action="edit-habit" data-id="'+hb.id+'">Edit</button>'
+          +'<button class="btn ghost small" data-action="archive-habit" data-id="'+hb.id+'">Archive</button></div>';
+      }).join("")+'</div>';
+    }else html+='<div class="empty"><div class="big">All habits archived</div>Restore one below, or add a new habit.</div>';
+    html+='</section>';
+  }
+  if(archived.length){
+    html+='<section class="card"><h2>Archived</h2><p class="sub">Hidden from Today. History is kept.</p>'
+      +archived.map(function(hb){
+        return '<div class="habit-row"><span style="font-size:26px" aria-hidden="true">'+esc(habitEmoji(hb))+'</span>'
+          +'<div style="flex:1;min-width:140px"><div style="font-weight:500">'+esc(hb.name)+'</div><div class="muted small">'+esc(scheduleLabel(hb))+'</div></div>'
+          +'<button class="btn pastel small" data-action="restore-habit" data-id="'+hb.id+'">Restore</button>'
+          +'<button class="btn ghost small danger" data-action="delete-habit" data-id="'+hb.id+'">Delete</button></div>';
+      }).join("")+'</section>';
+  }
+  if(showAddHabit||h){
   var wd=h?(h.weekdays||[]):[1,2,3,4,5];
   var curEmoji=h?habitEmoji(h):"🌱";
-  html+='<section class="card span5"><h2>'+(h?"Edit habit":"Add a habit")+'</h2><p class="sub">Small, repeatable, kind.</p>'
+  html+='<section class="card"><h2>'+(h?"Edit habit":"Add a habit")+'</h2><p class="sub">Small, repeatable, kind. Or tap a suggestion:</p>'+suggestionChips()
     +'<form id="habitForm" style="margin-top:16px;display:flex;flex-direction:column;gap:14px">'
     +'<label class="field">Name<input name="name" id="habitNameInput" required value="'+esc(h?h.name:"")+'" placeholder="e.g. Gym, No sugar, Prayer, Reading"></label>'
     +'<div class="field" id="emojiField" data-manual="'+(h&&h.emoji?"1":"0")+'"><span>Icon / emoji — easy to spot everywhere</span>'
@@ -1240,8 +1283,11 @@ function renderHabits(){
     +'<label class="field">First tiny step<input name="firstStep" value="'+esc(h?h.firstStep||"":"")+'" placeholder="e.g. Put on gym shoes"></label>'
     +'<div class="row"><button class="btn" type="submit">'+(h?"Save habit":"Add habit")+' <span class="arr">→</span></button>'
     +(h?'<button class="btn ghost" type="button" data-action="cancel-edit-habit">Cancel</button>':"")+'</div>'
-    +'</form></section></div>';
+    +'</form></section>';
+  }
+  html+="</div>";
   $("#view-habits").innerHTML=html;
+  if(!showAddHabit&&!h)return;
   var sel=$("#schedType");
   function schedVis(){
     $("#wdField").style.display=sel.value==="weekdays"?"":"none";
@@ -1508,6 +1554,27 @@ function renderPlans(){
   $("#view-plans").innerHTML=html;
 }
 
+
+/* ================= render: more (secondary) ================= */
+function renderMore(){
+  var today=todayStr(),tomorrow=addDays(today,1);
+  var gp=state.gymPlan[dowMon(today)],gl=state.gymLogs[today];
+  var ft=foodTotals(today),snap=moneySnapshot(),sugg=smartSuggestions()[0];
+  var tom=plansOn(tomorrow);
+  var rows=[
+    ["gym","🏋️","Gym",gp.rest?"Rest day today":(gp.title?gp.title+" today":"Set up your 5-day split")+(gl&&gl.done?" · done ✓":""),"var(--mint2)"],
+    ["food","🍽️","Food & water",num(ft.kcal)+" kcal · "+ft.water+" glasses today","var(--vanilla2)"],
+    ["money","💰","Money",money(snap.balance)+" balance · "+money(snap.debt)+" debt"+(sugg?" · "+sugg.title:""),"var(--blue2)"],
+    ["plans","📅","Plans",tom.length?tom.length+" planned for tomorrow":"Nothing planned for tomorrow yet","var(--pink2)"],
+    ["settings","⚙️","Settings","Targets, check-ins, salary, backup & sample history","var(--alice2)"]
+  ];
+  $("#view-more").innerHTML='<div class="viewhead"><h1>More</h1><p>Everything else, tucked away. Today stays about your streaks.</p></div>'
+    +'<div class="stack" style="gap:14px">'+rows.map(function(r){
+      return '<button type="button" class="more-row" data-nav="'+r[0]+'"><span class="emoji-badge" style="background:'+r[4]+'" aria-hidden="true">'+r[1]+'</span>'
+        +'<span><span class="t">'+r[2]+'</span><span class="d" style="display:block">'+esc(r[3])+'</span></span><span class="chev">›</span></button>';
+    }).join("")+'</div>';
+}
+
 /* ================= render: settings ================= */
 function renderSettings(){
   var s=state.settings;
@@ -1590,9 +1657,9 @@ function dueCheckin(){
 function renderCheckinBanner(){
   var el=$("#checkinBanner");if(!el)return;
   var due=dueCheckin();
-  if(!due||$("#appScreen").hidden){el.innerHTML="";return}
+  if(!due||$("#appScreen").hidden||!activeHabits().length){el.innerHTML="";return}
   var ft=foodTotals(todayStr());
-  var todaysHabits=state.habits.filter(function(h){return scheduledOn(h,todayStr())});
+  var todaysHabits=activeHabits().filter(function(h){return scheduledOn(h,todayStr())});
   var habitChips=todaysHabits.length?'<div class="checkin-habits">'+todaysHabits.map(function(h){
       var done=checkin(todayStr(),h.id)==="done";
       return '<button type="button" class="'+(done?"done":"")+'" data-action="toggle-habit" data-id="'+h.id+'" aria-label="Mark '+esc(h.name)+' done"><span class="ce" aria-hidden="true">'+esc(habitEmoji(h))+'</span>'+esc(h.name)+(done?" ✓":"")+'</button>';
@@ -1607,21 +1674,23 @@ function renderCheckinBanner(){
 }
 
 /* ================= nav + render all ================= */
-var VIEWS=[["today","Today"],["habits","Habits"],["gym","Gym"],["food","Food"],["money","Money"],["plans","Plans"],["settings","Settings"]];
+var VIEWS=[["today","Today"],["habits","Habits"],["more","More"]];
+var ALL_VIEWS=["today","habits","gym","food","money","plans","more","settings"];
 var currentView="today";
 function buildNav(){
   $("#mainNav").innerHTML=VIEWS.map(function(v){
-    return '<button data-nav="'+v[0]+'" class="'+(currentView===v[0]?"on":"")+'" aria-label="'+v[1]+'">'+icon(v[0])+'<span>'+v[1]+'</span></button>'}).join("");
+    return '<button data-nav="'+v[0]+'" class="'+((currentView===v[0]||(v[0]==="more"&&["gym","food","money","plans","settings"].indexOf(currentView)>-1))?"on":"")+'" aria-label="'+v[1]+'">'+icon(v[0])+'<span>'+v[1]+'</span></button>'}).join("");
 }
 function showView(v){
   currentView=v;
-  VIEWS.forEach(function(x){$("#view-"+x[0]).classList.toggle("on",x[0]===v)});
+  ALL_VIEWS.forEach(function(x){$("#view-"+x).classList.toggle("on",x===v)});
+  $("#backBar").hidden=["today","habits","more"].indexOf(v)>-1;
   buildNav();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function renderAll(){
   $("#topDate").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
-  renderToday();renderHabits();renderGym();renderFood();renderMoney();renderPlans();renderSettings();
+  renderToday();renderHabits();renderGym();renderFood();renderMoney();renderPlans();renderMore();renderSettings();
   renderCheckinBanner();paintStatus();
 }
 
@@ -1646,7 +1715,7 @@ function showRecovery(code,after){
 }
 function startNow(){
   var today=todayStr();
-  var habit=state.habits.filter(function(h){return scheduledOn(h,today)&&checkin(today,h.id)!=="done"})[0];
+  var habit=activeHabits().filter(function(h){return scheduledOn(h,today)&&checkin(today,h.id)!=="done"})[0];
   var title,step,action=null,titleEmoji="🌱";
   if(habit){title=habit.name;titleEmoji=habitEmoji(habit);step=habit.firstStep||"Just begin — the first 10 seconds are the whole trick.";action={type:"habit",id:habit.id}}
   else{
@@ -1756,8 +1825,32 @@ document.addEventListener("click",function(e){
     var s=SUGGESTIONS.filter(function(x){return x.name===el.getAttribute("data-name")})[0];
     if(s){state.habits.push({id:uid(),name:s.name,category:s.category,icon:s.icon,emoji:s.emoji||autoEmoji(s.name,s.category),scheduleType:s.scheduleType,weekdays:s.weekdays||[1,2,3,4,5],timesPerWeek:s.timesPerWeek||3,monthDay:1,firstStep:s.firstStep,createdAt:today});arcIndex=0;commit();toast((s.emoji||"")+" "+s.name+" added ✓")}
   }
-  else if(a==="edit-habit"){editingHabitId=id;renderHabits();showView("habits")}
-  else if(a==="cancel-edit-habit"){editingHabitId=null;renderHabits()}
+  else if(a==="wizard-toggle"){
+    var wsel=wizardState(),wn=el.getAttribute("data-name");
+    if(wsel[wn])delete wsel[wn];
+    else{var wsg=SUGGESTIONS.filter(function(x){return x.name===wn})[0];wsel[wn]=wsg?wsg.scheduleType:"daily"}
+    renderAll();
+  }
+  else if(a==="wizard-freq"){wizardState()[el.getAttribute("data-name")]=el.getAttribute("data-val");renderAll()}
+  else if(a==="wizard-done"){
+    var wsel2=wizardState(),added=0;
+    SUGGESTIONS.forEach(function(sg){
+      if(!wsel2[sg.name])return;
+      if(state.habits.some(function(h){return h.name.toLowerCase()===sg.name.toLowerCase()&&!h.archived}))return;
+      state.habits.push({id:uid(),name:sg.name,category:sg.category,icon:sg.icon,emoji:sg.emoji,
+        scheduleType:wsel2[sg.name],weekdays:[1,2,3,4,5],timesPerWeek:sg.timesPerWeek||3,monthDay:1,
+        firstStep:sg.firstStep,createdAt:today,archived:false});
+      added++;
+    });
+    wizardSel=null;arcIndex=0;commit();showView("today");
+    toast(added+" streak"+(added===1?"":"s")+" started — tap a box when done ✓");
+  }
+  else if(a==="show-add-habit"){showAddHabit=true;editingHabitId=null;renderHabits();showView("habits");
+    var hf=$("#habitForm");if(hf)hf.scrollIntoView({behavior:"smooth",block:"center"})}
+  else if(a==="archive-habit"){var ah=habitById(id);if(ah){ah.archived=true;commit();toast(ah.name+" archived — restore anytime in Habits")}}
+  else if(a==="restore-habit"){var rh=habitById(id);if(rh){rh.archived=false;commit();toast(rh.name+" is back ✓")}}
+  else if(a==="edit-habit"){editingHabitId=id;showAddHabit=true;renderHabits();showView("habits")}
+  else if(a==="cancel-edit-habit"){editingHabitId=null;showAddHabit=false;renderHabits()}
   else if(a==="delete-habit"){
     state.habits=state.habits.filter(function(h){return h.id!==id});
     Object.keys(state.checkins).forEach(function(d){delete state.checkins[d][id]});
@@ -1878,7 +1971,7 @@ document.addEventListener("submit",function(e){
       emoji:String(fd.get("emoji")||"").trim()||autoEmoji(String(fd.get("name")||""),String(fd.get("category")||""))};
     if(editingHabitId){Object.assign(habitById(editingHabitId),data);editingHabitId=null;toast("Habit saved ✓")}
     else{data.id=uid();data.icon="spark";data.createdAt=todayStr();state.habits.push(data);toast("Habit added ✓")}
-    commit();
+    showAddHabit=false;commit();
   }
   else if(form.id==="gymDayForm"){
     e.preventDefault();
