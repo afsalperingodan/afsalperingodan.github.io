@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Crect width='72' height='72' rx='18' fill='%23E6F5EF'/%3E%3Ccircle cx='57' cy='15' r='6.5' fill='%23FFB5C1'/%3E%3Cpath d='M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68 V68 H4 Z' fill='%23B7E1D1'/%3E%3Cpath d='M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68' fill='none' stroke='%23212121' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='19.2' cy='29.8' r='3.3' fill='%23212121'/%3E%3Cpath d='M18.6 33.6 L16.6 40 L13 45.6 M16.6 40 L20.2 45.2 M18.2 35.6 L22.2 39.2 L23.6 47' fill='none' stroke='%23212121' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>Pulse — Life Pulse Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -322,6 +322,46 @@ svg.ic{width:20px;height:20px;flex:none}
   .nav button{padding:9px 13px}
   .freq-row .fn{min-width:110px}
 }
+
+/* ===== mountain-pulse logo + 3 pillars ===== */
+.logo-mark{display:inline-grid;place-items:center;flex:none;border-radius:30%;background:linear-gradient(150deg,var(--alice2),var(--mint2) 55%,var(--vanilla2));overflow:hidden}
+.logo-mark svg{width:100%;height:100%;display:block}
+.auth-visual .logo-mark{border-radius:36px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pillar{border:0;text-align:left;border-radius:24px;padding:16px;box-shadow:var(--shadow);transition:transform .35s var(--spring);min-width:0}
+.pillar:hover{transform:translateY(-3px)}
+.pillar .pe{font-size:24px;line-height:1}
+.pillar .pt{font-weight:600;font-size:16px;margin-top:7px}
+.pillar .pv{font-size:14px;color:#4c4a57;margin-top:2px;overflow-wrap:anywhere}
+.health-tabs{display:flex;justify-content:center;margin:0 0 18px}
+.health-tabs .seg button{padding:9px 20px}
+.tomorrow-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:#fff;border-radius:24px;padding:16px 20px;box-shadow:var(--shadow);transition:transform .35s var(--spring)}
+.tomorrow-row:hover{transform:translateY(-2px)}
+/* small tracker boxes */
+.streak-grid{grid-template-columns:repeat(auto-fill,minmax(162px,1fr));gap:12px}
+.streak{padding:16px;min-height:0;border-radius:24px}
+.streak .emoji-badge{width:42px;height:42px;font-size:25px;border-radius:15px}
+.streak .num{font-size:32px;margin:7px 0 1px}
+.streak .name{font-size:15px}
+.streak .week7{gap:4px;margin-top:10px}
+.streak .week7 i{height:20px;border-radius:7px;font-size:8.5px}
+.streak .tick{width:28px;height:28px;top:12px;right:12px}
+@media (max-width:640px){
+  .pillars{gap:9px}
+  .pillar{padding:13px 12px;border-radius:20px}
+  .pillar .pt{font-size:14.5px}
+  .pillar .pv{font-size:12.5px}
+  .pillar .pe{font-size:21px}
+  .streak-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .streak{padding:13px;border-radius:20px}
+  .streak-top{flex-direction:row;align-items:center;gap:9px;padding-right:30px}
+  .streak .emoji-badge{width:38px;height:38px;font-size:23px;border-radius:13px}
+  .streak .cat{display:none}
+  .streak .num{font-size:27px}
+  .streak .week7 i{height:17px}
+  .streak .meta{font-size:11px;margin-top:8px}
+  .nav button{padding:9px 11px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -334,13 +374,13 @@ svg.ic{width:20px;height:20px;flex:none}
 <div class="auth" id="authScreen">
   <section class="auth-hero">
     <div>
-      <div class="row"><div class="blob" style="width:44px;height:44px"></div><strong style="font-size:22px;font-weight:600">Pulse</strong></div>
+      <div class="row"><span class="logo-mark" style="width:46px;height:46px;" aria-hidden="true"><svg viewBox="0 0 72 72"><circle cx="57" cy="15" r="6.5" fill="#FFB5C1"/><path d="M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68 V68 H4 Z" fill="#B7E1D1" opacity=".8"/><path d="M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68" fill="none" stroke="#212121" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.6" y="32" width="5.2" height="7.4" rx="2.2" fill="#FFB5C1" transform="rotate(10 15 36)"/><g stroke="#212121" stroke-width="3" stroke-linecap="round" fill="none"><path d="M18.6 33.6 L16.6 40"/><path d="M16.6 40 L13 45.6"/><path d="M16.6 40 L20.2 45.2"/><path d="M18.2 35.6 L22.2 39.2"/><path d="M22.2 39.2 L23.6 47"/></g><circle cx="19.2" cy="29.8" r="3.3" fill="#212121"/></svg></span><strong style="font-size:22px;font-weight:600">Pulse</strong></div>
       <h1 style="margin-top:26px">Feel your life moving.</h1>
-      <p class="lead">Habits, gym, food, money and tomorrow's plan — one gentle heartbeat that rises on your good days and dips when you drift, so you always know where you stand.</p>
-      <div class="auth-pills"><span style="background:var(--pink2)">Streak boxes</span><span style="background:var(--mint2)">Life Pulse graph</span><span style="background:var(--vanilla2)">5-second Start Now</span><span style="background:var(--blue2)">Smart money nudges</span></div>
+      <p class="lead">Habits, wealth and health — one gentle heartbeat that rises on your good days and dips when you drift, so you always know where you stand.</p>
+      <div class="auth-pills"><span style="background:var(--pink2)">🔥 Habits</span><span style="background:var(--blue2)">💰 Wealth</span><span style="background:var(--mint2)">❤️ Health</span><span style="background:var(--vanilla2)">Life Pulse graph</span></div>
     </div>
     <div class="auth-visual">
-      <div class="blobwrap"><div class="shadowblob"></div><div class="blob"></div></div>
+      <span class="logo-mark" style="width:150px;height:150px;" aria-hidden="true"><svg viewBox="0 0 72 72"><circle cx="57" cy="15" r="6.5" fill="#FFB5C1"/><path d="M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68 V68 H4 Z" fill="#B7E1D1" opacity=".8"/><path d="M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68" fill="none" stroke="#212121" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.6" y="32" width="5.2" height="7.4" rx="2.2" fill="#FFB5C1" transform="rotate(10 15 36)"/><g stroke="#212121" stroke-width="3" stroke-linecap="round" fill="none"><path d="M18.6 33.6 L16.6 40"/><path d="M16.6 40 L13 45.6"/><path d="M16.6 40 L20.2 45.2"/><path d="M18.2 35.6 L22.2 39.2"/><path d="M22.2 39.2 L23.6 47"/></g><circle cx="19.2" cy="29.8" r="3.3" fill="#212121"/></svg></span>
       <div class="mini-pulse">
         <div class="spread"><span class="eyebrow">Life Pulse</span><span class="chip" style="background:var(--mint2);border:0">▲ rising</span></div>
         <svg viewBox="0 0 320 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52 L40 48 L70 55 L100 38 L125 44 L150 22 L168 40 L185 14 L205 30 L235 26 L265 16 L320 10" fill="none" stroke="#212121" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -391,7 +431,7 @@ svg.ic{width:20px;height:20px;flex:none}
 <!-- ============ APP ============ -->
 <div class="app" id="appScreen" hidden>
   <header class="topbar">
-    <div class="blob"></div>
+    <span class="logo-mark" style="width:42px;height:42px;" aria-hidden="true"><svg viewBox="0 0 72 72"><circle cx="57" cy="15" r="6.5" fill="#FFB5C1"/><path d="M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68 V68 H4 Z" fill="#B7E1D1" opacity=".8"/><path d="M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68" fill="none" stroke="#212121" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.6" y="32" width="5.2" height="7.4" rx="2.2" fill="#FFB5C1" transform="rotate(10 15 36)"/><g stroke="#212121" stroke-width="3" stroke-linecap="round" fill="none"><path d="M18.6 33.6 L16.6 40"/><path d="M16.6 40 L13 45.6"/><path d="M16.6 40 L20.2 45.2"/><path d="M18.2 35.6 L22.2 39.2"/><path d="M22.2 39.2 L23.6 47"/></g><circle cx="19.2" cy="29.8" r="3.3" fill="#212121"/></svg></span>
     <div><div class="brand">Pulse</div></div>
     <div class="date" id="topDate"></div>
     <div class="spacer"></div>
@@ -399,7 +439,7 @@ svg.ic{width:20px;height:20px;flex:none}
     <button class="iconbtn" data-nav="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2.1-1.63-2-3.46-2.48 1a7 7 0 0 0-2.42-1.4L13.66 2.6h-3.32l-.4 2.51a7 7 0 0 0-2.42 1.4l-2.48-1-2 3.46 2.1 1.63A7 7 0 0 0 5 12c0 .47.05.94.14 1.4L3.04 15.03l2 3.46 2.48-1a7 7 0 0 0 2.42 1.4l.4 2.51h3.32l.4-2.51a7 7 0 0 0 2.42-1.4l2.48 1 2-3.46-2.1-1.63c.09-.46.14-.93.14-1.4Z"/></svg></button>
   </header>
   <div id="checkinBanner"></div>
-  <div class="backbar" id="backBar" hidden><button class="btn ghost small" data-nav="more">← More</button></div>
+  <div class="backbar" id="backBar" hidden><button class="btn ghost small" data-nav="today">← Pulse</button></div>
   <main>
     <section class="view on" id="view-today"></section>
     <section class="view" id="view-habits"></section>
@@ -468,6 +508,9 @@ var ICONS={
   heart:'<path d="M12 20.5S4 15.4 4 9.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6c0 5.8-8 10.9-8 10.9Z"/>',
   scale:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9.5 8.5a3 3 0 0 1 5 0M12 8.5l1.6-1.6"/>'
 };
+var LOGO_INNER='<circle cx="57" cy="15" r="6.5" fill="#FFB5C1"/><path d="M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68 V68 H4 Z" fill="#B7E1D1" opacity=".8"/><path d="M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68" fill="none" stroke="#212121" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.6" y="32" width="5.2" height="7.4" rx="2.2" fill="#FFB5C1" transform="rotate(10 15 36)"/><g stroke="#212121" stroke-width="3" stroke-linecap="round" fill="none"><path d="M18.6 33.6 L16.6 40"/><path d="M16.6 40 L13 45.6"/><path d="M16.6 40 L20.2 45.2"/><path d="M18.2 35.6 L22.2 39.2"/><path d="M22.2 39.2 L23.6 47"/></g><circle cx="19.2" cy="29.8" r="3.3" fill="#212121"/>';
+function logoHTML(size,extra){return '<span class="logo-mark" style="width:'+size+'px;height:'+size+'px;'+(extra||'')+'" aria-hidden="true"><svg viewBox="0 0 72 72">'+LOGO_INNER+'</svg></span>'}
+function healthTabs(active){return '<div class="health-tabs"><div class="seg" role="group" aria-label="Health sections">'+'<button data-nav="gym" class="'+(active==='gym'?'on':'')+'">🏋️ Gym</button>'+'<button data-nav="food" class="'+(active==='food'?'on':'')+'">🍽️ Food &amp; water</button></div></div>'}
 function icon(name,cls){return '<svg class="'+(cls||"ic")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||ICONS.spark)+'</svg>'}
 
 /* ================= habit emoji ================= */
@@ -986,7 +1029,7 @@ function handleImportFile(file){
     try{imported=importedStateFrom(JSON.parse(String(reader.result||"")))}catch(e){}
     if(!imported){toast("That file is not a Pulse backup — nothing changed");return}
     pendingImport=imported;
-    showOverlay('<div class="blob" style="width:64px;height:64px;margin:0 auto"></div>'
+    showOverlay(logoHTML(68,'margin:0 auto')
       +'<h2 style="font-size:24px;margin-top:16px">Restore this backup?</h2>'
       +'<p class="muted" style="margin-top:8px">'+imported.habits.length+' habits · '+Object.keys(imported.checkins).length+' check-in days · '
       +imported.money.transactions.length+' transactions · '+imported.plans.length+' plans'
@@ -1157,10 +1200,19 @@ function renderToday(){
   /* 1 — Life Pulse, small */
   html+='<section class="card pulse-card"><div class="spread"><div><div class="eyebrow">Life Pulse · last 14 days</div>'
     +'<div class="row" style="margin-top:6px;align-items:baseline"><span class="pulse-score" style="font-size:42px">'+(ds?ds.score:"—")+'</span><span class="muted">/ 100 today</span>'+vsChip+'</div></div>'
-    +'<div class="blob" style="width:48px;height:48px"></div></div>'
+    +logoHTML(52)+'</div>'
     +graph.svg
     +(ds?'':'<p class="muted small">Mark a habit below and your heartbeat line starts. Good day up, missed day down.</p>')
     +'</section>';
+
+  /* 2 — three pillars, synced */
+  var snapP=moneySnapshot(),ftP=foodTotals(today),gpP=state.gymPlan[dowMon(today)],glP=state.gymLogs[today];
+  var bestStreak=habits.reduce(function(m,h){return Math.max(m,streakOf(h))},0);
+  html+='<div class="pillars">'
+    +'<button type="button" class="pillar" style="background:var(--pink2)" data-nav="habits"><div class="pe" aria-hidden="true">🔥</div><div class="pt">Habits</div><div class="pv">'+(schedToday.length?doneToday+' of '+schedToday.length+' done today':'Add your first habit')+(bestStreak?' · best streak '+bestStreak:'')+'</div></button>'
+    +'<button type="button" class="pillar" style="background:var(--blue2)" data-nav="money"><div class="pe" aria-hidden="true">💰</div><div class="pt">Wealth</div><div class="pv">'+money(snapP.balance)+' balance'+(snapP.debt?' · '+money(snapP.debt)+' debt left':' · no debt logged')+'</div></button>'
+    +'<button type="button" class="pillar" style="background:var(--mint2)" data-nav="gym"><div class="pe" aria-hidden="true">❤️</div><div class="pt">Health</div><div class="pv">'+(gpP.rest?'Rest day':(glP&&glP.done?'Gym done ✓':esc(gpP.title||'Gym')+' today'))+' · '+num(ftP.kcal)+' kcal · '+ftP.water+' glasses</div></button>'
+    +'</div>';
 
   if(!habits.length){
     html+=habitSetupHTML()+'</div>';
@@ -1171,11 +1223,13 @@ function renderToday(){
   /* 2 — big streak boxes */
   html+='<section><div class="spread" style="margin:2px 4px 14px"><div><h2 style="font-size:24px">Your streaks</h2>'
     +'<p class="muted small">Tap a box when it is done today.</p></div>'
-    +'<button class="btn ghost small" data-nav="habits">Manage <span class="arr">→</span></button></div>'
+    +'<span class="row" style="gap:8px"><button class="btn ghost small" data-action="show-add-habit">+ Add habit</button><button class="btn ghost small" data-nav="habits">Tracker <span class="arr">→</span></button></span></div>'
     +'<div class="streak-grid" style="margin-top:0">'+habits.map(streakCard).join("")+'</div></section>';
 
   /* 3 — curved check-in */
   html+='<section class="card"><h2>Check-in</h2><p class="sub">Scroll the curve, land on a habit, mark it.</p>'+arcPicker()+'</section>';
+  var tomPlans=plansOn(addDays(today,1));
+  html+='<button type="button" class="tomorrow-row" data-nav="plans"><span style="font-size:24px" aria-hidden="true">📅</span><span style="flex:1;min-width:0"><strong style="font-weight:600">Tomorrow</strong><span class="muted small" style="display:block;overflow-wrap:anywhere">'+(tomPlans.length?tomPlans.slice(0,3).map(function(pl){return esc(pl.title)}).join(' · '):'Nothing planned yet — decide tonight, wake up clear.')+'</span></span><span class="chev" style="font-size:22px;color:var(--muted)">›</span></button>';
   html+='</div>';
   $("#view-today").innerHTML=html;
   initArc();
@@ -1215,12 +1269,16 @@ var showAddHabit=false;
 function renderHabits(){
   var today=todayStr(),h=editingHabitId?habitById(editingHabitId):null;
   var habits=activeHabits(),archived=state.habits.filter(function(x){return x.archived});
-  var html='<div class="viewhead"><h1>Habits</h1><p>Your streaks, last 7 days, and nothing else to manage.</p></div>';
+  var html='<div class="viewhead"><h1>🔥 Habits</h1><p>Every habit in one tracker — small boxes, tap when done. Add any habit, any time.</p></div>';
   html+='<div class="stack">';
   if(!habits.length&&!archived.length){
     html+=habitSetupHTML();
   }else{
-    html+='<section class="card"><div class="spread"><h2>Your habits</h2>'
+    if(habits.length){
+      html+='<section><div class="spread" style="margin:2px 4px 12px"><h2 style="font-size:21px">Tracker · today</h2><span class="muted small">Tap a box = done</span></div>'
+        +'<div class="streak-grid" style="margin-top:0">'+habits.map(streakCard).join("")+'</div></section>';
+    }
+    html+='<section class="card"><div class="spread"><h2>Manage habits</h2>'
       +'<button class="btn small" data-action="show-add-habit">+ Add habit</button></div>';
     if(habits.length){
       html+='<div style="margin-top:8px">'+habits.map(function(hb,i){
@@ -1324,7 +1382,7 @@ function renderHabits(){
 var gymDay=dowMon(todayStr());
 function renderGym(){
   var today=todayStr(),plan=state.gymPlan[gymDay],log=state.gymLogs[today];
-  var html='<div class="viewhead"><h1>Gym</h1><p>Your 5-day split, editable any time. Log the session, keep the pulse up.</p></div>';
+  var html='<div class="viewhead"><h1>❤️ Health</h1><p>Gym and food together — both feed your Life Pulse.</p></div>'+healthTabs("gym");
   html+='<div class="bento"><section class="card span7"><div class="spread"><h2>Weekly plan</h2>'
     +'<button class="btn pastel small" data-action="starter-split">Use starter 5-day split</button></div>'
     +'<div class="daytabs" style="margin:16px 0">'+DAYS.map(function(d,i){
@@ -1376,7 +1434,7 @@ function renderFood(){
   var f=state.food[foodDate]||{meals:[],water:0,sugar:null,weight:"",note:""};
   var ft=foodTotals(foodDate),calT=+state.settings.calorieTarget||2000,watT=+state.settings.waterTarget||8;
   var left=calT-ft.kcal;
-  var html='<div class="viewhead"><h1>Food &amp; water</h1><p>Calories, protein, water, sugar, weight — the daily body check.</p></div>';
+  var html='<div class="viewhead"><h1>❤️ Health</h1><p>Calories, protein, water, sugar, weight — the daily body check.</p></div>'+healthTabs("food");
   html+='<div class="bento"><section class="card span7"><div class="spread"><h2>'+(foodDate===todayStr()?"Today":fmtDate(foodDate))+'</h2>'
     +'<input type="date" id="foodDateInput" value="'+foodDate+'" style="border:1.5px solid var(--line);border-radius:999px;padding:8px 14px"></div>'
     +'<div class="stat-row">'
@@ -1441,7 +1499,7 @@ function renderMoney(){
   var today=todayStr(),snap=moneySnapshot(),suggs=smartSuggestions();
   var g=editingGoalId?state.money.goals.filter(function(x){return x.id===editingGoalId})[0]:null;
   var pf=txPrefill||{};
-  var html='<div class="viewhead"><h1>Money</h1><p>Income, spending, debts and savings — with a nudge when it\'s time to close, pay or save.</p></div>';
+  var html='<div class="viewhead"><h1>💰 Wealth</h1><p>Money management — income, spending, debts and savings — with a nudge when it\'s time to close, pay or save.</p></div>';
   html+='<div class="bento"><section class="card span7"><div class="spread"><h2>Snapshot</h2><span class="chip">'+fmtDate(today)+'</span></div>'
     +'<div class="stat-row">'
     +'<div class="stat" style="background:var(--mint2)"><div class="v">'+money(snap.balance)+'</div><div class="l">Balance (logged)</div></div>'
@@ -1564,11 +1622,11 @@ function renderMore(){
   var rows=[
     ["gym","🏋️","Gym",gp.rest?"Rest day today":(gp.title?gp.title+" today":"Set up your 5-day split")+(gl&&gl.done?" · done ✓":""),"var(--mint2)"],
     ["food","🍽️","Food & water",num(ft.kcal)+" kcal · "+ft.water+" glasses today","var(--vanilla2)"],
-    ["money","💰","Money",money(snap.balance)+" balance · "+money(snap.debt)+" debt"+(sugg?" · "+sugg.title:""),"var(--blue2)"],
+    ["money","💰","Wealth",money(snap.balance)+" balance · "+money(snap.debt)+" debt"+(sugg?" · "+sugg.title:""),"var(--blue2)"],
     ["plans","📅","Plans",tom.length?tom.length+" planned for tomorrow":"Nothing planned for tomorrow yet","var(--pink2)"],
     ["settings","⚙️","Settings","Targets, check-ins, salary, backup & sample history","var(--alice2)"]
   ];
-  $("#view-more").innerHTML='<div class="viewhead"><h1>More</h1><p>Everything else, tucked away. Today stays about your streaks.</p></div>'
+  $("#view-more").innerHTML='<div class="viewhead"><h1>More</h1><p>Habits, Wealth and Health — all synced into your Pulse.</p></div>'
     +'<div class="stack" style="gap:14px">'+rows.map(function(r){
       return '<button type="button" class="more-row" data-nav="'+r[0]+'"><span class="emoji-badge" style="background:'+r[4]+'" aria-hidden="true">'+r[1]+'</span>'
         +'<span><span class="t">'+r[2]+'</span><span class="d" style="display:block">'+esc(r[3])+'</span></span><span class="chev">›</span></button>';
@@ -1664,27 +1722,28 @@ function renderCheckinBanner(){
       var done=checkin(todayStr(),h.id)==="done";
       return '<button type="button" class="'+(done?"done":"")+'" data-action="toggle-habit" data-id="'+h.id+'" aria-label="Mark '+esc(h.name)+' done"><span class="ce" aria-hidden="true">'+esc(habitEmoji(h))+'</span>'+esc(h.name)+(done?" ✓":"")+'</button>';
     }).join("")+'</div>':"";
-  el.innerHTML='<div class="checkin-banner"><div class="blob"></div>'
+  el.innerHTML='<div class="checkin-banner">'+logoHTML(52)
     +'<div style="flex:1;min-width:200px"><strong style="font-weight:600">'+due.label+' check-in · '+esc(due.time)+'</strong>'
     +'<div class="muted small">Quick pulse check — food so far '+num(ft.kcal)+' kcal, water '+ft.water+' glasses. Tap a habit when it is done:</div>'+habitChips+'</div>'
     +'<div class="row"><button class="btn small" data-action="checkin-water">+ Water</button>'
-    +'<button class="btn ghost small" data-nav="food">Log food</button>'
+    +'<button class="btn ghost small" data-nav="food">Health</button>'
     +'<button class="btn ghost small" data-nav="habits">Habits</button>'
     +'<button class="iconbtn" data-action="dismiss-checkin" data-idx="'+due.idx+'" aria-label="Dismiss check-in">×</button></div></div>';
 }
 
 /* ================= nav + render all ================= */
-var VIEWS=[["today","Today"],["habits","Habits"],["more","More"]];
+var VIEWS=[["today","Pulse","today"],["habits","Habits","habits"],["money","Wealth","money"],["gym","Health","heart"]];
 var ALL_VIEWS=["today","habits","gym","food","money","plans","more","settings"];
 var currentView="today";
 function buildNav(){
   $("#mainNav").innerHTML=VIEWS.map(function(v){
-    return '<button data-nav="'+v[0]+'" class="'+((currentView===v[0]||(v[0]==="more"&&["gym","food","money","plans","settings"].indexOf(currentView)>-1))?"on":"")+'" aria-label="'+v[1]+'">'+icon(v[0])+'<span>'+v[1]+'</span></button>'}).join("");
+    var active=(v[0]===currentView)||(v[0]==="gym"&&currentView==="food")||(v[0]==="today"&&["plans","settings","more"].indexOf(currentView)>-1);
+    return '<button data-nav="'+v[0]+'" class="'+(active?"on":"")+'" aria-label="'+v[1]+'">'+icon(v[2])+'<span>'+v[1]+'</span></button>'}).join("");
 }
 function showView(v){
   currentView=v;
   ALL_VIEWS.forEach(function(x){$("#view-"+x).classList.toggle("on",x===v)});
-  $("#backBar").hidden=["today","habits","more"].indexOf(v)>-1;
+  $("#backBar").hidden=["plans","settings","more"].indexOf(v)<0;
   buildNav();
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -1701,7 +1760,7 @@ function showOverlay(html){
 }
 function closeOverlay(){$("#overlayRoot").innerHTML="";if(window._countTimer)clearInterval(window._countTimer)}
 function showRecovery(code,after){
-  showOverlay('<div class="blob" style="width:72px;height:72px;margin:0 auto"></div>'
+  showOverlay(logoHTML(76,'margin:0 auto')
     +'<h2 style="font-size:24px;margin-top:16px">Save your recovery code</h2>'
     +'<p class="muted" style="margin-top:8px">This is the only way back in if you forget your password. It is shown once — keep it somewhere safe.</p>'
     +'<div class="codebox">'+esc(code)+'</div>'
