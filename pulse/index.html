@@ -166,6 +166,31 @@ svg.ic{width:20px;height:20px;flex:none}
 .sugg{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .sugg button{border:1.5px dashed #cfc9de;background:#fff;border-radius:999px;padding:9px 16px;font-weight:500;font-size:14px;transition:.3s var(--spring)}
 .sugg button:hover{transform:translateY(-2px);border-style:solid;background:var(--mint2)}
+/* habit emoji */
+.emoji-badge{display:grid;place-items:center;flex:none;background:rgba(255,255,255,.78);border-radius:18px;line-height:1}
+.streak-top{display:flex;gap:12px;align-items:flex-start;padding-right:36px}
+.streak{min-width:0}
+.streak-top>div{min-width:0}
+.streak .name,.streak .cat{overflow-wrap:anywhere}
+.streak .meta span{min-width:0}
+.listitem{flex-wrap:wrap}
+.streak .emoji-badge{width:56px;height:56px;font-size:32px;border-radius:19px}
+.streak .name{padding-right:0;padding-top:3px}
+.habit-badge{width:50px;height:50px;font-size:28px}
+.arc-card .arc-ic{font-size:35px;line-height:1}
+.emoji-row{display:flex;gap:14px;align-items:center}
+.emoji-preview{width:62px;height:62px;font-size:36px;background:var(--vanilla2);border:1.5px solid var(--line)}
+.emoji-picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(47px,1fr));gap:8px;margin-top:10px}
+.emoji-choice{height:49px;border:1.5px solid var(--line);border-radius:16px;background:#fff;font-size:25px;line-height:1;display:grid;place-items:center;transition:transform .3s var(--spring),background .2s,border-color .2s;padding:0}
+.emoji-choice:hover{transform:translateY(-2px);background:var(--mint2)}
+.emoji-choice.on{background:var(--vanilla2);border:2px solid var(--ink);transform:scale(1.05)}
+.checkin-habits{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.checkin-habits button{border:0;border-radius:999px;background:rgba(255,255,255,.78);padding:7px 13px 7px 9px;font-weight:500;font-size:13.5px;display:inline-flex;align-items:center;gap:7px;min-height:38px}
+.checkin-habits button .ce{font-size:20px;line-height:1}
+.checkin-habits button.done{background:var(--ink);color:#fff}
+.sample-note{border-radius:22px;padding:16px 18px;background:linear-gradient(130deg,var(--vanilla2),var(--blue2));margin-top:16px}
+.filepick{position:relative;overflow:hidden}
+.filepick input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
 
 /* arc picker */
 .arc-wrap{overflow:hidden}
@@ -249,6 +274,9 @@ svg.ic{width:20px;height:20px;flex:none}
   .streak-grid{grid-template-columns:1fr 1fr;gap:11px}
   .streak{padding:15px;border-radius:22px}
   .streak .num{font-size:36px}
+  .streak .emoji-badge{width:47px;height:47px;font-size:27px;border-radius:16px}
+  .streak-top{flex-direction:column;gap:8px;padding-right:0}
+  .streak .name{font-size:15px}
   .auth-card{padding:26px 22px}
   .catbar{grid-template-columns:88px 1fr 68px}
   .countnum{font-size:88px}
@@ -354,7 +382,7 @@ var store={
   set:function(k,v){try{localStorage.setItem(k,v)}catch(e){memStore[k]=v}},
   del:function(k){try{localStorage.removeItem(k)}catch(e){delete memStore[k]}}
 };
-var K_STATE="pulse-state-v1",K_TOKEN="pulse-token",K_EMAIL="pulse-email",K_GUEST="pulse-guest-token";
+var K_STATE="pulse-state-v1",K_TOKEN="pulse-token",K_EMAIL="pulse-email",K_GUEST="pulse-guest-token",K_PRE_SAMPLE="pulse-pre-sample-backup-v1";
 
 /* ================= helpers ================= */
 function $(s,r){return (r||document).querySelector(s)}
@@ -398,6 +426,64 @@ var ICONS={
 };
 function icon(name,cls){return '<svg class="'+(cls||"ic")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||ICONS.spark)+'</svg>'}
 
+/* ================= habit emoji ================= */
+var EMOJI_CHOICES=[
+  ["🏋️","Gym"],["💧","Water"],["🚫","No sugar"],["🤔","Think first"],["⏰","On time"],["🤲","Prayer"],
+  ["📚","Reading"],["💰","Money"],["😴","Sleep"],["🚶","Walk"],["🍽️","Food"],["👔","Dress neatly"],
+  ["🏃","Run"],["🧘","Calm / yoga"],["🥗","Healthy food"],["💳","Debt / card"],["🐷","Saving"],["🌙","Night routine"],
+  ["✍️","Journal"],["💼","Work"],["💻","Study / code"],["📞","Call"],["👨‍👩‍👧","Family"],["🧴","Grooming"],
+  ["🚿","Shower"],["🦷","Teeth"],["🧹","Clean"],["⚖️","Weight"],["❤️","Health"],["🌱","Grow"],
+  ["🔥","Streak"],["⭐","Star"],["🎯","Goal"],["✅","Done"],["📵","No phone"],["☀️","Morning"]
+];
+var EMOJI_RULES=[
+  [/no\s*sugar|sugar\s*free|avoid.*sweet/i,"🚫"],
+  [/gym|workout|exercise|weights|training|lift/i,"🏋️"],
+  [/run|jog|marathon|cardio/i,"🏃"],
+  [/walk|steps/i,"🚶"],
+  [/water|hydrat|drink/i,"💧"],
+  [/think.*talk|before.*talk|talk.*less|listen|speak|communication/i,"🤔"],
+  [/on\s*time|punctual|early|wake|alarm/i,"⏰"],
+  [/pray|namaz|salah|mosque|quran|dua/i,"🤲"],
+  [/read|book/i,"📚"],
+  [/study|learn|course|exam|class/i,"📖"],
+  [/debt|loan|credit|card|emi|bill/i,"💳"],
+  [/save|saving|savings/i,"🐷"],
+  [/money|budget|finance|spend|invest/i,"💰"],
+  [/sleep|bed|rest|night/i,"😴"],
+  [/groom|hair|beard|skin|shave/i,"🧴"],
+  [/dress|neat|shirt|cloth|outfit|appearance/i,"👔"],
+  [/food|eat|meal|diet|protein|calorie|breakfast|lunch|dinner/i,"🍽️"],
+  [/healthy|salad|fruit|vegetable/i,"🥗"],
+  [/sugar|sweet|chocolate/i,"🍬"],
+  [/meditat|yoga|breath|calm|mindful/i,"🧘"],
+  [/journal|write|diary|gratitude/i,"✍️"],
+  [/family|wife|baby|home/i,"👨‍👩‍👧"],
+  [/call|phone.*family|talk.*family/i,"📞"],
+  [/no\s*phone|screen|social\s*media|scroll/i,"📵"],
+  [/work|job|office|career/i,"💼"],
+  [/code|computer|programming/i,"💻"],
+  [/clean|tidy|organise|organize/i,"🧹"],
+  [/shower|bath/i,"🚿"],
+  [/teeth|brush|dental/i,"🦷"],
+  [/weight|scale/i,"⚖️"],
+  [/health|heart/i,"❤️"]
+];
+var ICON_EMOJI={gym:"🏋️",drop:"💧",sugar:"🚫",chat:"🤔",clock:"⏰",shirt:"👔",book:"📚",moon:"😴",heart:"❤️",scale:"⚖️",food:"🍽️",money:"💰",flame:"🔥",spark:"🌱"};
+function autoEmoji(name,category){
+  var text=String(name||"");
+  for(var i=0;i<EMOJI_RULES.length;i++)if(EMOJI_RULES[i][0].test(text))return EMOJI_RULES[i][1];
+  var cat=String(category||"");
+  for(var j=0;j<EMOJI_RULES.length;j++)if(EMOJI_RULES[j][0].test(cat))return EMOJI_RULES[j][1];
+  return "🌱";
+}
+function habitEmoji(h){
+  if(!h)return "🌱";
+  if(h.emoji)return h.emoji;
+  var byName=autoEmoji(h.name,h.category);
+  if(byName!=="🌱")return byName;
+  return ICON_EMOJI[h.icon]||"🌱";
+}
+
 /* ================= state ================= */
 function defaultState(){
   var gym={};
@@ -407,7 +493,7 @@ function defaultState(){
     profile:{name:""},
     settings:{calorieTarget:2000,waterTarget:8,weightTarget:"",checkinTimes:["10:30","15:00","21:30"],salaryDay:1,salaryIncome:0},
     habits:[],checkins:{},gymPlan:gym,gymLogs:{},gymPlanSince:"",food:{},
-    money:{transactions:[],goals:[]},plans:[],checkinDismissed:{}
+    money:{transactions:[],goals:[]},plans:[],checkinDismissed:{},sampleDemo:false
   };
 }
 function normalise(s){
@@ -421,6 +507,7 @@ function normalise(s){
   d.money={transactions:(s.money&&s.money.transactions)||[],goals:(s.money&&s.money.goals)||[]};
   d.plans=Array.isArray(s.plans)?s.plans:[];
   d.checkinDismissed=s.checkinDismissed||{};
+  d.sampleDemo=!!s.sampleDemo;
   return d;
 }
 var state=defaultState();
@@ -672,22 +759,226 @@ function smartSuggestions(){
   return out;
 }
 
+/* ================= sample history + backup import ================= */
+function buildSampleState(){
+  var today=todayStr(),start=addDays(today,-14),s=defaultState();
+  s.sampleDemo=true;
+  s.profile.name=state.profile.name||"";
+  s.settings={calorieTarget:2000,waterTarget:8,weightTarget:84,
+    checkinTimes:(state.settings.checkinTimes||["10:30","15:00","21:30"]).slice(),
+    salaryDay:1,salaryIncome:85000};
+  var defs=[
+    {id:"sample-gym",name:"Gym",emoji:"🏋️",icon:"gym",category:"Health",scheduleType:"weekdays",weekdays:[1,2,3,4,5],timesPerWeek:5,monthDay:1,firstStep:"Put on your gym shoes",createdAt:start,pattern:"DD.DDD..DDD.DDD"},
+    {id:"sample-no-sugar",name:"No sugar",emoji:"🚫",icon:"sugar",category:"Food",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Make tea without sugar",createdAt:start,pattern:".D.DDD..DD.DD.D"},
+    {id:"sample-water",name:"Drink water",emoji:"💧",icon:"drop",category:"Health",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Fill your bottle now",createdAt:start,pattern:"DDD.DDD.DDDD.DD"},
+    {id:"sample-think",name:"Think before talking",emoji:"🤔",icon:"chat",category:"Communication",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Pause 3 seconds before replying",createdAt:start,pattern:"..DD.SD..DDD.DD"},
+    {id:"sample-on-time",name:"Be on time",emoji:"⏰",icon:"clock",category:"Discipline",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Leave 10 minutes early",createdAt:start,pattern:"D..DD.DSDD.DDD."},
+    {id:"sample-prayer",name:"Prayer",emoji:"🤲",icon:"spark",category:"Faith",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Stop, breathe, pray",createdAt:start,pattern:"DDDD.DDD.DDDDDD"},
+    {id:"sample-reading",name:"Reading",emoji:"📚",icon:"book",category:"Learning",scheduleType:"timesWeek",weekdays:[1,2,3,4,5],timesPerWeek:5,monthDay:1,firstStep:"Open the book to page one",createdAt:start,pattern:".DD.DSD.DD.DDDD"},
+    {id:"sample-save",name:"Save money",emoji:"🐷",icon:"money",category:"Money",scheduleType:"timesWeek",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Move a small amount to savings",createdAt:start,pattern:"..D..D..D.D..D."}
+  ];
+  s.habits=defs.map(function(h){var c=Object.assign({},h);delete c.pattern;return c});
+  var split={1:["Push","Chest · shoulders · triceps",["Bench press 4×8","Overhead press 3×10","Incline dumbbell press 3×12","Triceps pushdown 3×12"]],
+    2:["Pull","Back · biceps",["Deadlift 4×6","Lat pulldown 4×10","Barbell row 3×10","Bicep curls 3×12"]],
+    3:["Legs","Quads · hamstrings · calves",["Squat 4×8","Romanian deadlift 3×10","Leg press 3×12","Calf raises 4×15"]],
+    4:["Upper","Chest · back · arms",["Incline bench 4×10","Seated cable row 3×12","Shoulder press 3×10","Hammer curls 3×12"]],
+    5:["Cardio + Core","Conditioning",["Incline walk 20 min","Plank 3×45s","Knee raises 3×12","Russian twists 3×20"]]};
+  Object.keys(split).forEach(function(d){
+    s.gymPlan[d]={title:split[d][0],focus:split[d][1],rest:false,exercises:split[d][2].slice()};
+  });
+  s.gymPlan[6]={title:"",focus:"",rest:true,exercises:[]};
+  s.gymPlan[7]={title:"",focus:"",rest:true,exercises:[]};
+  s.gymPlanSince=start;
+  var kcal=[2350,2100,2620,2240,1960,1840,2460,2780,2210,2040,1910,2410,1820,2140,1980];
+  var glasses=[5,7,4,6,8,9,5,3,6,8,8,5,9,7,6];
+  var mealNames=[["Dosa + egg","Chicken rice","Chapati + curry"],["Oats + milk","Fish meals","Grilled chicken"],["Puttu + banana","Biriyani","Tea + snacks"],["Idli + sambar","Rice + dal","Egg curry + chapati"],["Egg white omelette","Chicken + rice","Soup + salad"]];
+  var spends=[[420,"Food","Groceries"],[180,"Travel","Petrol"],[950,"Shopping","Household"],[260,"Food","Lunch out"],[0,"",""],[340,"Family","Home needs"],[780,"Food","Weekend food"],[1450,"Shopping","Clothes"],[220,"Travel","Auto + petrol"],[0,"",""],[390,"Food","Groceries"],[620,"Bills","Mobile + broadband"],[150,"Food","Fruits"],[480,"Family","Home needs"],[240,"Food","Groceries"]];
+  var txs=[{id:"sample-tx-salary",type:"income",amount:85000,date:start,category:"Salary",note:"Sample salary",goalId:null}];
+  for(var i=0;i<15;i++){
+    var date=addDays(start,i);
+    s.checkins[date]={};
+    defs.forEach(function(h){
+      if(!scheduledOn(h,date))return;
+      var ch=h.pattern.charAt(i);
+      if(ch==="D")s.checkins[date][h.id]="done";
+      else if(ch==="S")s.checkins[date][h.id]="skipped";
+    });
+    if(!Object.keys(s.checkins[date]).length)delete s.checkins[date];
+    if(dowMon(date)<=5&&defs[0].pattern.charAt(i)==="D")
+      s.gymLogs[date]={done:true,note:["Felt strong","Good pump","A bit tired, still went","Weights up slightly"][i%4]};
+    var meals=mealNames[i%mealNames.length],k=kcal[i];
+    s.food[date]={meals:[
+        {id:"sample-meal-"+i+"-1",name:meals[0],kcal:Math.round(k*0.3),protein:18+(i%4)*3},
+        {id:"sample-meal-"+i+"-2",name:meals[1],kcal:Math.round(k*0.45),protein:34+(i%5)*3},
+        {id:"sample-meal-"+i+"-3",name:meals[2],kcal:k-Math.round(k*0.3)-Math.round(k*0.45),protein:22+(i%3)*4}],
+      water:glasses[i],sugar:defs[1].pattern.charAt(i)==="D"?"no":"yes",
+      weight:(93.2-i*0.13).toFixed(1),note:i%5===4?"Energy good today":""};
+    if(spends[i][0]>0)txs.push({id:"sample-tx-"+i,type:"expense",amount:spends[i][0],date:date,category:spends[i][1],note:spends[i][2]+" (sample)",goalId:null});
+  }
+  txs.push({id:"sample-tx-debt",type:"expense",amount:6000,date:addDays(start,9),category:"Debt payment",note:"Payment — Credit card (sample)",goalId:"sample-card"});
+  txs.push({id:"sample-tx-save",type:"expense",amount:3000,date:addDays(start,11),category:"Savings",note:"Saving into Emergency fund (sample)",goalId:"sample-emergency"});
+  s.money={transactions:txs,goals:[
+    {id:"sample-card",kind:"debt",name:"Credit card",balance:42000,target:60000,planned:6000,dueDate:addDays(today,5)},
+    {id:"sample-emergency",kind:"savings",name:"Emergency fund",balance:18500,target:100000,planned:3000,dueDate:""},
+    {id:"sample-rent",kind:"bill",name:"Rent",balance:12000,target:12000,planned:12000,dueDate:addDays(today,9)}
+  ]};
+  s.plans=[
+    {id:"sample-plan-1",title:"Gym + meal prep",date:addDays(today,-2),time:"06:00",note:"",done:true},
+    {id:"sample-plan-2",title:"Pay credit card",date:addDays(today,-1),time:"20:00",note:"Minimum + extra",done:false},
+    {id:"sample-plan-3",title:"Evening walk with family",date:today,time:"18:30",note:"",done:false},
+    {id:"sample-plan-4",title:"Gym — Push day",date:addDays(today,1),time:"06:00",note:"Shoes ready tonight",done:false},
+    {id:"sample-plan-5",title:"Move ₹500 to savings",date:addDays(today,1),time:"09:00",note:"Small and steady",done:false},
+    {id:"sample-plan-6",title:"Call home",date:addDays(today,2),time:"19:00",note:"",done:false}
+  ];
+  return s;
+}
+var pendingImport=null;
+function importedStateFrom(obj){
+  if(!obj||typeof obj!=="object"||Array.isArray(obj))return null;
+  var raw=(obj.state&&typeof obj.state==="object"&&!Array.isArray(obj.state))?obj.state:obj;
+  var known=["habits","checkins","gymPlan","gymLogs","food","money","plans","settings","profile"];
+  if(!known.some(function(k){return k in raw}))return null;
+  if(raw.habits!==undefined&&!Array.isArray(raw.habits))return null;
+  if(raw.plans!==undefined&&!Array.isArray(raw.plans))return null;
+  if(raw.money!==undefined&&(typeof raw.money!=="object"||raw.money===null))return null;
+  if(raw.money&&raw.money.transactions!==undefined&&!Array.isArray(raw.money.transactions))return null;
+  if(raw.money&&raw.money.goals!==undefined&&!Array.isArray(raw.money.goals))return null;
+  return cleanImported(normalise(raw));
+}
+/* A backup file can come from anywhere: never trust its IDs or field types.
+   Invalid/duplicate IDs are regenerated and references remapped, so nothing
+   from an imported file can break out of an HTML attribute when rendered. */
+function cleanImported(s){
+  var seen={};
+  function freshId(old){
+    if(typeof old==="string"&&/^[A-Za-z0-9_-]{1,80}$/.test(old)&&!seen[old]){seen[old]=1;return old}
+    var n=uid();while(seen[n])n=uid();seen[n]=1;return n;
+  }
+  function str(v,max){return String(v==null?"":v).slice(0,max||200)}
+  var habitMap={};
+  s.habits=s.habits.filter(function(h){return h&&typeof h==="object"}).map(function(h){
+    var old=h.id;h.id=freshId(old);if(typeof old==="string")habitMap[old]=h.id;
+    h.name=str(h.name,120)||"Habit";h.category=str(h.category,60);
+    h.emoji=str(h.emoji,16);h.icon=str(h.icon,30);h.firstStep=str(h.firstStep,160);
+    if(["daily","weekdays","timesWeek","monthly"].indexOf(h.scheduleType)<0)h.scheduleType="daily";
+    h.weekdays=Array.isArray(h.weekdays)?h.weekdays.filter(function(d){return d>=1&&d<=7}).map(Number):[1,2,3,4,5];
+    h.timesPerWeek=Math.min(7,Math.max(1,+h.timesPerWeek||3));
+    h.monthDay=Math.min(28,Math.max(1,+h.monthDay||1));
+    h.createdAt=/^\d{4}-\d{2}-\d{2}$/.test(h.createdAt||"")?h.createdAt:"";
+    return h;
+  });
+  var checkins={};
+  Object.keys(s.checkins||{}).forEach(function(date){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+    var day=s.checkins[date];if(!day||typeof day!=="object")return;
+    var out={};
+    Object.keys(day).forEach(function(id){
+      var mapped=habitMap[id];
+      if(mapped&&(day[id]==="done"||day[id]==="skipped"))out[mapped]=day[id];
+    });
+    if(Object.keys(out).length)checkins[date]=out;
+  });
+  s.checkins=checkins;
+  var goalMap={};
+  s.money.goals=s.money.goals.filter(function(g){return g&&typeof g==="object"}).map(function(g){
+    var old=g.id;g.id=freshId(old);if(typeof old==="string")goalMap[old]=g.id;
+    if(["debt","bill","savings"].indexOf(g.kind)<0)g.kind="debt";
+    g.name=str(g.name,120)||"Goal";
+    g.balance=+g.balance||0;g.target=+g.target||0;g.planned=+g.planned||0;
+    g.dueDate=/^\d{4}-\d{2}-\d{2}$/.test(g.dueDate||"")?g.dueDate:"";
+    return g;
+  });
+  s.money.transactions=s.money.transactions.filter(function(t){return t&&typeof t==="object"}).map(function(t){
+    t.id=freshId(t.id);
+    t.type=t.type==="income"?"income":"expense";
+    t.amount=+t.amount||0;
+    t.date=/^\d{4}-\d{2}-\d{2}$/.test(t.date||"")?t.date:todayStr();
+    t.category=str(t.category,60);t.note=str(t.note,200);
+    t.goalId=(typeof t.goalId==="string"&&goalMap[t.goalId])?goalMap[t.goalId]:null;
+    return t;
+  });
+  s.plans=s.plans.filter(function(pl){return pl&&typeof pl==="object"}).map(function(pl){
+    pl.id=freshId(pl.id);pl.title=str(pl.title,160)||"Plan";
+    pl.date=/^\d{4}-\d{2}-\d{2}$/.test(pl.date||"")?pl.date:todayStr();
+    pl.time=/^\d{2}:\d{2}$/.test(pl.time||"")?pl.time:"";
+    pl.note=str(pl.note,200);pl.done=!!pl.done;
+    return pl;
+  });
+  for(var d=1;d<=7;d++){
+    var gp=s.gymPlan[d]||{};
+    s.gymPlan[d]={title:str(gp.title,80),focus:str(gp.focus,120),rest:!!gp.rest,
+      exercises:Array.isArray(gp.exercises)?gp.exercises.map(function(ex){return str(ex,120)}):[]};
+  }
+  s.gymPlanSince=/^\d{4}-\d{2}-\d{2}$/.test(s.gymPlanSince||"")?s.gymPlanSince:"";
+  var gymLogs={};
+  Object.keys(s.gymLogs||{}).forEach(function(date){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+    var log=s.gymLogs[date];if(!log||typeof log!=="object")return;
+    gymLogs[date]={done:!!log.done,note:str(log.note,200)};
+  });
+  s.gymLogs=gymLogs;
+  var food={};
+  Object.keys(s.food||{}).forEach(function(date){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;
+    var f=s.food[date];if(!f||typeof f!=="object")return;
+    food[date]={meals:(Array.isArray(f.meals)?f.meals:[]).filter(function(m){return m&&typeof m==="object"}).map(function(m){
+        return{id:freshId(m.id),name:str(m.name,120)||"Meal",kcal:+m.kcal||0,protein:+m.protein||0};
+      }),
+      water:Math.max(0,+f.water||0),
+      sugar:(f.sugar==="yes"||f.sugar==="no")?f.sugar:null,
+      weight:str(f.weight,20),note:str(f.note,200)};
+  });
+  s.food=food;
+  s.profile.name=str(s.profile.name,60);
+  s.checkinDismissed={};
+  return s;
+}
+function handleImportFile(file){
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var imported=null;
+    try{imported=importedStateFrom(JSON.parse(String(reader.result||"")))}catch(e){}
+    if(!imported){toast("That file is not a Pulse backup — nothing changed");return}
+    pendingImport=imported;
+    showOverlay('<div class="blob" style="width:64px;height:64px;margin:0 auto"></div>'
+      +'<h2 style="font-size:24px;margin-top:16px">Restore this backup?</h2>'
+      +'<p class="muted" style="margin-top:8px">'+imported.habits.length+' habits · '+Object.keys(imported.checkins).length+' check-in days · '
+      +imported.money.transactions.length+' transactions · '+imported.plans.length+' plans'
+      +(imported.sampleDemo?' · <strong style="font-weight:600">sample history</strong>':'')+'</p>'
+      +'<p class="muted" style="margin-top:10px">Restoring replaces your current Pulse data'+(auth.token?" on this device and in your synced account":" on this device")+'. Nothing changes until you tap Restore.</p>'
+      +'<div class="row" style="justify-content:center;margin-top:22px"><button class="btn ghost" id="importCancel">Cancel</button>'
+      +'<button class="btn" id="importConfirm">Restore backup <span class="arr">→</span></button></div>');
+    $("#importCancel").addEventListener("click",function(){pendingImport=null;closeOverlay()});
+    $("#importConfirm").addEventListener("click",function(){
+      if(!pendingImport)return;
+      if(pendingImport.sampleDemo&&!state.sampleDemo)store.set(K_PRE_SAMPLE,JSON.stringify(state));
+      state=pendingImport;pendingImport=null;
+      editingHabitId=null;editingGoalId=null;editingPlanId=null;txPrefill=null;arcIndex=0;
+      closeOverlay();commit();showView("today");
+      toast(state.sampleDemo?"Sample history restored — remove it anytime in Settings":"Backup restored ✓");
+    });
+  };
+  reader.onerror=function(){toast("Could not read that file — nothing changed")};
+  reader.readAsText(file);
+}
+
 /* ================= render: today ================= */
 var SUGGESTIONS=[
-  {name:"Gym",category:"Health",icon:"gym",scheduleType:"weekdays",weekdays:[1,2,3,4,5],firstStep:"Put on your gym shoes"},
-  {name:"No sugar",category:"Food",icon:"sugar",scheduleType:"daily",firstStep:"Make tea without sugar"},
-  {name:"Drink water",category:"Health",icon:"drop",scheduleType:"daily",firstStep:"Fill your bottle now"},
-  {name:"Think before talking",category:"Communication",icon:"chat",scheduleType:"daily",firstStep:"Pause 3 seconds before replying"},
-  {name:"Be on time",category:"Discipline",icon:"clock",scheduleType:"daily",firstStep:"Leave 10 minutes early"},
-  {name:"Dress neatly",category:"Appearance",icon:"shirt",scheduleType:"daily",firstStep:"Lay out tomorrow's clothes"},
-  {name:"Study",category:"Learning",icon:"book",scheduleType:"timesWeek",timesPerWeek:5,firstStep:"Open the book to page one"}
+  {name:"Gym",category:"Health",icon:"gym",emoji:"🏋️",scheduleType:"weekdays",weekdays:[1,2,3,4,5],firstStep:"Put on your gym shoes"},
+  {name:"No sugar",category:"Food",icon:"sugar",emoji:"🚫",scheduleType:"daily",firstStep:"Make tea without sugar"},
+  {name:"Drink water",category:"Health",icon:"drop",emoji:"💧",scheduleType:"daily",firstStep:"Fill your bottle now"},
+  {name:"Think before talking",category:"Communication",icon:"chat",emoji:"🤔",scheduleType:"daily",firstStep:"Pause 3 seconds before replying"},
+  {name:"Be on time",category:"Discipline",icon:"clock",emoji:"⏰",scheduleType:"daily",firstStep:"Leave 10 minutes early"},
+  {name:"Dress neatly",category:"Appearance",icon:"shirt",emoji:"👔",scheduleType:"daily",firstStep:"Lay out tomorrow's clothes"},
+  {name:"Study",category:"Learning",icon:"book",emoji:"📚",scheduleType:"timesWeek",timesPerWeek:5,firstStep:"Open the book to page one"}
 ];
 function suggestionChips(){
   var existing=state.habits.map(function(h){return h.name.toLowerCase()});
   var left=SUGGESTIONS.filter(function(s){return existing.indexOf(s.name.toLowerCase())<0});
   if(!left.length)return "";
   return '<div class="sugg">'+left.map(function(s){
-    return '<button type="button" data-action="add-suggestion" data-name="'+esc(s.name)+'">+ '+esc(s.name)+'</button>';
+    return '<button type="button" data-action="add-suggestion" data-name="'+esc(s.name)+'"><span aria-hidden="true">'+esc(s.emoji||autoEmoji(s.name,s.category))+'</span> + '+esc(s.name)+'</button>';
   }).join("")+'</div>';
 }
 function pulseGraphSVG(){
@@ -732,7 +1023,8 @@ function streakCard(h,idx){
   var unit=(h.scheduleType==="timesWeek")?"wk streak":(h.scheduleType==="monthly"?"mo streak":"day streak");
   return '<button type="button" class="streak'+(c==="done"?" done":"")+'" style="background:'+PASTELS[idx%6]+'" data-action="toggle-habit" data-id="'+h.id+'" aria-label="Mark '+esc(h.name)+' done today">'
     +'<span class="tick">'+(c==="done"?"✓":"")+'</span>'
-    +'<div class="name">'+esc(h.name)+'</div><div class="cat">'+esc(h.category||"Habit")+' · '+esc(scheduleLabel(h))+(sched?"":" · rest day")+'</div>'
+    +'<div class="streak-top"><span class="emoji-badge" aria-hidden="true">'+esc(habitEmoji(h))+'</span>'
+    +'<div><div class="name">'+esc(h.name)+'</div><div class="cat">'+esc(h.category||"Habit")+' · '+esc(scheduleLabel(h))+(sched?"":" · rest day")+'</div></div></div>'
     +'<div class="num">'+streakOf(h)+' <small>'+unit+'</small></div>'
     +'<div class="week7">'+squares+'</div>'
     +'<div class="meta"><span>'+consistencyOf(h)+'% consistency</span><span>'+(c==="done"?"Done today ✓":c==="skipped"?"Skipped today":"Tap when done")+'</span></div>'
@@ -748,13 +1040,13 @@ function arcPicker(){
   var cards=list.map(function(h,i){
     var c=checkin(today,h.id);
     return '<button type="button" class="arc-card'+(c==="done"?" isdone":"")+'" data-arc="'+i+'" data-id="'+h.id+'">'
-      +'<span class="arc-ic">'+icon(h.icon||"spark")+'</span>'
+      +'<span class="arc-ic" aria-hidden="true">'+esc(habitEmoji(h))+'</span>'
       +'<div class="nm">'+esc(h.name)+'</div>'
       +'<div class="st">'+(c==="done"?"Done ✓":c==="skipped"?"Skipped":streakOf(h)+" streak")+'</div></button>';
   }).join("");
   var centre=list[arcIndex],cc=checkin(today,centre.id);
   return '<div class="arc-wrap"><div class="arc" id="arcScroll">'+cards+'</div><div class="arc-marker"><i></i></div>'
-    +'<p style="text-align:center;margin:10px 0 4px" class="muted small">Scroll to pick · <strong style="font-weight:600;color:var(--ink)">'+esc(centre.name)+'</strong>'+(centre.firstStep?' — first step: '+esc(centre.firstStep):"")+'</p>'
+    +'<p style="text-align:center;margin:10px 0 4px" class="muted small">Scroll to pick · <span aria-hidden="true">'+esc(habitEmoji(centre))+'</span> <strong style="font-weight:600;color:var(--ink)">'+esc(centre.name)+'</strong>'+(centre.firstStep?' — first step: '+esc(centre.firstStep):"")+'</p>'
     +'<div class="arc-actions">'
     +'<button class="btn" data-action="arc-done" data-id="'+centre.id+'">'+(cc==="done"?"Done ✓ tap to undo":"Done")+' <span class="arr">✓</span></button>'
     +'<button class="btn ghost" data-action="arc-skip" data-id="'+centre.id+'">Not done</button>'
@@ -797,7 +1089,7 @@ function renderToday(){
 
   /* Start Now + progress */
   html+='<section class="card start-card span5"><div><div class="eyebrow" style="color:#c9c6d4">5-second Start Now</div>'
-    +'<h2 style="margin-top:8px">'+(nextHabit?esc(nextHabit.name):"Everything done. Beautiful.")+'</h2>'
+    +'<h2 style="margin-top:8px">'+(nextHabit?'<span aria-hidden="true">'+esc(habitEmoji(nextHabit))+'</span> '+esc(nextHabit.name):"Everything done. Beautiful.")+'</h2>'
     +'<p class="sub" style="margin-top:6px">'+(nextHabit?("First step: "+esc(nextHabit.firstStep||"just begin — shoes on, phone down")):"Rest, review tomorrow, keep the streak warm.")+'</p></div>'
     +'<div class="spread"><button class="btn start-btn" data-action="start-now">Start Now <span class="arr">→</span></button>'
     +'<div class="ringwrap"><div class="ring"><svg width="104" height="104"><circle cx="52" cy="52" r="44" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle cx="52" cy="52" r="44" fill="none" stroke="#EFF0A3" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+circ+'" stroke-dashoffset="'+(circ*(1-pct/100))+'"/></svg><div class="val">'+pct+'%</div></div></div></div>'
@@ -909,7 +1201,7 @@ function renderHabits(){
   if(state.habits.length){
     html+='<div class="list" style="margin-top:10px">'+state.habits.map(function(hb,i){
       var c=checkin(today,hb.id);
-      return '<div class="listitem"><span class="dot" style="background:'+PASTEL_SOLID[i%6]+'"></span>'
+      return '<div class="listitem"><span class="emoji-badge habit-badge" style="background:'+PASTELS[i%6]+'" aria-hidden="true">'+esc(habitEmoji(hb))+'</span>'
         +'<div style="flex:1;min-width:150px"><div style="font-weight:500">'+esc(hb.name)+'</div>'
         +'<div class="muted small">'+esc(hb.category||"Habit")+' · '+esc(scheduleLabel(hb))+' · '+streakOf(hb)+' streak · '+consistencyOf(hb)+'% consistency</div></div>'
         +'<div class="seg" role="group" aria-label="Today for '+esc(hb.name)+'">'
@@ -923,10 +1215,19 @@ function renderHabits(){
   html+=suggestionChips()+'</section>';
 
   var wd=h?(h.weekdays||[]):[1,2,3,4,5];
+  var curEmoji=h?habitEmoji(h):"🌱";
   html+='<section class="card span5"><h2>'+(h?"Edit habit":"Add a habit")+'</h2><p class="sub">Small, repeatable, kind.</p>'
     +'<form id="habitForm" style="margin-top:16px;display:flex;flex-direction:column;gap:14px">'
-    +'<label class="field">Name<input name="name" required value="'+esc(h?h.name:"")+'" placeholder="e.g. Gym, No sugar, Study"></label>'
-    +'<div class="formgrid"><label class="field">Category<input name="category" value="'+esc(h?h.category||"":"")+'" placeholder="Health, Money…"></label>'
+    +'<label class="field">Name<input name="name" id="habitNameInput" required value="'+esc(h?h.name:"")+'" placeholder="e.g. Gym, No sugar, Prayer, Reading"></label>'
+    +'<div class="field" id="emojiField" data-manual="'+(h&&h.emoji?"1":"0")+'"><span>Icon / emoji — easy to spot everywhere</span>'
+    +'<div class="emoji-row"><span class="emoji-badge emoji-preview" id="emojiPreview" aria-hidden="true">'+esc(curEmoji)+'</span>'
+    +'<input name="emoji" id="habitEmojiInput" value="'+esc(curEmoji)+'" maxlength="16" aria-label="Habit emoji" style="width:92px;flex:none;text-align:center;font-size:23px">'
+    +'<span class="muted small" id="emojiHint">'+(h?"Shown big on streak boxes and check-in.":"Suggested automatically from the name — tap another to change.")+'</span></div>'
+    +'<div class="emoji-picker" role="group" aria-label="Choose habit emoji">'
+    +EMOJI_CHOICES.map(function(c){
+      return '<button type="button" class="emoji-choice'+(c[0]===curEmoji?" on":"")+'" data-action="pick-emoji" data-emoji="'+esc(c[0])+'" title="'+esc(c[1])+'" aria-label="'+esc(c[1])+' emoji" aria-pressed="'+(c[0]===curEmoji)+'">'+esc(c[0])+'</button>'}).join("")
+    +'</div></div>'
+    +'<div class="formgrid"><label class="field">Category<input name="category" id="habitCategoryInput" value="'+esc(h?h.category||"":"")+'" placeholder="Health, Money…"></label>'
     +'<label class="field">Schedule<select name="scheduleType" id="schedType">'
     +[["daily","Every day"],["weekdays","Selected weekdays"],["timesWeek","Times per week"],["monthly","Monthly"]].map(function(o){
       return '<option value="'+o[0]+'"'+(h&&h.scheduleType===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")
@@ -948,6 +1249,29 @@ function renderHabits(){
     $("#mdField").style.display=sel.value==="monthly"?"":"none";
   }
   sel.addEventListener("change",schedVis);schedVis();
+  var nameInp=$("#habitNameInput"),emojiInp=$("#habitEmojiInput"),catInp=$("#habitCategoryInput");
+  function paintEmoji(val){
+    var prev=$("#emojiPreview");if(prev)prev.textContent=val||"🌱";
+    $$(".emoji-choice").forEach(function(b){
+      var on=b.getAttribute("data-emoji")===val;
+      b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));
+    });
+  }
+  if(nameInp&&emojiInp){
+    function suggest(){
+      if($("#emojiField").getAttribute("data-manual")==="1")return;
+      var sug=autoEmoji(nameInp.value,catInp?catInp.value:"");
+      emojiInp.value=sug;paintEmoji(sug);
+      var hint=$("#emojiHint");
+      if(hint)hint.textContent=nameInp.value.trim()?"Suggested "+sug+" from the name — tap another to change.":"Suggested automatically from the name — tap another to change.";
+    }
+    nameInp.addEventListener("input",suggest);
+    if(catInp)catInp.addEventListener("input",suggest);
+    emojiInp.addEventListener("input",function(){
+      $("#emojiField").setAttribute("data-manual","1");
+      paintEmoji(emojiInp.value.trim());
+    });
+  }
 }
 
 /* ================= render: gym ================= */
@@ -1212,9 +1536,22 @@ function renderSettings(){
       ?'<button class="btn ghost" data-action="logout">Log out</button>'
       :'<button class="btn" data-action="goto-auth">Sign in / create account <span class="arr">→</span></button>')+'</div>'
     +'</div></section>';
-  html+='<section class="card span12"><h2>Your data</h2><p class="sub">Download a backup, or start completely fresh.</p>'
-    +'<div class="row" style="margin-top:16px"><button class="btn pastel" data-action="export-data">Download backup (JSON)</button>'
-    +'<button class="btn pinkb danger" data-action="reset-data" id="resetBtn">Reset all data</button></div></section>';
+  var hasPreSample=!!store.get(K_PRE_SAMPLE);
+  html+='<section class="card span12"><h2>Your data</h2><p class="sub">Download a backup, restore one, or explore with sample history.</p>'
+    +'<div class="row" style="margin-top:16px"><button class="btn pastel" data-action="export-data">⬇ Download backup (JSON)</button>'
+    +'<label class="btn ghost filepick">⬆ Import backup (JSON)<input type="file" id="importFile" accept=".json,application/json" aria-label="Import backup JSON file"></label>'
+    +'<button class="btn ghost" data-action="download-sample">Download sample backup (JSON)</button></div>'
+    +(state.sampleDemo
+      ?'<div class="sample-note"><strong style="font-weight:600">🧪 Sample history is loaded</strong>'
+        +'<p class="muted small" style="margin:6px 0 12px">This is demo data for the last 14 days — habits, gym, food, money and plans — so you can see the Life Pulse graph rise and dip. '
+        +(hasPreSample?"Your previous data is kept on this device and will be restored when you remove the sample.":"No previous backup is kept on this device, so removing the sample clears to a fresh start.")
+        +' Any changes made while exploring the sample will be lost on removal.</p>'
+        +'<button class="btn pinkb" data-action="remove-sample">Remove sample &amp; restore my data</button></div>'
+      :'<div class="sample-note"><strong style="font-weight:600">🧪 Try sample history</strong>'
+        +'<p class="muted small" style="margin:6px 0 12px">Fills the last 14 days with varied habits done and missed, gym sessions, food and water, money spends with a debt payment, and plans — so the Life Pulse graph visibly goes up and down. '
+        +'Loading it replaces your current data'+(auth.token?" (including your synced account)":"")+', but only after you confirm, and your previous data is kept on this device so you can remove the sample and restore it anytime.</p>'
+        +'<button class="btn" data-action="load-sample">Load sample history <span class="arr">→</span></button></div>')
+    +'<div class="row" style="margin-top:18px"><button class="btn pinkb danger" data-action="reset-data" id="resetBtn">Reset all data</button></div></section>';
   html+='</div>';
   $("#view-settings").innerHTML=html;
   $$("[data-setting]",$("#view-settings")).forEach(function(inp){
@@ -1224,6 +1561,11 @@ function renderSettings(){
       else state.settings[k]=inp.value===""?"":(+inp.value||0);
       commit(false);renderToday();toast("Saved");
     });
+  });
+  var importFile=$("#importFile");
+  if(importFile)importFile.addEventListener("change",function(){
+    handleImportFile(importFile.files&&importFile.files[0]);
+    importFile.value="";
   });
   $$("[data-checkin]",$("#view-settings")).forEach(function(inp){
     inp.addEventListener("change",function(){
@@ -1250,9 +1592,14 @@ function renderCheckinBanner(){
   var due=dueCheckin();
   if(!due||$("#appScreen").hidden){el.innerHTML="";return}
   var ft=foodTotals(todayStr());
+  var todaysHabits=state.habits.filter(function(h){return scheduledOn(h,todayStr())});
+  var habitChips=todaysHabits.length?'<div class="checkin-habits">'+todaysHabits.map(function(h){
+      var done=checkin(todayStr(),h.id)==="done";
+      return '<button type="button" class="'+(done?"done":"")+'" data-action="toggle-habit" data-id="'+h.id+'" aria-label="Mark '+esc(h.name)+' done"><span class="ce" aria-hidden="true">'+esc(habitEmoji(h))+'</span>'+esc(h.name)+(done?" ✓":"")+'</button>';
+    }).join("")+'</div>':"";
   el.innerHTML='<div class="checkin-banner"><div class="blob"></div>'
     +'<div style="flex:1;min-width:200px"><strong style="font-weight:600">'+due.label+' check-in · '+esc(due.time)+'</strong>'
-    +'<div class="muted small">Quick pulse check — food so far '+num(ft.kcal)+' kcal, water '+ft.water+' glasses. How are the habits going?</div></div>'
+    +'<div class="muted small">Quick pulse check — food so far '+num(ft.kcal)+' kcal, water '+ft.water+' glasses. Tap a habit when it is done:</div>'+habitChips+'</div>'
     +'<div class="row"><button class="btn small" data-action="checkin-water">+ Water</button>'
     +'<button class="btn ghost small" data-nav="food">Log food</button>'
     +'<button class="btn ghost small" data-nav="habits">Habits</button>'
@@ -1300,15 +1647,15 @@ function showRecovery(code,after){
 function startNow(){
   var today=todayStr();
   var habit=state.habits.filter(function(h){return scheduledOn(h,today)&&checkin(today,h.id)!=="done"})[0];
-  var title,step,action=null;
-  if(habit){title=habit.name;step=habit.firstStep||"Just begin — the first 10 seconds are the whole trick.";action={type:"habit",id:habit.id}}
+  var title,step,action=null,titleEmoji="🌱";
+  if(habit){title=habit.name;titleEmoji=habitEmoji(habit);step=habit.firstStep||"Just begin — the first 10 seconds are the whole trick.";action={type:"habit",id:habit.id}}
   else{
     var plan=state.gymPlan[dowMon(today)],log=state.gymLogs[today];
     if(plan&&!plan.rest&&(plan.title||plan.exercises.length)&&!(log&&log.done)){
-      title=plan.title||"Gym session";step="Put on your gym shoes and pick up your bag.";action={type:"gym"};
+      title=plan.title||"Gym session";titleEmoji="🏋️";step="Put on your gym shoes and pick up your bag.";action={type:"gym"};
     }else if(foodTotals(today).water<(+state.settings.waterTarget||8)){
-      title="Drink a glass of water";step="Stand up, walk to the kitchen, fill the glass.";action={type:"water"};
-    }else{title="Plan tomorrow";step="Write down tomorrow's first move.";action={type:"plans"}}
+      title="Drink a glass of water";titleEmoji="💧";step="Stand up, walk to the kitchen, fill the glass.";action={type:"water"};
+    }else{title="Plan tomorrow";titleEmoji="📅";step="Write down tomorrow's first move.";action={type:"plans"}}
   }
   var n=5;
   function paint(){
@@ -1316,7 +1663,7 @@ function startNow(){
     if(existing&&n>0){existing.textContent=n;existing.style.animation="none";void existing.offsetWidth;existing.style.animation="";return}
     showOverlay('<div class="eyebrow">Start Now</div>'
       +'<div class="countnum" id="countNum">'+(n>0?n:"GO")+'</div>'
-      +'<h2 style="font-size:25px;margin-top:8px">'+esc(title)+'</h2>'
+      +'<h2 style="font-size:25px;margin-top:8px"><span aria-hidden="true">'+esc(titleEmoji)+'</span> '+esc(title)+'</h2>'
       +'<p class="muted" style="margin-top:8px">'+esc(step)+'</p>'
       +(n>0?'<button class="btn ghost" style="margin-top:22px" id="countCancel">Not now</button>'
         :'<div class="row" style="justify-content:center;margin-top:24px"><button class="btn" id="countDone">'
@@ -1348,7 +1695,53 @@ document.addEventListener("click",function(e){
   var el=e.target.closest("[data-action]");
   if(!el)return;
   var a=el.getAttribute("data-action"),id=el.getAttribute("data-id"),today=todayStr();
-  if(a==="toggle-habit"){
+  if(a==="pick-emoji"){
+    var emojiVal=el.getAttribute("data-emoji")||"🌱";
+    var emojiInp=$("#habitEmojiInput"),emojiField=$("#emojiField"),emojiPrev=$("#emojiPreview");
+    if(emojiInp)emojiInp.value=emojiVal;
+    if(emojiField)emojiField.setAttribute("data-manual","1");
+    if(emojiPrev)emojiPrev.textContent=emojiVal;
+    $$(".emoji-choice").forEach(function(b){
+      var on=b===el;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));
+    });
+    var hint=$("#emojiHint");if(hint)hint.textContent="Shown big on streak boxes and check-in.";
+  }
+  else if(a==="download-sample"){
+    var sblob=new Blob([JSON.stringify(buildSampleState(),null,2)],{type:"application/json"});
+    var surl=URL.createObjectURL(sblob),slink=document.createElement("a");
+    slink.href=surl;slink.download="pulse-sample-backup-"+today+".json";slink.click();
+    setTimeout(function(){URL.revokeObjectURL(surl)},2000);
+    toast("Sample backup downloaded — import it anytime");
+  }
+  else if(a==="load-sample"){
+    if(el.getAttribute("data-armed")==="1"){
+      if(!state.sampleDemo)store.set(K_PRE_SAMPLE,JSON.stringify(state));
+      state=buildSampleState();
+      editingHabitId=null;editingGoalId=null;editingPlanId=null;txPrefill=null;arcIndex=0;
+      commit();showView("today");
+      toast("Sample history loaded — see the graph move. Remove it in Settings");
+    }else{
+      el.setAttribute("data-armed","1");
+      el.innerHTML="Tap again — replace current data with sample";
+      setTimeout(function(){if(el.isConnected){el.removeAttribute("data-armed");el.innerHTML='Load sample history <span class="arr">→</span>'}},5000);
+    }
+  }
+  else if(a==="remove-sample"){
+    if(el.getAttribute("data-armed")==="1"){
+      var pre=null;
+      try{var preRaw=store.get(K_PRE_SAMPLE);if(preRaw)pre=importedStateFrom(JSON.parse(preRaw))}catch(e){}
+      state=pre||defaultState();
+      store.del(K_PRE_SAMPLE);
+      editingHabitId=null;editingGoalId=null;editingPlanId=null;txPrefill=null;arcIndex=0;
+      commit();showView("today");
+      toast(pre?"Sample removed — your data is back ✓":"Sample removed — fresh start");
+    }else{
+      el.setAttribute("data-armed","1");
+      el.textContent="Tap again to remove sample & restore";
+      setTimeout(function(){if(el.isConnected){el.removeAttribute("data-armed");el.textContent="Remove sample & restore my data"}},5000);
+    }
+  }
+  else if(a==="toggle-habit"){
     var c=checkin(today,id);
     setCheckin(today,id,c==="done"?null:"done");
     commit();if(c!=="done")toast("Done — streak alive ✓");
@@ -1361,7 +1754,7 @@ document.addEventListener("click",function(e){
   else if(a==="arc-skip"){setCheckin(today,id,"skipped");commit();toast("Marked not done — tomorrow is a fresh box")}
   else if(a==="add-suggestion"){
     var s=SUGGESTIONS.filter(function(x){return x.name===el.getAttribute("data-name")})[0];
-    if(s){state.habits.push({id:uid(),name:s.name,category:s.category,icon:s.icon,scheduleType:s.scheduleType,weekdays:s.weekdays||[1,2,3,4,5],timesPerWeek:s.timesPerWeek||3,monthDay:1,firstStep:s.firstStep,createdAt:today});arcIndex=0;commit();toast(s.name+" added ✓")}
+    if(s){state.habits.push({id:uid(),name:s.name,category:s.category,icon:s.icon,emoji:s.emoji||autoEmoji(s.name,s.category),scheduleType:s.scheduleType,weekdays:s.weekdays||[1,2,3,4,5],timesPerWeek:s.timesPerWeek||3,monthDay:1,firstStep:s.firstStep,createdAt:today});arcIndex=0;commit();toast((s.emoji||"")+" "+s.name+" added ✓")}
   }
   else if(a==="edit-habit"){editingHabitId=id;renderHabits();showView("habits")}
   else if(a==="cancel-edit-habit"){editingHabitId=null;renderHabits()}
@@ -1461,7 +1854,7 @@ document.addEventListener("click",function(e){
   }
   else if(a==="reset-data"){
     if(el.getAttribute("data-armed")==="1"){
-      state=defaultState();editingHabitId=null;editingGoalId=null;editingPlanId=null;txPrefill=null;arcIndex=0;
+      state=defaultState();store.del(K_PRE_SAMPLE);editingHabitId=null;editingGoalId=null;editingPlanId=null;txPrefill=null;arcIndex=0;
       commit();toast("Fresh start — everything reset");
     }else{
       el.setAttribute("data-armed","1");el.textContent="Tap again to confirm reset";
@@ -1481,7 +1874,8 @@ document.addEventListener("submit",function(e){
       scheduleType:fd.get("scheduleType"),weekdays:weekdays.length?weekdays:[1,2,3,4,5],
       timesPerWeek:Math.min(7,Math.max(1,+fd.get("timesPerWeek")||3)),
       monthDay:Math.min(28,Math.max(1,+fd.get("monthDay")||1)),
-      firstStep:String(fd.get("firstStep")||"").trim()};
+      firstStep:String(fd.get("firstStep")||"").trim(),
+      emoji:String(fd.get("emoji")||"").trim()||autoEmoji(String(fd.get("name")||""),String(fd.get("category")||""))};
     if(editingHabitId){Object.assign(habitById(editingHabitId),data);editingHabitId=null;toast("Habit saved ✓")}
     else{data.id=uid();data.icon="spark";data.createdAt=todayStr();state.habits.push(data);toast("Habit added ✓")}
     commit();
