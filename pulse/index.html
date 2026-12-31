@@ -485,6 +485,47 @@ svg.ic{width:20px;height:20px;flex:none}
   .quick-row{grid-template-columns:1fr 1fr}
   .quick-row .btn{grid-column:1/-1}
 }
+/* ===== activity card (26-week check-in grid) ===== */
+.activity-card{padding:22px;overflow:hidden}
+.act-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.act-label{font-size:13.5px;color:var(--muted);font-weight:500}
+.act-num{font-size:42px;font-weight:600;line-height:1.05;letter-spacing:-.03em;margin-top:3px}
+.act-num span{font-size:20px;font-weight:500;color:#4c4a57;letter-spacing:-.01em}
+.act-sub{color:var(--muted);font-size:13.5px;margin-top:3px}
+.act-toggle{display:flex;background:var(--bg);border-radius:999px;padding:4px;gap:2px;flex:none}
+.act-toggle button{border:0;background:none;border-radius:999px;padding:8px 18px;font-weight:500;font-size:14px;color:var(--muted);min-height:40px;transition:.3s var(--spring)}
+.act-toggle button.on{background:var(--ink);color:#fff}
+.act-grid-wrap{margin-top:18px;display:grid;grid-template-columns:32px 1fr;column-gap:9px}
+.act-months{display:grid;grid-template-columns:repeat(26,1fr);gap:3px;height:17px;font-size:10.5px;color:var(--muted);font-weight:500}
+.act-months span{white-space:nowrap;overflow:visible}
+.act-days{display:grid;grid-template-rows:repeat(7,1fr);gap:3px;font-size:10.5px;color:var(--muted);font-weight:500;margin-top:17px}
+.act-days span{display:flex;align-items:center}
+.act-grid{display:grid;grid-template-columns:repeat(26,1fr);grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px}
+.act-cell{aspect-ratio:1;border-radius:27%;background:#efedf5;min-width:0;transition:transform .35s var(--spring),box-shadow .35s}
+.act-cell.l1{background:#d9d5e6}.act-cell.l2{background:#a49dbd}.act-cell.l3{background:#5c5670}.act-cell.l4{background:var(--ink)}
+.act-cell.future{background:transparent}
+.act-cell.is-today{outline:2px solid var(--pink);outline-offset:1px}
+.activity-card.is3d .act-cell:not(.future){box-shadow:inset 0 -2px 0 rgba(33,33,33,.16),0 2px 3px rgba(33,33,33,.16)}
+.activity-card.is3d .act-cell.l2{transform:translateY(-1px)}
+.activity-card.is3d .act-cell.l3{transform:translateY(-2px);box-shadow:inset 0 -2px 0 rgba(33,33,33,.25),0 4px 5px rgba(33,33,33,.22)}
+.activity-card.is3d .act-cell.l4{transform:translateY(-3px);box-shadow:inset 0 -2px 0 rgba(255,255,255,.22),0 5px 7px rgba(33,33,33,.3)}
+.act-legend{display:flex;align-items:center;gap:4px;justify-content:flex-end;margin-top:10px;font-size:11px;color:var(--muted);font-weight:500}
+.act-legend i{width:11px;height:11px;border-radius:3.5px;background:#efedf5;display:block}
+.act-legend i.l1{background:#d9d5e6}.act-legend i.l2{background:#a49dbd}.act-legend i.l3{background:#5c5670}.act-legend i.l4{background:var(--ink)}
+.act-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px;border-top:1px solid #f0edf6;padding-top:16px}
+.act-stat{min-width:0}
+.act-stat .v{font-size:22px;font-weight:600;line-height:1.15;overflow-wrap:anywhere}
+.act-stat .v small{font-size:12.5px;font-weight:500;color:var(--muted)}
+.act-stat .l{font-size:12.5px;color:var(--muted);font-weight:500;margin-top:2px}
+@media (max-width:640px){
+  .activity-card{padding:17px 15px;border-radius:26px}
+  .act-num{font-size:34px}.act-num span{font-size:17px}
+  .act-toggle button{padding:7px 14px;font-size:13.5px}
+  .act-grid-wrap{grid-template-columns:25px 1fr;column-gap:6px;margin-top:14px}
+  .act-months,.act-grid,.act-days{gap:2px}
+  .act-months,.act-days{font-size:9px}
+  .act-stat .v{font-size:18px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -975,21 +1016,21 @@ function smartSuggestions(){
 
 /* ================= sample history + backup import ================= */
 function buildSampleState(){
-  var today=todayStr(),start=addDays(today,-14),s=defaultState();
+  var today=todayStr(),start=addDays(today,-14),actStart=addDays(today,-181),s=defaultState();
   s.sampleDemo=true;
   s.profile.name=state.profile.name||"";
   s.settings={calorieTarget:2000,waterTarget:8,weightTarget:84,
     checkinTimes:(state.settings.checkinTimes||["10:30","15:00","21:30"]).slice(),
     salaryDay:1,salaryIncome:85000,weeklyBudget:5000};
   var defs=[
-    {id:"sample-gym",name:"Gym",emoji:"🏋️",icon:"gym",category:"Health",scheduleType:"weekdays",weekdays:[1,2,3,4,5],timesPerWeek:5,monthDay:1,firstStep:"Put on your gym shoes",createdAt:start,pattern:"DD.DDD..DDD.DDD"},
-    {id:"sample-no-sugar",name:"No sugar",emoji:"🚫",icon:"sugar",category:"Food",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Make tea without sugar",createdAt:start,pattern:".D.DDD..DD.DD.D"},
-    {id:"sample-water",name:"Drink water",emoji:"💧",icon:"drop",category:"Health",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Fill your bottle now",createdAt:start,pattern:"DDD.DDD.DDDD.DD"},
-    {id:"sample-think",name:"Think before talking",emoji:"🤔",icon:"chat",category:"Communication",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Pause 3 seconds before replying",createdAt:start,pattern:"..DD.SD..DDD.DD"},
-    {id:"sample-on-time",name:"Be on time",emoji:"⏰",icon:"clock",category:"Discipline",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Leave 10 minutes early",createdAt:start,pattern:"D..DD.DSDD.DDD."},
-    {id:"sample-prayer",name:"Prayer",emoji:"🤲",icon:"spark",category:"Faith",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Stop, breathe, pray",createdAt:start,pattern:"DDDD.DDD.DDDDDD"},
-    {id:"sample-reading",name:"Reading",emoji:"📚",icon:"book",category:"Learning",scheduleType:"timesWeek",weekdays:[1,2,3,4,5],timesPerWeek:5,monthDay:1,firstStep:"Open the book to page one",createdAt:start,pattern:".DD.DSD.DD.DDDD"},
-    {id:"sample-save",name:"Save money",emoji:"🐷",icon:"money",category:"Money",scheduleType:"timesWeek",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Move a small amount to savings",createdAt:start,pattern:"..D..D..D.D..D."}
+    {id:"sample-gym",name:"Gym",emoji:"🏋️",icon:"gym",category:"Health",scheduleType:"weekdays",weekdays:[1,2,3,4,5],timesPerWeek:5,monthDay:1,firstStep:"Put on your gym shoes",createdAt:actStart,pattern:"DD.DDD..DDD.DDD"},
+    {id:"sample-no-sugar",name:"No sugar",emoji:"🚫",icon:"sugar",category:"Food",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Make tea without sugar",createdAt:actStart,pattern:".D.DDD..DD.DD.D"},
+    {id:"sample-water",name:"Drink water",emoji:"💧",icon:"drop",category:"Health",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Fill your bottle now",createdAt:actStart,pattern:"DDD.DDD.DDDD.DD"},
+    {id:"sample-think",name:"Think before talking",emoji:"🤔",icon:"chat",category:"Communication",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Pause 3 seconds before replying",createdAt:actStart,pattern:"..DD.SD..DDD.DD"},
+    {id:"sample-on-time",name:"Be on time",emoji:"⏰",icon:"clock",category:"Discipline",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Leave 10 minutes early",createdAt:actStart,pattern:"D..DD.DSDD.DDD."},
+    {id:"sample-prayer",name:"Prayer",emoji:"🤲",icon:"spark",category:"Faith",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Stop, breathe, pray",createdAt:actStart,pattern:"DDDD.DDD.DDDDDD"},
+    {id:"sample-reading",name:"Reading",emoji:"📚",icon:"book",category:"Learning",scheduleType:"timesWeek",weekdays:[1,2,3,4,5],timesPerWeek:5,monthDay:1,firstStep:"Open the book to page one",createdAt:actStart,pattern:".DD.DSD.DD.DDDD"},
+    {id:"sample-save",name:"Save money",emoji:"🐷",icon:"money",category:"Money",scheduleType:"timesWeek",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Move a small amount to savings",createdAt:actStart,pattern:"..D..D..D.D..D."}
   ];
   s.habits=defs.map(function(h){var c=Object.assign({},h);delete c.pattern;return c});
   var split={1:["Push","Chest · shoulders · triceps",["Bench press 4×8","Overhead press 3×10","Incline dumbbell press 3×12","Triceps pushdown 3×12"]],
@@ -1028,6 +1069,19 @@ function buildSampleState(){
       water:glasses[i],sugar:defs[1].pattern.charAt(i)==="D"?"no":"yes",
       weight:(93.2-i*0.13).toFixed(1),note:i%5===4?"Energy good today":""};
     if(spends[i][0]>0)txs.push({id:"sample-tx-"+i,type:"expense",amount:spends[i][0],date:date,category:spends[i][1],note:spends[i][2]+" (sample)",goalId:null});
+  }
+  /* earlier check-ins so the 26-week Activity grid fills — sparse at first, steadier lately */
+  var actP=[.62,.5,.72,.48,.5,.82,.55,.3];
+  for(var di=0;di<167;di++){
+    var ad=addDays(actStart,di),ramp=.35+.65*(di/166),weekend=dowMon(ad)>5?.75:1,dayObj={};
+    var dx=Math.sin(di*78.233+4.7)*24634.63,dr=dx-Math.floor(dx);
+    if(dr<.17-.14*(di/166))continue; /* whole missed days, fewer as the habit sticks */
+    defs.forEach(function(h,hi){
+      if(!scheduledOn(h,ad))return;
+      var x=Math.sin((hi+1)*127.1+di*311.7)*43758.5453,r=x-Math.floor(x);
+      if(r<actP[hi]*ramp*weekend)dayObj[h.id]="done";
+    });
+    if(Object.keys(dayObj).length)s.checkins[ad]=dayObj;
   }
   txs.push({id:"sample-tx-debt",type:"expense",amount:6000,date:addDays(start,9),category:"Debt payment",note:"Payment — Credit card (sample)",goalId:"sample-card"});
   txs.push({id:"sample-tx-save",type:"expense",amount:3000,date:addDays(start,11),category:"Savings",note:"Saving into Emergency fund (sample)",goalId:"sample-emergency"});
@@ -1371,6 +1425,55 @@ function habitSetupHTML(){
     +'<button class="btn" style="width:100%;margin-top:20px;padding:16px;font-size:17px" data-action="wizard-done" '+(chosen.length?"":"disabled")+'>Start my streaks ('+chosen.length+') <span class="arr">→</span></button>'
     +'<p class="muted small" style="text-align:center;margin-top:12px">Want your own? <button class="linkbtn" data-action="show-add-habit">Add a custom habit</button></p></section>';
 }
+/* ================= activity card ================= */
+var activity3D=false;
+function activityCardHTML(){
+  var today=todayStr();
+  var start=addDays(weekStart(today),-25*7);
+  var ids={};state.habits.forEach(function(h){ids[h.id]=1});
+  var counts={},total=0,activeDays=0,bestCount=0,bestDate="";
+  Object.keys(state.checkins).forEach(function(date){
+    if(date<start||date>today)return;
+    var day=state.checkins[date],n=0;
+    Object.keys(day).forEach(function(id){if(ids[id]&&day[id]==="done")n++});
+    if(n>0){counts[date]=n;total+=n;activeDays++;if(n>bestCount){bestCount=n;bestDate=date}}
+  });
+  var longest=0,run=0,d=start;
+  while(d<=today){if(counts[d]){run++;if(run>longest)longest=run}else run=0;d=addDays(d,1)}
+  var scaleMax=Math.max(4,bestCount);
+  function level(n){return n?Math.max(1,Math.min(4,Math.ceil(n/scaleMax*4))):0}
+  var months="",cells="",prevMonth=-1;
+  for(var w=0;w<26;w++){
+    var monday=addDays(start,w*7),m=parseD(monday).getMonth();
+    months+="<span>"+((w===0||m!==prevMonth)&&w<24?parseD(monday).toLocaleDateString("en-IN",{month:"short"}):"")+"</span>";
+    prevMonth=m;
+    for(var dow=0;dow<7;dow++){
+      var date=addDays(monday,dow);
+      if(date>today){cells+='<i class="act-cell future" aria-hidden="true"></i>';continue}
+      var n=counts[date]||0;
+      cells+='<i class="act-cell'+(n?" l"+level(n):"")+(date===today?" is-today":"")+'" title="'+esc(fmtDate(date))+" · "+(n?n+" habit"+(n===1?"":"s")+" done":"nothing done")+'"></i>';
+    }
+  }
+  return '<section class="card activity-card'+(activity3D?" is3d":"")+'" aria-label="Habit activity, last 26 weeks">'
+    +'<div class="act-head"><div><div class="act-label">Activity</div>'
+    +'<div class="act-num">'+num(total)+' <span>check-ins</span></div>'
+    +'<p class="act-sub">Last 26 weeks'+(total?"":" · mark a habit done and your grid starts filling")+'</p></div>'
+    +'<div class="act-toggle" role="group" aria-label="Grid style">'
+    +'<button type="button" data-action="activity-mode" data-val="flat" class="'+(activity3D?"":"on")+'" aria-pressed="'+(!activity3D)+'">Flat</button>'
+    +'<button type="button" data-action="activity-mode" data-val="3d" class="'+(activity3D?"on":"")+'" aria-pressed="'+activity3D+'">3D</button>'
+    +'</div></div>'
+    +'<div class="act-grid-wrap"><div class="act-days" aria-hidden="true"><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span><span></span></div>'
+    +'<div><div class="act-months" aria-hidden="true">'+months+'</div>'
+    +'<div class="act-grid" role="img" aria-label="'+total+' habit check-ins over '+activeDays+' active days in the last 26 weeks">'+cells+'</div>'
+    +'<div class="act-legend" aria-hidden="true">Less <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</div>'
+    +'</div></div>'
+    +'<div class="act-stats">'
+    +'<div class="act-stat"><div class="v">'+num(activeDays)+'</div><div class="l">Active days</div></div>'
+    +'<div class="act-stat"><div class="v">'+(bestCount?bestCount+' <small>'+esc(fmtDate(bestDate))+'</small>':"—")+'</div><div class="l">Best day</div></div>'
+    +'<div class="act-stat"><div class="v">'+num(longest)+' <small>'+(longest===1?"day":"days")+'</small></div><div class="l">Longest streak</div></div>'
+    +'</div></section>';
+}
+
 function renderToday(){
   var today=todayStr();
   var hour=new Date().getHours();
@@ -1421,6 +1524,9 @@ function renderToday(){
       +arcPicker("today")
       +'</section>';
   }
+
+  /* activity grid — 26 weeks of check-ins, under the habit tracker */
+  if(habits.length)html+=activityCardHTML();
 
   /* small monitoring strip — gym + food */
   html+='<div class="monitor-strip">'
@@ -2189,6 +2295,10 @@ document.addEventListener("click",function(e){
       el.textContent="Tap again to remove sample & restore";
       setTimeout(function(){if(el.isConnected){el.removeAttribute("data-armed");el.textContent="Remove sample & restore my data"}},5000);
     }
+  }
+  else if(a==="activity-mode"){
+    activity3D=el.getAttribute("data-val")==="3d";
+    renderToday();initArc($("#arcScroll-today"));
   }
   else if(a==="toggle-habit"){
     var c=checkin(today,id);
