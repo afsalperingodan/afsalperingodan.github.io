@@ -417,6 +417,74 @@ svg.ic{width:20px;height:20px;flex:none}
   .wb .amt{font-size:9.5px}
   .daydetail .dd{width:72px}
 }
+/* ===== dashboard: habit tracker is the hero ===== */
+.dash-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:2px 4px 14px}
+.dash-head h1{font-size:clamp(22px,3.4vw,29px)}
+.dash-head p{color:var(--muted);font-size:13.5px}
+.dash-stack{display:flex;flex-direction:column;gap:16px}
+.dash-pulse{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;padding:16px 20px;border-radius:26px}
+.dash-pulse .score{font-size:44px;font-weight:600;line-height:1;letter-spacing:-.03em}
+.dash-pulse .score small{font-size:14px;font-weight:500;color:var(--muted)}
+.dash-pulse .pulse-svg{height:66px;margin-top:0;min-width:0}
+.dash-pulse .chip{margin-top:9px}
+.habit-hero{padding:22px}
+.habit-hero h2{font-size:26px}
+.hero-progress{height:9px;border-radius:99px;background:#efedf5;overflow:hidden;margin:14px 0 16px}
+.hero-progress>i{display:block;height:100%;border-radius:99px;background:var(--mint);transition:width .7s var(--spring)}
+.habit-hero .habit3{gap:14px}
+.habit-hero .hbox{padding:19px 17px;border-radius:26px}
+.habit-hero .hbox .emoji-badge{width:58px;height:58px;font-size:35px;border-radius:19px}
+.habit-hero .hbox .hn{font-size:16.5px;min-height:41px;margin-top:12px}
+.habit-hero .hbox .hs{font-size:25px;margin-top:7px}
+.habit-hero .hbox .hs small{font-size:12.5px}
+.habit-hero .hbox .dots{gap:4px;margin-top:12px}
+.habit-hero .hbox .dots i{height:9px}
+.habit-hero .hbox .hstate{font-size:12.5px;margin-top:9px}
+.habit-hero .hbox .tick{width:31px;height:31px;top:14px;right:14px}
+.hbox-add{border:2px dashed #cfc9de;background:#fff;border-radius:26px;padding:19px 17px;text-align:left;min-width:0;transition:transform .35s var(--spring),background .25s}
+.hbox-add:hover{transform:translateY(-3px);background:var(--mint2)}
+.hbox-add .plus{display:grid;place-items:center;width:58px;height:58px;border-radius:19px;background:var(--mint2);font-size:30px;font-weight:500}
+.hbox-add .hn{font-weight:500;font-size:16.5px;margin-top:12px}
+.hbox-add .hstate{font-size:12.5px;color:var(--muted);font-weight:500;margin-top:7px}
+.habit-hero .arc{padding-top:20px}
+.habit-hero .arc-card{width:150px;padding:17px 13px}
+.monitor-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.monitor-box{border-radius:24px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+.monitor-box h3{font-size:15.5px}
+.monitor-box .big{font-size:21px;font-weight:600;line-height:1.15;margin-top:5px;overflow-wrap:anywhere}
+.monitor-box .row{margin-top:11px;gap:8px}
+.fin-strip{padding:18px 20px;border-radius:26px}
+.fin-strip .weekbars.compact{height:66px;margin-top:10px}
+.fin-strip .wb .amt{font-size:10px}
+.quick-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-top:14px;align-items:end}
+.quick-row .field{font-size:12.5px}
+.quick-row input{border:1.5px solid var(--line);border-radius:15px;padding:10px 14px;background:#fff;width:100%}
+.quick-row input:focus{outline:2px solid var(--blue);border-color:transparent}
+@media (max-width:640px){
+  .dash-pulse{grid-template-columns:104px 1fr;gap:12px;padding:14px 15px;border-radius:22px}
+  .dash-pulse .score{font-size:34px}
+  .dash-pulse .pulse-svg{height:56px}
+  .dash-pulse .chip{font-size:11.5px;padding:5px 9px}
+  .habit-hero{padding:16px 13px;border-radius:26px}
+  .habit-hero h2{font-size:22px}
+  .habit-hero .habit3{gap:9px}
+  .habit-hero .hbox{padding:13px 10px;border-radius:20px}
+  .habit-hero .hbox .emoji-badge{width:44px;height:44px;font-size:27px;border-radius:15px}
+  .habit-hero .hbox .hn{font-size:13.5px;min-height:34px;margin-top:9px}
+  .habit-hero .hbox .hs{font-size:19px}
+  .habit-hero .hbox .hs small{display:block;font-size:10.5px}
+  .habit-hero .hbox .dots{margin-top:9px}
+  .habit-hero .hbox .dots i{height:7px}
+  .habit-hero .hbox .tick{width:26px;height:26px;top:10px;right:10px}
+  .hbox-add{padding:13px 10px;border-radius:20px}
+  .hbox-add .plus{width:44px;height:44px;font-size:24px;border-radius:15px}
+  .hbox-add .hn{font-size:13.5px;margin-top:9px}
+  .monitor-strip{gap:9px}
+  .monitor-box{padding:14px 13px;border-radius:20px}
+  .monitor-box .big{font-size:18px}
+  .quick-row{grid-template-columns:1fr 1fr}
+  .quick-row .btn{grid-column:1/-1}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -1183,7 +1251,7 @@ function streakCard(h,idx){
     +'</button>';
 }
 var arcIndex=0;
-function arcPicker(){
+function arcPicker(scope){
   var today=todayStr();
   var list=activeHabits().filter(function(h){return scheduledOn(h,today)});
   if(!list.length)list=activeHabits().slice();
@@ -1197,7 +1265,7 @@ function arcPicker(){
       +'<div class="st">'+(c==="done"?"Done ✓":c==="skipped"?"Skipped":streakOf(h)+" streak")+'</div></button>';
   }).join("");
   var centre=list[arcIndex],cc=checkin(today,centre.id);
-  return '<div class="arc-wrap"><div class="arc" id="arcScroll">'+cards+'</div><div class="arc-marker"><i></i></div>'
+  return '<div class="arc-wrap"><div class="arc" id="arcScroll-'+(scope||"habits")+'" data-scope="'+(scope||"habits")+'">'+cards+'</div><div class="arc-marker"><i></i></div>'
     +'<p style="text-align:center;margin:10px 0 4px" class="muted small">Scroll to pick · <span aria-hidden="true">'+esc(habitEmoji(centre))+'</span> <strong style="font-weight:600;color:var(--ink)">'+esc(centre.name)+'</strong>'+(centre.firstStep?' — first step: '+esc(centre.firstStep):"")+'</p>'
     +'<div class="arc-actions">'
     +'<button class="btn" data-action="arc-done" data-id="'+centre.id+'">'+(cc==="done"?"Done ✓ tap to undo":"Done")+' <span class="arr">✓</span></button>'
@@ -1316,81 +1384,83 @@ function renderToday(){
   var habits=activeHabits();
   var schedToday=habits.filter(function(h){return scheduledOn(h,today)});
   var doneToday=schedToday.filter(function(h){return checkin(today,h.id)==="done"}).length;
-  var snap=moneySnapshot(),ft=foodTotals(today),gp=state.gymPlan[dowMon(today)],gl=state.gymLogs[today];
+  var pct=schedToday.length?Math.round(doneToday/schedToday.length*100):0;
+  var ft=foodTotals(today),gp=state.gymPlan[dowMon(today)],gl=state.gymLogs[today];
   var f=state.food[today]||{};
   var calT=+state.settings.calorieTarget||2000,watT=+state.settings.waterTarget||8;
   var wk=weekSpend(0),budget=weeklyBudget();
   var todaySpend=wk.days.filter(function(d){return d.date===today})[0].total;
+  var topCat=categoryTotals(wk.start)[0];
 
-  var html='<div class="viewhead"><h1>'+greet+(name?", "+esc(name):"")+'.</h1><p>'+fmtDate(today)
-    +(schedToday.length?' · '+doneToday+' of '+schedToday.length+' habits done':' · your whole life, one window')+'</p></div>';
-  html+='<div class="stack">';
+  var html='<div class="dash-head"><h1>'+greet+(name?", "+esc(name):"")+'.</h1><p>'+fmtDate(today)
+    +(schedToday.length?' · '+doneToday+' of '+schedToday.length+' habits done':'')+'</p></div>';
+  html+='<div class="dash-stack">';
 
-  /* 1 — Life Pulse graph */
-  html+='<section class="card pulse-card"><div class="spread"><div><div class="eyebrow">Life Pulse · last 14 days</div>'
-    +'<div class="row" style="margin-top:6px;align-items:baseline"><span class="pulse-score" style="font-size:42px">'+(ds?ds.score:"—")+'</span><span class="muted">/ 100 today</span>'+vsChip+'</div></div>'
-    +logoHTML(52)+'</div>'
-    +graph.svg
-    +(ds?'<p class="muted small">Habits, gym, food and money together — good day up, missed day down.</p>'
-        :'<p class="muted small">Mark a habit below and your heartbeat line starts. Good day up, missed day down.</p>')
-    +'</section>';
+  /* top strip — small Life Pulse graph + today's score */
+  html+='<section class="card pulse-card dash-pulse"><div><div class="eyebrow">Life Pulse</div>'
+    +'<div class="score" style="margin-top:5px">'+(ds?ds.score:"—")+'<small> / 100</small></div>'
+    +(vsChip||'<span class="chip" style="background:var(--vanilla2);border:0">Mark a habit to start</span>')
+    +'</div><div>'+graph.svg+'</div></section>';
 
-  /* 2 — habit tracker, main: 3 columns of small boxes */
+  /* hero — habit tracker */
   if(!habits.length){
     html+=habitSetupHTML();
   }else{
-    html+='<section><div class="spread" style="margin:2px 4px 12px"><div><h2 style="font-size:24px">🔥 Habit tracker</h2>'
-      +'<p class="muted small">'+doneToday+' of '+schedToday.length+' done today · tap a box when done</p></div>'
-      +'<span class="row" style="gap:8px"><button class="btn ghost small" data-action="show-add-habit">+ Add</button>'
-      +'<button class="btn ghost small" data-nav="habits">All habits <span class="arr">→</span></button></span></div>'
-      +'<div class="habit3">'+habits.map(habitBox).join("")+'</div></section>';
+    html+='<section class="card habit-hero"><div class="spread"><div><h2>🔥 Habit tracker</h2>'
+      +'<p class="muted small" style="margin-top:3px">'
+      +(schedToday.length&&doneToday===schedToday.length?'All done today — pulse rising ✓'
+        :doneToday+' of '+schedToday.length+' done today · tap a box when done')+'</p></div>'
+      +'<span class="row" style="gap:8px"><button class="btn small" data-action="show-add-habit">+ Add habit</button>'
+      +'<button class="btn ghost small" data-nav="habits">All habits →</button></span></div>'
+      +'<div class="hero-progress" role="img" aria-label="'+pct+' percent of today\'s habits done"><i style="width:'+pct+'%"></i></div>'
+      +'<div class="habit3">'+habits.map(habitBox).join("")
+      +'<button type="button" class="hbox-add" data-action="show-add-habit" aria-label="Add a new habit">'
+      +'<span class="plus" aria-hidden="true">+</span><div class="hn">Add habit</div>'
+      +'<div class="hstate">Any habit, your words</div></button></div>'
+      +'<div class="eyebrow" style="margin:22px 0 2px;text-align:center">Check-in · scroll the curve</div>'
+      +arcPicker("today")
+      +'</section>';
   }
 
-  /* 3 — quick add expense, daily */
-  html+='<section class="card quick-exp" id="quickExpense"><div class="spread"><div><h2 style="font-size:21px">💸 Add expense</h2>'
-    +'<p class="sub">Spent '+money(todaySpend)+' today · '+money(wk.total)+' this week</p></div>'
-    +'<button class="btn ghost small" data-nav="money" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)">Finance →</button></div>'
-    +'<form id="quickExpenseForm" style="margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:11px">'
-    +'<label class="field">Amount (₹)<input name="amount" type="number" min="1" inputmode="numeric" required placeholder="250"></label>'
-    +'<label class="field">Category<input name="category" list="quickCatList" placeholder="Food, Travel…">'
-    +'<datalist id="quickCatList"><option value="Food"><option value="Travel"><option value="Shopping"><option value="Bills"><option value="Family"><option value="Health"><option value="Other"></datalist></label>'
-    +'<button class="btn" type="submit" style="grid-column:1/-1;padding:14px;font-size:16px">Add expense <span class="arr">+</span></button>'
-    +'</form></section>';
-
-  /* 4 — tracking boxes: gym + food */
-  html+='<div class="track-grid">'
-    +'<section class="track-box" style="background:var(--mint2)"><h3>🏋️ Gym today</h3>'
-    +(gp.rest?'<div class="big">Rest day</div><p class="muted small">Recovery counts. Walk, stretch, sleep.</p>'
+  /* small monitoring strip — gym + food */
+  html+='<div class="monitor-strip">'
+    +'<section class="monitor-box" style="background:var(--mint2)"><h3>🏋️ Gym today</h3>'
+    +(gp.rest?'<div class="big">Rest day</div><p class="muted small">Recovery counts.</p>'
       :'<div class="big">'+(gl&&gl.done?"Done ✓":"Not yet")+'</div><p class="muted small">'+esc(gp.title||"Workout")+(gp.focus?" · "+esc(gp.focus):"")+'</p>')
-    +'<div class="row">'+(gp.rest?"":'<button class="btn small'+(gl&&gl.done?" pastel":"")+'" data-action="toggle-gym-today">'+(gl&&gl.done?"Undo":"Mark gym done")+' <span class="arr">✓</span></button>')
+    +'<div class="row">'+(gp.rest?"":'<button class="btn small'+(gl&&gl.done?" pastel":"")+'" data-action="toggle-gym-today">'+(gl&&gl.done?"Undo":"Mark done")+' <span class="arr">✓</span></button>')
     +'<button class="btn ghost small" data-nav="gym">Health →</button></div></section>'
-    +'<section class="track-box" style="background:var(--vanilla2)"><h3>🍽️ Food &amp; water</h3>'
-    +'<div class="big">'+num(ft.kcal)+' <small style="font-size:14px;font-weight:500;color:#5c5a66">/ '+num(calT)+' kcal</small></div>'
+    +'<section class="monitor-box" style="background:var(--vanilla2)"><h3>🍽️ Food &amp; water</h3>'
+    +'<div class="big">'+num(ft.kcal)+' <small style="font-size:13px;font-weight:500;color:#5c5a66">/ '+num(calT)+' kcal</small></div>'
     +'<p class="muted small">💧 '+ft.water+' of '+watT+' glasses'+(f.sugar==="no"?" · 🚫 no sugar ✓":f.sugar==="yes"?" · sugar today":"")+'</p>'
-    +'<div class="bar" style="margin-top:11px;background:rgba(255,255,255,.75)"><i style="width:'+Math.min(100,ft.kcal/calT*100)+'%"></i></div>'
     +'<div class="row"><button class="btn small" data-action="checkin-water">+ Water</button>'
     +'<button class="btn ghost small" data-nav="food">Add food →</button></div></section>'
     +'</div>';
 
-  /* 5 — weekly spend mini graph + top categories */
-  html+='<section class="card"><div class="spread"><div><h2 style="font-size:20px">💰 This week\'s spending</h2>'
-    +'<p class="sub">'+money(wk.total)+' of '+money(budget)+' weekly budget · '+(wk.total<=budget?money(budget-wk.total)+' left':money(wk.total-budget)+' over')+'</p></div>'
-    +'<button class="btn ghost small" data-nav="money">Finance <span class="arr">→</span></button></div>'
+  /* small monitoring strip — weekly spend + add expense */
+  html+='<section class="card fin-strip" id="quickExpense"><div class="spread"><div><h2 style="font-size:18px">💰 This week · '+money(wk.total)+'</h2>'
+    +'<p class="sub">'+money(todaySpend)+' today · of '+money(budget)+' budget · '
+    +(wk.total<=budget?money(budget-wk.total)+' left':money(wk.total-budget)+' over')
+    +(topCat?' · most on '+esc(topCat.name)+' '+money(topCat.total):'')+'</p></div>'
+    +'<button class="btn ghost small" data-nav="money">Finance →</button></div>'
     +weekBarsHTML(true)
-    +'<div class="bar" style="margin-top:14px"><i style="width:'+Math.min(100,wk.total/budget*100)+'%;background:'+(wk.total>budget?"var(--pink)":"var(--blue)")+'"></i></div>'
-    +'<div class="eyebrow" style="margin:18px 0 4px">Most spent on · this month</div>'
-    +topCatsHTML(3,today.slice(0,7)+"-01")
-    +'</section>';
+    +'<form id="quickExpenseForm" class="quick-row">'
+    +'<label class="field">Add expense (₹)<input name="amount" type="number" min="1" inputmode="numeric" required placeholder="250"></label>'
+    +'<label class="field">Category<input name="category" list="quickCatList" placeholder="Food, Travel…">'
+    +'<datalist id="quickCatList"><option value="Food"><option value="Travel"><option value="Shopping"><option value="Bills"><option value="Family"><option value="Health"><option value="Other"></datalist></label>'
+    +'<button class="btn" type="submit">Add <span class="arr">+</span></button>'
+    +'</form></section>';
 
-  /* 6 — tomorrow, small */
+  /* tomorrow, one line */
   var tomPlans=plansOn(addDays(today,1));
-  html+='<button type="button" class="tomorrow-row" data-nav="plans"><span style="font-size:24px" aria-hidden="true">📅</span><span style="flex:1;min-width:0"><strong style="font-weight:600">Tomorrow</strong><span class="muted small" style="display:block;overflow-wrap:anywhere">'+(tomPlans.length?tomPlans.slice(0,3).map(function(pl){return esc(pl.title)}).join(' · '):'Nothing planned yet — decide tonight, wake up clear.')+'</span></span><span class="chev" style="font-size:22px;color:var(--muted)">›</span></button>';
+  html+='<button type="button" class="tomorrow-row" data-nav="plans"><span style="font-size:22px" aria-hidden="true">📅</span><span style="flex:1;min-width:0"><strong style="font-weight:600">Tomorrow</strong><span class="muted small" style="display:block;overflow-wrap:anywhere">'+(tomPlans.length?tomPlans.slice(0,3).map(function(pl){return esc(pl.title)}).join(' · '):'Nothing planned yet — decide tonight, wake up clear.')+'</span></span><span class="chev" style="font-size:22px;color:var(--muted)">›</span></button>';
   html+='</div>';
   $("#view-today").innerHTML=html;
 }
 
-function initArc(){
-  var arc=$("#arcScroll"); if(!arc||arc.clientWidth<50)return;
+function initArc(arc){
+  if(!arc||arc.clientWidth<50||arc._bound)return;
+  arc._bound=true;
+  var scope=arc.getAttribute("data-scope")||"habits";
   var cards=$$(".arc-card",arc);
   function layout(){
     var mid=arc.scrollLeft+arc.clientWidth/2,best=0,bestDist=1e9;
@@ -1401,13 +1471,17 @@ function initArc(){
       card.style.opacity=String(1-Math.min(.45,Math.abs(clamped)*.2));
       if(Math.abs(off)<bestDist){bestDist=Math.abs(off);best=i}
     });
-    if(best!==arcIndex&&Date.now()-(arc._initAt||0)>600){arcIndex=best;
-      cards.forEach(function(c,i){c.classList.toggle("centre",i===best)});
-      clearTimeout(arc._t);arc._t=setTimeout(function(){renderHabits()},260);
-    }else cards.forEach(function(c,i){c.classList.toggle("centre",i===best)});
+    cards.forEach(function(c,i){c.classList.toggle("centre",i===best)});
+    if(best!==arcIndex&&Date.now()-(arc._initAt||0)>600){
+      arcIndex=best;
+      clearTimeout(arc._t);arc._t=setTimeout(function(){
+        if(scope==="today"){renderToday();initArc($("#arcScroll-today"))}
+        else renderHabits();
+      },260);
+    }
   }
   arc.addEventListener("scroll",function(){requestAnimationFrame(layout)},{passive:true});
-  cards.forEach(function(card,i){
+  cards.forEach(function(card){
     card.addEventListener("click",function(){
       arc.scrollTo({left:(card.offsetLeft-arc.offsetLeft)-arc.clientWidth/2+card.offsetWidth/2,behavior:"smooth"});
     });
@@ -1416,6 +1490,10 @@ function initArc(){
   arc._initAt=Date.now();
   if(target)arc.scrollLeft=Math.max(0,(target.offsetLeft-arc.offsetLeft)-arc.clientWidth/2+target.offsetWidth/2);
   layout();
+}
+function initArcs(){
+  initArc($("#arcScroll-today"));
+  initArc($("#arcScroll-habits"));
 }
 
 /* ================= render: habits ================= */
@@ -1501,7 +1579,7 @@ function renderHabits(){
   }
   html+="</div>";
   $("#view-habits").innerHTML=html;
-  initArc();
+  initArc($("#arcScroll-habits"));
   if(!showAddHabit&&!h)return;
   var sel=$("#schedType");
   function schedVis(){
@@ -1955,7 +2033,7 @@ function dueCheckin(){
 function renderCheckinBanner(){
   var el=$("#checkinBanner");if(!el)return;
   var due=dueCheckin();
-  if(!due||$("#appScreen").hidden||!activeHabits().length){el.innerHTML="";return}
+  if(!due||$("#appScreen").hidden||!activeHabits().length||currentView==="today"){el.innerHTML="";return}
   var ft=foodTotals(todayStr());
   var todaysHabits=activeHabits().filter(function(h){return scheduledOn(h,todayStr())});
   var habitChips=todaysHabits.length?'<div class="checkin-habits">'+todaysHabits.map(function(h){
@@ -1985,13 +2063,15 @@ function showView(v){
   ALL_VIEWS.forEach(function(x){$("#view-"+x).classList.toggle("on",x===v)});
   $("#backBar").hidden=["plans","settings","more"].indexOf(v)<0;
   buildNav();
-  if(v==="habits")setTimeout(initArc,60);
+  setTimeout(initArcs,60);
+  renderCheckinBanner();
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function renderAll(){
   $("#topDate").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
   renderToday();renderHabits();renderGym();renderFood();renderMoney();renderPlans();renderMore();renderSettings();
   renderCheckinBanner();paintStatus();
+  setTimeout(initArcs,0);
 }
 
 /* ================= overlays ================= */
