@@ -3293,8 +3293,8 @@ window.KUDUKA_IMAGES = {
 
   .confetti-canvas{position:fixed;inset:0;z-index:95;pointer-events:none}
 
-  /* New Year fireworks (Jan 1, once that day): a brief night-sky
-     veil + canvas bursts over the app. It never takes taps —
+  /* New Year fireworks (Jan 1, every open until 10am, then once):
+     a 12-second night-sky veil + canvas bursts over the app. It never takes taps —
      pointer-events:none, so the app stays usable underneath and
      any tap simply dismisses it early. Preview any day with
      ?special=newyear or ?fireworks=1. */
@@ -3312,6 +3312,15 @@ window.KUDUKA_IMAGES = {
     font-size:17px;font-weight:650;letter-spacing:.02em;
     text-shadow:0 1px 14px rgba(0,0,0,.55)}
   .newyear-greeting b{color:#ffd166;font-weight:750}
+  /* Shown only when the browser blocked sound on open: the first
+     tap turns the sound on instead of dismissing the show. */
+  .newyear-sound-hint{position:absolute;left:50%;
+    top:calc(58px + env(safe-area-inset-top,0px));
+    transform:translateX(-50%);white-space:nowrap;color:#fff;
+    font-size:13px;font-weight:600;letter-spacing:.02em;
+    background:rgba(10,10,16,.55);border-radius:999px;
+    padding:7px 14px;opacity:0;transition:opacity .4s ease}
+  .newyear-sound-hint.show{opacity:1}
   /* Reduced motion: no bursts, no veil — just the small greeting. */
   .newyear-fireworks.reduced::before{display:none}
   .newyear-fireworks.reduced .newyear-greeting{
@@ -13130,37 +13139,71 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 })();
 </script>
 <script>
-/* New Year fireworks: on Jan 1 (the visitor's local date), opening
-   the app plays a few seconds of colourful firework bursts with a
-   small "Happy New Year" greeting, once that day — reopening the
-   app later on Jan 1 does not replay it. The overlay never blocks
-   use (pointer-events:none in CSS): the app works underneath, any
-   tap dismisses it early, and it fades away on its own. Preview
-   any day with ?special=newyear or ?fireworks=1 (a preview always
-   plays and never uses up the Jan 1 showing). Reduced motion gets
-   the greeting only, with no animation. */
+/* New Year fireworks: on Jan 1 (the visitor's local date), every
+   app open before 10:00am plays a full show of colourful firework
+   bursts — about 12 seconds, opening volley through to a finale —
+   with a small "Happy New Year" greeting, multiple times, with no
+   once-per-day block before 10am. From 10:00am on Jan 1 it plays
+   once only, then stops for the day. Returning from the
+   background (or a back/forward-cache restore) counts as an open.
+   The overlay never blocks use (pointer-events:none in CSS): the
+   app works underneath, any tap dismisses it early, and it fades
+   away on its own. Each burst has a synthesized boom and crackle
+   (WebAudio, no audio file). Sound is tried on open (that autoplay
+   attempt follows the coin-sound setting, on by default), and if
+   the browser blocks it a "Tap for sound" hint appears. Tapping
+   then creates/resumes the AudioContext inside the tap itself —
+   the only way iOS allows sound — plays an immediate boom so the
+   tap is heard at once, removes the hint, and keeps the show
+   running; a later tap dismisses as usual. An explicit tap for
+   sound is never blocked by the coin-sound setting.
+   Preview any day with ?special=newyear or ?fireworks=1 (a preview
+   always plays and never uses up the Jan 1 showing). Reduced
+   motion gets the greeting only, no animation and no sound. */
 (function(){
   "use strict";
-  try {
-    if (document.documentElement.dataset.hatchView === "widget") return;
-    var params = new URLSearchParams(location.search);
-    var preview = params.get("special") === "newyear" ||
-      params.get("fireworks") === "1";
+  if (document.documentElement.dataset.hatchView === "widget") return;
+  var params = new URLSearchParams(location.search);
+  var preview = params.get("special") === "newyear" ||
+    params.get("fireworks") === "1";
+  var playing = false;
+  var fwCtx = null; /* shared AudioContext, reused across replays */
+  /* Settings → General → Coin sound (scp_coin_sound, on unless
+     stored as false) only gates the autoplay attempt on open.
+     Once the visitor taps "Tap for sound" that explicit choice
+     always plays, whatever the coin-sound setting says. */
+  function fwSoundOn(){
+    try {
+      var v = localStorage.getItem("scp_coin_sound");
+      return v === null || JSON.parse(v) !== false;
+    } catch(e){ return true; }
+  }
+  function maybePlay(){
+    if (playing) return;
     var now = new Date();
     var isNewYear = now.getMonth() === 0 && now.getDate() === 1;
     if (!preview && !isNewYear) return;
-    var year = now.getFullYear();
-    var dayKey = year + "-01-01";
-    if (!preview) {
+    /* Before 10am on Jan 1 there is deliberately no seen-check and
+       nothing is stored, so every open replays — including for
+       anyone whose earlier showing stored the old once-a-day key.
+       From 10am, a separate key allows exactly one more showing. */
+    if (!preview && now.getHours() >= 10) {
+      var dayKey = now.getFullYear() + "-01-01";
       var seen = null;
-      try { seen = localStorage.getItem("scp_newyear_fireworks"); } catch(e){}
+      try { seen = localStorage.getItem("scp_newyear_fireworks_after10"); } catch(e){}
       if (seen !== dayKey) {
-        try { seen = sessionStorage.getItem("scp_newyear_fireworks"); } catch(e){}
+        try { seen = sessionStorage.getItem("scp_newyear_fireworks_after10"); } catch(e){}
       }
       if (seen === dayKey) return;
-      try { localStorage.setItem("scp_newyear_fireworks", dayKey); } catch(e){}
-      try { sessionStorage.setItem("scp_newyear_fireworks", dayKey); } catch(e){}
+      try { localStorage.setItem("scp_newyear_fireworks_after10", dayKey); } catch(e){}
+      try { sessionStorage.setItem("scp_newyear_fireworks_after10", dayKey); } catch(e){}
     }
+    play(now);
+  }
+  function play(now){
+  try {
+    playing = true;
+    var year = now.getFullYear();
     var reduced = !!(window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -13183,21 +13226,208 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     document.body.appendChild(overlay);
 
     var raf = 0, timers = [], done = false;
+
+    /* ---- firework sound: synthesized launch whistle, boom and
+       crackle through one master gain + compressor, so the finale
+       never clips. Tried on open; browsers usually block audio
+       until a tap, so a blocked start shows the sound hint and
+       the first tap unlocks it (see onTap). ---- */
+    var fwMaster = null, fwNoise = null, soundHint = null;
+    var audioReady = false, audioBlocked = false, audioUnsupported = false;
+    var extraLaunch = null; /* set once launch() exists, below */
+    /* force=true is the visitor's explicit tap for sound: it
+       creates/resumes the context right inside that tap handler
+       (iOS only unlocks audio from a real gesture) and ignores
+       the coin-sound setting. Without force this is just the
+       autoplay attempt on open, which that setting may block. */
+    function fwEnsureAudio(force){
+      if (!force && !fwSoundOn()) return null;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { audioUnsupported = true; fwCheckAudio(); return null; }
+        if (!fwCtx || fwCtx.state === "closed") {
+          fwCtx = new AC();
+          fwMaster = null; fwNoise = null;
+        }
+        fwCtx.onstatechange = fwCheckAudio;
+        if (!fwMaster) {
+          fwMaster = fwCtx.createGain();
+          fwMaster.gain.value = 1;
+          var comp = fwCtx.createDynamicsCompressor();
+          comp.threshold.value = -12; comp.ratio.value = 4;
+          fwMaster.connect(comp); comp.connect(fwCtx.destination);
+          var len = fwCtx.sampleRate; /* 1s of white noise, reused */
+          fwNoise = fwCtx.createBuffer(1, len, fwCtx.sampleRate);
+          var data = fwNoise.getChannelData(0);
+          for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        }
+        if (fwCtx.state !== "running") {
+          var p = fwCtx.resume();
+          if (p && p.then) p.then(fwCheckAudio).catch(fwCheckAudio);
+        }
+        if (force) {
+          /* Classic iOS unlock: actually start a (silent) source
+             inside the tap, not just resume() — WebKit sometimes
+             leaves a resumed-but-never-played context silent. */
+          var unlockSrc = fwCtx.createBufferSource();
+          unlockSrc.buffer = fwCtx.createBuffer(1, 1, fwCtx.sampleRate);
+          unlockSrc.connect(fwCtx.destination);
+          unlockSrc.start(0);
+        }
+        fwCheckAudio();
+        return fwCtx;
+      } catch(e){ return null; }
+    }
+    function fwCheckAudio(){
+      audioReady = !!(fwCtx && fwCtx.state === "running" && fwMaster);
+      /* Blocked = sound not running yet, whatever the reason
+         (autoplay policy, or coin sound off for autoplay). The
+         hint stays until sound is actually running. */
+      audioBlocked = !reduced && !audioReady && !audioUnsupported;
+      if (soundHint)
+        soundHint.classList.toggle("show", audioBlocked && !done);
+    }
+    function fwNoiseBurst(at, dur, gain, filterType, f0, f1){
+      var src = fwCtx.createBufferSource(); src.buffer = fwNoise;
+      src.loop = true;
+      var flt = fwCtx.createBiquadFilter(); flt.type = filterType;
+      flt.frequency.setValueAtTime(f0, at);
+      flt.frequency.exponentialRampToValueAtTime(Math.max(40, f1), at + dur);
+      var g = fwCtx.createGain();
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(gain, at + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+      src.connect(flt); flt.connect(g); g.connect(fwMaster);
+      src.start(at, Math.random() * 0.5); src.stop(at + dur + 0.05);
+    }
+    function fwWhistle(){
+      if (!audioReady) return;
+      try {
+        var at = fwCtx.currentTime + 0.01;
+        var osc = fwCtx.createOscillator(), g = fwCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(620 + Math.random() * 200, at);
+        osc.frequency.exponentialRampToValueAtTime(1500, at + 0.38);
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(0.08, at + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + 0.42);
+        osc.connect(g); g.connect(fwMaster);
+        osc.start(at); osc.stop(at + 0.5);
+      } catch(e){}
+    }
+    /* force=true schedules the boom even while the context is
+       still resuming inside the tap: its clock is frozen until it
+       runs, so the boom lands the moment sound unlocks. Normal
+       bursts require a running context, so booms never pile up
+       silently and blast out together on unlock. */
+    function fwBoom(big, force){
+      if (!fwCtx || !fwMaster || (!audioReady && !force)) return;
+      try {
+        var at = fwCtx.currentTime + 0.01;
+        var vol = big ? 1 : 0.8 + Math.random() * 0.3;
+        /* Boom body kept in the range a phone speaker can actually
+           reproduce: noise starting at 1600Hz (not just sub-bass),
+           plus a midrange crack, plus the falling sub tone. */
+        fwNoiseBurst(at, big ? 1.1 : 0.8, 0.95 * vol, "lowpass", 1600, 90);
+        fwNoiseBurst(at, 0.28, 0.4 * vol, "bandpass", 1900, 700);
+        var osc = fwCtx.createOscillator(), g = fwCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(big ? 110 : 95, at);
+        osc.frequency.exponentialRampToValueAtTime(38, at + 0.55);
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(0.65 * vol, at + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + 0.7);
+        osc.connect(g); g.connect(fwMaster);
+        osc.start(at); osc.stop(at + 0.8);
+        /* crackle: scattered short pops fading over the next second */
+        var pops = big ? 26 : 15;
+        for (var i = 0; i < pops; i++) {
+          var t = at + 0.12 + Math.pow(Math.random(), 1.4) * (big ? 1.5 : 1.05);
+          fwNoiseBurst(t, 0.03 + Math.random() * 0.04,
+            (0.1 + Math.random() * 0.16) * vol *
+              (1 - (t - at) / (big ? 1.9 : 1.4)),
+            "highpass", 2800 + Math.random() * 2500, 3200);
+        }
+      } catch(e){}
+    }
+    function fwStopAudio(){
+      if (!fwMaster || !fwCtx) return;
+      try {
+        var master = fwMaster;
+        master.gain.cancelScheduledValues(fwCtx.currentTime);
+        master.gain.setValueAtTime(master.gain.value, fwCtx.currentTime);
+        master.gain.linearRampToValueAtTime(0.0001, fwCtx.currentTime + 0.18);
+        setTimeout(function(){ try { master.disconnect(); } catch(e){} }, 300);
+      } catch(e){}
+      fwMaster = null; audioReady = false; audioBlocked = false;
+    }
+    if (!reduced) {
+      soundHint = document.createElement("div");
+      soundHint.className = "newyear-sound-hint";
+      soundHint.textContent = "Tap for sound";
+      overlay.appendChild(soundHint);
+      /* Try on open (coin-sound setting may block this attempt);
+         on iOS it stays blocked until the tap, so the hint shows
+         and that tap unlocks it for real — see onTap. */
+      fwEnsureAudio();
+      fwCheckAudio();
+      /* resume() settles async — re-check shortly, hint if blocked */
+      timers.push(setTimeout(fwCheckAudio, 350));
+    }
+
     function dismiss(){
       if (done) return;
       done = true;
       timers.forEach(clearTimeout);
-      document.removeEventListener("pointerdown", dismiss, true);
+      document.removeEventListener("pointerdown", onTap, true);
+      document.removeEventListener("touchend", onTap, true);
+      document.removeEventListener("click", onTap, true);
+      document.removeEventListener("keydown", onTap, true);
       window.removeEventListener("resize", resize);
+      fwStopAudio();
       overlay.classList.remove("show");
       setTimeout(function(){
         cancelAnimationFrame(raf);
         overlay.remove();
+        playing = false;
       }, reduced ? 60 : 720);
     }
     /* Any tap dismisses — capture phase only listens; the tap still
-       reaches the app underneath, so nothing is ever blocked. */
-    document.addEventListener("pointerdown", dismiss, true);
+       reaches the app underneath, so nothing is ever blocked. The
+       one exception: while sound is not running yet, a tap turns
+       the sound on (the hint says so) and the show carries on; a
+       later tap dismisses as usual.
+       iOS notes, learned the hard way: pointerdown alone does not
+       reliably unlock WebAudio in Safari, so touchend and click
+       are listened to as well — one physical tap fires all three,
+       and the timestamp guard stops the trailing events of the
+       unlocking tap from dismissing the show it just unmuted.
+       Unlocking is retried on every tap until sound is actually
+       running (never a one-shot that a failed first tap wastes),
+       and an immediate boom plays inside the tap so it is heard
+       at once instead of waiting for the next burst. */
+    var lastUnlockAt = 0, unlockBoomPlayed = false;
+    function onTap(){
+      if (done) return;
+      var nowMs = Date.now();
+      if (audioBlocked) {
+        lastUnlockAt = nowMs;
+        fwEnsureAudio(true); /* create/resume inside this tap */
+        if (!unlockBoomPlayed) {
+          unlockBoomPlayed = true;
+          fwBoom(true, true); /* heard as soon as sound unlocks */
+          if (extraLaunch) extraLaunch();
+        }
+        fwCheckAudio(); /* hint hides once state is "running" */
+        return; /* show keeps running; a later tap dismisses */
+      }
+      if (nowMs - lastUnlockAt < 700) return; /* same tap, trailing event */
+      dismiss();
+    }
+    document.addEventListener("pointerdown", onTap, true);
+    document.addEventListener("touchend", onTap, true);
+    document.addEventListener("click", onTap, true);
+    document.addEventListener("keydown", onTap, true);
     requestAnimationFrame(function(){
       requestAnimationFrame(function(){ overlay.classList.add("show"); });
     });
@@ -13226,7 +13456,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ["#ffe45e", "#ffb020", "#fff3b0"]
     ];
     var rockets = [], sparks = [];
-    function launch(x){
+    function launch(x, big){
       var palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
       rockets.push({
         x: x, y: H + 6,
@@ -13235,11 +13465,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         vy: -(H * 0.011 + Math.random() * 2.4),
         palette: palette,
         ring: Math.random() < 0.28,
-        willow: Math.random() < 0.22
+        willow: Math.random() < 0.22,
+        big: !!big
       });
+      fwWhistle();
     }
+    /* The sound-unlock tap also launches one rocket right away,
+       so the immediate boom has something to go with. */
+    extraLaunch = function(){ launch(W * (0.35 + Math.random() * 0.3), true); };
     function explode(r){
-      var n = Math.round(64 + Math.random() * 44);
+      fwBoom(r.big);
+      var n = Math.round((r.big ? 105 : 64) + Math.random() * 44);
       var base = Math.random() * Math.PI * 2;
       for (var i = 0; i < n; i++){
         var angle = r.ring
@@ -13264,18 +13500,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         });
       }
     }
-    /* Opening volley, a few single bursts, then a small finale. */
-    var plan = [80, 340, 620, 1250, 1900, 2550, 3150, 3750, 3920, 4100];
-    plan.forEach(function(at, i){
+    /* A full show, well over 10 seconds: opening volley, steady
+       bursts (a double every so often), then a big finale. The
+       last rockets launch at 9.4s, burst around 10.3s, and their
+       sparks fade by the 12s dismiss. Each entry is
+       [launch ms, positions across the width, big burst?]. */
+    var plan = [
+      [80,   [0.30]], [380,  [0.68]], [700,  [0.50]],
+      [1450, [0.22]], [2150, [0.78]], [2900, [0.40, 0.64]],
+      [3700, [0.58]], [4450, [0.26]], [5200, [0.72, 0.46]],
+      [6000, [0.34]], [6750, [0.82]], [7500, [0.52, 0.24]],
+      [8250, [0.66]],
+      /* finale */
+      [8850, [0.24, 0.76], true],
+      [9150, [0.50], true],
+      [9400, [0.36, 0.64], true]
+    ];
+    plan.forEach(function(step){
       timers.push(setTimeout(function(){
         if (done) return;
-        var spread = i >= plan.length - 3
-          ? [0.26, 0.5, 0.74][i - (plan.length - 3)]
-          : 0.14 + Math.random() * 0.72;
-        launch(W * spread);
-      }, at));
+        step[1].forEach(function(spread){
+          launch(W * (spread + (Math.random() * 0.06 - 0.03)), step[2]);
+        });
+      }, step[0]));
     });
-    timers.push(setTimeout(dismiss, 5600));
+    timers.push(setTimeout(dismiss, 12000));
 
     function frame(){
       if (done && !overlay.isConnected) return;
@@ -13317,7 +13566,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
-  } catch(e){ /* a greeting must never break the app */ }
+  } catch(e){ playing = false; /* a greeting must never break the app */ }
+  }
+  /* Reopening the app from the background, or restoring it from the
+     back/forward cache, is another open: replay before 10am on
+     Jan 1 (the playing guard stops a double start when both fire). */
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "visible") maybePlay();
+  });
+  window.addEventListener("pageshow", function(event){
+    if (event.persisted) maybePlay();
+  });
+  maybePlay();
 })();
 </script>
 </body>
