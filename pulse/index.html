@@ -526,6 +526,48 @@ svg.ic{width:20px;height:20px;flex:none}
   .act-months,.act-days{font-size:9px}
   .act-stat .v{font-size:18px}
 }
+/* ===== habit cards: small square boxes ===== */
+.habit3,.habit-hero .habit3{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.habit3 .hbox,.habit-hero .hbox,.hbox-add{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  aspect-ratio:1/1;min-height:108px;max-height:140px;width:100%;
+  padding:7px 8px;border-radius:20px;overflow:hidden}
+.habit3 .hbox>*,.hbox-add>*{flex:none}
+.habit3 .hbox .emoji-badge,.habit-hero .hbox .emoji-badge{
+  width:30px;height:30px;font-size:21px;border-radius:11px}
+.habit3 .hbox .hn,.habit-hero .hbox .hn{
+  font-size:12.5px;line-height:1.2;font-weight:500;min-height:0;margin-top:3px;width:100%;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.habit3 .hbox .hs,.habit-hero .hbox .hs{font-size:13px;line-height:1.25;margin-top:1px}
+.habit3 .hbox .hs small,.habit-hero .hbox .hs small{display:inline;font-size:11px}
+.habit3 .hbox .dots,.habit-hero .hbox .dots{width:100%;gap:3px;margin-top:auto;padding-top:3px}
+.habit3 .hbox .dots i,.habit-hero .hbox .dots i{height:5px}
+.habit3 .hbox .hstate{display:none}
+.habit3 .hbox .tick,.habit-hero .hbox .tick{width:22px;height:22px;top:7px;right:7px;font-size:12px}
+.habit3 .hbox.done{box-shadow:inset 0 0 0 2px var(--ink)}
+.hbox-add{justify-content:center}
+.hbox-add .plus{width:30px;height:30px;font-size:20px;border-radius:11px}
+.hbox-add .hn{font-size:12.5px;line-height:1.2;margin-top:5px}
+.hbox-add .hstate{font-size:10.5px;margin-top:2px}
+.habit-hero{padding:18px}
+@media (min-width:720px){
+  .habit3,.habit-hero .habit3{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;max-width:660px;margin-inline:auto}
+  .habit3 .hbox,.habit-hero .hbox,.hbox-add{padding:13px 11px 11px;border-radius:22px}
+  .habit3 .hbox .emoji-badge,.habit-hero .hbox .emoji-badge{width:40px;height:40px;font-size:27px;border-radius:14px}
+  .habit3 .hbox .hn,.habit-hero .hbox .hn{font-size:14px;margin-top:7px}
+  .habit3 .hbox .hs,.habit-hero .hbox .hs{font-size:15px}
+  .hbox-add .plus{width:40px;height:40px;font-size:25px;border-radius:14px}
+  .hbox-add .hn{font-size:14px}
+}
+@media (max-width:380px){
+  .habit3,.habit-hero .habit3{gap:7px}
+  .habit3 .hbox,.habit-hero .hbox,.hbox-add{min-height:104px;padding:6px;border-radius:17px}
+  .habit3 .hbox .emoji-badge,.habit-hero .hbox .emoji-badge{width:28px;height:28px;font-size:19px;border-radius:10px}
+  .habit3 .hbox .hn,.habit-hero .hbox .hn{font-size:12px}
+  .hbox-add .plus{width:30px;height:30px;font-size:20px;border-radius:10px}
+  .hbox-add .hn{font-size:12px}
+  .hbox-add .hstate{display:none}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -1379,12 +1421,13 @@ function habitBox(h,idx){
     if(d===today)cls+=" today";
     dots+='<i class="'+cls+'" title="'+fmtDate(d)+'"></i>';
   }
-  var unit=h.scheduleType==="timesWeek"?"wk":h.scheduleType==="monthly"?"mo":"days";
-  return '<button type="button" class="hbox'+(c==="done"?" done":"")+'" style="background:'+PASTELS[idx%6]+'" data-action="toggle-habit" data-id="'+h.id+'" aria-label="Mark '+esc(h.name)+' done today">'
+  var stk=streakOf(h);
+  var unit=h.scheduleType==="timesWeek"?"wk":h.scheduleType==="monthly"?"mo":stk===1?"day":"days";
+  return '<button type="button" class="hbox'+(c==="done"?" done":"")+'" style="background:'+PASTELS[idx%6]+'" data-action="toggle-habit" data-id="'+h.id+'" aria-pressed="'+(c==="done")+'" aria-label="'+esc(h.name)+', '+stk+' '+unit+' streak, '+(c==="done"?"done today, tap to undo":c==="skipped"?"skipped today":sched?"tap when done":"rest day")+'">'
     +'<span class="tick">'+(c==="done"?"✓":"")+'</span>'
     +'<span class="emoji-badge" aria-hidden="true">'+esc(habitEmoji(h))+'</span>'
     +'<div class="hn">'+esc(h.name)+'</div>'
-    +'<div class="hs">🔥 '+streakOf(h)+' <small>'+unit+' streak</small></div>'
+    +'<div class="hs">🔥 '+stk+' <small>'+unit+'</small></div>'
     +'<div class="dots">'+dots+'</div>'
     +'<div class="hstate">'+(c==="done"?"Done today ✓":c==="skipped"?"Skipped today":sched?"Tap when done":"Rest day")+'</div>'
     +'</button>';
