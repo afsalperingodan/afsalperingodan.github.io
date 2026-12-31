@@ -362,6 +362,61 @@ svg.ic{width:20px;height:20px;flex:none}
   .streak .meta{font-size:11px;margin-top:8px}
   .nav button{padding:9px 11px}
 }
+/* ===== monitoring dashboard + finance ===== */
+.habit3{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.hbox{border:0;text-align:left;border-radius:22px;padding:14px 12px;position:relative;min-width:0;transition:transform .35s var(--spring);box-shadow:0 10px 26px rgba(33,33,33,.05)}
+.hbox:hover{transform:translateY(-3px)} .hbox:active{transform:scale(.97)}
+.hbox .emoji-badge{width:44px;height:44px;font-size:26px;border-radius:15px}
+.hbox .hn{font-weight:500;font-size:14.5px;line-height:1.25;margin-top:9px;overflow-wrap:anywhere;min-height:36px}
+.hbox .hs{font-size:20px;font-weight:600;line-height:1.1;margin-top:5px}
+.hbox .hs small{font-size:11.5px;font-weight:500;color:#5c5a66}
+.hbox .tick{position:absolute;top:11px;right:11px;width:27px;height:27px;border-radius:50%;background:rgba(255,255,255,.8);display:grid;place-items:center;font-size:14px;transition:.3s var(--spring)}
+.hbox.done .tick{background:var(--ink);color:var(--vanilla);transform:scale(1.12)}
+.hbox .dots{display:flex;gap:3px;margin-top:9px}
+.hbox .dots i{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.75)}
+.hbox .dots i.done{background:var(--ink)} .hbox .dots i.miss{background:rgba(33,33,33,.16)}
+.hbox .dots i.today{outline:1.5px solid var(--ink);outline-offset:1px}
+.hbox .hstate{font-size:11.5px;color:#5c5a66;font-weight:500;margin-top:7px}
+.track-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.track-box{border-radius:26px;padding:19px;box-shadow:var(--shadow);min-width:0}
+.track-box h3{font-size:17px}
+.track-box .big{font-size:27px;font-weight:600;line-height:1.15;margin-top:7px;overflow-wrap:anywhere}
+.track-box .row{margin-top:13px}
+.quick-exp{background:var(--ink);color:#fff}
+.quick-exp .sub{color:#c9c6d4}
+.quick-exp input{border:0;border-radius:16px;padding:12px 15px;background:rgba(255,255,255,.13);color:#fff;width:100%}
+.quick-exp input::placeholder{color:#a9a6b8}
+.quick-exp input:focus{outline:2px solid var(--vanilla)}
+.quick-exp .field{color:#c9c6d4}
+.quick-exp .btn{background:var(--vanilla);color:var(--ink)}
+.quick-exp .btn .arr{background:var(--ink);color:var(--vanilla)}
+.weekbars{display:flex;align-items:flex-end;gap:8px;height:118px;margin-top:16px}
+.weekbars.compact{height:88px}
+.wb{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.wb .amt{font-size:11px;font-weight:500;color:var(--muted);white-space:nowrap}
+.wb .col{width:100%;max-width:44px;border-radius:11px 11px 6px 6px;background:var(--blue);min-height:5px;transition:height .6s var(--spring)}
+.wb.today .col{background:var(--ink)} .wb.future .col{background:#e9e5f2}
+.wb .dl{font-size:11.5px;font-weight:500;color:var(--muted)}
+.wb.today .dl{color:var(--ink);font-weight:600}
+.daydetail{display:flex;align-items:center;gap:11px;padding:10px 2px;border-bottom:1px solid #f0edf6;font-size:14px}
+.daydetail:last-child{border-bottom:0}
+.daydetail .dd{width:86px;flex:none;font-weight:500}
+.daydetail .dc{flex:1;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.daydetail .da{font-weight:600;white-space:nowrap}
+.fin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:640px){
+  .habit3{gap:9px}
+  .hbox{padding:12px 10px;border-radius:19px}
+  .hbox .emoji-badge{width:38px;height:38px;font-size:23px;border-radius:13px}
+  .hbox .hn{font-size:13px;min-height:33px}
+  .hbox .hs{font-size:17px}
+  .track-grid{gap:10px}
+  .track-box{padding:16px 14px;border-radius:22px}
+  .track-box .big{font-size:22px}
+  .weekbars{gap:5px}
+  .wb .amt{font-size:9.5px}
+  .daydetail .dd{width:72px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
@@ -376,8 +431,8 @@ svg.ic{width:20px;height:20px;flex:none}
     <div>
       <div class="row"><span class="logo-mark" style="width:46px;height:46px;" aria-hidden="true"><svg viewBox="0 0 72 72"><circle cx="57" cy="15" r="6.5" fill="#FFB5C1"/><path d="M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68 V68 H4 Z" fill="#B7E1D1" opacity=".8"/><path d="M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68" fill="none" stroke="#212121" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.6" y="32" width="5.2" height="7.4" rx="2.2" fill="#FFB5C1" transform="rotate(10 15 36)"/><g stroke="#212121" stroke-width="3" stroke-linecap="round" fill="none"><path d="M18.6 33.6 L16.6 40"/><path d="M16.6 40 L13 45.6"/><path d="M16.6 40 L20.2 45.2"/><path d="M18.2 35.6 L22.2 39.2"/><path d="M22.2 39.2 L23.6 47"/></g><circle cx="19.2" cy="29.8" r="3.3" fill="#212121"/></svg></span><strong style="font-size:22px;font-weight:600">Pulse</strong></div>
       <h1 style="margin-top:26px">Feel your life moving.</h1>
-      <p class="lead">Habits, wealth and health — one gentle heartbeat that rises on your good days and dips when you drift, so you always know where you stand.</p>
-      <div class="auth-pills"><span style="background:var(--pink2)">🔥 Habits</span><span style="background:var(--blue2)">💰 Wealth</span><span style="background:var(--mint2)">❤️ Health</span><span style="background:var(--vanilla2)">Life Pulse graph</span></div>
+      <p class="lead">Habits, finance and health — one gentle heartbeat that rises on your good days and dips when you drift, so you always know where you stand.</p>
+      <div class="auth-pills"><span style="background:var(--pink2)">🔥 Habits</span><span style="background:var(--blue2)">💰 Finance</span><span style="background:var(--mint2)">❤️ Health</span><span style="background:var(--vanilla2)">Life Pulse graph</span></div>
     </div>
     <div class="auth-visual">
       <span class="logo-mark" style="width:150px;height:150px;" aria-hidden="true"><svg viewBox="0 0 72 72"><circle cx="57" cy="15" r="6.5" fill="#FFB5C1"/><path d="M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68 V68 H4 Z" fill="#B7E1D1" opacity=".8"/><path d="M4 54 H15 L26 25 L37 54 H43 L51 36 L59 54 H68" fill="none" stroke="#212121" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.6" y="32" width="5.2" height="7.4" rx="2.2" fill="#FFB5C1" transform="rotate(10 15 36)"/><g stroke="#212121" stroke-width="3" stroke-linecap="round" fill="none"><path d="M18.6 33.6 L16.6 40"/><path d="M16.6 40 L13 45.6"/><path d="M16.6 40 L20.2 45.2"/><path d="M18.2 35.6 L22.2 39.2"/><path d="M22.2 39.2 L23.6 47"/></g><circle cx="19.2" cy="29.8" r="3.3" fill="#212121"/></svg></span>
@@ -578,7 +633,7 @@ function defaultState(){
   return {
     version:1,
     profile:{name:""},
-    settings:{calorieTarget:2000,waterTarget:8,weightTarget:"",checkinTimes:["10:30","15:00","21:30"],salaryDay:1,salaryIncome:0},
+    settings:{calorieTarget:2000,waterTarget:8,weightTarget:"",checkinTimes:["10:30","15:00","21:30"],salaryDay:1,salaryIncome:0,weeklyBudget:5000},
     habits:[],checkins:{},gymPlan:gym,gymLogs:{},gymPlanSince:"",food:{},
     money:{transactions:[],goals:[]},plans:[],checkinDismissed:{},sampleDemo:false
   };
@@ -795,18 +850,21 @@ function moneySnapshot(){
     var a=+t.amount||0;
     bal+=t.type==="income"?a:-a;
     if(t.date.slice(0,7)===mk){if(t.type==="income")mInc+=a;else mExp+=a}
-    if(t.type==="expense"&&t.date>=ws&&t.date<=today)wExp+=a;
+    if(t.type==="expense"&&t.date>=ws&&t.date<=today&&!/^(savings|debt payment)$/i.test(t.category||""))wExp+=a;
   });
-  var debt=0,saved=0;
+  var debt=0,saved=0,fd=0,cards=0,bills=0;
   state.money.goals.forEach(function(g){
     if(g.kind==="debt")debt+=+g.balance||0;
+    if(g.kind==="card"){debt+=+g.balance||0;cards+=+g.balance||0}
     if(g.kind==="savings")saved+=+g.balance||0;
+    if(g.kind==="fd"){saved+=+g.balance||0;fd+=+g.balance||0}
+    if(g.kind==="bill")bills+=+g.balance||0;
   });
-  return{balance:bal,monthIncome:mInc,monthExpense:mExp,weekExpense:wExp,debt:debt,saved:saved};
+  return{balance:bal,monthIncome:mInc,monthExpense:mExp,weekExpense:wExp,debt:debt,saved:saved,fd:fd,cards:cards,bills:bills};
 }
 function smartSuggestions(){
   var out=[],today=todayStr(),snap=moneySnapshot(),goals=state.money.goals;
-  var debts=goals.filter(function(g){return g.kind==="debt"&&(+g.balance||0)>0}).sort(function(a,b){return a.balance-b.balance});
+  var debts=goals.filter(function(g){return (g.kind==="debt"||g.kind==="card")&&(+g.balance||0)>0}).sort(function(a,b){return a.balance-b.balance});
   var salaryDay=+state.settings.salaryDay||1,salary=+state.settings.salaryIncome||0;
   var dom=parseD(today).getDate();
   var daysToSalary=(salaryDay-dom+30)%30;
@@ -816,12 +874,12 @@ function smartSuggestions(){
   goals.forEach(function(g){
     if(!g.dueDate)return;
     var diff=Math.round((parseD(g.dueDate)-parseD(today))/86400000);
-    if(diff>=0&&diff<=3&&(+g.balance||0)>0&&g.kind!=="savings"){
+    if(diff>=0&&diff<=3&&(+g.balance||0)>0&&g.kind!=="savings"&&g.kind!=="fd"){
       out.push({title:(diff===0?"Due today: ":"Due in "+diff+" day"+(diff===1?"":"s")+": ")+g.name,text:money(g.planned||g.balance)+" planned. Pay it before the due date to stay ahead.",goalId:g.id,amount:+(g.planned||g.balance),label:"Pay "+money(g.planned||g.balance)});
     }
   });
   if(salary>0&&(daysToSalary===0||daysToSalary<=3)){
-    var planned=goals.reduce(function(s,g){return s+(g.kind!=="savings"?(+g.planned||0):0)},0);
+    var planned=goals.reduce(function(s,g){return s+((g.kind!=="savings"&&g.kind!=="fd")?(+g.planned||0):0)},0);
     var saveAmt=Math.round(salary*0.2);
     out.push({title:daysToSalary===0?"Salary day plan":"Salary lands in "+daysToSalary+" day"+(daysToSalary===1?"":"s"),
       text:"From "+money(salary)+": keep "+money(planned)+" for planned payments, move "+money(saveAmt)+" (20%) to savings first, then live on the remaining "+money(Math.max(0,salary-planned-saveAmt))+"."+(debts.length?" Any extra, throw at “"+debts[0].name+"”.":"")});
@@ -854,7 +912,7 @@ function buildSampleState(){
   s.profile.name=state.profile.name||"";
   s.settings={calorieTarget:2000,waterTarget:8,weightTarget:84,
     checkinTimes:(state.settings.checkinTimes||["10:30","15:00","21:30"]).slice(),
-    salaryDay:1,salaryIncome:85000};
+    salaryDay:1,salaryIncome:85000,weeklyBudget:5000};
   var defs=[
     {id:"sample-gym",name:"Gym",emoji:"🏋️",icon:"gym",category:"Health",scheduleType:"weekdays",weekdays:[1,2,3,4,5],timesPerWeek:5,monthDay:1,firstStep:"Put on your gym shoes",createdAt:start,pattern:"DD.DDD..DDD.DDD"},
     {id:"sample-no-sugar",name:"No sugar",emoji:"🚫",icon:"sugar",category:"Food",scheduleType:"daily",weekdays:[1,2,3,4,5],timesPerWeek:3,monthDay:1,firstStep:"Make tea without sugar",createdAt:start,pattern:".D.DDD..DD.DD.D"},
@@ -906,7 +964,9 @@ function buildSampleState(){
   txs.push({id:"sample-tx-debt",type:"expense",amount:6000,date:addDays(start,9),category:"Debt payment",note:"Payment — Credit card (sample)",goalId:"sample-card"});
   txs.push({id:"sample-tx-save",type:"expense",amount:3000,date:addDays(start,11),category:"Savings",note:"Saving into Emergency fund (sample)",goalId:"sample-emergency"});
   s.money={transactions:txs,goals:[
-    {id:"sample-card",kind:"debt",name:"Credit card",balance:42000,target:60000,planned:6000,dueDate:addDays(today,5)},
+    {id:"sample-card",kind:"card",name:"Credit card",balance:42000,target:60000,planned:6000,dueDate:addDays(today,5),note:"Sample card"},
+    {id:"sample-loan",kind:"debt",name:"Personal loan",balance:85000,target:120000,planned:7500,dueDate:addDays(today,12),note:"Sample loan"},
+    {id:"sample-fd",kind:"fd",name:"Bank fixed deposit",balance:100000,target:112000,planned:0,dueDate:addDays(today,180),note:"Sample FD · matures in 6 months"},
     {id:"sample-emergency",kind:"savings",name:"Emergency fund",balance:18500,target:100000,planned:3000,dueDate:""},
     {id:"sample-rent",kind:"bill",name:"Rent",balance:12000,target:12000,planned:12000,dueDate:addDays(today,9)}
   ]};
@@ -970,7 +1030,8 @@ function cleanImported(s){
   var goalMap={};
   s.money.goals=s.money.goals.filter(function(g){return g&&typeof g==="object"}).map(function(g){
     var old=g.id;g.id=freshId(old);if(typeof old==="string")goalMap[old]=g.id;
-    if(["debt","bill","savings"].indexOf(g.kind)<0)g.kind="debt";
+    if(["debt","bill","savings","fd","card"].indexOf(g.kind)<0)g.kind="debt";
+    g.note=str(g.note,160);
     g.name=str(g.name,120)||"Goal";
     g.balance=+g.balance||0;g.target=+g.target||0;g.planned=+g.planned||0;
     g.dueDate=/^\d{4}-\d{2}-\d{2}$/.test(g.dueDate||"")?g.dueDate:"";
@@ -1144,6 +1205,69 @@ function arcPicker(){
     +'</div></div>';
 }
 
+/* ================= finance helpers (weekly management) ================= */
+function isLivingSpend(t){return t.type==="expense"&&!/^(savings|debt payment)$/i.test(t.category||"")}
+function weeklyBudget(){return +state.settings.weeklyBudget||5000}
+function weekSpend(offset){
+  var ws=addDays(weekStart(todayStr()),(offset||0)*7),days=[],total=0;
+  for(var i=0;i<7;i++){
+    var d=addDays(ws,i),dayTotal=0,count=0,cats={};
+    state.money.transactions.forEach(function(t){
+      if(t.date===d&&isLivingSpend(t)){dayTotal+=+t.amount||0;count++;cats[t.category||"Other"]=(cats[t.category||"Other"]||0)+(+t.amount||0)}
+    });
+    var top=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]})[0]||"";
+    days.push({date:d,total:dayTotal,count:count,top:top});total+=dayTotal;
+  }
+  return{start:ws,end:addDays(ws,6),days:days,total:total};
+}
+function categoryTotals(fromDate){
+  var cats={};
+  state.money.transactions.forEach(function(t){
+    if(isLivingSpend(t)&&t.date>=fromDate&&t.date<=todayStr())
+      cats[t.category||"Other"]=(cats[t.category||"Other"]||0)+(+t.amount||0);
+  });
+  return Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]})
+    .map(function(c){return{name:c,total:cats[c]}});
+}
+function weekBarsHTML(compact){
+  var wk=weekSpend(0),today=todayStr();
+  var max=Math.max.apply(null,wk.days.map(function(d){return d.total}).concat([weeklyBudget()/7,1]));
+  return '<div class="weekbars'+(compact?" compact":"")+'" role="img" aria-label="Weekly spending graph, Monday to Sunday">'
+    +wk.days.map(function(d,i){
+      var h=Math.max(4,Math.round(d.total/max*100));
+      return '<div class="wb'+(d.date===today?" today":d.date>today?" future":"")+'" title="'+fmtDate(d.date)+': '+money(d.total)+'">'
+        +'<span class="amt">'+(d.total?money(d.total):"")+'</span>'
+        +'<span class="col" style="height:'+h+'%;background:'+(d.date===today?"var(--ink)":PASTEL_SOLID[i%6])+'"></span>'
+        +'<span class="dl">'+DAYS[i][0]+'</span></div>';
+    }).join("")+'</div>';
+}
+function topCatsHTML(limit,fromDate){
+  var cats=categoryTotals(fromDate).slice(0,limit);
+  if(!cats.length)return '<p class="muted small" style="padding:8px 0">No spending logged yet — add today\'s first expense.</p>';
+  var max=cats[0].total;
+  return cats.map(function(c,i){
+    return '<div class="catbar"><span>'+esc(c.name)+'</span><div class="bar"><i style="width:'+(c.total/max*100)+'%;background:'+PASTEL_SOLID[i%6]+'"></i></div><span class="amt">'+money(c.total)+'</span></div>';
+  }).join("");
+}
+function habitBox(h,idx){
+  var today=todayStr(),c=checkin(today,h.id),sched=scheduledOn(h,today),dots="";
+  for(var i=6;i>=0;i--){
+    var d=addDays(today,-i),st=checkin(d,h.id),cls="";
+    if(st==="done")cls="done";else if(d<today&&scheduledOn(h,d)&&st!=="skipped")cls="miss";
+    if(d===today)cls+=" today";
+    dots+='<i class="'+cls+'" title="'+fmtDate(d)+'"></i>';
+  }
+  var unit=h.scheduleType==="timesWeek"?"wk":h.scheduleType==="monthly"?"mo":"days";
+  return '<button type="button" class="hbox'+(c==="done"?" done":"")+'" style="background:'+PASTELS[idx%6]+'" data-action="toggle-habit" data-id="'+h.id+'" aria-label="Mark '+esc(h.name)+' done today">'
+    +'<span class="tick">'+(c==="done"?"✓":"")+'</span>'
+    +'<span class="emoji-badge" aria-hidden="true">'+esc(habitEmoji(h))+'</span>'
+    +'<div class="hn">'+esc(h.name)+'</div>'
+    +'<div class="hs">🔥 '+streakOf(h)+' <small>'+unit+' streak</small></div>'
+    +'<div class="dots">'+dots+'</div>'
+    +'<div class="hstate">'+(c==="done"?"Done today ✓":c==="skipped"?"Skipped today":sched?"Tap when done":"Rest day")+'</div>'
+    +'</button>';
+}
+
 /* ===== first-run habit setup wizard ===== */
 var wizardSel=null;
 function wizardState(){
@@ -1192,50 +1316,81 @@ function renderToday(){
   var habits=activeHabits();
   var schedToday=habits.filter(function(h){return scheduledOn(h,today)});
   var doneToday=schedToday.filter(function(h){return checkin(today,h.id)==="done"}).length;
+  var snap=moneySnapshot(),ft=foodTotals(today),gp=state.gymPlan[dowMon(today)],gl=state.gymLogs[today];
+  var f=state.food[today]||{};
+  var calT=+state.settings.calorieTarget||2000,watT=+state.settings.waterTarget||8;
+  var wk=weekSpend(0),budget=weeklyBudget();
+  var todaySpend=wk.days.filter(function(d){return d.date===today})[0].total;
 
   var html='<div class="viewhead"><h1>'+greet+(name?", "+esc(name):"")+'.</h1><p>'+fmtDate(today)
-    +(schedToday.length?' · '+doneToday+' of '+schedToday.length+' habits done':'')+'</p></div>';
+    +(schedToday.length?' · '+doneToday+' of '+schedToday.length+' habits done':' · your whole life, one window')+'</p></div>';
   html+='<div class="stack">';
 
-  /* 1 — Life Pulse, small */
+  /* 1 — Life Pulse graph */
   html+='<section class="card pulse-card"><div class="spread"><div><div class="eyebrow">Life Pulse · last 14 days</div>'
     +'<div class="row" style="margin-top:6px;align-items:baseline"><span class="pulse-score" style="font-size:42px">'+(ds?ds.score:"—")+'</span><span class="muted">/ 100 today</span>'+vsChip+'</div></div>'
     +logoHTML(52)+'</div>'
     +graph.svg
-    +(ds?'':'<p class="muted small">Mark a habit below and your heartbeat line starts. Good day up, missed day down.</p>')
+    +(ds?'<p class="muted small">Habits, gym, food and money together — good day up, missed day down.</p>'
+        :'<p class="muted small">Mark a habit below and your heartbeat line starts. Good day up, missed day down.</p>')
     +'</section>';
 
-  /* 2 — three pillars, synced */
-  var snapP=moneySnapshot(),ftP=foodTotals(today),gpP=state.gymPlan[dowMon(today)],glP=state.gymLogs[today];
-  var bestStreak=habits.reduce(function(m,h){return Math.max(m,streakOf(h))},0);
-  html+='<div class="pillars">'
-    +'<button type="button" class="pillar" style="background:var(--pink2)" data-nav="habits"><div class="pe" aria-hidden="true">🔥</div><div class="pt">Habits</div><div class="pv">'+(schedToday.length?doneToday+' of '+schedToday.length+' done today':'Add your first habit')+(bestStreak?' · best streak '+bestStreak:'')+'</div></button>'
-    +'<button type="button" class="pillar" style="background:var(--blue2)" data-nav="money"><div class="pe" aria-hidden="true">💰</div><div class="pt">Wealth</div><div class="pv">'+money(snapP.balance)+' balance'+(snapP.debt?' · '+money(snapP.debt)+' debt left':' · no debt logged')+'</div></button>'
-    +'<button type="button" class="pillar" style="background:var(--mint2)" data-nav="gym"><div class="pe" aria-hidden="true">❤️</div><div class="pt">Health</div><div class="pv">'+(gpP.rest?'Rest day':(glP&&glP.done?'Gym done ✓':esc(gpP.title||'Gym')+' today'))+' · '+num(ftP.kcal)+' kcal · '+ftP.water+' glasses</div></button>'
-    +'</div>';
-
+  /* 2 — habit tracker, main: 3 columns of small boxes */
   if(!habits.length){
-    html+=habitSetupHTML()+'</div>';
-    $("#view-today").innerHTML=html;
-    return;
+    html+=habitSetupHTML();
+  }else{
+    html+='<section><div class="spread" style="margin:2px 4px 12px"><div><h2 style="font-size:24px">🔥 Habit tracker</h2>'
+      +'<p class="muted small">'+doneToday+' of '+schedToday.length+' done today · tap a box when done</p></div>'
+      +'<span class="row" style="gap:8px"><button class="btn ghost small" data-action="show-add-habit">+ Add</button>'
+      +'<button class="btn ghost small" data-nav="habits">All habits <span class="arr">→</span></button></span></div>'
+      +'<div class="habit3">'+habits.map(habitBox).join("")+'</div></section>';
   }
 
-  /* 2 — big streak boxes */
-  html+='<section><div class="spread" style="margin:2px 4px 14px"><div><h2 style="font-size:24px">Your streaks</h2>'
-    +'<p class="muted small">Tap a box when it is done today.</p></div>'
-    +'<span class="row" style="gap:8px"><button class="btn ghost small" data-action="show-add-habit">+ Add habit</button><button class="btn ghost small" data-nav="habits">Tracker <span class="arr">→</span></button></span></div>'
-    +'<div class="streak-grid" style="margin-top:0">'+habits.map(streakCard).join("")+'</div></section>';
+  /* 3 — quick add expense, daily */
+  html+='<section class="card quick-exp" id="quickExpense"><div class="spread"><div><h2 style="font-size:21px">💸 Add expense</h2>'
+    +'<p class="sub">Spent '+money(todaySpend)+' today · '+money(wk.total)+' this week</p></div>'
+    +'<button class="btn ghost small" data-nav="money" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.35)">Finance →</button></div>'
+    +'<form id="quickExpenseForm" style="margin-top:15px;display:grid;grid-template-columns:1fr 1fr;gap:11px">'
+    +'<label class="field">Amount (₹)<input name="amount" type="number" min="1" inputmode="numeric" required placeholder="250"></label>'
+    +'<label class="field">Category<input name="category" list="quickCatList" placeholder="Food, Travel…">'
+    +'<datalist id="quickCatList"><option value="Food"><option value="Travel"><option value="Shopping"><option value="Bills"><option value="Family"><option value="Health"><option value="Other"></datalist></label>'
+    +'<button class="btn" type="submit" style="grid-column:1/-1;padding:14px;font-size:16px">Add expense <span class="arr">+</span></button>'
+    +'</form></section>';
 
-  /* 3 — curved check-in */
-  html+='<section class="card"><h2>Check-in</h2><p class="sub">Scroll the curve, land on a habit, mark it.</p>'+arcPicker()+'</section>';
+  /* 4 — tracking boxes: gym + food */
+  html+='<div class="track-grid">'
+    +'<section class="track-box" style="background:var(--mint2)"><h3>🏋️ Gym today</h3>'
+    +(gp.rest?'<div class="big">Rest day</div><p class="muted small">Recovery counts. Walk, stretch, sleep.</p>'
+      :'<div class="big">'+(gl&&gl.done?"Done ✓":"Not yet")+'</div><p class="muted small">'+esc(gp.title||"Workout")+(gp.focus?" · "+esc(gp.focus):"")+'</p>')
+    +'<div class="row">'+(gp.rest?"":'<button class="btn small'+(gl&&gl.done?" pastel":"")+'" data-action="toggle-gym-today">'+(gl&&gl.done?"Undo":"Mark gym done")+' <span class="arr">✓</span></button>')
+    +'<button class="btn ghost small" data-nav="gym">Health →</button></div></section>'
+    +'<section class="track-box" style="background:var(--vanilla2)"><h3>🍽️ Food &amp; water</h3>'
+    +'<div class="big">'+num(ft.kcal)+' <small style="font-size:14px;font-weight:500;color:#5c5a66">/ '+num(calT)+' kcal</small></div>'
+    +'<p class="muted small">💧 '+ft.water+' of '+watT+' glasses'+(f.sugar==="no"?" · 🚫 no sugar ✓":f.sugar==="yes"?" · sugar today":"")+'</p>'
+    +'<div class="bar" style="margin-top:11px;background:rgba(255,255,255,.75)"><i style="width:'+Math.min(100,ft.kcal/calT*100)+'%"></i></div>'
+    +'<div class="row"><button class="btn small" data-action="checkin-water">+ Water</button>'
+    +'<button class="btn ghost small" data-nav="food">Add food →</button></div></section>'
+    +'</div>';
+
+  /* 5 — weekly spend mini graph + top categories */
+  html+='<section class="card"><div class="spread"><div><h2 style="font-size:20px">💰 This week\'s spending</h2>'
+    +'<p class="sub">'+money(wk.total)+' of '+money(budget)+' weekly budget · '+(wk.total<=budget?money(budget-wk.total)+' left':money(wk.total-budget)+' over')+'</p></div>'
+    +'<button class="btn ghost small" data-nav="money">Finance <span class="arr">→</span></button></div>'
+    +weekBarsHTML(true)
+    +'<div class="bar" style="margin-top:14px"><i style="width:'+Math.min(100,wk.total/budget*100)+'%;background:'+(wk.total>budget?"var(--pink)":"var(--blue)")+'"></i></div>'
+    +'<div class="eyebrow" style="margin:18px 0 4px">Most spent on · this month</div>'
+    +topCatsHTML(3,today.slice(0,7)+"-01")
+    +'</section>';
+
+  /* 6 — tomorrow, small */
   var tomPlans=plansOn(addDays(today,1));
   html+='<button type="button" class="tomorrow-row" data-nav="plans"><span style="font-size:24px" aria-hidden="true">📅</span><span style="flex:1;min-width:0"><strong style="font-weight:600">Tomorrow</strong><span class="muted small" style="display:block;overflow-wrap:anywhere">'+(tomPlans.length?tomPlans.slice(0,3).map(function(pl){return esc(pl.title)}).join(' · '):'Nothing planned yet — decide tonight, wake up clear.')+'</span></span><span class="chev" style="font-size:22px;color:var(--muted)">›</span></button>';
   html+='</div>';
   $("#view-today").innerHTML=html;
-  initArc();
 }
+
 function initArc(){
-  var arc=$("#arcScroll"); if(!arc)return;
+  var arc=$("#arcScroll"); if(!arc||arc.clientWidth<50)return;
   var cards=$$(".arc-card",arc);
   function layout(){
     var mid=arc.scrollLeft+arc.clientWidth/2,best=0,bestDist=1e9;
@@ -1248,7 +1403,7 @@ function initArc(){
     });
     if(best!==arcIndex&&Date.now()-(arc._initAt||0)>600){arcIndex=best;
       cards.forEach(function(c,i){c.classList.toggle("centre",i===best)});
-      clearTimeout(arc._t);arc._t=setTimeout(function(){renderToday()},260);
+      clearTimeout(arc._t);arc._t=setTimeout(function(){renderHabits()},260);
     }else cards.forEach(function(c,i){c.classList.toggle("centre",i===best)});
   }
   arc.addEventListener("scroll",function(){requestAnimationFrame(layout)},{passive:true});
@@ -1276,7 +1431,8 @@ function renderHabits(){
   }else{
     if(habits.length){
       html+='<section><div class="spread" style="margin:2px 4px 12px"><h2 style="font-size:21px">Tracker · today</h2><span class="muted small">Tap a box = done</span></div>'
-        +'<div class="streak-grid" style="margin-top:0">'+habits.map(streakCard).join("")+'</div></section>';
+        +'<div class="habit3">'+habits.map(habitBox).join("")+'</div></section>'
+        +'<section class="card"><h2>Check-in</h2><p class="sub">Scroll the curve, land on a habit, mark it.</p>'+arcPicker()+'</section>';
     }
     html+='<section class="card"><div class="spread"><h2>Manage habits</h2>'
       +'<button class="btn small" data-action="show-add-habit">+ Add habit</button></div>';
@@ -1345,6 +1501,7 @@ function renderHabits(){
   }
   html+="</div>";
   $("#view-habits").innerHTML=html;
+  initArc();
   if(!showAddHabit&&!h)return;
   var sel=$("#schedType");
   function schedVis(){
@@ -1419,7 +1576,18 @@ function renderGym(){
   for(var i=0;i<7;i++){var d=addDays(ws,i),p=state.gymPlan[dowMon(d)];
     if(!p.rest&&(p.title||p.exercises.length)){weekPlanned++;if(state.gymLogs[d]&&state.gymLogs[d].done)weekDone++}}
   html+='<div class="stat" style="background:var(--mint2);margin-top:18px"><div class="v">'+weekDone+' / '+weekPlanned+'</div><div class="l">Sessions done this week</div></div>';
-  html+='</section></div>';
+  html+='</section>';
+  var ftG=foodTotals(today),calTG=+state.settings.calorieTarget||2000;
+  html+='<section class="card span12"><div class="spread"><h2>Your week</h2><span class="muted small">5 workout days · tap a day above to edit its plan</span></div>'
+    +'<div style="margin-top:10px">'+[1,2,3,4,5,6,7].map(function(d){
+      var p=state.gymPlan[d],date=addDays(ws,d-1),done=state.gymLogs[date]&&state.gymLogs[date].done;
+      return '<div class="daydetail"><span class="dd">'+DAYS[d-1]+(date===today?' · today':'')+'</span>'
+        +'<span class="dc">'+(p.rest?'Rest':esc(p.title||'Workout')+(p.focus?' · '+esc(p.focus):''))+'</span>'
+        +'<span class="da">'+(p.rest?'🌙':done?'Done ✓':date<today?'Missed':date===today?'Today':'Planned')+'</span></div>';
+    }).join("")+'</div>'
+    +'<div class="suggest"><h3>🍽️ Food today: '+num(ftG.kcal)+' / '+num(calTG)+' kcal · 💧 '+ftG.water+' glasses</h3>'
+    +'<p>Workout and intake together decide the result.</p><button class="btn small" data-nav="food">Open food &amp; water <span class="arr">→</span></button></div>'
+    +'</section></div>';
   $("#view-gym").innerHTML=html;
   var note=$("#gymNote");
   if(note)note.addEventListener("change",function(){
@@ -1468,6 +1636,17 @@ function renderFood(){
     +'<div class="formgrid" style="margin-top:18px">'
     +'<label class="field">Weight (kg)<input id="weightInput" type="number" step="0.1" min="0" value="'+esc(f.weight||"")+'" placeholder="'+(state.settings.weightTarget?"Target "+esc(state.settings.weightTarget)+" kg":"e.g. 92.5")+'"></label>'
     +'<label class="field">Day note<input id="foodNote" value="'+esc(f.note||"")+'" placeholder="Energy, cravings, sleep…"></label></div>'
+    +'</section>';
+  var gpF=state.gymPlan[dowMon(todayStr())],glF=state.gymLogs[todayStr()];
+  var weights=Object.keys(state.food).filter(function(d){return state.food[d]&&state.food[d].weight})
+    .sort().reverse().slice(0,6);
+  html+='<section class="card span12"><div class="spread"><h2>⚖️ Weight</h2>'
+    +'<button class="btn ghost small" data-nav="gym">🏋️ Gym today: '+(gpF.rest?'rest day':glF&&glF.done?'done ✓':esc(gpF.title||'workout')+' planned')+' →</button></div>'
+    +(weights.length
+      ?'<div style="margin-top:10px">'+weights.map(function(d){
+          return '<div class="daydetail"><span class="dd" style="width:118px">'+fmtDate(d)+'</span><span class="dc">'+(state.settings.weightTarget?'Target '+esc(state.settings.weightTarget)+' kg':'')+'</span><span class="da">'+esc(state.food[d].weight)+' kg</span></div>';
+        }).join("")+'</div>'
+      :'<p class="muted small" style="padding:10px 0 2px">Log your weight above and the trend will show here.</p>')
     +'</section></div>';
   $("#view-food").innerHTML=html;
   $("#foodDateInput").addEventListener("change",function(e){foodDate=e.target.value||todayStr();renderFood()});
@@ -1476,58 +1655,112 @@ function renderFood(){
 }
 
 /* ================= render: money ================= */
-var editingGoalId=null,txPrefill=null;
+var editingGoalId=null,txPrefill=null,presetGoalKind=null;
+var GOAL_KINDS={
+  fd:{label:"Fixed deposit",plural:"Fixed deposits",emoji:"🏦",bg:"var(--honey2)"},
+  debt:{label:"Debt",plural:"Debts",emoji:"📉",bg:"var(--pink2)"},
+  card:{label:"Credit card",plural:"Credit cards",emoji:"💳",bg:"var(--alice2)"},
+  bill:{label:"Bill",plural:"Bills",emoji:"🧾",bg:"var(--vanilla2)"},
+  savings:{label:"Savings goal",plural:"Savings",emoji:"🐷",bg:"var(--mint2)"}
+};
 function goalCard(g,i){
   var bal=+g.balance||0,target=+g.target||0,pct=0,label="";
-  if(g.kind==="debt"){pct=target?Math.max(0,Math.min(100,(1-bal/target)*100)):0;label=money(bal)+" left"+(target?" of "+money(target):"")}
+  var meta=GOAL_KINDS[g.kind]||GOAL_KINDS.debt;
+  if(g.kind==="debt"||g.kind==="card"){pct=target?Math.max(0,Math.min(100,(1-bal/target)*100)):0;label=money(bal)+" left"+(target?" of "+money(target):"")}
+  else if(g.kind==="fd"){pct=target?Math.min(100,bal/target*100):0;label=money(bal)+" deposited"+(target?" → "+money(target)+" at maturity":"")}
   else if(g.kind==="savings"){pct=target?Math.min(100,bal/target*100):0;label=money(bal)+" saved"+(target?" of "+money(target):"")}
   else{pct=target?Math.min(100,bal/target*100):0;label=money(bal)+" due"}
-  var kindLabel={debt:"Debt",savings:"Savings goal",bill:"Bill"}[g.kind]||g.kind;
-  return '<div class="goal" style="background:'+PASTELS[i%6]+'">'
-    +'<div class="spread"><div><div class="eyebrow">'+kindLabel+'</div><div style="font-weight:500;font-size:17px;margin-top:2px">'+esc(g.name)+'</div></div>'
+  return '<div class="goal" style="background:'+meta.bg+'">'
+    +'<div class="spread"><div><div class="eyebrow">'+meta.emoji+' '+meta.label+'</div><div style="font-weight:500;font-size:17px;margin-top:2px">'+esc(g.name)+'</div></div>'
     +'<div class="row" style="gap:7px"><button class="iconbtn" data-action="edit-goal" data-id="'+g.id+'" aria-label="Edit '+esc(g.name)+'">✎</button>'
     +'<button class="iconbtn" data-action="delete-goal" data-id="'+g.id+'" aria-label="Delete '+esc(g.name)+'">×</button></div></div>'
     +'<div class="v" style="margin-top:8px">'+label+'</div>'
     +'<div class="bar" style="margin-top:9px;background:rgba(255,255,255,.7)"><i style="width:'+pct+'%;background:var(--ink)"></i></div>'
-    +'<div class="spread small muted" style="margin-top:8px"><span>'+Math.round(pct)+'% '+(g.kind==="debt"?"cleared":g.kind==="savings"?"of goal":"")+'</span>'
-    +'<span>'+(g.planned?"Planned "+money(g.planned)+"/mo":"")+(g.dueDate?" · due "+fmtDate(g.dueDate):"")+'</span></div>'
-    +(bal>0||g.kind==="savings"?'<button class="btn small" style="margin-top:12px" data-action="prefill-payment" data-id="'+g.id+'" data-amount="'+(g.planned||bal)+'">'
-      +(g.kind==="savings"?"Add savings":"Pay "+money(g.planned||bal))+' <span class="arr">→</span></button>':"")
+    +'<div class="spread small muted" style="margin-top:8px"><span>'+Math.round(pct)+'% '+(g.kind==="debt"||g.kind==="card"?"cleared":g.kind==="fd"?"of maturity":g.kind==="savings"?"of goal":"")+'</span>'
+    +'<span>'+(g.planned?"Planned "+money(g.planned)+"/mo":"")+(g.dueDate?" · "+(g.kind==="fd"?"matures ":"due ")+fmtDate(g.dueDate):"")+'</span></div>'
+    +(g.note?'<p class="small muted" style="margin-top:6px">'+esc(g.note)+'</p>':"")
+    +(bal>0||g.kind==="savings"||g.kind==="fd"?'<button class="btn small" style="margin-top:12px" data-action="prefill-payment" data-id="'+g.id+'" data-amount="'+(g.planned||bal)+'">'
+      +(g.kind==="savings"||g.kind==="fd"?"Add money":"Pay "+money(g.planned||bal))+' <span class="arr">→</span></button>':"")
     +'</div>';
+}
+function goalSection(kind,emptyText){
+  var meta=GOAL_KINDS[kind];
+  var list=state.money.goals.filter(function(g){return g.kind===kind});
+  var total=list.reduce(function(s,g){return s+(+g.balance||0)},0);
+  var html='<section class="card"><div class="fin-head"><div><h2>'+meta.emoji+' '+meta.label+'s</h2>'
+    +'<p class="sub">'+(list.length?list.length+" · "+money(total)+" total":emptyText)+'</p></div>'
+    +'<button class="btn ghost small" data-action="add-goal-kind" data-kind="'+kind+'">+ Add '+meta.label.toLowerCase()+'</button></div>';
+  if(list.length)html+=list.map(goalCard).join("");
+  else html+='<p class="muted small" style="padding:12px 0 2px">'+emptyText+'</p>';
+  return html+'</section>';
 }
 function renderMoney(){
   var today=todayStr(),snap=moneySnapshot(),suggs=smartSuggestions();
   var g=editingGoalId?state.money.goals.filter(function(x){return x.id===editingGoalId})[0]:null;
   var pf=txPrefill||{};
-  var html='<div class="viewhead"><h1>💰 Wealth</h1><p>Money management — income, spending, debts and savings — with a nudge when it\'s time to close, pay or save.</p></div>';
-  html+='<div class="bento"><section class="card span7"><div class="spread"><h2>Snapshot</h2><span class="chip">'+fmtDate(today)+'</span></div>'
+  var wk=weekSpend(0),budget=weeklyBudget();
+  var daysElapsed=Math.min(7,dowMon(today));
+  var avgDay=daysElapsed?Math.round(wk.total/daysElapsed):0;
+  var projected=avgDay*7;
+
+  var html='<div class="viewhead"><h1>💰 Finance</h1><p>Money management — weekly spending, fixed deposits, debts, credit cards, bills, savings and income, all in one place.</p></div>';
+  html+='<div class="stack">';
+
+  /* snapshot */
+  html+='<section class="card"><div class="spread"><h2>Snapshot</h2><span class="chip">'+fmtDate(today)+'</span></div>'
     +'<div class="stat-row">'
     +'<div class="stat" style="background:var(--mint2)"><div class="v">'+money(snap.balance)+'</div><div class="l">Balance (logged)</div></div>'
-    +'<div class="stat" style="background:var(--blue2)"><div class="v">'+money(snap.monthIncome)+'</div><div class="l">In this month</div></div>'
+    +'<div class="stat" style="background:var(--blue2)"><div class="v">'+money(snap.monthIncome)+'</div><div class="l">Income this month</div></div>'
     +'<div class="stat" style="background:var(--pink2)"><div class="v">'+money(snap.monthExpense)+'</div><div class="l">Out this month</div></div>'
-    +'<div class="stat" style="background:var(--vanilla2)"><div class="v">'+money(snap.weekExpense)+'</div><div class="l">Spent this week</div></div>'
-    +'<div class="stat" style="background:var(--alice2)"><div class="v">'+money(snap.debt)+'</div><div class="l">Debt remaining</div></div>'
-    +'<div class="stat" style="background:var(--honey2)"><div class="v">'+money(snap.saved)+'</div><div class="l">Saved in goals</div></div></div>';
+    +'<div class="stat" style="background:var(--alice2)"><div class="v">'+money(snap.debt)+'</div><div class="l">Debts + cards left</div></div>'
+    +'<div class="stat" style="background:var(--honey2)"><div class="v">'+money(snap.fd)+'</div><div class="l">In fixed deposits</div></div>'
+    +'<div class="stat" style="background:var(--vanilla2)"><div class="v">'+money(snap.saved)+'</div><div class="l">Savings + FD total</div></div></div>'
+    +'<div class="row" style="margin-top:16px"><button class="btn" data-action="tx-preset" data-val="expense">💸 Add expense <span class="arr">+</span></button>'
+    +'<button class="btn pastel" data-action="tx-preset" data-val="income">Add income <span class="arr">+</span></button></div></section>';
+
+  /* weekly management + detail */
+  html+='<section class="card"><div class="fin-head"><div><h2>📊 Weekly management</h2>'
+    +'<p class="sub">'+fmtDate(wk.start)+' – '+fmtDate(wk.end)+' · daily spending (debt &amp; savings transfers excluded)</p></div>'
+    +'<form id="weeklyBudgetForm" class="row" style="gap:8px"><label class="field" style="gap:3px">Week budget (₹)'
+    +'<input name="weeklyBudget" type="number" min="0" value="'+budget+'" style="width:118px"></label>'
+    +'<button class="btn ghost small" type="submit" style="align-self:flex-end">Save</button></form></div>'
+    +weekBarsHTML(false)
+    +'<div class="stat-row">'
+    +'<div class="stat" style="background:var(--blue2)"><div class="v">'+money(wk.total)+'</div><div class="l">Spent this week</div></div>'
+    +'<div class="stat" style="background:'+(wk.total<=budget?"var(--mint2)":"var(--pink2)")+'"><div class="v">'+money(Math.abs(budget-wk.total))+'</div><div class="l">'+(wk.total<=budget?"Left of "+money(budget):"Over "+money(budget))+'</div></div>'
+    +'<div class="stat" style="background:var(--vanilla2)"><div class="v">'+money(avgDay)+'</div><div class="l">Average / day</div></div>'
+    +'<div class="stat" style="background:var(--alice2)"><div class="v">'+money(projected)+'</div><div class="l">On pace for the week</div></div></div>'
+    +'<div class="bar" style="margin-top:15px"><i style="width:'+Math.min(100,wk.total/budget*100)+'%;background:'+(wk.total>budget?"var(--pink)":"var(--blue)")+'"></i></div>'
+    +'<p class="muted small" style="margin-top:8px">'+Math.round(wk.total/budget*100)+'% of weekly budget used'
+    +(wk.total>budget?' — ease off till Monday.':daysElapsed<7?' · '+money(Math.max(0,Math.round((budget-wk.total)/(7-daysElapsed+1))))+' a day keeps you inside.':'')+'</p>'
+    +'<div class="eyebrow" style="margin:20px 0 4px">Detail · day by day</div>'
+    +wk.days.map(function(d,i){
+      return '<div class="daydetail"><span class="dd">'+DAYS[i]+' '+parseD(d.date).getDate()+(d.date===today?' · today':'')+'</span>'
+        +'<span class="dc">'+(d.date>today?"—":d.count?d.count+" expense"+(d.count===1?"":"s")+(d.top?" · mostly "+esc(d.top):""):"No spending logged")+'</span>'
+        +'<span class="da">'+(d.total?money(d.total):"₹0")+'</span></div>';
+    }).join("")
+    +'<div class="eyebrow" style="margin:20px 0 4px">Last 4 weeks</div>'
+    +[0,-1,-2,-3].map(function(off){
+      var w=weekSpend(off);
+      return '<div class="daydetail"><span class="dd" style="width:118px">'+fmtDate(w.start).replace(/^\w+ /,"")+' – '+fmtDate(w.end).replace(/^\w+ /,"")+'</span>'
+        +'<span class="dc"><span class="bar" style="display:block"><i style="width:'+Math.min(100,w.total/budget*100)+'%;background:'+(w.total>budget?"var(--pink)":"var(--mint)")+'"></i></span></span>'
+        +'<span class="da">'+money(w.total)+'</span></div>';
+    }).join("")
+    +'<div class="eyebrow" style="margin:20px 0 4px">Most spent on · this month</div>'
+    +topCatsHTML(6,today.slice(0,7)+"-01")
+    +'</section>';
+
+  /* smart suggestions */
+  html+='<section class="card"><h2>🧠 Smart suggestions</h2><p class="sub">From your debts, dues, salary day and spending.</p>';
   suggs.slice(0,3).forEach(function(s){
-    html+='<div class="suggest"><div class="eyebrow">Smart suggestion</div><h3 style="margin-top:5px">'+esc(s.title)+'</h3><p>'+esc(s.text)+'</p>'
+    html+='<div class="suggest"><h3>'+esc(s.title)+'</h3><p>'+esc(s.text)+'</p>'
       +(s.goalId?'<button class="btn small" data-action="prefill-payment" data-id="'+s.goalId+'" data-amount="'+s.amount+'">'+esc(s.label)+' <span class="arr">→</span></button>':"")+'</div>';
   });
-  /* category spending */
-  var mk=today.slice(0,7),cats={};
-  state.money.transactions.forEach(function(t){
-    if(t.type==="expense"&&t.date.slice(0,7)===mk)cats[t.category||"Other"]=(cats[t.category||"Other"]||0)+(+t.amount||0);
-  });
-  var catList=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]});
-  html+='<div style="margin-top:22px"><div class="eyebrow">Spending by category · this month</div>';
-  if(catList.length){
-    var max=cats[catList[0]];
-    html+=catList.slice(0,8).map(function(c,i){
-      return '<div class="catbar"><span>'+esc(c)+'</span><div class="bar"><i style="width:'+(cats[c]/max*100)+'%;background:'+PASTEL_SOLID[i%6]+'"></i></div><span class="amt">'+money(cats[c])+'</span></div>'}).join("");
-  }else html+='<p class="muted small" style="padding:10px 0">No expenses logged this month yet.</p>';
-  html+='</div></section>';
+  html+='</section>';
 
-  /* add transaction */
-  html+='<section class="card span5" id="txCard"><h2>'+(pf.goalId?"Record payment":"Add transaction")+'</h2><p class="sub">'+(pf.goalId?"Prefilled for you — check and save.":"Every rupee logged sharpens the suggestions.")+'</p>'
+  /* add transaction + recent */
+  html+='<section class="card" id="txCard"><h2>'+(pf.goalId?"Record payment":pf.type==="income"?"Add income":"Add expense")+'</h2>'
+    +'<p class="sub">'+(pf.goalId?"Prefilled for you — check and save.":"Add it the day it happens; the weekly graph stays honest.")+'</p>'
     +'<form id="txForm" style="margin-top:16px;display:flex;flex-direction:column;gap:14px">'
     +'<div class="seg" id="txTypeSeg"><button type="button" data-action="tx-type" data-val="expense" class="'+(pf.type!=="income"?"on":"")+'">Expense</button>'
     +'<button type="button" data-action="tx-type" data-val="income" class="'+(pf.type==="income"?"on":"")+'">Income</button></div>'
@@ -1540,8 +1773,8 @@ function renderMoney(){
     +'<label class="field">Note<input name="note" value="'+esc(pf.note||"")+'" placeholder="Optional"></label>'
     +'<div class="row"><button class="btn" type="submit">Save <span class="arr">✓</span></button>'
     +(pf.goalId?'<button class="btn ghost" type="button" data-action="clear-prefill">Cancel</button>':"")+'</div></form>'
-    +'<div style="margin-top:22px"><div class="eyebrow">Recent</div>';
-  var recent=state.money.transactions.slice().sort(function(a,b){return b.date<a.date?-1:1}).slice(0,10);
+    +'<div style="margin-top:22px"><div class="eyebrow">Recent transactions</div>';
+  var recent=state.money.transactions.slice().sort(function(a,b){return b.date<a.date?-1:1}).slice(0,15);
   if(recent.length){
     html+='<div class="list">'+recent.map(function(t){
       return '<div class="listitem"><span class="dot" style="background:'+(t.type==="income"?"var(--mint)":"var(--pink)")+'"></span>'
@@ -1552,21 +1785,27 @@ function renderMoney(){
   }else html+='<p class="muted small" style="padding:10px 0">Nothing logged yet.</p>';
   html+='</div></section>';
 
-  /* goals */
-  html+='<section class="card span7"><h2>Debts, bills &amp; savings</h2><p class="sub">Balance, target, due date and planned payment drive the smart suggestions.</p>';
-  if(state.money.goals.length)html+=state.money.goals.map(goalCard).join("");
-  else html+='<div class="empty"><div class="big">Nothing here yet</div>Add a card balance, a bill, or a savings goal.</div>';
-  html+='</section>';
-  html+='<section class="card span5"><h2>'+(g?"Edit":"Add")+' debt / bill / savings</h2>'
+  /* everything managed here, by type */
+  html+=goalSection("fd","No fixed deposits yet — add each FD with its maturity amount and date.");
+  html+=goalSection("debt","No debts yet — add loans and borrowings with planned monthly payments.");
+  html+=goalSection("card","No credit cards yet — add each card balance, limit and due date.");
+  html+=goalSection("bill","No bills yet — rent, broadband, subscriptions and other fixed bills.");
+  html+=goalSection("savings","No savings goals yet — emergency fund, travel, anything you are building toward.");
+
+  /* add / edit form */
+  var formKind=g?g.kind:(presetGoalKind||"debt");
+  html+='<section class="card" id="goalCard"><h2>'+(g?"Edit "+(GOAL_KINDS[g.kind]||{}).label.toLowerCase():"Add to Finance")+'</h2>'
+    +'<p class="sub">Fixed deposit, debt, credit card, bill or savings — balance, target and dates drive the suggestions.</p>'
     +'<form id="goalForm" style="margin-top:16px;display:flex;flex-direction:column;gap:14px">'
     +'<label class="field">Type<select name="kind">'
-    +[["debt","Debt / credit card"],["bill","Bill"],["savings","Savings goal"]].map(function(o){
-      return '<option value="'+o[0]+'"'+(g&&g.kind===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select></label>'
-    +'<label class="field">Name<input name="name" required value="'+esc(g?g.name:"")+'" placeholder="e.g. HDFC card, Rent, Emergency fund"></label>'
-    +'<div class="formgrid"><label class="field">Balance / saved (₹)<input name="balance" type="number" min="0" required value="'+esc(g?g.balance:"")+'" placeholder="45000"></label>'
-    +'<label class="field">Target / original (₹)<input name="target" type="number" min="0" value="'+esc(g?g.target||"":"")+'" placeholder="60000"></label></div>'
-    +'<div class="formgrid"><label class="field">Planned payment (₹/mo)<input name="planned" type="number" min="0" value="'+esc(g?g.planned||"":"")+'" placeholder="5000"></label>'
-    +'<label class="field">Due date<input name="dueDate" type="date" value="'+esc(g?g.dueDate||"":"")+'"></label></div>'
+    +Object.keys(GOAL_KINDS).map(function(k){
+      return '<option value="'+k+'"'+(formKind===k?" selected":"")+'>'+GOAL_KINDS[k].emoji+' '+GOAL_KINDS[k].label+'</option>'}).join("")+'</select></label>'
+    +'<label class="field">Name<input name="name" required value="'+esc(g?g.name:"")+'" placeholder="e.g. SBI FD, HDFC card, Rent, Emergency fund"></label>'
+    +'<div class="formgrid"><label class="field">Balance / deposited / saved (₹)<input name="balance" type="number" min="0" required value="'+esc(g?g.balance:"")+'" placeholder="45000"></label>'
+    +'<label class="field">Target / limit / maturity amount (₹)<input name="target" type="number" min="0" value="'+esc(g?g.target||"":"")+'" placeholder="60000"></label></div>'
+    +'<div class="formgrid"><label class="field">Planned payment (₹/month)<input name="planned" type="number" min="0" value="'+esc(g?g.planned||"":"")+'" placeholder="5000"></label>'
+    +'<label class="field">Due / maturity date<input name="dueDate" type="date" value="'+esc(g?g.dueDate||"":"")+'"></label></div>'
+    +'<label class="field">Note<input name="note" value="'+esc(g?g.note||"":"")+'" placeholder="e.g. 7.1% interest, auto-debit on 5th…"></label>'
     +'<div class="row"><button class="btn" type="submit">'+(g?"Save":"Add")+' <span class="arr">→</span></button>'
     +(g?'<button class="btn ghost" type="button" data-action="cancel-edit-goal">Cancel</button>':"")+'</div></form></section>';
   html+='</div>';
@@ -1622,11 +1861,11 @@ function renderMore(){
   var rows=[
     ["gym","🏋️","Gym",gp.rest?"Rest day today":(gp.title?gp.title+" today":"Set up your 5-day split")+(gl&&gl.done?" · done ✓":""),"var(--mint2)"],
     ["food","🍽️","Food & water",num(ft.kcal)+" kcal · "+ft.water+" glasses today","var(--vanilla2)"],
-    ["money","💰","Wealth",money(snap.balance)+" balance · "+money(snap.debt)+" debt"+(sugg?" · "+sugg.title:""),"var(--blue2)"],
+    ["money","💰","Finance",money(snap.balance)+" balance · "+money(snap.debt)+" debt"+(sugg?" · "+sugg.title:""),"var(--blue2)"],
     ["plans","📅","Plans",tom.length?tom.length+" planned for tomorrow":"Nothing planned for tomorrow yet","var(--pink2)"],
     ["settings","⚙️","Settings","Targets, check-ins, salary, backup & sample history","var(--alice2)"]
   ];
-  $("#view-more").innerHTML='<div class="viewhead"><h1>More</h1><p>Habits, Wealth and Health — all synced into your Pulse.</p></div>'
+  $("#view-more").innerHTML='<div class="viewhead"><h1>More</h1><p>Habits, Finance and Health — all synced into your Pulse.</p></div>'
     +'<div class="stack" style="gap:14px">'+rows.map(function(r){
       return '<button type="button" class="more-row" data-nav="'+r[0]+'"><span class="emoji-badge" style="background:'+r[4]+'" aria-hidden="true">'+r[1]+'</span>'
         +'<span><span class="t">'+r[2]+'</span><span class="d" style="display:block">'+esc(r[3])+'</span></span><span class="chev">›</span></button>';
@@ -1652,7 +1891,8 @@ function renderSettings(){
   html+='<section class="card span6"><h2>Salary</h2><p class="sub">Drives the salary-day plan and spending guardrails.</p>'
     +'<div class="formgrid" style="margin-top:16px">'
     +'<label class="field">Salary day of month<input data-setting="salaryDay" type="number" min="1" max="28" value="'+esc(s.salaryDay)+'"></label>'
-    +'<label class="field">Monthly salary (₹)<input data-setting="salaryIncome" type="number" min="0" value="'+esc(s.salaryIncome||"")+'" placeholder="e.g. 85000"></label></div></section>';
+    +'<label class="field">Monthly salary (₹)<input data-setting="salaryIncome" type="number" min="0" value="'+esc(s.salaryIncome||"")+'" placeholder="e.g. 85000"></label>'
+    +'<label class="field">Weekly spending budget (₹)<input data-setting="weeklyBudget" type="number" min="0" value="'+esc(s.weeklyBudget||5000)+'"></label></div></section>';
   html+='<section class="card span6"><h2>Account</h2><div style="margin-top:14px" class="settings-list">'
     +(auth.email
       ?'<p>Signed in as <strong style="font-weight:600">'+esc(auth.email)+'</strong></p><p class="muted small">'+(apiStatus==="offline"?"Offline / local only right now — changes stay on this device and sync when the connection returns.":"Your Pulse syncs to your account.")+'</p>'
@@ -1732,7 +1972,7 @@ function renderCheckinBanner(){
 }
 
 /* ================= nav + render all ================= */
-var VIEWS=[["today","Pulse","today"],["habits","Habits","habits"],["money","Wealth","money"],["gym","Health","heart"]];
+var VIEWS=[["today","Pulse","today"],["habits","Habits","habits"],["money","Finance","money"],["gym","Health","heart"]];
 var ALL_VIEWS=["today","habits","gym","food","money","plans","more","settings"];
 var currentView="today";
 function buildNav(){
@@ -1745,6 +1985,7 @@ function showView(v){
   ALL_VIEWS.forEach(function(x){$("#view-"+x).classList.toggle("on",x===v)});
   $("#backBar").hidden=["plans","settings","more"].indexOf(v)<0;
   buildNav();
+  if(v==="habits")setTimeout(initArc,60);
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function renderAll(){
@@ -1952,8 +2193,8 @@ document.addEventListener("click",function(e){
     var goal=state.money.goals.filter(function(x){return x.id===id})[0];
     if(goal){
       txPrefill={goalId:id,amount:el.getAttribute("data-amount")||goal.planned||goal.balance,
-        type:"expense",category:goal.kind==="savings"?"Savings":"Debt payment",
-        note:(goal.kind==="savings"?"Saving into ":"Payment — ")+goal.name};
+        type:"expense",category:(goal.kind==="savings"||goal.kind==="fd")?"Savings":"Debt payment",
+        note:((goal.kind==="savings"||goal.kind==="fd")?"Saving into ":"Payment — ")+goal.name};
       showView("money");renderMoney();
       var card=$("#txCard");if(card)card.scrollIntoView({behavior:"smooth",block:"center"});
       toast("Payment prefilled — check and save");
@@ -1964,12 +2205,17 @@ document.addEventListener("click",function(e){
     var tx=state.money.transactions.filter(function(t){return t.id===id})[0];
     if(tx&&tx.goalId){
       var gl=state.money.goals.filter(function(x){return x.id===tx.goalId})[0];
-      if(gl)gl.balance=Math.max(0,(+gl.balance||0)+(gl.kind==="savings"?-(+tx.amount||0):(+tx.amount||0)));
+      if(gl)gl.balance=Math.max(0,(+gl.balance||0)+((gl.kind==="savings"||gl.kind==="fd")?-(+tx.amount||0):(+tx.amount||0)));
     }
     state.money.transactions=state.money.transactions.filter(function(t){return t.id!==id});
     commit();toast("Transaction deleted");
   }
-  else if(a==="edit-goal"){editingGoalId=id;renderMoney()}
+  else if(a==="add-goal-kind"){presetGoalKind=el.getAttribute("data-kind");editingGoalId=null;renderMoney();
+    var gc=$("#goalCard");if(gc)gc.scrollIntoView({behavior:"smooth",block:"center"})}
+  else if(a==="tx-preset"){txPrefill={type:el.getAttribute("data-val"),category:el.getAttribute("data-val")==="income"?"Salary":""};renderMoney();
+    var tc=$("#txCard");if(tc)tc.scrollIntoView({behavior:"smooth",block:"center"})}
+  else if(a==="edit-goal"){editingGoalId=id;renderMoney();
+    var gc2=$("#goalCard");if(gc2)gc2.scrollIntoView({behavior:"smooth",block:"center"})}
   else if(a==="cancel-edit-goal"){editingGoalId=null;renderMoney()}
   else if(a==="delete-goal"){
     state.money.goals=state.money.goals.filter(function(x){return x.id!==id});
@@ -2059,8 +2305,8 @@ document.addEventListener("submit",function(e){
     if(tx.goalId){
       var goal=state.money.goals.filter(function(x){return x.id===tx.goalId})[0];
       if(goal){
-        goal.balance=goal.kind==="savings"?(+goal.balance||0)+tx.amount:Math.max(0,(+goal.balance||0)-tx.amount);
-        toast(goal.kind==="savings"?"Saved into "+goal.name+" ✓":goal.balance<=0?goal.name+" closed 🎉":"Payment recorded — "+money(goal.balance)+" left");
+        goal.balance=(goal.kind==="savings"||goal.kind==="fd")?(+goal.balance||0)+tx.amount:Math.max(0,(+goal.balance||0)-tx.amount);
+        toast((goal.kind==="savings"||goal.kind==="fd")?"Saved into "+goal.name+" ✓":goal.balance<=0?goal.name+" closed 🎉":"Payment recorded — "+money(goal.balance)+" left");
       }
       txPrefill=null;
     }else toast("Saved ✓");
@@ -2070,7 +2316,7 @@ document.addEventListener("submit",function(e){
     e.preventDefault();
     var gdata={kind:fd.get("kind"),name:String(fd.get("name")).trim(),
       balance:+fd.get("balance")||0,target:+fd.get("target")||0,
-      planned:+fd.get("planned")||0,dueDate:fd.get("dueDate")||""};
+      planned:+fd.get("planned")||0,dueDate:fd.get("dueDate")||"",note:String(fd.get("note")||"").trim()};
     if(editingGoalId){
       var ex2=state.money.goals.filter(function(x){return x.id===editingGoalId})[0];
       Object.assign(ex2,gdata);editingGoalId=null;toast("Saved ✓");
@@ -2086,6 +2332,20 @@ document.addEventListener("submit",function(e){
       Object.assign(exp,pdata);editingPlanId=null;toast("Plan saved ✓");
     }else{pdata.id=uid();pdata.done=false;state.plans.push(pdata);toast("Plan added ✓")}
     commit();
+  }
+  else if(form.id==="quickExpenseForm"){
+    e.preventDefault();
+    var qamt=+fd.get("amount")||0;
+    if(qamt>0){
+      state.money.transactions.push({id:uid(),type:"expense",amount:qamt,date:todayStr(),
+        category:String(fd.get("category")||"").trim()||"Other",note:"",goalId:null});
+      commit();toast("Expense added — "+money(qamt)+" ✓");
+    }
+  }
+  else if(form.id==="weeklyBudgetForm"){
+    e.preventDefault();
+    state.settings.weeklyBudget=+fd.get("weeklyBudget")||5000;
+    commit();toast("Weekly budget saved ✓");
   }
   else if(form.id==="quickPlanForm"){
     e.preventDefault();
