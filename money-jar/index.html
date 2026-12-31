@@ -3292,7 +3292,34 @@ window.KUDUKA_IMAGES = {
   @media(prefers-reduced-motion:reduce){.cal-card{animation:none}}
 
   .confetti-canvas{position:fixed;inset:0;z-index:95;pointer-events:none}
-  @media print{.intro-scrim,.confetti-canvas,.award-scrim,.cal-scrim,.protect-scrim{display:none !important}}
+
+  /* New Year fireworks (Jan 1, once that day): a brief night-sky
+     veil + canvas bursts over the app. It never takes taps —
+     pointer-events:none, so the app stays usable underneath and
+     any tap simply dismisses it early. Preview any day with
+     ?special=newyear or ?fireworks=1. */
+  .newyear-fireworks{position:fixed;inset:0;z-index:94;
+    pointer-events:none;opacity:0;transition:opacity .7s ease}
+  .newyear-fireworks.show{opacity:1}
+  .newyear-fireworks::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(8,10,34,.60),
+      rgba(8,10,34,.36) 55%,rgba(8,10,34,.18))}
+  .newyear-fireworks canvas{position:absolute;inset:0;
+    width:100%;height:100%;display:block}
+  .newyear-greeting{position:absolute;left:50%;
+    top:calc(20px + env(safe-area-inset-top,0px));
+    transform:translateX(-50%);white-space:nowrap;color:#fff;
+    font-size:17px;font-weight:650;letter-spacing:.02em;
+    text-shadow:0 1px 14px rgba(0,0,0,.55)}
+  .newyear-greeting b{color:#ffd166;font-weight:750}
+  /* Reduced motion: no bursts, no veil — just the small greeting. */
+  .newyear-fireworks.reduced::before{display:none}
+  .newyear-fireworks.reduced .newyear-greeting{
+    background:rgba(10,10,16,.88);border-radius:999px;
+    padding:9px 18px;text-shadow:none}
+  @media(prefers-reduced-motion:reduce){
+    .newyear-fireworks{transition:none}}
+  @media print{.intro-scrim,.confetti-canvas,.award-scrim,.cal-scrim,.protect-scrim,.newyear-fireworks{display:none !important}}
 
   /* ===== Navigation: simple white capsule, fixed equal slots =====
      One floating white capsule, exactly the same width, height and
@@ -13100,6 +13127,197 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         { childList: true, characterData: true, subtree: true });
     });
   }
+})();
+</script>
+<script>
+/* New Year fireworks: on Jan 1 (the visitor's local date), opening
+   the app plays a few seconds of colourful firework bursts with a
+   small "Happy New Year" greeting, once that day — reopening the
+   app later on Jan 1 does not replay it. The overlay never blocks
+   use (pointer-events:none in CSS): the app works underneath, any
+   tap dismisses it early, and it fades away on its own. Preview
+   any day with ?special=newyear or ?fireworks=1 (a preview always
+   plays and never uses up the Jan 1 showing). Reduced motion gets
+   the greeting only, with no animation. */
+(function(){
+  "use strict";
+  try {
+    if (document.documentElement.dataset.hatchView === "widget") return;
+    var params = new URLSearchParams(location.search);
+    var preview = params.get("special") === "newyear" ||
+      params.get("fireworks") === "1";
+    var now = new Date();
+    var isNewYear = now.getMonth() === 0 && now.getDate() === 1;
+    if (!preview && !isNewYear) return;
+    var year = now.getFullYear();
+    var dayKey = year + "-01-01";
+    if (!preview) {
+      var seen = null;
+      try { seen = localStorage.getItem("scp_newyear_fireworks"); } catch(e){}
+      if (seen !== dayKey) {
+        try { seen = sessionStorage.getItem("scp_newyear_fireworks"); } catch(e){}
+      }
+      if (seen === dayKey) return;
+      try { localStorage.setItem("scp_newyear_fireworks", dayKey); } catch(e){}
+      try { sessionStorage.setItem("scp_newyear_fireworks", dayKey); } catch(e){}
+    }
+    var reduced = !!(window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    var overlay = document.createElement("div");
+    overlay.className = "newyear-fireworks" + (reduced ? " reduced" : "");
+    overlay.setAttribute("aria-hidden", "true");
+    var greeting = document.createElement("div");
+    greeting.className = "newyear-greeting";
+    /* A December preview greets the year about to begin. */
+    var greetYear = preview && now.getMonth() === 11 ? year + 1 : year;
+    greeting.innerHTML = "Happy New Year <b>" + greetYear + "</b>";
+    overlay.appendChild(greeting);
+    var canvas = null, ctx = null;
+    if (!reduced) {
+      canvas = document.createElement("canvas");
+      overlay.appendChild(canvas);
+      ctx = canvas.getContext("2d");
+      if (!ctx) reduced = true;
+    }
+    document.body.appendChild(overlay);
+
+    var raf = 0, timers = [], done = false;
+    function dismiss(){
+      if (done) return;
+      done = true;
+      timers.forEach(clearTimeout);
+      document.removeEventListener("pointerdown", dismiss, true);
+      window.removeEventListener("resize", resize);
+      overlay.classList.remove("show");
+      setTimeout(function(){
+        cancelAnimationFrame(raf);
+        overlay.remove();
+      }, reduced ? 60 : 720);
+    }
+    /* Any tap dismisses — capture phase only listens; the tap still
+       reaches the app underneath, so nothing is ever blocked. */
+    document.addEventListener("pointerdown", dismiss, true);
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ overlay.classList.add("show"); });
+    });
+    if (reduced) {
+      timers.push(setTimeout(dismiss, 3200));
+      return;
+    }
+
+    var W = 0, H = 0;
+    function resize(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    var PALETTES = [
+      ["#ffd166", "#ff8c42", "#f04a23"],
+      ["#2fbf8f", "#7bf1c0", "#ffe45e"],
+      ["#c77dff", "#ff70a6", "#ffd6ff"],
+      ["#4cc9f0", "#4361ee", "#b8f1ff"],
+      ["#ff70a6", "#ff9770", "#ffd670"],
+      ["#ffe45e", "#ffb020", "#fff3b0"]
+    ];
+    var rockets = [], sparks = [];
+    function launch(x){
+      var palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+      rockets.push({
+        x: x, y: H + 6,
+        tx: x + (Math.random() * 70 - 35),
+        ty: H * (0.13 + Math.random() * 0.32),
+        vy: -(H * 0.011 + Math.random() * 2.4),
+        palette: palette,
+        ring: Math.random() < 0.28,
+        willow: Math.random() < 0.22
+      });
+    }
+    function explode(r){
+      var n = Math.round(64 + Math.random() * 44);
+      var base = Math.random() * Math.PI * 2;
+      for (var i = 0; i < n; i++){
+        var angle = r.ring
+          ? base + (i / n) * Math.PI * 2
+          : Math.random() * Math.PI * 2;
+        var speed = r.ring
+          ? 3.1 + Math.random() * 0.35
+          : 0.6 + Math.pow(Math.random(), 0.6) * 3.6;
+        sparks.push({
+          x: r.x, y: r.ty,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 0,
+          ttl: r.willow ? 95 + Math.random() * 45
+                        : 52 + Math.random() * 38,
+          size: 1.4 + Math.random() * 1.7,
+          color: Math.random() < 0.16 ? "#ffffff"
+            : r.palette[Math.floor(Math.random() * r.palette.length)],
+          grav: r.willow ? 0.022 : 0.038,
+          drag: r.willow ? 0.972 : 0.984,
+          twinkle: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    /* Opening volley, a few single bursts, then a small finale. */
+    var plan = [80, 340, 620, 1250, 1900, 2550, 3150, 3750, 3920, 4100];
+    plan.forEach(function(at, i){
+      timers.push(setTimeout(function(){
+        if (done) return;
+        var spread = i >= plan.length - 3
+          ? [0.26, 0.5, 0.74][i - (plan.length - 3)]
+          : 0.14 + Math.random() * 0.72;
+        launch(W * spread);
+      }, at));
+    });
+    timers.push(setTimeout(dismiss, 5600));
+
+    function frame(){
+      if (done && !overlay.isConnected) return;
+      /* Fade the last frame instead of clearing, for soft trails. */
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0,0,0,0.17)";
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.lineCap = "round";
+
+      rockets = rockets.filter(function(r){
+        var px = r.x, py = r.y;
+        r.x += (r.tx - r.x) * 0.045;
+        r.y += r.vy;
+        r.vy *= 0.986;
+        ctx.strokeStyle = r.palette[0];
+        ctx.globalAlpha = 0.9;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(r.x, r.y); ctx.stroke();
+        if (r.y <= r.ty || r.vy > -1.6){ explode(r); return false; }
+        return true;
+      });
+      sparks = sparks.filter(function(s){
+        s.life++;
+        var px = s.x, py = s.y;
+        s.vx *= s.drag; s.vy = s.vy * s.drag + s.grav;
+        s.x += s.vx; s.y += s.vy;
+        var left = 1 - s.life / s.ttl;
+        if (left <= 0) return false;
+        var flicker = left < 0.45
+          ? 0.55 + 0.45 * Math.sin(s.twinkle + s.life * 0.9) : 1;
+        ctx.strokeStyle = s.color;
+        ctx.globalAlpha = Math.max(0, left * flicker);
+        ctx.lineWidth = s.size;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(s.x, s.y); ctx.stroke();
+        return true;
+      });
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+  } catch(e){ /* a greeting must never break the app */ }
 })();
 </script>
 </body>
