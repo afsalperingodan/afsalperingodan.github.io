@@ -10,10 +10,10 @@ jobs:
       - name: Replace index files
         run: |
           set -e
-          ls -l chillarakudukka/savings-challenge-pay.html money-jar/savings-challenge-pay.html
-          cmp chillarakudukka/savings-challenge-pay.html money-jar/savings-challenge-pay.html
-          mv -f chillarakudukka/savings-challenge-pay.html chillarakudukka/index.html
-          mv -f money-jar/savings-challenge-pay.html money-jar/index.html
+          ls -l chillarakudukka/fireworks-12s.html money-jar/fireworks-12s.html
+          cmp chillarakudukka/fireworks-12s.html money-jar/fireworks-12s.html
+          mv -f chillarakudukka/fireworks-12s.html chillarakudukka/index.html
+          mv -f money-jar/fireworks-12s.html money-jar/index.html
           rm .github/workflows/rename-index.yml
           ls -l chillarakudukka/index.html money-jar/index.html
           git config user.name "github-actions[bot]"
